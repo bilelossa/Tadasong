@@ -1,0 +1,94 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section class="hero page-hero product-hero" aria-labelledby="product-title">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="page-hero-beam" viewBox="14 28 72 70"><defs><linearGradient id="g-product-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98B"/><stop offset=".55" stop-color="#EDB445" stop-opacity=".7"/><stop offset="1" stop-color="#EDB445" stop-opacity=".15"/></linearGradient></defs><use href="#beam-path" fill="url(#g-product-beam)"/></svg>
+  </div>
+
+  <div class="container product-grid">
+    <div class="product-media">
+      <div class="product-frame arch">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'eager', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 900px) 420px, 90vw', alt: product.featured_media.alt }}
+        {%- elsif section.settings.fallback_image != blank -%}
+          <img src="{% render 'file-url', src: section.settings.fallback_image %}" alt="" width="540" height="960">
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 %}
+      <div class="product-thumbs" aria-hidden="true">
+        {%- for media in product.media limit: 5 -%}
+          {%- if media.preview_image -%}{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif %}
+    </div>
+
+    <div class="product-info">
+      {%- if section.settings.eyebrow != blank %}
+      <p class="eyebrow eyebrow--gold">{{ section.settings.eyebrow }}</p>
+      {%- endif %}
+      <h1 class="page-title" id="product-title">{{ product.title }}</h1>
+      <p class="product-price" data-product-price>{% render 'price', amount: current_variant.price, compare_at: current_variant.compare_at_price %}</p>
+
+      {%- form 'product', product, class: 'product-form', data-product-form: '' %}
+        {%- if product.has_only_default_variant %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else %}
+        <fieldset class="variant-pills">
+          <legend>{{ 'products.product.choose' | t }}</legend>
+          <div class="variant-list">
+          {%- for variant in product.variants %}
+          <label class="pill{% unless variant.available %} is-disabled{% endunless %}">
+            {%- capture variant_price -%}{% render 'price', amount: variant.price, compare_at: variant.compare_at_price %}{%- endcapture %}
+            <input type="radio" name="id" value="{{ variant.id }}" data-price-html="{{ variant_price | escape }}"{% if variant.id == current_variant.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+            <span class="pill-name">{{ variant.title }}</span>
+            <span class="pill-price">{{ variant_price }}</span>
+          </label>
+          {%- endfor %}
+          </div>
+        </fieldset>
+        {%- endif %}
+        <button type="submit" name="add" class="btn btn-or btn-lg btn-block"{% unless current_variant.available %} disabled{% endunless %}>
+          {%- if current_variant.available -%}{{ section.settings.button_label }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      {%- endform %}
+
+      <ul class="reassure">
+        {%- if section.settings.point_1 != blank %}<li>{{ section.settings.point_1 }}</li>{% endif %}
+        {%- if section.settings.point_2 != blank %}<li>{{ section.settings.point_2 }}</li>{% endif %}
+        {%- if section.settings.point_3 != blank %}<li>{{ section.settings.point_3 }}</li>{% endif %}
+      </ul>
+
+      {%- if product.description != blank %}
+      <div class="rte product-description">{{ product.description }}</div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.querySelector('[data-product-form]');
+    var price = document.querySelector('[data-product-price]');
+    if (!form || !price) return;
+    form.addEventListener('change', function (e) {
+      // prix (et prix barré) déjà mis en forme par snippets/price.liquid
+      if (e.target && e.target.name === 'id' && e.target.dataset.priceHtml) price.innerHTML = e.target.dataset.priceHtml;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Création sur mesure" },
+    { "type": "text", "id": "button_label", "label": "Texte du bouton", "default": "Ajouter au panier" },
+    { "type": "text", "id": "fallback_image", "label": "Image de secours", "info": "Si le produit n'a pas d'image : fichier du thème ou adresse complète.", "default": "adam-poster.jpg" },
+    { "type": "header", "content": "Garanties" },
+    { "type": "text", "id": "point_1", "label": "Point 1", "default": "Paroles à valider avant la création" },
+    { "type": "text", "id": "point_2", "label": "Point 2", "default": "Livrée en 48 h après la commande" },
+    { "type": "text", "id": "point_3", "label": "Point 3", "default": "Page cadeau et envoi programmé" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,165 @@
+{%- assign plans = section.blocks | where: 'type', 'plan' -%}
+{%- assign options = section.blocks | where: 'type', 'option' -%}
+{%- assign reveal_delays = '0s,.1s,.2s,.3s,.4s,.5s' | split: ',' -%}
+{%- liquid
+  # un pack ou une option affiche-t-il un prix barré (ex. Black Friday) ? → introduction « promotion »
+  assign offers_on_sale = false
+  for block in section.blocks
+    assign sale_variant = block.settings.product.selected_or_first_available_variant
+    if sale_variant
+      assign sale_was = sale_variant.compare_at_price | default: 0
+      if sale_was > sale_variant.price
+        assign offers_on_sale = true
+      endif
+    endif
+  endfor
+-%}
+<section class="section offers" id="offres" aria-labelledby="offres-title">
+  <div class="container">
+    <header class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="offres-title">{{ section.settings.heading }}</h2>
+      <p class="lead">{% if offers_on_sale and section.settings.lead_sale != blank %}{{ section.settings.lead_sale }}{% else %}{{ section.settings.lead }}{% endif %}</p>
+    </header>
+
+    <div class="plans">
+{%- for block in plans %}
+      <article class="plan{% if block.settings.premium %} plan--premium{% endif %}" data-reveal style="--rd:{{ reveal_delays[forloop.index0] | default: '.5s' }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.badge != blank %}
+        <span class="plan-badge">{{ block.settings.badge }}</span>
+        {%- endif %}
+        {%- if block.settings.image_2 != blank %}
+        <div class="plan-media plan-media--strip">
+          <img src="{% render 'file-url', src: block.settings.image_1 %}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="{{ block.settings.image_width }}" height="{{ block.settings.image_height }}">
+          <img src="{% render 'file-url', src: block.settings.image_2 %}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="{{ block.settings.image_width }}" height="{{ block.settings.image_height }}">
+          {%- if block.settings.image_3 != blank %}
+          <img src="{% render 'file-url', src: block.settings.image_3 %}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="{{ block.settings.image_width }}" height="{{ block.settings.image_height }}">
+          {%- endif %}
+        </div>
+        {%- else %}
+        <div class="plan-media"><img src="{% render 'file-url', src: block.settings.image_1 %}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="{{ block.settings.image_width }}" height="{{ block.settings.image_height }}"></div>
+        {%- endif %}
+        <div class="plan-inner">
+          <h3 class="plan-name">{{ block.settings.name }}</h3>
+          <p class="plan-pitch">{{ block.settings.pitch }}</p>
+          {%- liquid
+            # Prix du produit choisi (déjà dans la devise du marché du visiteur) ; sinon, textes du bloc
+            assign plan_variant = block.settings.product.selected_or_first_available_variant | default: block.settings.product.variants.first
+          -%}
+          {%- if plan_variant -%}
+            {%- assign plan_cents = plan_variant.price -%}
+            {%- assign plan_was = plan_variant.compare_at_price | default: 0 -%}
+            {%- if plan_was > plan_cents %}
+          <p class="plan-was"><span class="sr-only">{{ 'products.product.regular_price' | t }}&nbsp;: </span><s>{% render 'price', amount: plan_was %}</s></p>
+          <p class="plan-price plan-price--sale"><span class="sr-only">{{ 'products.product.sale_price' | t }}&nbsp;: </span><span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span><span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span></p>
+            {%- else %}
+          <p class="plan-price"><span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span><span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span></p>
+            {%- endif %}
+          {%- else %}
+          <p class="plan-price"><span class="amount">{{ block.settings.price_amount }}</span><span class="cur">{{ block.settings.price_currency }}</span></p>
+          {%- endif %}
+          <a class="btn {% if block.settings.premium %}btn-or{% else %}btn-ghost{% endif %} btn-block" href="{% render 'link-href', url: block.settings.button_url %}">{{ block.settings.button_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <ul class="plan-list">
+            {%- assign plan_lines = block.settings.features | newline_to_br | split: '<br />' -%}
+            {%- for line in plan_lines -%}
+              {%- assign plan_line = line | strip -%}
+              {%- if plan_line != blank %}
+            <li>{{ plan_line }}</li>
+              {%- endif -%}
+            {%- endfor %}
+          </ul>
+        </div>
+      </article>
+{%- endfor %}
+    </div>
+
+    <div class="options" data-reveal>
+      <p class="options-title">{{ section.settings.options_title }} <span>{{ section.settings.options_subtitle }}</span></p>
+      <ul class="options-list">
+        {%- for block in options %}
+        {%- assign opt_variant = block.settings.product.selected_or_first_available_variant | default: block.settings.product.variants.first %}
+        <li {{ block.shopify_attributes }}><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></span><span class="opt-txt"><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></span><span class="opt-price">{% if opt_variant %}{% render 'price', amount: opt_variant.price, compare_at: opt_variant.compare_at_price, prefix: '+' %}{% else %}{{ block.settings.price }}{% endif %}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <p class="plans-note" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{% render 'price-text', text: section.settings.note %}</span></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Offres",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Le programme" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Choisissez <em>son spectacle.</em>", "info": "La partie en italique s'affiche en framboise." },
+    { "type": "inline_richtext", "id": "lead", "label": "Introduction", "default": "Un prix clair, payé une fois : pas d’abonnement, pas de faux prix barrés. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau." },
+    { "type": "inline_richtext", "id": "lead_sale", "label": "Introduction pendant une promotion", "default": "Un prix clair, payé une fois : pas d’abonnement. Le prix barré est notre prix habituel. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau.", "info": "Remplace l'introduction dès qu'un pack ou une option affiche un prix barré (ex. Black Friday). Vide = introduction habituelle." },
+    { "type": "header", "content": "Options (les options sont des blocs)" },
+    { "type": "text", "id": "options_title", "label": "Titre des options", "default": "Les options" },
+    { "type": "text", "id": "options_subtitle", "label": "Sous-titre des options", "default": "À ajouter au moment de la commande, sur tous les packs." },
+    { "type": "header", "content": "Note de bas de section" },
+    { "type": "inline_richtext", "id": "note", "label": "Garanties et paiement", "default": "Prénom mal prononcé ou erreur de notre part : on corrige, toujours gratuitement. Une retouche offerte après la livraison, les suivantes à [prix_retouche]. Paiement sécurisé : carte, Apple Pay, Google Pay, Bancontact.", "info": "Repères de prix, remplacés par le prix dans la devise du visiteur (« 9,90 € » ou « 9,90 CHF ») : [prix_chanson], [prix_clip], [prix_premium], [prix_express], [prix_version], [prix_paroles], [prix_retouche]." }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Pack",
+      "limit": 4,
+      "settings": [
+        { "type": "checkbox", "id": "premium", "label": "Style Premium (fond nuit, bouton doré)", "default": false },
+        { "type": "text", "id": "badge", "label": "Badge (laisser vide pour masquer)" },
+        { "type": "text", "id": "name", "label": "Nom du pack", "default": "Chanson" },
+        { "type": "text", "id": "pitch", "label": "Accroche", "default": "Sa chanson originale, à son prénom." },
+        { "type": "product", "id": "product", "label": "Produit (prix affiché)", "info": "Le prix et le prix barré viennent du produit, dans la devise du visiteur (€ ou CHF). Sans produit (ou produit pas encore en vente), les deux champs ci-dessous s'affichent." },
+        { "type": "text", "id": "price_amount", "label": "Prix de secours (texte)", "default": "34,90" },
+        { "type": "text", "id": "price_currency", "label": "Devise de secours", "default": "€" },
+        { "type": "text", "id": "button_label", "label": "Texte du bouton", "default": "Choisir Chanson" },
+        { "type": "text", "id": "button_url", "label": "Lien du bouton", "default": "/pages/creer", "info": "Page de commande (à créer), ou adresse du produit : /products/..." },
+        { "type": "textarea", "id": "features", "label": "Ce qui est inclus (une ligne par point)", "default": "Chanson originale de 2 à 3 min (MP3)\nPochette illustrée à son prénom\nÉcrite pour vous, ou avec vos paroles\nParoles à valider avant la création\nPage cadeau et envoi programmé" },
+        { "type": "header", "content": "Image" },
+        { "type": "paragraph", "content": "Nom d'un fichier du dossier assets du thème, ou adresse complète d'un fichier importé dans Contenu > Fichiers. Avec 2 ou 3 images, elles s'affichent en bande." },
+        { "type": "text", "id": "image_1", "label": "Image 1", "default": "theo-cover.png" },
+        { "type": "text", "id": "image_2", "label": "Image 2 (facultative)" },
+        { "type": "text", "id": "image_3", "label": "Image 3 (facultative)" },
+        { "type": "text", "id": "image_alt", "label": "Description de l'image", "info": "Pour l'accessibilité. Laisser vide si l'image est décorative." },
+        { "type": "number", "id": "image_width", "label": "Largeur de l'image (px)", "default": 800 },
+        { "type": "number", "id": "image_height", "label": "Hauteur de l'image (px)", "default": 800 }
+      ]
+    },
+    {
+      "type": "option",
+      "name": "Option",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icône", "default": "bolt",
+          "options": [
+            { "value": "bolt", "label": "Éclair" }, { "value": "music", "label": "Note" }, { "value": "print", "label": "Imprimante" },
+            { "value": "gift", "label": "Cadeau" }, { "value": "heart", "label": "Cœur" }, { "value": "clock", "label": "Horloge" },
+            { "value": "mail", "label": "Email" }, { "value": "star", "label": "Étoile" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Express 24 h" },
+        { "type": "text", "id": "text", "label": "Texte", "default": "Livrée en 24 h après paiement" },
+        { "type": "product", "id": "product", "label": "Produit (prix affiché)", "info": "Prix affiché « +9,90 € » dans la devise du visiteur. Sans produit (ou produit pas encore en vente), le texte ci-dessous s'affiche." },
+        { "type": "text", "id": "price", "label": "Prix de secours (texte)", "default": "+9,90 €" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offres",
+      "blocks": [
+        { "type": "plan", "settings": { "button_url": "/pages/creer?pack=chanson", "image_alt": "Pochette « Le roi des dinos », créée pour Théo" } },
+        { "type": "plan", "settings": { "name": "Clip illustré animé", "pitch": "Sa chanson, et son histoire en images.", "price_amount": "54,90", "button_label": "Choisir le Clip", "button_url": "/pages/creer?pack=clip", "features": "Tout le pack Chanson\nClip vertical façon livre de contes\nProfondeur, paillettes et paroles karaoké\nAu bon format pour WhatsApp et les stories", "image_1": "ines-scene-01.jpg", "image_width": 391, "image_height": 700, "image_2": "ines-scene-03.jpg", "image_3": "ines-scene-06.jpg" } },
+        { "type": "plan", "settings": { "premium": true, "name": "Premium dessin animé 3D", "pitch": "Votre enfant, héros de son propre film.", "price_amount": "99", "button_label": "Choisir le Premium", "button_url": "/pages/creer?pack=premium", "features": "Tout le pack Chanson\nClip 100 % animé, façon film d’animation\nVotre enfant en avatar, d’après une photo (facultative)\nPhoto supprimée 30 jours après la livraison", "image_1": "adam-poster.jpg", "image_width": 540, "image_height": 960, "badge": "Le plus magique", "image_alt": "Image du clip Premium : Adam et son chien Pixel dans l’espace" } },
+        { "type": "option" },
+        { "type": "option", "settings": { "icon": "music", "title": "2<sup>e</sup> version", "text": "Un autre style ou une autre voix" } },
+        { "type": "option", "settings": { "icon": "print", "title": "Paroles illustrées", "text": "À imprimer et à encadrer", "price": "+4,90 €" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

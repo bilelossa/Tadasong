@@ -1,0 +1,71 @@
+{
+  "name": "#TEST",
+  "lineItems": {
+    "nodes": [
+      {
+        "title": "Premium dessin animé 3D",
+        "variant": {
+          "id": "gid://shopify/ProductVariant/67609403654535"
+        },
+        "customAttributes": [
+          {
+            "key": "Prénom",
+            "value": "Nathan"
+          },
+          {
+            "key": "Prononciation",
+            "value": "na-tan"
+          },
+          {
+            "key": "Âge",
+            "value": "6 ans"
+          },
+          {
+            "key": "Pour",
+            "value": "Il"
+          },
+          {
+            "key": "Occasion",
+            "value": "Noël"
+          },
+          {
+            "key": "Mode",
+            "value": "On écrit pour vous"
+          },
+          {
+            "key": "Style",
+            "value": "Pop"
+          },
+          {
+            "key": "Voix",
+            "value": "Masculine"
+          },
+          {
+            "key": "Ton",
+            "value": "Épique"
+          },
+          {
+            "key": "_commande_id",
+            "value": "test17"
+          }
+        ]
+      },
+      {
+        "title": "Option express 24 h",
+        "variant": {
+          "id": "gid://shopify/ProductVariant/67609403687303"
+        },
+        "customAttributes": [
+          {
+            "key": "_pour",
+            "value": "test17"
+          },
+          {
+            "key": "Pour la chanson de",
+            "value": "Nathan"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <header class="faq-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="faq-title">{{ section.settings.heading }}</h2>
+      <p class="lead">{{ section.settings.lead_before }} <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>&nbsp;: {{ section.settings.lead_after }}</p>
+    </header>
+
+    <div class="faq-list" data-reveal style="--rd:.1s">
+      {%- for block in section.blocks %}
+      <details class="qa" name="faq"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}<span class="qa-icon" aria-hidden="true"></span></summary>
+        <div class="qa-body">{% render 'price-text', text: block.settings.answer %}</div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Vos questions" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Tout savoir <em>avant le lever de rideau.</em>", "info": "La partie en italique s'affiche en framboise." },
+    { "type": "text", "id": "lead_before", "label": "Introduction : avant l'email", "default": "Une autre question ? Écrivez-nous à" },
+    { "type": "text", "id": "email", "label": "Email de contact", "default": "bonjour@tadasong.com" },
+    { "type": "text", "id": "lead_after", "label": "Introduction : après l'email", "default": "une vraie personne vous répond sous 24 h." }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "En combien de temps vais-je recevoir la chanson ?" },
+        { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>Livraison en <strong>48 h</strong>. Paroles par email : validez-les en un clic ou demandez une retouche (48 h depuis la version validée). Sans nouvelles sous 12 h, nous lançons la création. Express <strong>24 h</strong> sans attente : +[prix_express].</p>", "info": "Repères de prix, remplacés par le prix dans la devise du visiteur (« 9,90 € » ou « 9,90 CHF ») : [prix_chanson], [prix_clip], [prix_premium], [prix_express], [prix_version], [prix_paroles], [prix_retouche]." },
+        { "type": "checkbox", "id": "open", "label": "Ouverte au chargement", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "open": true } },
+        { "type": "question", "settings": { "question": "Comment être sûr que son prénom sera bien prononcé ?", "answer": "<p>Dans le formulaire, vous nous indiquez comment le dire (« Maël = ma-èl »). L’email des paroles vous dit comment il sera chanté : un doute, vous répondez. Nous écoutons chaque chanson avant de la livrer. Et si le prénom est malgré tout mal prononcé, nous corrigeons <strong>gratuitement</strong>, sans discussion.</p>" } },
+        { "type": "question", "settings": { "question": "Mon enfant adore un personnage de dessin animé. Pouvez-vous le citer ?", "answer": "<p>Nous ne citons ni personnages de dessins animés ni marques. Dites-nous ce que votre enfant aime chez eux : nous l’évoquerons à notre façon, par exemple « une princesse aux cheveux d’or si longs qu’ils touchent les nuages ». Même règle pour les images : jamais de ressemblance avec un personnage existant.</p>" } },
+        { "type": "question", "settings": { "question": "Faut-il envoyer une photo pour le pack Premium ?", "answer": "<p>C’est facultatif. Après l’achat, envoyez-la en réponse à l’email des paroles, en confirmant être titulaire de l’autorité parentale. La photo sert uniquement à créer l’avatar de ce clip, puis elle est <strong>supprimée automatiquement 30 jours après la livraison</strong>. Jamais d’usage publicitaire sans votre accord séparé.</p>" } },
+        { "type": "question", "settings": { "question": "Puis-je écrire mes propres paroles ?", "answer": "<p>Oui, choisissez « J’écris mes paroles ». Couplets et refrain sont pré-découpés, avec un compteur de caractères. Vous décidez si on les chante tels quels ou si on les adapte pour la rime.</p>" } },
+        { "type": "question", "settings": { "question": "Qui crée la chanson et le clip ?", "answer": "<p>Les paroles sont écrites sur mesure à partir de vos réponses. La musique, les voix et les images sont créées avec des outils d’intelligence artificielle, puis chaque création est écoutée et vérifiée par notre équipe avant de vous être livrée.</p>" } },
+        { "type": "question", "settings": { "question": "Et si je change d’avis après la commande ?", "answer": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, rien n’est composé avant que vous ayez validé les paroles, deux allers-retours sont inclus et une retouche après livraison est offerte.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

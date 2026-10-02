@@ -1,0 +1,18 @@
+{
+  "description": "Démo Théo (fictive) : Théo est chanté « Té-o » (h enlevé pour la prononciation, règle TADASONG §8.1) ; sœur Margot citée ; rien à corriger.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "doit_contenir": {
+    "ok": [
+      "prenom.forme",
+      "entourage",
+      "age",
+      "occasion"
+    ]
+  },
+  "ligne_prononciation": "Té-o"
+}

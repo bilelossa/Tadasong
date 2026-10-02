@@ -1,0 +1,21 @@
+{%- comment -%}
+  Bandeau sombre en tête des pages intérieures : même fond, grain et faisceau que la scène d'accueil.
+  Paramètres : eyebrow, title (HTML autorisé), lead (HTML autorisé), full (true = plein écran).
+{%- endcomment -%}
+<section class="hero page-hero{% if full %} page-hero--full{% endif %}" aria-labelledby="page-title">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="page-hero-beam" viewBox="14 28 72 70"><defs><linearGradient id="g-page-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98B"/><stop offset=".55" stop-color="#EDB445" stop-opacity=".7"/><stop offset="1" stop-color="#EDB445" stop-opacity=".15"/></linearGradient></defs><use href="#beam-path" fill="url(#g-page-beam)"/></svg>
+  </div>
+  <div class="container page-hero-inner">
+    {%- if eyebrow != blank %}
+    <p class="eyebrow eyebrow--gold">{{ eyebrow }}</p>
+    {%- endif %}
+    <h1 class="page-title" id="page-title">{{ title }}</h1>
+    {%- if lead != blank %}
+    <p class="lead">{{ lead }}</p>
+    {%- endif %}
+    {%- if cta_label != blank %}
+    <div class="page-hero-ctas"><a class="btn btn-or btn-lg" href="{{ cta_url }}">{{ cta_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    {%- endif %}
+  </div>
+</section>

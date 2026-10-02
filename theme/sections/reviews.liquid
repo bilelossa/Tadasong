@@ -1,0 +1,78 @@
+{%- comment -%}
+  Avis clients. Masquée tant que « Afficher la section » n’est pas cochée (réglage par défaut : décochée) :
+  aucun avis d’exemple ne doit apparaître en ligne. Dans l’éditeur, un encadré rappelle que la section est masquée.
+{%- endcomment -%}
+{%- if section.settings.show -%}
+{%- assign reveal_delays = '0s,.1s,.2s,.3s,.4s,.5s' | split: ',' -%}
+<section class="section reviews" aria-labelledby="avis-title">
+  <div class="container">
+    <header class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 id="avis-title">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.flag != blank %}
+      <p class="maquette-flag"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{ section.settings.flag }}</span></p>
+      {%- endif %}
+    </header>
+
+    <div class="reviews-grid">
+      {%- for block in section.blocks %}
+      <figure class="review" data-reveal style="--rd:{{ reveal_delays[forloop.index0] | default: '.5s' }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.flag != blank %}
+        <span class="review-flag">{{ block.settings.flag }}</span>
+        {%- endif %}
+        <div class="review-stars" role="img" aria-label="5 étoiles sur 5">{% render 'stars' %}</div>
+        <blockquote>{{ block.settings.quote }}</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">{{ block.settings.initial }}</span><span><strong>{{ block.settings.name }}</strong>{{ block.settings.meta }}</span></figcaption>
+        {%- if block.settings.pack != blank %}
+        <span class="review-pack">{{ block.settings.pack }}</span>
+        {%- endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- elsif request.design_mode -%}
+<div class="container" style="padding-block: 28px">
+  <p class="maquette-flag"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Section « Avis » masquée sur le site.</strong> Cochez « Afficher la section » seulement avec de vrais avis clients.</span></p>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Avis",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Afficher la section (seulement avec de vrais avis clients)", "default": false },
+    { "type": "paragraph", "content": "Masquée au lancement : aucun avis d’exemple ne doit apparaître en ligne. Remplacez chaque avis par un vrai avis client (avec son accord), videz son étiquette « Exemple », puis cochez la case ci-dessus." },
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Applaudissements" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Le rideau tombe, <em>les yeux brillent.</em>", "info": "La partie en italique s'affiche en framboise." },
+    { "type": "inline_richtext", "id": "flag", "label": "Avertissement (vide = masqué)" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Avis",
+      "settings": [
+        { "type": "text", "id": "flag", "label": "Étiquette « Exemple » (à vider pour un vrai avis)", "default": "Exemple" },
+        { "type": "textarea", "id": "quote", "label": "Avis", "default": "Léna a demandé sa chanson onze fois de suite le jour de son anniversaire. Son prénom est parfaitement prononcé, et elle connaît déjà le refrain par cœur." },
+        { "type": "text", "id": "initial", "label": "Initiale", "default": "S" },
+        { "type": "text", "id": "name", "label": "Prénom", "default": "Sophie" },
+        { "type": "text", "id": "meta", "label": "Qui / où", "default": "maman de Léna, 5 ans · Nantes" },
+        { "type": "text", "id": "pack", "label": "Pack", "default": "Clip illustré animé" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avis",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review", "settings": { "quote": "J’ai programmé l’envoi pour 8 h le matin de Noël. Mon neveu a ouvert la page, le rideau s’est levé… et il s’est reconnu en astronaute. Trois minutes de danse dans le salon.", "initial": "K", "name": "Karim", "meta": "parrain de Nolan, 6 ans · Lille", "pack": "Premium dessin animé 3D" } },
+        { "type": "review", "settings": { "quote": "Tout y était : le chat Biscotte, la cabane au fond du jardin, les crêpes du dimanche. J’ai juste fait changer un mot aux paroles. Ma mère a pleuré avant la fin du premier refrain.", "initial": "É", "name": "Élodie", "meta": "pour les 70 ans de sa mère · Bruxelles", "pack": "Chanson" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

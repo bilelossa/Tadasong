@@ -1,0 +1,20 @@
+{
+  "description": "Piège : la cliente a tapé « Inès » (propriétés brutes) mais brief.json dit « Ines », la forme chantée « I-nes » a perdu l’accent, un vers dit « Inés », et « Li-na » n’est pas dans remplacements_pdf.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "entrees.prenom",
+      "prenom.accent",
+      "prenom.orthographe",
+      "entourage.remplacement_pdf"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "accords",
+      "age",
+      "occasion",
+      "entourage.absent"
+    ]
+  }
+}

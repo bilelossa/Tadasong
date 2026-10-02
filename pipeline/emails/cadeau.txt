@@ -1,0 +1,17 @@
+{# E4, version texte brut. #}{% if signature %}{{ signature }} t’{{ a_ont }} préparé une surprise{% else %}Une surprise t’attend{% endif %}
+
+Bonjour{% if destinataire %} {{ destinataire }}{% endif %},
+
+Une chanson a été créée rien que pour toi. Elle t’attend derrière le rideau : un clic, et le spectacle commence.
+{% if message %}
+« {{ message }} »{% if signature %}
+— {{ signature }}{% endif %}
+{% endif %}
+Ouvrir mon cadeau :
+{{ lien }}
+
+Rien à installer, aucun compte à créer.
+
+Tadasong crée des chansons personnalisées. {% if signature %}{{ signature }} {{ a_ont }} choisi de t’en offrir une.{% else %}Quelqu’un qui tient à toi a choisi de t’en offrir une.{% endif %}
+
+{% if signature_tiers %}{{ signature }} nous {{ a_ont }} donné cette adresse email pour ce cadeau.{% else %}Cette adresse email nous a été donnée par la personne qui offre ce cadeau.{% endif %} Aucun autre email ne suivra.

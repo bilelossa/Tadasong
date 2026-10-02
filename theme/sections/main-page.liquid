@@ -1,0 +1,16 @@
+{% render 'page-hero', eyebrow: section.settings.eyebrow, title: page.title %}
+
+<section class="page-body">
+  <div class="container page-narrow">
+    <div class="card rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Tadasong" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,197 @@
+/* =====================================================================
+   Tadasong — espace paroles (modèle page.paroles, section lyrics-review)
+   Conversation façon tchat sur fond crème, sous un court bandeau de scène
+   (.hero.page-hero de style.css / templates.css). Jetons et boutons de
+   style.css (.btn-prune, .btn-ghost, .badge, .card, .textarea…).
+   Mobile d'abord (320 / 375). Lisibilité : Bodoni ≥ 24 px en 600,
+   aucun texte sous 13 px, petits textes en Figtree 500 ou plus,
+   contraste ≥ 4,5. Mouvement réduit : aucun effet animé.
+   ===================================================================== */
+
+.pl [hidden] { display: none !important; }
+html:not(.js) .pl-loading { display: none !important; }
+
+/* ---------- Bandeau ---------- */
+.hero.pl-hero { padding-bottom: clamp(40px, 5.5vw, 76px); }
+.pl-hero .pl-title { font-size: clamp(32px, 5.4vw, 66px); line-height: 1.04; overflow-wrap: anywhere; }
+.pl-hero .pl-title em { color: var(--or); }
+.pl-hero .pl-lead { max-width: 46ch; font-weight: 500; color: rgba(251, 245, 236, .84); }
+
+/* ---------- Zone de conversation ---------- */
+.pl-body { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 104px); }
+.pl-wrap { max-width: calc(780px + 2 * var(--gutter)); }
+
+.pl-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.pl-msg { min-width: 0; }
+/* Message de Tadasong : avatar + nom sur une ligne, bulles et paroles en pleine largeur (téléphone) */
+.pl-msg--tada { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+.pl-msg--tada > .pl-content { display: contents; }
+.pl-msg--tada .pl-content > * { grid-column: 1 / -1; }
+.pl-msg--tada .pl-content > .pl-who { grid-column: 2; }
+.pl-msg--tada .pl-content > .pl-who + * { margin-top: 8px; }
+.pl-avatar { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--nuit); box-shadow: 0 6px 16px -8px rgba(27, 22, 64, .8); --rideau: #B53A6E; --etoile: #EDB445; }
+.pl-avatar svg { width: 22px; height: 22px; }
+.pl-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: 600 13px/1.2 var(--texte); letter-spacing: .06em; text-transform: uppercase; color: var(--fumee); }
+.pl-who:focus { outline: none; }
+.pl-who:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; border-radius: 8px; }
+.pl-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; background: var(--brume); font: 600 13px/1.2 var(--texte); letter-spacing: 0; text-transform: none; color: var(--prune); }
+
+.pl-bubble {
+  margin: 0; padding: 15px 18px; max-width: 100%;
+  border-radius: 6px 22px 22px 22px; border: 1px solid var(--ligne); background: var(--lin); box-shadow: var(--ombre);
+  font: 500 16.5px/1.6 var(--texte); color: var(--encre); overflow-wrap: anywhere;
+}
+.pl-content > .pl-bubble + .pl-bubble { margin-top: 8px; }
+.pl-bubble p { margin: 0; }
+.pl-bubble p + p { margin-top: 8px; }
+.pl-bubble strong { font-weight: 700; color: var(--prune); }
+.pl-sub { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--fumee); }
+.pl-bubble--merci { border: 2px solid var(--or); background: var(--creme); box-shadow: 0 18px 40px -24px rgba(237, 180, 69, .9); }
+.pl-bubble--merci > p:first-child { font-weight: 600; color: var(--prune); }
+
+/* Client : à droite, bulle prune */
+.pl-msg--client > .pl-content { display: grid; justify-items: end; gap: 8px; }
+.pl-msg--client .pl-bubble {
+  max-width: min(100%, 540px); border-radius: 22px 6px 22px 22px; border-color: transparent;
+  background: var(--prune); color: var(--creme); white-space: pre-line;
+  box-shadow: 0 14px 30px -18px rgba(69, 24, 90, .8);
+}
+/* Demande restée sur la page (refusée parce que la création a commencé entre-temps) : à recopier dans un email */
+.pl-msg--client .pl-bubble--brouillon { border: 2px dashed rgba(69, 24, 90, .45); background: var(--lin); color: var(--encre); box-shadow: none; }
+.pl-msg--client .pl-who .pl-tag { background: var(--rose); color: var(--velours); }
+
+/* Questions (prononciation…) */
+.pl-questions { margin-top: 8px; padding: 14px 18px; border-radius: 18px; border: 2px solid var(--or); background: var(--creme); }
+.pl-questions-title { margin: 0 0 6px; font: 700 16px/1.4 var(--texte); color: var(--prune); }
+.pl-questions ul { margin: 0; padding-left: 20px; }
+.pl-questions li { font: 500 16px/1.55 var(--texte); color: var(--encre); }
+.pl-questions li + li { margin-top: 4px; }
+.pl-questions li::marker { color: var(--prune); }
+
+/* ---------- Feuille de paroles ---------- */
+.pl-sheet {
+  margin-top: 12px; padding: clamp(16px, 4.4vw, 44px);
+  border-radius: 24px; border: 1px solid var(--ligne); background: var(--lin); box-shadow: var(--ombre-lg);
+}
+.pl-sheet-title {
+  margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--ligne);
+  font: 600 clamp(26px, 3vw, 34px)/1.12 var(--display); letter-spacing: -.02em; color: var(--prune);
+  overflow-wrap: anywhere;
+}
+.pl-sheet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 18px; }
+.pl-legend { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1.3 var(--texte); color: var(--fumee); }
+.pl-legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; background: linear-gradient(180deg, rgba(237, 180, 69, .25) 0%, rgba(237, 180, 69, .75) 100%); }
+.pl-strophe { margin: 0 0 18px; }
+.pl-strophe:last-child { margin-bottom: 0; }
+.pl-strophe--refrain { padding: 12px 14px; border-radius: 16px; background: var(--brume); }
+@media (min-width: 480px) { .pl-strophe--refrain { padding: 14px 16px; } }
+.pl-label { margin: 0 0 6px; font: 700 13px/1.25 var(--texte); letter-spacing: .14em; text-transform: uppercase; color: var(--velours); }
+.pl-stanza + .pl-stanza { margin-top: 12px; }
+.pl-verse { margin: 0; padding-left: 18px; text-indent: -18px; font: 500 17px/1.65 var(--texte); color: var(--encre); overflow-wrap: anywhere; }
+.pl-verse--murmure { font-style: italic; }
+.pl-rappel { margin: 0; font: 500 17px/1.65 var(--texte); color: var(--encre); }
+.pl-rappel .pl-sub { display: inline; margin: 0 0 0 4px; font-size: 15px; }
+.pl-sheet mark {
+  padding: 0 2px; border-radius: 3px; color: inherit;
+  background: linear-gradient(180deg, rgba(237, 180, 69, .22) 0%, rgba(237, 180, 69, .62) 100%);
+  box-shadow: inset 0 -2px 0 rgba(181, 120, 20, .55);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.pl-summary { margin-top: 8px; }
+
+.pl-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; }
+.pl-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 600 15px/1.3 var(--texte); color: var(--prune); text-decoration: underline; text-underline-offset: 3px; text-align: left;
+}
+.pl-link .ico { width: 18px; height: 18px; flex: none; }
+.pl-link[disabled] { opacity: .5; cursor: progress; }
+
+/* Anciennes versions, repliées */
+.pl-old { margin-top: 12px; border-radius: 18px; border: 1px dashed rgba(69, 24, 90, .28); background: rgba(255, 252, 247, .7); }
+.pl-old > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; cursor: pointer; list-style: none;
+  font: 600 15px/1.35 var(--texte); color: var(--prune); border-radius: 18px;
+}
+.pl-old > summary::-webkit-details-marker { display: none; }
+.pl-old > summary::before {
+  content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .25s var(--ease);
+}
+.pl-old[open] > summary::before { transform: rotate(45deg); }
+.pl-old > .pl-sheet { margin: 0 10px 10px; box-shadow: none; }
+.pl-old > .pl-sheet-actions { margin: 0 16px 12px; }
+
+/* « Tadasong écrit… » */
+.pl-typing { display: inline-flex; align-items: center; gap: 12px; }
+.pl-typing-txt { display: grid; }
+.pl-dots { display: inline-flex; gap: 5px; flex: none; }
+.pl-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--prune); opacity: .3; animation: pl-dot 1.2s infinite ease-in-out; }
+.pl-dots span:nth-child(2) { animation-delay: .15s; }
+.pl-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes pl-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.pl-loading .pl-bubble { display: inline-flex; justify-self: start; }
+
+/* ---------- Panneau d'actions ---------- */
+.pl-panel {
+  margin-top: 26px; padding: clamp(18px, 3.4vw, 30px);
+  border-radius: 26px; border: 1px solid var(--ligne); background: var(--lin); box-shadow: var(--ombre);
+}
+.pl-actions { display: grid; gap: 12px; }
+@media (min-width: 680px) { .pl-actions { grid-template-columns: 1fr 1fr; } }
+.pl-panel .btn { white-space: normal; height: auto; min-height: var(--h); padding-block: 12px; line-height: 1.25; text-align: center; }
+.pl-panel .btn[disabled] { cursor: progress; }
+.pl-error-inline { margin-top: 14px; font-weight: 500; }
+
+.pl-form { display: grid; gap: 12px; }
+.pl-form-label { font: 700 19px/1.3 var(--texte); color: var(--encre); }
+.pl-form-help, .pl-form-team { margin: -4px 0 0; font: 500 15px/1.5 var(--texte); color: var(--fumee); }
+.pl-form-team { padding: 10px 14px; border-radius: 14px; background: var(--brume); color: var(--prune); font-weight: 600; }
+.pl-examples-title { margin: 0 0 8px; font: 600 14px/1.3 var(--texte); color: var(--fumee); }
+.pl-examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pl-example {
+  min-height: 40px; padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(69, 24, 90, .22); background: #fff; cursor: pointer;
+  font: 600 14px/1.3 var(--texte); color: var(--prune); text-align: left; overflow-wrap: anywhere;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.pl-example:hover { border-color: var(--prune); background: var(--brume); }
+.pl-textarea { min-height: 128px; font-size: 16px; }
+.pl-count { margin: -4px 0 0; text-align: right; font: 600 13px/1.2 var(--texte); color: var(--fumee); font-variant-numeric: tabular-nums; }
+.pl-count.is-near { color: var(--velours); }
+.pl-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pl-form-actions .btn-prune { flex: 1 1 220px; }
+.pl-form-note { margin: 0; font: 500 14px/1.5 var(--texte); color: var(--fumee); }
+
+.pl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+.pl-meta:not(:has(> :not([hidden]))) { display: none; }
+.pl-counter { margin: 0; height: auto; min-height: 28px; padding: 4px 12px; white-space: normal; }
+.pl-window { margin: 0; flex: 1 1 260px; font: 500 14px/1.5 var(--texte); color: var(--fumee); }
+
+/* ---------- Erreurs et aide ---------- */
+.pl-error { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.pl-error:focus { outline: none; }
+.pl-error-ico { width: 36px; height: 36px; color: var(--velours); }
+.pl-error-title { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1.15 var(--display); letter-spacing: -.015em; color: var(--prune); }
+.pl-error-text { margin: 0; max-width: 46ch; font: 500 16.5px/1.6 var(--texte); color: var(--encre); }
+.pl-error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+
+.pl-help { display: flex; align-items: flex-start; gap: 10px; margin: 30px 0 0; font: 500 15px/1.55 var(--texte); color: var(--fumee); }
+.pl-help .ico { margin-top: 3px; color: var(--velours); }
+.pl-help a { color: var(--prune); font-weight: 600; text-underline-offset: 3px; }
+.pl-demo { margin: 0 0 18px; padding: 10px 14px; border-radius: 14px; background: var(--brume); font: 600 13px/1.4 var(--texte); color: var(--prune); text-align: center; }
+
+/* ---------- Écrans larges : avatar en colonne ---------- */
+@media (min-width: 720px) {
+  .pl-msg--tada { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .pl-msg--tada > .pl-content { display: block; grid-column: 2; min-width: 0; }
+  .pl-msg--tada .pl-content > .pl-who { margin: 13px 0 0; }
+  .pl-avatar { width: 44px; height: 44px; }
+  .pl-avatar svg { width: 28px; height: 28px; }
+  .pl-bubble { font-size: 17px; }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pl-dots span { animation: none; opacity: .6; }
+  .pl-old > summary::before, .pl-example { transition: none; }
+}

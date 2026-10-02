@@ -1,0 +1,112 @@
+{% render 'page-hero', eyebrow: section.settings.eyebrow, title: section.settings.heading %}
+
+<section class="page-body cart-page" aria-label="{{ 'cart.summary' | t }}">
+  <div class="container page-medium">
+    {%- if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-grid" data-cart-form>
+      <div class="card cart-items">
+        {%- for item in cart.items %}
+        <div class="cart-item">
+          <a class="cart-thumb arch" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+            {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+          </a>
+          <div class="cart-info">
+            <a class="cart-name" href="{{ item.url }}">{{ item.product.title }}</a>
+            {%- unless item.product.has_only_default_variant %}
+            <p class="cart-meta">{{ item.variant.title }}</p>
+            {%- endunless %}
+            {%- for property in item.properties %}
+              {%- assign property_first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and property_first_char != '_' %}
+            <p class="cart-meta">{{ property.first }} : {{ property.last }}</p>
+              {%- endif -%}
+            {%- endfor %}
+            {%- for discount in item.line_level_discount_allocations %}
+            <p class="cart-meta">{{ discount.discount_application.title }} ({% render 'price', amount: discount.amount, prefix: '−' %})</p>
+            {%- endfor %}
+            <a class="cart-remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+          </div>
+          <label class="cart-qty">
+            <span class="sr-only">{{ 'cart.quantity' | t }}</span>
+            <input class="input" type="number" name="updates[]" id="updates_{{ item.key }}" value="{{ item.quantity }}" min="0" inputmode="numeric">
+          </label>
+          {%- liquid
+            # prix barré : prix habituel (compare_at, ex. Black Friday) ou prix avant remise, le plus élevé des deux
+            assign line_was = item.original_line_price
+            assign unit_was = item.variant.compare_at_price | default: 0
+            if unit_was > item.original_price
+              assign compare_line = unit_was | times: item.quantity
+              if compare_line > line_was
+                assign line_was = compare_line
+              endif
+            endif
+          %}
+          <p class="cart-price">{% render 'price', amount: item.final_line_price, compare_at: line_was %}</p>
+        </div>
+        {%- endfor %}
+        <div class="cart-actions">
+          <button type="submit" name="update" class="btn btn-ghost btn-sm" formnovalidate>{{ 'cart.update' | t }}</button>
+        </div>
+      </div>
+
+      <aside class="card cart-summary">
+        <p class="card-title">{{ 'cart.summary' | t }}</p>
+        {%- for discount in cart.cart_level_discount_applications %}
+        <p class="summary-row"><span>{{ discount.title }}</span><span>{% render 'price', amount: discount.total_allocated_amount, prefix: '−' %}</span></p>
+        {%- endfor %}
+        <p class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><strong>{% render 'price', amount: cart.total_price %}</strong></p>
+        <p class="summary-note">{{ 'cart.taxes' | t }}</p>
+
+        <label class="check waiver">
+          <input type="checkbox" name="attributes[{{ section.settings.attribute_name | escape }}]" value="{{ section.settings.attribute_value | escape }}" required data-waiver>
+          <span>{{ section.settings.waiver_label }}</span>
+        </label>
+
+        <button type="submit" name="checkout" class="btn btn-or btn-lg btn-block" disabled data-checkout>{{ 'cart.checkout' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="waiver-hint" data-waiver-hint>{{ 'cart.waiver_hint' | t }}</p>
+      </aside>
+    </form>
+
+    <script>
+      (function () {
+        var form = document.querySelector('[data-cart-form]');
+        if (!form) return;
+        var box = form.querySelector('[data-waiver]');
+        var btn = form.querySelector('[data-checkout]');
+        var hint = form.querySelector('[data-waiver-hint]');
+        function sync() {
+          btn.disabled = !box.checked;
+          if (hint) hint.hidden = box.checked;
+        }
+        box.addEventListener('change', sync);
+        sync();
+        // filet de sécurité : jamais de passage au paiement sans la case cochée
+        form.addEventListener('submit', function (e) {
+          var submitter = e.submitter;
+          if (submitter && submitter.name === 'checkout' && !box.checked) { e.preventDefault(); box.focus(); }
+        });
+      })();
+    </script>
+    {%- else %}
+    <div class="card empty-state">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="btn btn-prune btn-lg" href="{{ routes.root_url }}#offres">{{ 'cart.empty_cta' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Panier",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Votre panier" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Prêt pour le lever de rideau" },
+    { "type": "header", "content": "Case obligatoire avant paiement" },
+    { "type": "paragraph", "content": "Le bouton « Passer au paiement » reste désactivé tant que la case n'est pas cochée. La réponse est enregistrée sur la commande (attribut du panier)." },
+    { "type": "textarea", "id": "waiver_label", "label": "Texte de la case", "default": "Je demande la fourniture immédiate de ce contenu numérique personnalisé et reconnais perdre mon droit de rétractation" },
+    { "type": "text", "id": "attribute_name", "label": "Nom de l'attribut sur la commande", "default": "Fourniture immédiate et renonciation au droit de rétractation" },
+    { "type": "text", "id": "attribute_value", "label": "Valeur enregistrée", "default": "Acceptée" }
+  ]
+}
+{% endschema %}

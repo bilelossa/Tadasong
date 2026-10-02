@@ -1,0 +1,36 @@
+{% render 'page-hero', eyebrow: section.settings.eyebrow, title: blog.title %}
+
+<section class="page-body">
+  <div class="container">
+    {%- paginate blog.articles by 9 %}
+      {%- if blog.articles.size > 0 %}
+      <div class="cards">
+        {%- for article in blog.articles %}
+        <a class="p-card" href="{{ article.url }}">
+          <div class="p-card-media">
+            {%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 980px) 33vw, (min-width: 640px) 50vw, 100vw', alt: article.image.alt }}{%- endif -%}
+          </div>
+          <div class="p-card-body">
+            <h2 class="p-card-title">{{ article.title }}</h2>
+            <p class="p-card-text">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+            <p class="p-card-text"><span class="link">{{ 'blogs.read_more' | t }}</span></p>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+      {%- else %}
+      <div class="card empty-state page-narrow"><p>{{ 'blogs.empty' | t }}</p></div>
+      {%- endif %}
+    {%- endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Le journal" }
+  ]
+}
+{% endschema %}

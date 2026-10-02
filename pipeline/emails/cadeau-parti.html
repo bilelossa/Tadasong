@@ -1,0 +1,12 @@
+{# E5 (facultatif) — à l'acheteur, programmé à la même heure que l'email cadeau (E4) : « le cadeau vient de partir ».
+   Annulé / reprogrammé automatiquement avec E4 (email_resend.py reschedule|cancel … cadeau). #}
+        <tr>
+          <td class="tds-pad" style="padding:32px 32px 6px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+            <h1 class="tds-h1" style="margin:0 0 18px;font-family:'Bodoni Moda',Georgia,'Times New Roman',Times,serif;font-size:30px;line-height:1.2;font-weight:700;color:#45185A;">Ça y est, le cadeau est parti&nbsp;!</h1>
+            <p style="margin:0 0 14px;">Bonjour{% if client_prenom %} {{ client_prenom }}{% endif %},</p>
+            <p style="margin:0 0 14px;">L’email cadeau pour {{ destinataire }} vient de partir vers <span style="word-break:break-all;overflow-wrap:anywhere;">{{ destinataire_email }}</span>{% if avec_message %}, avec votre message{% endif %} et le bouton «&nbsp;Ouvrir mon cadeau&nbsp;». Il arrive en général en quelques minutes.</p>
+            <p style="margin:0 0 14px;">Pas de nouvelles&nbsp;? L’email est peut-être rangé dans ses courriers indésirables. Vous pouvez aussi lui envoyer directement le lien de sa page&nbsp;:<br><a href="{{ lien }}" style="color:#45185A;word-break:break-all;">{{ lien_affiche }}</a></p>
+            <p style="margin:0 0 14px;">Et si on vous raconte sa réaction, on adorerait l’entendre&nbsp;!</p>
+            <p style="margin:0 0 26px;">Avec toute notre joie,<br>L’équipe Tadasong</p>
+          </td>
+        </tr>

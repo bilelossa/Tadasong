@@ -1,0 +1,54 @@
+# Worker « tadasong-paroles » : espace paroles des clients (voir README.md).
+# Les SECRETS ne vont JAMAIS ici : npx wrangler secret put NOM (la personne colle la valeur elle-même).
+#   PAROLES_HMAC_SECRET    secret des liens (le même que ~/.tadasong/paroles.env sur le Mac)
+#   ANTHROPIC_API_KEY      clé du workspace « Tadasong » (plafond de dépense)
+#   SHOPIFY_CLIENT_ID      appli « Tadasong – Espace paroles » du Dev Dashboard (portée write_orders)
+#   SHOPIFY_CLIENT_SECRET  idem
+#   (SHOPIFY_ADMIN_TOKEN   seulement si une ancienne appli créée dans l’admin existe déjà : sinon, ne pas le créer)
+name = "tadasong-paroles"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+# account_id = "…"   # à décommenter si votre connexion Cloudflare voit plusieurs comptes (README, étape 4)
+workers_dev = true
+preview_urls = false
+
+[vars]
+SHOPIFY_BOUTIQUE = "eak722-v2.myshopify.com"
+SHOPIFY_API_VERSION = "2026-10"
+# Sites autorisés à appeler le Worker (CORS) : le domaine et l’adresse myshopify (aperçu du thème).
+# Pour tester le thème par un lien d’aperçu PARTAGÉ, ajouter le temps des tests : ,https://*.shopifypreview.com
+ORIGINES = "https://tadasong.com,https://www.tadasong.com,https://eak722-v2.myshopify.com"
+# Modèle d’IA : claude-sonnet-5-5 (défaut, le moins cher des modèles durables) ou claude-opus-5-5 (2 × plus cher)
+MODELE_IA = "claude-sonnet-5-5"
+EFFORT_IA = "low"
+# Repli automatique d’Anthropic si le modèle refuse une demande ("default") ; "non" pour le couper
+REPLI_REFUS = "default"
+# Jetons de sortie au plus par appel (réflexion comprise) : ≈ 0,037 $ au pire par appel avec Sonnet 5.5
+IA_MAX_TOKENS = "3000"
+# Délai d’un appel à l’IA, et temps total accordé à une demande (2 essais au plus, jamais en parallèle)
+IA_DELAI_MS = "25000"
+IA_BUDGET_MS = "60000"
+# Verrou d’une demande en cours (secondes) : toujours plus long que IA_BUDGET_MS + l’enregistrement dans Shopify
+VERROU_S = "180"
+# Secondes minimum entre une NOUVELLE VERSION écrite par l’IA et la demande suivante (le temps de la lire)
+IA_INTERVALLE_S = "15"
+# Appels à l’IA maximum par chanson (nouveaux essais automatiques et questions compris), réservés 2 par 2 avant
+# chaque appel : borne vraiment le coût (8 × 0,037 $ ≈ 0,30 $ au pire par chanson avec Sonnet 5.5)
+APPELS_IA_MAX = "8"
+REQUETES_PAR_MINUTE = "30"
+
+# Journaux : seulement ce que le Worker écrit lui-même (action, code, durée, jetons IA, n° de commande).
+# Les journaux d’appels automatiques (qui gardent l’adresse et les en-têtes) sont coupés.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false
+
+# Limiteur de débit Cloudflare (facultatif : disponibilité sur l’offre gratuite à vérifier, README étape 9).
+# [[ratelimits]]
+# name = "LIMITEUR"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 20
+#   period = 60

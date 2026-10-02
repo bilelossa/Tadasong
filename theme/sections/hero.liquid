@@ -1,0 +1,210 @@
+{%- assign steps = section.blocks | where: 'type', 'step' -%}
+{%- assign occasions = section.blocks | where: 'type', 'occasion' -%}
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="hero-beam" viewBox="14 28 72 70">
+      <defs>
+        <linearGradient id="g-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F7D98B"/>
+          <stop offset=".55" stop-color="#EDB445" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#EDB445" stop-opacity=".15"/>
+        </linearGradient>
+      </defs>
+      <use href="#beam-path" fill="url(#g-beam)"/>
+    </svg>
+    <span class="glint" style="--x:8%;--y:24%;--d:.2s"></span>
+    <span class="glint" style="--x:90%;--y:19%;--d:1.6s;--s:4px"></span>
+    <span class="glint" style="--x:82%;--y:64%;--d:.9s;--s:5px"></span>
+    <span class="glint" style="--x:13%;--y:72%;--d:2.4s;--s:5px"></span>
+    <span class="glint" style="--x:62%;--y:11%;--d:3s;--s:4px"></span>
+  </div>
+
+  <div class="hero-burst" aria-hidden="true">
+    <svg class="burst" viewBox="14 28 72 70">
+      <defs>
+        <radialGradient id="g-burst" cx="50%" cy="43%" r="58%">
+          <stop offset="0" stop-color="#FFFBEA"/>
+          <stop offset=".16" stop-color="#FFEBB5" stop-opacity=".95"/>
+          <stop offset=".45" stop-color="#F7D98B" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#EDB445" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="f-halo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.4"/></filter>
+      </defs>
+      <use href="#beam-path" fill="#EDB445" filter="url(#f-halo)" opacity=".45"/>
+      <use href="#beam-path" fill="url(#g-burst)"/>
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <p class="hero-eyebrow rise" style="--d:1.3s"><span class="pulse" aria-hidden="true"></span>{{ section.settings.eyebrow }}</p>
+
+    <h1 class="hero-title" id="hero-title">
+      <span class="w tada" style="--i:0"><em>{{ section.settings.title_tada }}</em></span>
+      {%- assign wi = 1 -%}
+      {%- if section.settings.title_line1 != blank %}
+      <span class="w" style="--i:{{ wi }}">{{ section.settings.title_line1 }}</span>
+      {%- assign wi = wi | plus: 1 -%}
+      {%- endif -%}
+      <br class="br-lg">
+      {%- if section.settings.title_line2 != blank %}
+      <span class="w" style="--i:{{ wi }}">{{ section.settings.title_line2 }}</span>
+      {%- assign wi = wi | plus: 1 -%}
+      {%- endif -%}
+      {%- assign accent_words = section.settings.title_accent | split: ' ' -%}
+      {%- for word in accent_words %}
+      <em class="w lilas" style="--i:{{ wi }}">{{ word }}</em>
+      {%- assign wi = wi | plus: 1 -%}
+      {%- endfor %}
+    </h1>
+
+    <div class="hero-row">
+      <div class="hero-left rise" style="--d:1.6s">
+        <p class="hero-sub">{{ section.settings.subtitle }}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-or btn-lg" href="{% render 'link-href', url: section.settings.cta_primary_url %}">{{ section.settings.cta_primary_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-glass btn-lg" href="{% render 'link-href', url: section.settings.cta_secondary_url %}" data-listen><svg class="ico ico-fill" aria-hidden="true"><use href="#i-play"/></svg>{{ section.settings.cta_secondary_label }}</a>
+        </div>
+        {%- if section.settings.proof_text != blank %}
+        <p class="hero-proof">
+          {%- if section.settings.show_stars %}
+          <span class="stars" aria-hidden="true">{% render 'stars' %}</span>
+          {%- endif %}
+          <span>{{ section.settings.proof_text }}</span>
+          {%- if section.settings.proof_tag != blank %}
+          <span class="tag-maquette">{{ section.settings.proof_tag }}</span>
+          {%- endif %}
+        </p>
+        {%- endif %}
+      </div>
+
+      <div class="hero-stage">
+        <figure class="stage" data-stage>
+          <div class="stage-card arch">
+            <video class="stage-loop" src="{% render 'file-url', src: section.settings.loop_video %}" poster="{% render 'file-url', src: section.settings.loop_poster %}" autoplay muted loop playsinline preload="auto" aria-label="{{ section.settings.loop_label | escape }}"></video>
+            <video class="stage-full" src="{% render 'file-url', src: section.settings.full_video %}" poster="{% render 'file-url', src: section.settings.full_poster %}" preload="none" playsinline hidden aria-label="{{ section.settings.full_label | escape }}"></video>
+            <span class="stage-tag">{{ section.settings.stage_tag }}</span>
+            <div class="stage-controls">
+              <button class="stage-sound" type="button" data-stage-sound><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span data-label>{{ section.settings.sound_label }}</span></button>
+              <button class="stage-pause" type="button" data-stage-pause aria-label="Mettre l’animation en pause"><svg class="ico ico-fill i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico ico-fill i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="stage-progress" aria-hidden="true"><span data-stage-progress></span></div>
+          </div>
+          <figcaption class="stage-caption">{{ section.settings.caption }}</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-right rise" style="--d:1.8s">
+        <div class="programme">
+          <p class="programme-title"><span>{{ section.settings.programme_title }}</span><span class="programme-sub">{{ section.settings.programme_sub }}</span></p>
+          <ol>
+            {%- for block in steps %}
+            <li {{ block.shopify_attributes }}><span class="num">{{ block.settings.num }}</span><span class="txt">{{ block.settings.text }}</span><span class="val">{{ block.settings.value }}</span></li>
+            {%- endfor %}
+          </ol>
+          <button class="replay" type="button" data-replay><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg>{{ section.settings.replay_label }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rampe">
+    <div class="rampe-track">
+      <ul class="rampe-list" aria-label="{{ section.settings.rampe_label | escape }}">
+        {% for block in occasions %}<li {{ block.shopify_attributes }}>{{ block.settings.label }}</li>{% endfor %}
+      </ul>
+      <ul class="rampe-list" aria-hidden="true">
+        {% for block in occasions %}<li>{{ block.settings.label }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="curtain" data-curtain aria-hidden="true">
+    <div class="pan pan-l"></div>
+    <div class="pan pan-r"></div>
+    <div class="slit"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero : lever de rideau",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "header", "content": "Titre" },
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Chansons et clips personnalisés à offrir" },
+    { "type": "text", "id": "title_tada", "label": "Titre : mot doré (karaoké)", "default": "Ta-da !" },
+    { "type": "text", "id": "title_line1", "label": "Titre : fin de la ligne 1", "default": "La star,", "info": "Pour garder deux mots ensemble, utilisez une espace insécable." },
+    { "type": "text", "id": "title_line2", "label": "Titre : début de la ligne 2", "default": "c’est" },
+    { "type": "text", "id": "title_accent", "label": "Titre : mots en lilas italique", "default": "votre enfant.", "info": "Chaque mot apparaît l'un après l'autre." },
+    { "type": "inline_richtext", "id": "subtitle", "label": "Sous-titre", "default": "Une chanson originale à son prénom, et même un clip où votre enfant devient le héros. Vous validez les paroles avant la création, puis tout est livré en 48 h." },
+    { "type": "header", "content": "Boutons" },
+    { "type": "text", "id": "cta_primary_label", "label": "Bouton principal : texte", "default": "Créer sa chanson" },
+    { "type": "text", "id": "cta_primary_url", "label": "Bouton principal : lien", "default": "#offres", "info": "Exemple : #offres ou /pages/creer" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Bouton démo : texte", "default": "Écouter une démo", "info": "Ce bouton lance la démo avec le son sur la carte-scène." },
+    { "type": "text", "id": "cta_secondary_url", "label": "Bouton démo : lien (sans JavaScript)", "default": "#demos" },
+    { "type": "header", "content": "Preuve sociale" },
+    { "type": "paragraph", "content": "Masquée tant que le texte est vide. N’y mettez que de vrais chiffres (note des avis clients, nombre de chansons livrées) : jamais de chiffres d’exemple en ligne." },
+    { "type": "checkbox", "id": "show_stars", "label": "Afficher les 5 étoiles", "default": true },
+    { "type": "inline_richtext", "id": "proof_text", "label": "Texte (vide = masqué)", "info": "Forme possible : 4,8/5 · 120 chansons offertes (avec vos chiffres réels)." },
+    { "type": "text", "id": "proof_tag", "label": "Étiquette (laisser vide pour masquer)" },
+    { "type": "header", "content": "Carte-scène (vidéo)" },
+    { "type": "paragraph", "content": "Médias : nom d'un fichier du dossier assets du thème, ou adresse complète d'un fichier importé dans Contenu > Fichiers." },
+    { "type": "text", "id": "loop_video", "label": "Boucle muette (MP4)", "default": "adam-loop-muet.mp4" },
+    { "type": "text", "id": "loop_poster", "label": "Image de la boucle", "default": "adam-loop-poster.jpg" },
+    { "type": "text", "id": "loop_label", "label": "Description de la boucle (accessibilité)", "default": "Extrait muet en boucle du clip Premium d’Adam, capitaine de l’espace" },
+    { "type": "text", "id": "full_video", "label": "Démo avec le son (MP4)", "default": "adam-30s.mp4" },
+    { "type": "text", "id": "full_poster", "label": "Image de la démo avec le son", "default": "adam-poster.jpg" },
+    { "type": "text", "id": "full_label", "label": "Description de la démo (accessibilité)", "default": "Démo avec le son : Adam, capitaine de l’espace (30 secondes)" },
+    { "type": "text", "id": "stage_tag", "label": "Étiquette sur la vidéo", "default": "Démo · Premium 3D" },
+    { "type": "text", "id": "sound_label", "label": "Bouton son", "default": "Écouter la démo" },
+    { "type": "inline_richtext", "id": "caption", "label": "Légende", "default": "<strong>Adam, 7 ans</strong>, capitaine de l’espace · personnage fictif" },
+    { "type": "header", "content": "Programme (les étapes sont des blocs)" },
+    { "type": "text", "id": "programme_title", "label": "Titre", "default": "Au programme" },
+    { "type": "text", "id": "programme_sub", "label": "Sous-titre", "default": "4 actes" },
+    { "type": "text", "id": "replay_label", "label": "Bouton rejouer", "default": "Rejouer le lever de rideau" },
+    { "type": "header", "content": "Rampe des occasions (blocs « Occasion »)" },
+    { "type": "text", "id": "rampe_label", "label": "Titre de la liste (accessibilité)", "default": "Pour toutes les occasions" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Étape du programme",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "num", "label": "Numéro", "default": "I" },
+        { "type": "text", "id": "text", "label": "Texte", "default": "Vous nous racontez son histoire" },
+        { "type": "text", "id": "value", "label": "Durée / valeur", "default": "5 min" }
+      ]
+    },
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "limit": 16,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Occasion", "default": "Anniversaires" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero : lever de rideau",
+      "blocks": [
+        { "type": "step", "settings": { "num": "I", "text": "Vous nous racontez son histoire", "value": "5 min" } },
+        { "type": "step", "settings": { "num": "II", "text": "Vous validez les paroles", "value": "avant création" } },
+        { "type": "step", "settings": { "num": "III", "text": "On crée la chanson et le clip", "value": "48 h" } },
+        { "type": "step", "settings": { "num": "IV", "text": "Ta-da ! Vous l’offrez", "value": "le jour J" } },
+        { "type": "occasion", "settings": { "label": "Anniversaires" } },
+        { "type": "occasion", "settings": { "label": "Naissances" } },
+        { "type": "occasion", "settings": { "label": "Noël" } },
+        { "type": "occasion", "settings": { "label": "Histoires du soir" } },
+        { "type": "occasion", "settings": { "label": "Pour mamie et papi" } },
+        { "type": "occasion", "settings": { "label": "Baptêmes" } },
+        { "type": "occasion", "settings": { "label": "Rentrée des classes" } },
+        { "type": "occasion", "settings": { "label": "Fête des pères" } },
+        { "type": "occasion", "settings": { "label": "Saint-Valentin" } },
+        { "type": "occasion", "settings": { "label": "Juste pour dire je t’aime" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{
+  "description": "Prénom rare « Soren » sans prononciation → question au client. Le client a écrit « Sacha » sans dire qui c’est ; les paroles disent « son cousin Sacha » → question.",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 0,
+  "doit_contenir": {
+    "question": [
+      "prenom.rare",
+      "entourage.lien"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "questions_contiennent": [
+    "Soren est un prénom",
+    "Sacha comme « son cousin »"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Paroles d’un garçon recopiées pour une fille (Pour = Elle) : « Le roi des dinos, le champion », « le plus fort » au refrain et « tu es grand maintenant » (adverbe) doivent être signalés ; « Le lion rugit » n’est pas l’enfant.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "accords"
+    ]
+  },
+  "messages_contiennent": [
+    "« roi »",
+    "« champion »",
+    "« fort »",
+    "« grand »"
+  ],
+  "suggestions_contiennent": [
+    "reine",
+    "championne",
+    "forte",
+    "grande"
+  ]
+}

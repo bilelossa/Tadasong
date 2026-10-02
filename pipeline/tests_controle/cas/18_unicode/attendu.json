@@ -1,0 +1,23 @@
+{
+  "description": "Pièges Unicode : accents décomposés (NFD) dans un vers, tiret long « Zo–é », espace invisible dans « lune », apostrophe typographique, espace insécable. « Pour » = « fille » (synonyme accepté).",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "unicode.nfd",
+      "unicode.tiret",
+      "unicode.invisible"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "prenom",
+      "accords"
+    ],
+    "a_verifier": [
+      "accords.pour"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{%- capture account_eyebrow -%}{{ 'customer.eyebrow' | t }}{%- endcapture -%}
+{%- form 'recover_customer_password' -%}
+  {%- assign recover_success = form.posted_successfully? -%}
+{%- endform -%}
+{%- capture login_title -%}{{ 'customer.login.title' | t }}{%- endcapture -%}
+{%- capture login_lead -%}{{ 'customer.login.text' | t }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: account_eyebrow, title: login_title, lead: login_lead %}
+
+<section class="page-body">
+  <div class="container page-narrow" style="max-width: 600px">
+    <div id="recover" class="card account-recover">
+      <h2 class="card-title">{{ 'customer.recover.title' | t }}</h2>
+      <p class="summary-note" style="margin-bottom: 18px">{{ 'customer.recover.text' | t }}</p>
+      {%- form 'recover_customer_password', class: 'form' %}
+        {%- if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+        {%- endif %}
+        <div class="field">
+          <label class="field-label" for="recover-email">{{ 'customer.login.email' | t }}</label>
+          <input class="input" type="email" id="recover-email" name="email" autocomplete="email" autocapitalize="off" required>
+        </div>
+        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ 'customer.recover.submit' | t }}</button>
+        <p class="form-links"><a href="#login">{{ 'customer.recover.cancel' | t }}</a></p>
+      {%- endform %}
+    </div>
+
+    <div id="login" class="card account-login">
+      {%- if recover_success %}
+      <p class="form-message form-message--success" style="margin-bottom: 18px">{{ 'customer.recover.success' | t }}</p>
+      {%- endif %}
+      {%- form 'customer_login', class: 'form' %}
+        {%- if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+        {%- endif %}
+        <div class="field">
+          <label class="field-label" for="login-email">{{ 'customer.login.email' | t }}</label>
+          <input class="input" type="email" id="login-email" name="customer[email]" autocomplete="email" autocapitalize="off" required>
+        </div>
+        {%- if form.password_needed %}
+        <div class="field">
+          <label class="field-label" for="login-password">{{ 'customer.login.password' | t }}</label>
+          <input class="input" type="password" id="login-password" name="customer[password]" autocomplete="current-password" required>
+        </div>
+        {%- endif %}
+        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ 'customer.login.submit' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-links">
+          {%- if form.password_needed %}<a href="#recover">{{ 'customer.login.forgot' | t }}</a>{% endif %}
+          <a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
+        </p>
+      {%- endform %}
+    </div>
+
+    {%- if shop.checkout.guest_login %}
+    <div class="card">
+      {%- form 'guest_login' %}
+        <button class="btn btn-ghost btn-block" type="submit">{{ 'customer.login.guest' | t }}</button>
+      {%- endform %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

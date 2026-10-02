@@ -1,0 +1,40 @@
+{%- comment -%}
+  Texte modifiable contenant des repères de prix, remplacés par le prix dans la devise du visiteur
+  (même format que snippets/price.liquid : « 34,90 € », « 34,90 CHF »).
+  Sert aux textes de l'accueil qui citent un prix (note des offres, FAQ, finale).
+
+  Repères : [prix_chanson] [prix_clip] [prix_premium] [prix_express] [prix_version] [prix_paroles] [prix_retouche]
+  - les six premiers : prix actuel du produit (catalogue du marché, donc 29,90 € pendant le Black Friday),
+    sans prix barré ; produit introuvable ou pas encore publié → prix de base de TADASONG.md §4 ;
+  - [prix_retouche] : retouche au-delà de la première offerte, ce n'est pas un produit → 9,90 (€ ou CHF).
+
+  Paramètre : text (obligatoire).
+  Exemple : {% render 'price-text', text: section.settings.lead %}
+{%- endcomment -%}
+{%- liquid
+  assign out = text
+  if out contains '[prix_'
+    assign price_keys = 'chanson,clip,premium,express,version,paroles,retouche' | split: ','
+    assign price_handles = 'chanson-personnalisee,clip-illustre-anime,premium-dessin-anime-3d,option-express-24-h,option-2e-version,option-paroles-illustrees,-' | split: ','
+    assign price_fallbacks = '3490,5490,9900,990,990,490,990' | split: ','
+    for key in price_keys
+      assign token = '[prix_' | append: key | append: ']'
+      if out contains token
+        assign i = forloop.index0
+        assign cents = price_fallbacks[i] | plus: 0
+        assign handle = price_handles[i]
+        if handle != '-'
+          assign v = all_products[handle].selected_or_first_available_variant
+          if v != blank and v.price != blank
+            assign cents = v.price
+          endif
+        endif
+        capture formatted
+          render 'price', amount: cents
+        endcapture
+        assign out = out | replace: token, formatted
+      endif
+    endfor
+  endif
+  echo out
+-%}

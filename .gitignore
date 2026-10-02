@@ -1,0 +1,22 @@
+# Données des clients : JAMAIS dans git (boutique/ROUTINE-CLOUD.md §2, §6)
+/commandes/*
+!/commandes/README.md
+!/commandes/_exemple/
+/commandes/_exemple/emails/
+# Contenu familial privé (enfant mineure) et médias lourds : jamais
+/assets/
+/mockups/
+*.zip
+# Environnements et sorties locales
+**/node_modules/
+/.venv/
+**/.wrangler/
+**/__pycache__/
+**/build_v2/
+**/livraison/
+.DS_Store
+# Secrets (ne devraient jamais être ici)
+.env
+*.env
+.dev.vars
+/.claude/settings.local.json

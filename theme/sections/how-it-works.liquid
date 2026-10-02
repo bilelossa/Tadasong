@@ -1,0 +1,134 @@
+<section class="section how" id="comment" aria-labelledby="comment-title">
+  <div class="container">
+    <header class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="comment-title">{{ section.settings.heading }}</h2>
+      <p class="lead">{{ section.settings.lead }}</p>
+    </header>
+
+    <ol class="acts">
+{%- for block in section.blocks %}
+      <li class="act" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="act-text">
+          <p class="act-num">{{ section.settings.act_word }} <b>{{ block.settings.numeral }}</b></p>
+          <h3>{{ block.settings.title }}</h3>
+          <p class="act-desc">{{ block.settings.description }}</p>
+          {%- if block.settings.mode_1_title != blank or block.settings.mode_2_title != blank %}
+          <div class="modes">
+            {%- if block.settings.mode_1_title != blank %}
+            <div class="mode">
+              <span class="mode-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ block.settings.mode_1_icon }}"/></svg></span>
+              <div><strong>{{ block.settings.mode_1_title }}</strong><span>{{ block.settings.mode_1_text }}</span></div>
+            </div>
+            {%- endif %}
+            {%- if block.settings.mode_2_title != blank %}
+            <div class="mode">
+              <span class="mode-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ block.settings.mode_2_icon }}"/></svg></span>
+              <div><strong>{{ block.settings.mode_2_title }}</strong><span>{{ block.settings.mode_2_text }}</span></div>
+            </div>
+            {%- endif %}
+          </div>
+          {%- endif %}
+          {%- if block.settings.point_1 != blank or block.settings.point_2 != blank or block.settings.point_3 != blank %}
+          <ul class="act-points">
+            {%- if block.settings.point_1 != blank %}
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>{{ block.settings.point_1 }}</li>
+            {%- endif %}
+            {%- if block.settings.point_2 != blank %}
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>{{ block.settings.point_2 }}</li>
+            {%- endif %}
+            {%- if block.settings.point_3 != blank %}
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>{{ block.settings.point_3 }}</li>
+            {%- endif %}
+          </ul>
+          {%- endif %}
+          {%- if block.settings.link_label != blank %}
+          <a class="text-link" href="{% render 'link-href', url: block.settings.link_url %}">{{ block.settings.link_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          {%- endif %}
+        </div>
+        {%- case block.settings.visual -%}
+          {%- when 'form' %}
+{% render 'act-visual-form' %}
+          {%- when 'lyrics' %}
+{% render 'act-visual-lyrics' %}
+          {%- when 'fan' %}
+{% render 'act-visual-fan' %}
+          {%- when 'deliver' %}
+{% render 'act-visual-deliver' %}
+        {%- endcase %}
+      </li>
+{%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comment ça marche",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Dans les coulisses" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Quatre actes, <em>et le rideau se lève.</em>", "info": "La partie en italique s'affiche en framboise." },
+    { "type": "inline_richtext", "id": "lead", "label": "Introduction", "default": "Vous racontez, nous écrivons, vous validez en un clic. Un mot à changer ? Demandez une retouche." },
+    { "type": "text", "id": "act_word", "label": "Mot devant le numéro", "default": "Acte" }
+  ],
+  "blocks": [
+    {
+      "type": "act",
+      "name": "Acte",
+      "settings": [
+        { "type": "text", "id": "numeral", "label": "Numéro", "default": "I" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Racontez-nous" },
+        { "type": "inline_richtext", "id": "description", "label": "Description", "default": "Son prénom et comment le prononcer, son âge, ses passions, le doudou, le chien, la grande sœur… Quelques minutes sur votre téléphone, comme un petit quiz." },
+        {
+          "type": "select", "id": "visual", "label": "Illustration", "default": "form",
+          "options": [
+            { "value": "form", "label": "Formulaire (acte I)" },
+            { "value": "lyrics", "label": "Paroles à valider (acte II)" },
+            { "value": "fan", "label": "Fiche personnage et scènes (acte III)" },
+            { "value": "deliver", "label": "Livraison (acte IV)" },
+            { "value": "none", "label": "Aucune" }
+          ]
+        },
+        { "type": "header", "content": "Deux façons d'écrire (facultatif)" },
+        {
+          "type": "select", "id": "mode_1_icon", "label": "Icône 1", "default": "feather",
+          "options": [
+            { "value": "feather", "label": "Plume" }, { "value": "pen", "label": "Stylo" }, { "value": "music", "label": "Note" },
+            { "value": "gift", "label": "Cadeau" }, { "value": "heart", "label": "Cœur" }, { "value": "star", "label": "Étoile" }
+          ]
+        },
+        { "type": "text", "id": "mode_1_title", "label": "Titre 1" },
+        { "type": "text", "id": "mode_1_text", "label": "Texte 1" },
+        {
+          "type": "select", "id": "mode_2_icon", "label": "Icône 2", "default": "pen",
+          "options": [
+            { "value": "feather", "label": "Plume" }, { "value": "pen", "label": "Stylo" }, { "value": "music", "label": "Note" },
+            { "value": "gift", "label": "Cadeau" }, { "value": "heart", "label": "Cœur" }, { "value": "star", "label": "Étoile" }
+          ]
+        },
+        { "type": "text", "id": "mode_2_title", "label": "Titre 2" },
+        { "type": "text", "id": "mode_2_text", "label": "Texte 2" },
+        { "type": "header", "content": "Points cochés (facultatif)" },
+        { "type": "text", "id": "point_1", "label": "Point 1" },
+        { "type": "text", "id": "point_2", "label": "Point 2" },
+        { "type": "text", "id": "point_3", "label": "Point 3" },
+        { "type": "header", "content": "Lien (facultatif)" },
+        { "type": "text", "id": "link_label", "label": "Texte du lien" },
+        { "type": "text", "id": "link_url", "label": "Lien", "default": "#offrir" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comment ça marche",
+      "blocks": [
+        { "type": "act", "settings": { "mode_1_title": "On écrit pour vous", "mode_1_text": "3 passions, 3 qualités, son entourage, une anecdote : on trouve les rimes.", "mode_2_title": "J’écris mes paroles", "mode_2_text": "Couplets et refrain pré-découpés, chantés tels quels ou adaptés pour la rime." } },
+        { "type": "act", "settings": { "numeral": "II", "title": "Validez les paroles", "description": "Vous recevez les paroles par email avant toute composition : validez-les en un clic, ou demandez une retouche. Sans nouvelles sous 12 h, on lance la création. Prénom mal prononcé ? On corrige gratuitement.", "visual": "lyrics", "point_1": "Un clic pour valider vos paroles", "point_2": "2 allers-retours inclus" } },
+        { "type": "act", "settings": { "numeral": "III", "title": "On crée la chanson et le clip", "description": "Musique, voix et mixage, puis les illustrations ou l’animation 3D. Pour le Premium, une fiche personnage à son image (d’après une photo, si vous le souhaitez), puis chaque scène du clip. Tout est écouté et vérifié avant de partir.", "visual": "fan", "point_1": "Prénom bien prononcé, paroles calées", "point_2": "Jamais de personnage de dessin animé existant" } },
+        { "type": "act", "settings": { "numeral": "IV", "title": "Ta-da ! Vous l’offrez", "description": "En 48 h, un email vous mène à votre page cadeau privée : lecture, paroles, téléchargement MP3 et MP4, partage WhatsApp. Vous pouvez aussi la faire envoyer directement au destinataire, le jour choisi.", "visual": "deliver", "link_label": "Voir comment on l’offre" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

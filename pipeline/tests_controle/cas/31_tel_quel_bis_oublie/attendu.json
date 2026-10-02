@@ -1,0 +1,12 @@
+{
+  "description": "« Tel quel » : le client écrit « (bis) » mais le vers n’est chanté qu’une fois → la répétition voulue est perdue.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "mode_b.difference"
+    ]
+  },
+  "messages_contiennent": [
+    "a disparu"
+  ]
+}

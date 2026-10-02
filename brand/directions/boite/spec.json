@@ -1,0 +1,134 @@
+{
+  "slug": "boite",
+  "name": "Le ruban qui chante",
+  "concept": "Le symbole est un seul ruban doré : il naît de la tête de note, monte en hampe, se retourne et flotte en fanion, puis finit en queue d’aronde, comme le ruban d’un paquet qu’on vient de dénouer. Plus de boîte cadeau : la chanson est le cadeau, et ce ruban qui s’envole fixe l’instant du « Ta-da ! », quand l’enfant ouvre sa page cadeau et s’entend chanter pour la première fois. La palette prune poudrée, rose dragée, crème et or reprend les démos (robes pastel, étoiles dorées, paroles karaoké qui virent à l’or), et le bleu nuit des scènes spatiales devient le mode sombre, seul endroit où l’or s’allume en grand. Fraunces en réglage « doux », romain et italique, donne le ton d’un beau livre de contes : assez adulte pour un cadeau à mamie ou à un couple, et naturel aux États-Unis.",
+  "palette": [
+    {
+      "role": "primary",
+      "name": "Prune poudrée",
+      "hex": "#684878"
+    },
+    {
+      "role": "secondary",
+      "name": "Rose dragée",
+      "hex": "#F6CEDB"
+    },
+    {
+      "role": "accent",
+      "name": "Or étincelle",
+      "hex": "#E4AE45"
+    },
+    {
+      "role": "background",
+      "name": "Crème de lait",
+      "hex": "#FFF8F0"
+    },
+    {
+      "role": "surface",
+      "name": "Nacre",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface-alt",
+      "name": "Brume lilas",
+      "hex": "#F3ECF6"
+    },
+    {
+      "role": "text",
+      "name": "Nuit étoilée",
+      "hex": "#1A1530"
+    },
+    {
+      "role": "text-muted",
+      "name": "Prune grise",
+      "hex": "#675B73"
+    }
+  ],
+  "fonts": {
+    "display": "Fraunces — romain 500 (logo, H1 à H3) et 600 (prix, paroles karaoké) ; axes SOFT 100 et WONK 0, opsz automatique (le mot-symbole est vectorisé depuis opsz 96)",
+    "body": "Figtree — 400 (texte), 500 (navigation, champs), 600 (boutons, sur-titres, badges)",
+    "accent": "Fraunces Italique — 400 (dédicaces, étiquettes cadeau) et 500 (mots mis en valeur dans les titres) ; SOFT 100, WONK 0. Remplace Caveat.",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..600,100,0;1,9..144,400..500,100,0&display=swap"
+  },
+  "tagline": "Ta-da ! Le cadeau qui chante.",
+  "motion": "Signature « Ta-da » (1,2 s, une seule fois par écran clé) : la tête de note apparaît en fondu (320 ms), puis le ruban se trace d’un seul geste, de la tête jusqu’à la queue d’aronde (820 ms, cubic-bezier(.65,0,.35,1)), et un reflet doré le traverse une fois. Aucun rebond ni frémissement : toutes les transitions sortent en douceur, sans dépassement (cubic-bezier(.22,1,.36,1)). Survols en 160 à 200 ms (la couleur s’approfondit, 1 à 3 px de montée) ; apparitions au défilement en 450 ms (fondu et montée de 12 px, cascade de 60 ms). Karaoké : chaque mot passe du blanc au halo prune à l’or en 250 ms, calé sur la voix. Pas de confettis ni d’étincelles d’interface : la magie vient des images des clips. Si « réduire les animations » est activé, le symbole s’affiche d’emblée et le reste devient un simple fondu.",
+  "files": [
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/logo-horizontal.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/logo-horizontal-nuit.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/logo-stacked.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/logo-mono-white.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/symbol.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/favicon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/app-icon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/spec.json",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/boite/ui-sample.html"
+  ],
+  "details": {
+    "slug_note": "Le slug reste « boite » pour la chaîne d’outils ; la direction s’appelle désormais « Le ruban qui chante », puisque la boîte a disparu.",
+    "construction": {
+      "grille": "Symbole dessiné sur une grille de 120 ; boîte englobante 72 × 102, centrée.",
+      "ruban": "Un seul tracé de largeur constante 10,5/120 : la hampe sort de la tête, se retourne en haut, ondule en fanion et finit en queue d’aronde (encoche de 6,8/120). Aucun vide interne, aucune étincelle.",
+      "tete": "Ellipse 39 × 28 inclinée à −24°, qui absorbe le pied de la hampe : c’est le nœud du ruban.",
+      "petite_taille": "favicon.svg : glyphe redessiné sur une grille de 32 (ruban 3,6/32, soit 1,8 px à 16 px ; tête agrandie ; fanion simplifié), sur une tuile Prune poudrée pleine à coins 7/32. Aucune requête média : il reste identique en mode sombre.",
+      "logotype": "« Tadasong » en Fraunces 500, SOFT 100, WONK 0, opsz 96, approche −1 %, crénage T-a de −5 %, vectorisé (aucune police requise). Le symbole mesure 1,37 fois la hauteur de capitale, sa tête est posée sur la ligne de base, et l’espace symbole-T vaut 0,185 em."
+    },
+    "usages": {
+      "zone_de_protection": "Égale à la largeur de la tête de note, tout autour du logo.",
+      "tailles_minimales": "Logo horizontal : 96 px de large à l’écran, 25 mm à l’impression. Symbole seul : 24 px minimum ; en dessous, utiliser favicon.svg (tuile).",
+      "fonds": "Version couleur (symbole Prune, mot Nuit) sur Crème, Nacre, Brume ou Rose dragée ; version nuit (symbole Or, mot Crème) sur Nuit étoilée ou Prune poudrée ; version blanche sur photos et fonds sombres.",
+      "a_eviter": [
+        "Mettre le symbole en Or sur fond clair (1,91:1 sur Crème)",
+        "Ajouter une boîte, un nœud, des étincelles ou des confettis au symbole",
+        "Couper le ruban, l’épaissir ou changer son ondulation",
+        "Réduire le symbole complet sous 24 px au lieu d’utiliser favicon.svg",
+        "Déformer, étirer ou passer le logotype en dégradé",
+        "Utiliser une écriture manuscrite (Caveat ou autre)"
+      ]
+    },
+    "etats_derives": "Hors palette, calculés : survol Prune #583E6A (Prune 80 % + Nuit), surface nuit #2A253D (Nuit + 7 % Crème), texte secondaire sur Nuit #CBC2DC, survol Or #EDBE5F, dégradé de l’icône #7A5A8A → #684878 → #553A64.",
+    "contrastes_wcag": {
+      "Nuit étoilée / Crème de lait (texte)": 16.7,
+      "Nuit étoilée / Nacre": 17.59,
+      "Nuit étoilée / Brume lilas": 15.19,
+      "Nuit étoilée / Rose dragée (bouton secondaire)": 12.37,
+      "Prune grise / Crème de lait (texte secondaire)": 6.0,
+      "Prune grise / Nacre": 6.32,
+      "Prune grise / Brume lilas": 5.46,
+      "Crème de lait / Prune poudrée (bouton principal)": 7.15,
+      "Prune poudrée / Nacre (symbole, liens)": 7.54,
+      "Prune poudrée / Brume lilas": 6.51,
+      "Prune poudrée / Rose dragée": 5.3,
+      "Or étincelle / Nuit étoilée (symbole, karaoké, bouton nuit)": 8.74,
+      "Or étincelle / Prune poudrée (icône, favicon ; graphique, seuil 3:1)": 3.75,
+      "Crème de lait / Nuit étoilée (texte mode nuit)": 16.7,
+      "#CBC2DC / Nuit étoilée (texte secondaire mode nuit)": 10.29,
+      "Or étincelle / #2A253D (surface nuit)": 7.3,
+      "Tuile favicon Prune / barre d’onglets claire #DEE1E6": 5.75,
+      "Or étincelle / Crème de lait (interdit : décor seulement)": 1.91
+    },
+    "production": "Tous les SVG sont autonomes : mot-symbole vectorisé (aucun <text>, aucun @import), couleurs fixes, aucune requête média. Ils s’affichent à l’identique en <img>, dans les e-mails, les outils publicitaires et à l’export PNG. favicon.svg sert d’icône d’onglet, app-icon.svg d’icône PWA et de photo de profil.",
+    "images_ui_sample": "Le hero utilise une vraie image du clip d’Inès (45,6 s, paroles karaoké à mi-chemin de l’or), la carte produit l’illustration 03_vol et la page cadeau la vignette 3D k3 d’Adam. Toutes sont intégrées en WebP dans ui-sample.html.",
+    "vigilance": "La croche est un signe courant : la singularité tient au ruban continu, au fanion ondulé et à la queue d’aronde. Comparer visuellement avec les logos d’applis musicales et de chansons personnalisées avant validation. La boîte cadeau, trop proche de l’univers « cadeau personnalisé » (dont Tadaaz), a été abandonnée.",
+    "corrections": {
+      "appliquees": [
+        "Boîte cadeau supprimée : le symbole n’est plus qu’un ruban doré qui devient croche (juge 1).",
+        "Ruban et hampe en un seul tracé continu : le concept est enfin dessiné (juge 4).",
+        "Étincelles retirées de tous les logos et de l’icône d’application (juges 2, 4 et 7).",
+        "Violet coffret #6A48B0 (saturation 42 %) remplacé par Prune poudrée #684878 (25 %), plus chaude et plus poudrée (juges 2, 6 et 9).",
+        "Sur fond clair, le symbole passe en Prune (7,15:1 sur Crème) ; l’Or n’apparaît que sur Nuit (8,74:1) ou sur Prune (3,75:1, seuil graphique 3:1) (juges 5 et 8).",
+        "favicon.svg créé : glyphe dédié 16–32 px sur tuile pleine, sans bascule en mode sombre (juges 3 et 7).",
+        "Caveat supprimée, remplacée par Fraunces Italique pour les dédicaces (juges 6 et 9).",
+        "Ressort cubic-bezier(.34,1.56,.64,1) et double frémissement supprimés : sorties douces sans dépassement (juge 9).",
+        "Mot-symbole vectorisé dans tous les SVG : plus de <text>, plus de police de secours ni de « g » rogné (juges 6 et 9).",
+        "Palette ramenée de 13 à 8 couleurs : Prune encre fusionnée avec Nuit étoilée ; Violet velours, Velours nuit et Lilas deviennent des états dérivés ; Or ancien retiré (juge 6).",
+        "Hero : l’illustration de boîte est remplacée par une vraie image du clip d’Inès, paroles karaoké à mi-chemin de l’or (juge 2).",
+        "Typographie française : 0 apostrophe droite dans la page et les SVG, espaces insécables avant ! ? : ; et dans les guillemets ; les puces de la ligne « Dès 34,90 € » sont rognées quand elles tombent en début de ligne (juge 3)."
+      ],
+      "ecartees": [
+        "Couvercle droit soulevé avec tête agrandie à 16 px (juge 3) et glyphe « boîte + note » sur tuile (juge 7) : ces corrections contredisent la suppression de la boîte (juge 1), retenue parce qu’elle traite le problème de fond (image générique, proche de Tadaaz). Leur intention est reprise : glyphe 16 px dédié, tête agrandie, sans inclinaison ni étincelles, sur tuile pleine.",
+        "Vide du ruban à élargir de 7/120 à 12/120 (juge 5) : sans objet, le symbole n’a plus aucun vide interne.",
+        "Note en Or ancien #8A5A0E sur fond clair (option des juges 5 et 8) : testée, elle vire au brun caramel. La Prune est retenue et l’Or ancien quitte la palette."
+      ]
+    }
+  }
+}

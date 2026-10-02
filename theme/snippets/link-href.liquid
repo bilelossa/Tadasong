@@ -1,0 +1,12 @@
+{%- comment -%}
+  Rend un lien utilisable partout : une ancre de l'accueil (« #offres ») reste telle quelle sur l'accueil
+  et devient « /#offres » sur les autres pages.
+  Usage : href="(render 'link-href', url: block.settings.url)"
+{%- endcomment -%}
+{%- assign tada_href = url | default: '#' -%}
+{%- assign tada_first = tada_href | slice: 0 -%}
+{%- if tada_first == '#' and tada_href != '#' and request.page_type != 'index' -%}
+  {%- assign tada_href = routes.root_url | append: tada_href -%}
+  {%- assign tada_href = tada_href | replace: '/#', '#' | replace: '#', '/#' | replace: '//#', '/#' -%}
+{%- endif -%}
+{{- tada_href -}}

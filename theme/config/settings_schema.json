@@ -1,0 +1,40 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tadasong Rideau",
+    "theme_version": "0.1.0",
+    "theme_author": "Tadasong",
+    "theme_documentation_url": "https://tadasong.com",
+    "theme_support_url": "https://tadasong.com"
+  },
+  {
+    "name": "Référencement",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Titre et description de la page d'accueil dans Google et les partages. Laissez vide pour utiliser ceux de Boutique en ligne > Préférences."
+      },
+      {
+        "type": "text",
+        "id": "home_title",
+        "label": "Titre de la page d'accueil",
+        "default": "Tadasong — Ta-da ! La chanson où votre enfant est la star"
+      },
+      {
+        "type": "textarea",
+        "id": "home_description",
+        "label": "Description de la page d'accueil",
+        "default": "Chansons et clips personnalisés à offrir : votre enfant devient la star de sa propre chanson. Paroles à valider avant la création, livrée en 48 h."
+      }
+    ]
+  },
+  {
+    "name": "Panier",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "La case obligatoire de renonciation au droit de rétractation se règle dans la section « Panier » de la page Panier."
+      }
+    ]
+  }
+]

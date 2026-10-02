@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "lyrics-review",
+      "settings": {
+        "worker_url": "https://tadasong-paroles.serveur-traduction.workers.dev",
+        "contact_email": "bonjour@tadasong.com"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

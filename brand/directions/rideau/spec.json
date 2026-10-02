@@ -1,0 +1,143 @@
+{
+  "slug": "rideau",
+  "name": "Lever de rideau",
+  "concept": "Le symbole est un vrai rideau de scène (lambrequin plat à trois festons, pans retenus par leurs embrasses) et l'ouverture entre les pans dessine l'étoile du « Ta-da ! », prolongée jusqu'au plancher en faisceau de projecteur : c'est la lumière qui fait de l'enfant, de mamie ou de l'amoureux la star du spectacle. Le rideau prune s'ouvre sur une nuit bleu-violet, celle des clips étoilés, de l'astronaute comme de la licorne ; les pages claires respirent en lilas et crème, et l'or est réservé à la lumière et aux paroles karaoké. À la révélation, la chanson se voit : les paroles montent de la fente et passent à l'or mot à mot. Fraunces plus net (SOFT 50, logotype vectorisé) raconte le conte sans mièvrerie, Figtree garde l'interface au niveau de Framer, et l'idée se dit telle quelle en anglais (« Curtain up, you're the star »).",
+  "palette": [
+    {
+      "role": "primary",
+      "name": "Prune velours",
+      "hex": "#45185A",
+      "usage": "Rideau du logo sur fond clair, boutons principaux, titres forts, liens",
+      "contrast": "12,7:1 avec le Crème (texte crème sur bouton prune), 13,4:1 sur Blanc lin, 11,6:1 sur Brume lilas, 9,0:1 sur Lilas"
+    },
+    {
+      "role": "dark-background",
+      "name": "Nuit de scène",
+      "hex": "#1B1640",
+      "usage": "Hero, page cadeau, mode sombre, pilule du badge pub ; bleu-violet pour rejoindre les ciels étoilés des clips",
+      "contrast": "15,7:1 avec le Crème en texte, 9,1:1 avec l'Or, 11,2:1 avec le Lilas"
+    },
+    {
+      "role": "accent",
+      "name": "Or projecteur",
+      "hex": "#EDB445",
+      "usage": "La lumière du logo (étoile + faisceau), paroles karaoké, bouton principal sur fond sombre ; jamais en texte sur fond clair",
+      "contrast": "9,3:1 avec Encre prune dessus, 9,1:1 sur Nuit de scène, 7,3:1 sur Prune velours, 4,3:1 sur Velours framboise (icône)"
+    },
+    {
+      "role": "tint",
+      "name": "Lilas",
+      "hex": "#D8CCF0",
+      "usage": "Teinte principale des pages claires : cartes d'accent, boutons secondaires, badges, coches, rideau du favicon en onglet sombre",
+      "contrast": "9,0:1 avec Prune velours, 11,4:1 avec Encre prune, 4,5:1 avec Prune fumée, 7,9:1 sur un onglet sombre #35363A"
+    },
+    {
+      "role": "section-background",
+      "name": "Brume lilas",
+      "hex": "#EFEAFB",
+      "usage": "Grandes bandes de section des pages claires",
+      "contrast": "14,7:1 avec Encre prune, 11,6:1 avec Prune velours, 5,8:1 avec Prune fumée, 4,7:1 avec Framboise"
+    },
+    {
+      "role": "background",
+      "name": "Crème",
+      "hex": "#FBF5EC",
+      "usage": "Fond de page par défaut, logotype sur fond sombre"
+    },
+    {
+      "role": "surface",
+      "name": "Blanc lin",
+      "hex": "#FFFCF7",
+      "usage": "Cartes, formulaires, fenêtres"
+    },
+    {
+      "role": "text",
+      "name": "Encre prune",
+      "hex": "#241330",
+      "usage": "Texte courant",
+      "contrast": "16,0:1 sur Crème, 17,0:1 sur Blanc lin, 14,7:1 sur Brume lilas, 11,4:1 sur Lilas"
+    },
+    {
+      "role": "text-muted",
+      "name": "Prune fumée",
+      "hex": "#655470",
+      "usage": "Texte secondaire, légendes",
+      "contrast": "6,3:1 sur Crème, 6,7:1 sur Blanc lin, 5,8:1 sur Brume lilas"
+    },
+    {
+      "role": "dark-surface",
+      "name": "Loge",
+      "hex": "#29225A",
+      "usage": "Cartes en mode sombre",
+      "contrast": "13,2:1 avec le Crème en texte, 7,6:1 avec l'Or"
+    },
+    {
+      "role": "secondary",
+      "name": "Framboise",
+      "hex": "#B53A6E",
+      "usage": "Rideau du logo sur fond sombre et petites touches seulement (plus de grands aplats)",
+      "contrast": "3,1:1 sur Nuit de scène (forme graphique), 5,1:1 sur Crème, 5,5:1 texte blanc dessus ; l'étoile Or dessus fait 3,0:1, réservé aux tailles de logo"
+    },
+    {
+      "role": "icon-curtain",
+      "name": "Velours framboise",
+      "hex": "#8E2A58",
+      "usage": "Rideau de l'icône d'application et pans du rideau animé",
+      "contrast": "4,3:1 avec l'étoile Or ; 2,1 à 2,3:1 sur le fond de l'icône (#1E1846 → #120E2A), séparation renforcée par la teinte rouge sur bleu"
+    },
+    {
+      "role": "tint",
+      "name": "Rose loge",
+      "hex": "#F3D9E2",
+      "usage": "Ponctuel : pastilles d'alerte, illustrations",
+      "contrast": "13,1:1 avec Encre prune, 10,3:1 avec Prune velours"
+    }
+  ],
+  "fonts": {
+    "display": "Fraunces — SemiBold 600 (logo et titres), axes SOFT 50 et WONK 0, opsz automatique. Logotype vectorisé depuis l'instance opsz 72 / SOFT 50 / WONK 0, crénage manuel « Ta » −130 et « ng » −28 (unités /2000), approche −0,009 em. H1 72/74 px (mobile 40 px), −0,022 em ; H2 46/50 px (mobile 30 px), −0,016 em ; H3 24/29 px",
+    "body": "Figtree — Regular 400 (texte 17/27 px, mobile 16/26 px), Medium 500 (navigation, petits textes), SemiBold 600 (boutons 16 px, sur-titres 12 px en capitales +0,14 em), Bold 700 (badges) ; ExtraBold 800 pour les paroles karaoké",
+    "accent": "Fraunces Italic — Regular 400 et Medium 500, SOFT 100 et WONK 1 (seule touche « douce »), pour les « Ta-da ! », les citations et la 2e ligne des titres",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,50,0;1,9..144,400..500,100,1&family=Figtree:wght@400;500;600;700;800&display=swap"
+  },
+  "tagline": "Ta-da ! La star, c'est toi.",
+  "motion": "Lever de rideau (site : accueil, page cadeau, révélation du clip) : deux pans en dégradé uni, un seul reflet doux, sans rayures ni lambrequin, s'écartent du centre en 1,1 s avec la courbe cubic-bezier(.76,0,.24,1) ; un filet d'or passe par la fente juste avant. Le « Ta-da » : 0,35 s après le début de l'ouverture, la lumière de la fente s'élargit en l'étoile-faisceau du logo (échelle 0,12 → 1,06 → 1, un seul léger dépassement, halo doré), puis s'efface en 1,3 s pour laisser voir l'enfant. La chanson monte : environ 1 s après l'ouverture, les paroles sortent de la fente mot par mot (montée de 26 px en 0,6 s, 70 ms d'écart), puis passent du blanc à halo violet à l'Or projecteur au rythme de la voix ; c'est la seule animation répétée. Pub (TikTok, Reels, Meta) : l'accroche montre un visage avant 1 s ; le rideau n'y est qu'un balayage de transition de 0,35 s (fermeture en 0,17 s, changement de plan, réouverture en 0,17 s) qui mène à la réaction de l'enfant, jamais une ouverture lente. Micro-interactions : au survol, les boutons montent de 1 px et leur flèche avance de 3 px (250 ms, cubic-bezier(.22,1,.36,1)) ; les cartes montent de 3 px ; plus d'étoile dans les boutons ni en puces. Paillettes : points de lumière ronds, scintillement lent (3,2 s), cinq au maximum. Avec prefers-reduced-motion, le rideau est déjà ouvert, sans éclat, et les paroles s'affichent directement en or.",
+  "arbitrages": [
+    "Branche basse de l'étoile : le fix « l'arrêter avant le socle » contredit le fix « l'allonger en faisceau de projecteur ». Faisceau retenu, évasé vers le plancher : une lumière qui s'élargit ne se lit plus comme une croix dans une porte, alors qu'une étoile flottante à 4 branches renforcerait l'étincelle « IA ».",
+    "Festons : un fix veut les garder « comme dans le hero », un autre retire le lambrequin festonné du hero. Les trois festons restent dans le symbole, sur un haut désormais plat (fix « valance carrée ») ; le hero n'a plus que deux pans unis.",
+    "Favicon : un fix garde le changement de thème en supprimant l'étoile en mode sombre, l'autre supprime le changement. Le premier est retenu, car le prune ne fait que 1,14:1 sur un onglet sombre Chrome (#35363A) et 1,17:1 sur #202124 : le rideau disparaîtrait. En sombre, le rideau passe en Lilas (7,9:1) et l'étoile devient le vide.",
+    "Karaoké : la ligne de paroles est retirée de la pile de texte du hero (fix « trop de couches »), mais l'indice musical est gardé dans l'image : les paroles du clip montent de la fente pendant la révélation.",
+    "Durées : 0,35 s pour le balayage pub seulement ; le site garde un lever de 1,1 s (au lieu de 1,2 à 1,5 s), qui n'a pas besoin d'accrocher en moins d'une seconde.",
+    "Prune et framboise « cabaret » : nuit passée de #170C24 à #1B1640, prune légèrement décalé vers le violet (#4A1546 → #45185A), framboise réduit aux petites touches, lilas et brume lilas en fonds des pages claires.",
+    "Icône d'application : le rideau #8E2A58 porte l'étoile à 4,3:1 mais ne fait que 2,1 à 2,3:1 sur le fond ; compromis assumé, la teinte rouge sur bleu assure la séparation. Fond de l'icône assombri (#1E1846 → #120E2A) pour ne pas descendre plus bas.",
+    "Typographie : SOFT 50 pour le logo et les titres ; l'italique d'accent garde SOFT 100. Figtree est conservé (la demande ne visait que la douceur de Fraunces)."
+  ],
+  "files": [
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/logo-horizontal.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/logo-horizontal-fond-sombre.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/logo-mono-white.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/logo-stacked.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/symbol.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/symbol-complet.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/favicon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/app-icon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/badge-filigrane.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/spec.json",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/ui-sample.html",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/app-icon-1024.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/apple-touch-icon.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/badge-filigrane.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/favicon-16.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/favicon-32.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/icon-192.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/icon-512.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/logo-horizontal-fond-sombre.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/logo-horizontal.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/logo-mono-white.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/logo-stacked.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/png/symbol-complet-512.png",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/medias/clip-ines.jpg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/medias/hero-adam.jpg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/medias/pub-adam.jpg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/rideau/medias/pub-ines.jpg"
+  ]
+}

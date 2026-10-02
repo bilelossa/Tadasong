@@ -1,0 +1,17 @@
+{
+  "description": "« Tel quel » : le client écrit « (bis) » et « (et mon trésor) ». Le vers répété deux fois est juste ; les mots entre parenthèses non chantés donnent une question au client, pas un « mot pour mot » trompeur.",
+  "code": 0,
+  "doit_contenir": {
+    "question": [
+      "mode_b.parentheses"
+    ]
+  },
+  "questions_contiennent": [
+    "et mon trésor"
+  ],
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  }
+}

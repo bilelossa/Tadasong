@@ -1,0 +1,20 @@
+{
+  "description": "Mode B « Adapter pour la rime » : on garde le sens et les phrases clés ; l’email E2 prévient le client que ses paroles ont été adaptées. Chanson courte : avertissement seulement.",
+  "code": 0,
+  "doit_contenir": {
+    "ok": [
+      "mode_b"
+    ],
+    "a_verifier": [
+      "longueur.total"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "informations_contiennent": [
+    "adapté vos paroles"
+  ]
+}

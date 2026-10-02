@@ -1,0 +1,338 @@
+{
+  "slug": "etoile",
+  "name": "La Note-étoile",
+  "concept": "Une croche dont la tête est une étoile : la hampe pousse directement de sa pointe haute, en une seule silhouette qui se lit à la fois comme une note et comme une étoile, jusqu’à 16 px. C’est le « Ta-da ! » d’une chanson qui fait de la personne aimée la star, sans traînée, sans halo et sans l’étincelle « IA ». L’or d’étoile et le bleu minuit prolongent les ciels étoilés, l’astronaute et les paroles karaoké dorées des démos, et le rose aurore et la crème apportent la chaleur d’un cadeau. Fraunces, un serif doux dont les terminaisons en goutte se retrouvent dans le crochet, donne le ton d’un beau livre de contes, aussi juste pour mamie ou pour un couple qu’aux États-Unis.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#151A45",
+      "name": "Bleu minuit"
+    },
+    {
+      "role": "secondary",
+      "hex": "#F3C46A",
+      "name": "Or d’étoile (fonds nuit uniquement)"
+    },
+    {
+      "role": "accent",
+      "hex": "#F5B5C7",
+      "name": "Rose aurore"
+    },
+    {
+      "role": "background",
+      "hex": "#FBF7F0",
+      "name": "Crème lunaire"
+    },
+    {
+      "role": "surface",
+      "hex": "#FFFFFF",
+      "name": "Blanc nacre"
+    },
+    {
+      "role": "text",
+      "hex": "#12163A",
+      "name": "Encre de nuit"
+    },
+    {
+      "role": "text-muted",
+      "hex": "#5A5F80",
+      "name": "Ardoise"
+    },
+    {
+      "role": "background-dark",
+      "hex": "#0C0F2B",
+      "name": "Nuit profonde"
+    },
+    {
+      "role": "surface-dark",
+      "hex": "#1A1F4E",
+      "name": "Velours de nuit"
+    },
+    {
+      "role": "text-dark",
+      "hex": "#F6F1E7",
+      "name": "Clair de lune"
+    },
+    {
+      "role": "gold-text-on-light",
+      "hex": "#8C6112",
+      "name": "Or antique"
+    },
+    {
+      "role": "logo-star-on-light",
+      "hex": "#A87512",
+      "name": "Or miel"
+    },
+    {
+      "role": "glow",
+      "hex": "#C9BCF2",
+      "name": "Lilas brume"
+    }
+  ],
+  "fonts": {
+    "display": "Fraunces 600 (SOFT 100, WONK 0, taille optique automatique, soit environ 72 pour un H1 de 72 px) : H1 (approche −1 %), H2 (−0,8 %), H3, prix. Logotype : Fraunces SemiBold vectorisée (instance statique opsz 144, SOFT 0), crénage T/a −5 %.",
+    "body": "Figtree 400 / 500 / 600 / 700 : texte courant, interface, boutons (600, +0,5 %)",
+    "accent": "Fraunces Italic 500 (SOFT 100, WONK 1) : « Ta-da ! », citations, dédicaces",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&display=swap"
+  },
+  "tagline": "Ta-da ! Offrez-lui sa chanson.",
+  "declinaisons_signature": {
+    "enfants": "Ta-da ! Votre petite étoile a sa chanson.",
+    "mamie": "Ta-da ! Une chanson rien qu’à elle.",
+    "couple": "Ta-da ! Votre histoire, en chanson.",
+    "etats_unis": "Ta-da! Give them a song of their own."
+  },
+  "motion": "Signature « Ta-da » en trois temps. D’abord, l’étoile éclot avec un léger rebond et une rotation (0,8 s, cubic-bezier(.34,1.56,.64,1)). Ensuite, la hampe et le crochet poussent depuis sa pointe haute, révélés de bas en haut (0,75 s, cubic-bezier(.65,0,.35,1), départ à 0,3 s). Enfin, un seul éclat doré passe sur l’étoile (1,4 s), sans boucle infinie. Page cadeau : la notification « Ta-da ! Ta chanson est arrivée » apparaît, puis l’image du clip s’ouvre en cercle depuis son étoile (1,2 s). Karaoké : les mots passent un par un du blanc à lueur lilas vers l’or, toujours posés sur le voile Nuit profonde (opacité 90 → 80 → 0 %). Les scintillements de fond restent rares et lents (3,8 s, délais décalés) : jamais de pluie de confettis ni de traînée. Interface : survols de 150 à 300 ms avec un soulèvement de 2 px et un halo doré ; apparitions au défilement en fondu avec une montée de 16 px (500 ms, décalage de 60 ms) ; courbe par défaut cubic-bezier(.22,1,.36,1). Toutes les animations s’arrêtent si l’utilisateur a activé la réduction des animations (prefers-reduced-motion).",
+  "files": [
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/logo-horizontal.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/logo-stacked.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/symbol.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/app-icon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/logo-mono-white.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/logo-horizontal-nuit.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/favicon.svg",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/spec.json",
+    "/Users/bilelsayy/Documents/Tadasong/brand/directions/etoile/ui-sample.html"
+  ],
+  "contrastes": [
+    {
+      "texte": "#12163A",
+      "fond": "#FBF7F0",
+      "ratio": 16.37,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#12163A",
+      "fond": "#FFFFFF",
+      "ratio": 17.48,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#5A5F80",
+      "fond": "#FBF7F0",
+      "ratio": 5.81,
+      "niveau": "AA"
+    },
+    {
+      "texte": "#5A5F80",
+      "fond": "#FFFFFF",
+      "ratio": 6.21,
+      "niveau": "AA"
+    },
+    {
+      "texte": "#FBF7F0",
+      "fond": "#151A45",
+      "ratio": 15.54,
+      "niveau": "AAA",
+      "usage": "bouton principal sur fond clair"
+    },
+    {
+      "texte": "#151A45",
+      "fond": "#F3C46A",
+      "ratio": 10.2,
+      "niveau": "AAA",
+      "usage": "bouton principal sur fond nuit"
+    },
+    {
+      "texte": "#151A45",
+      "fond": "#F5B5C7",
+      "ratio": 9.73,
+      "niveau": "AAA",
+      "usage": "symbole sur l’icône d’app"
+    },
+    {
+      "texte": "#151A45",
+      "fond": "#C9BCF2",
+      "ratio": 9.45,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#F6F1E7",
+      "fond": "#0C0F2B",
+      "ratio": 16.67,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#F6F1E7",
+      "fond": "#1A1F4E",
+      "ratio": 13.82,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#B8BCD8",
+      "fond": "#0C0F2B",
+      "ratio": 10.03,
+      "niveau": "AAA",
+      "usage": "texte secondaire sur nuit"
+    },
+    {
+      "texte": "#B8BCD8",
+      "fond": "#1A1F4E",
+      "ratio": 8.31,
+      "niveau": "AAA",
+      "usage": "texte secondaire sur velours"
+    },
+    {
+      "texte": "#F3C46A",
+      "fond": "#0C0F2B",
+      "ratio": 11.54,
+      "niveau": "AAA",
+      "usage": "étoile du logo et « Ta-da ! » sur nuit"
+    },
+    {
+      "texte": "#F3C46A",
+      "fond": "#1A1F4E",
+      "ratio": 9.57,
+      "niveau": "AAA"
+    },
+    {
+      "texte": "#8C6112",
+      "fond": "#FBF7F0",
+      "ratio": 5.13,
+      "niveau": "AA",
+      "usage": "or pour petits textes sur fond clair"
+    },
+    {
+      "texte": "#8C6112",
+      "fond": "#FFFFFF",
+      "ratio": 5.48,
+      "niveau": "AA"
+    },
+    {
+      "texte": "#A87512",
+      "fond": "#FBF7F0",
+      "ratio": 3.77,
+      "niveau": "AA grand texte / élément graphique (≥ 3:1)",
+      "usage": "étoile du logo sur crème, icônes, « Ta-da ! » en titre (≥ 24 px)"
+    },
+    {
+      "texte": "#A87512",
+      "fond": "#FFFFFF",
+      "ratio": 4.02,
+      "niveau": "AA grand texte / élément graphique (≥ 3:1)",
+      "usage": "étoile du logo sur blanc"
+    },
+    {
+      "texte": "#A87512",
+      "fond": "#151A45",
+      "ratio": 4.12,
+      "niveau": "AA grand texte / élément graphique (≥ 3:1)",
+      "usage": "étoile or miel contre la hampe bleu minuit : l’étoile reste distincte"
+    },
+    {
+      "texte": "#8C6112",
+      "fond": "#151A45",
+      "ratio": 3.03,
+      "niveau": "AA grand texte / élément graphique (≥ 3:1)",
+      "usage": "or antique contre la hampe : trop proche, d’où le choix de l’or miel pour l’étoile"
+    },
+    {
+      "texte": "#151A45",
+      "fond": "#FBF7F0",
+      "ratio": 15.54,
+      "niveau": "AAA",
+      "usage": "hampe et logotype sur crème"
+    },
+    {
+      "texte": "#F3C46A",
+      "fond": "#F6F1E7",
+      "ratio": 1.44,
+      "niveau": "interdit pour du texte",
+      "usage": "version nuit : pointe de l’étoile dans la hampe, séparée par la teinte seulement ; sous 32 px, version une couleur"
+    },
+    {
+      "texte": "#F3C46A",
+      "fond": "#FBF7F0",
+      "ratio": 1.52,
+      "niveau": "interdit pour du texte",
+      "usage": "or d’étoile interdit sur fond clair (ni texte, ni logo)"
+    },
+    {
+      "texte": "#FFFFFF",
+      "fond": "image + voile #0C0F2B 90→80→0 %",
+      "ratio": 10.61,
+      "niveau": "AAA",
+      "usage": "paroles karaoké, pire pixel mesuré sur les images du hero et de la carte"
+    },
+    {
+      "texte": "#F3C46A",
+      "fond": "image + voile #0C0F2B 90→80→0 %",
+      "ratio": 6.53,
+      "niveau": "AA",
+      "usage": "mot karaoké allumé, pire pixel mesuré"
+    }
+  ],
+  "logo": {
+    "symbole": "« La note-étoile » : une croche dont la tête est une étoile à cinq branches arrondies (rayon intérieur 52 % du rayon extérieur, inclinée de 15°). La hampe sort directement de la pointe haute de l’étoile et se termine par un crochet en goutte, comme les terminaisons de Fraunces. Une seule silhouette : pas de traînée, pas d’étincelle à quatre branches, pas de halo. En deux couleurs, l’étoile est un tracé complet posé sur la hampe ; en une couleur, c’est un seul tracé.",
+    "versions": {
+      "logo-horizontal.svg": "fond clair : hampe, crochet et logotype bleu minuit #151A45, étoile or miel #A87512 (3,8:1 sur crème)",
+      "logo-horizontal-nuit.svg": "fond nuit : étoile or d’étoile #F3C46A, hampe, crochet et logotype clair de lune #F6F1E7",
+      "logo-mono-white.svg": "une couleur, blanc : filigrane sur photos et vidéos",
+      "logo-stacked.svg": "version empilée pour fond clair (symbole = 2,2 × hauteur des capitales)",
+      "symbol.svg": "symbole deux couleurs pour fond clair, carré 100 × 100",
+      "favicon.svg": "symbole une couleur bleu minuit, passe en or d’étoile si le navigateur est en mode sombre",
+      "app-icon.svg": "512 × 512, fond rose aurore uni (sans dégradé ni halo), symbole bleu minuit une couleur"
+    },
+    "proportions": "Logo horizontal : symbole = 1,5 × la hauteur des capitales ; l’étoile repose sur la ligne de base (dépassement optique de 2 %) et le crochet monte comme une hampe de lettre ; espace symbole–logotype = 0,3 × la hauteur des capitales. Filigrane de 70 px de haut sur 1080 × 1920 : capitales à 38 px (26 px avec l’ancien logo).",
+    "zone_de_protection": "la hauteur des capitales du logotype tout autour du logo",
+    "tailles_minimales": "logo horizontal 20 px de haut ; en dessous, symbole seul. Sous 32 px, toujours la version une couleur (favicon.svg).",
+    "note_production": "Logotype vectorisé (tracés, aucun <text>) depuis Fraunces SemiBold, instance statique OFL (opsz 144, SOFT 0), avec le crénage GPOS T/a. Les SVG s’affichent à l’identique en <img>, dans un e-mail ou une facture, sans police chargée."
+  },
+  "corrections_du_jury": [
+    {
+      "point": "Étoile dorée invisible sur fond clair (1,5:1)",
+      "statut": "adapté",
+      "detail": "Étoile en or miel #A87512 plutôt qu’en or antique #8C6112 : l’or antique n’est qu’à 3,03:1 contre la hampe bleu minuit (l’étoile soudée s’y fondrait) et tire vers le brun. L’or miel donne 3,77:1 sur crème, 4,02:1 sur blanc et 4,12:1 contre la hampe. L’or antique reste la couleur des petits textes dorés. L’or clair est réservé aux fonds nuit."
+    },
+    {
+      "point": "Logo qui « flotte »",
+      "statut": "appliqué",
+      "detail": "L’étoile repose sur la ligne de base et le crochet monte comme une hampe de lettre."
+    },
+    {
+      "point": "Étoile concave à quatre branches = étincelle « IA » ; ✦ dans les boutons",
+      "statut": "appliqué",
+      "detail": "Nouvelle étoile à cinq branches arrondies et inclinées. Plus aucun ✦ dans la page : boutons sans pictogramme, puces en coches, étincelles remplacées par de petites étoiles rares."
+    },
+    {
+      "point": "Logotype en <text> qui s’affiche en Times en <img>",
+      "statut": "appliqué",
+      "detail": "Tous les logos sont en tracés."
+    },
+    {
+      "point": "Contraste des paroles sur la carte produit, moitié droite du hero",
+      "statut": "appliqué",
+      "detail": "Voile Nuit profonde sous les paroles (pire pixel : blanc 10,6:1, or 6,5:1). Hero clair avec l’image du clip de l’astronaute qui s’ouvre depuis l’étoile ; carte avec la vraie image du clip illustré."
+    },
+    {
+      "point": "Apostrophes droites",
+      "statut": "appliqué",
+      "detail": "Toutes les apostrophes visibles sont typographiques (’)."
+    },
+    {
+      "point": "Deux formes séparées, bout arrondi de la hampe",
+      "statut": "appliqué",
+      "detail": "Une seule silhouette : la hampe sort de la pointe haute de l’étoile, le bout arrondi est supprimé. Le favicon devient une note pleine, lisible à 16 px."
+    },
+    {
+      "point": "H1 trop serré (opsz 144, −2,2 %)",
+      "statut": "appliqué",
+      "detail": "Taille optique automatique (≈ 72) et approche −1 %."
+    },
+    {
+      "point": "Territoire Disney (étoile filante, dégradé nuit, halo sur l’icône)",
+      "statut": "appliqué, avec un arbitrage",
+      "detail": "Icône sur rose aurore uni, sans dégradé ni halo. Plus de traînée ni d’étoile filante : ce point contredit l’ancien concept « L’Étoile filante », il l’emporte (avec les points sur la silhouette unique). La direction devient « La Note-étoile » et la signature animée est réécrite."
+    },
+    {
+      "point": "Liseré or antique ou remplissage plus sombre pour l’étoile",
+      "statut": "adapté",
+      "detail": "Remplissage or miel plutôt qu’un liseré : un liseré ajouterait une troisième couleur et s’empâterait aux petites tailles."
+    },
+    {
+      "point": "Nom trop petit en pub ; signature réservée aux enfants",
+      "statut": "appliqué (1,5 au lieu de 1,4)",
+      "detail": "Symbole = 1,5 × la hauteur des capitales (à 1,4, il paraissait chétif à côté du SemiBold). Capitales à 38 px dans un filigrane de 70 px. Nouvelle signature tous âges « Ta-da ! Offrez-lui sa chanson. », avec des déclinaisons."
+    }
+  ]
+}

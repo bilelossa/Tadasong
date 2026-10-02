@@ -1,0 +1,19 @@
+{
+  "description": "« À éviter : les dinosaures, la mort, le chat » : « dinos », « T-rex », « Tricératops » (même famille), « morte » (féminin) et « chaton » (diminutif) doivent bloquer ; jamais de message « respecté ».",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "a_eviter"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "ok": [
+      "a_eviter"
+    ]
+  },
+  "messages_contiennent": [
+    "dinos",
+    "morte",
+    "chaton"
+  ]
+}

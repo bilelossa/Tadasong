@@ -1,0 +1,23 @@
+{
+  "_note": "Objet et texte d'aperçu (la ligne grise sous l'objet dans la boîte de réception) de chaque email. Mêmes balises que les modèles : {{ variable }}, {% if x %}…{% else %}…{% endif %}.",
+  "paroles": {
+    "objet": "{% if express %}Les paroles de la chanson {{ de_prenom }} sont prêtes{% else %}À valider : les paroles de la chanson {{ de_prenom }}{% endif %}",
+    "apercu": "{% if express %}La création est lancée : une erreur ? Répondez vite à cet email.{% else %}Validez-les (ou répondez OK) pour lancer la création tout de suite, ou dites-nous quoi changer.{% endif %}"
+  },
+  "paroles-modifiees": {
+    "objet": "Paroles modifiées : la chanson {{ de_prenom }} (version {{ version }})",
+    "apercu": "{% if express %}Voici les paroles corrigées.{% else %}Voici la nouvelle version : validez-la (ou répondez OK) pour lancer la création tout de suite.{% endif %}"
+  },
+  "tada": {
+    "objet": "Ta-da ! La chanson {{ de_prenom }} est prête",
+    "apercu": "Sa page privée vous attend : écouter, lire les paroles, télécharger."
+  },
+  "cadeau": {
+    "objet": "{% if signature %}{{ signature }} t’{{ a_ont }} préparé une surprise{% else %}Une surprise t’attend{% endif %}",
+    "apercu": "Une chanson créée rien que pour toi. Ouvre ton cadeau quand tu veux."
+  },
+  "cadeau-parti": {
+    "objet": "Ça y est : le cadeau {{ de_destinataire }} vient de partir",
+    "apercu": "L’email cadeau pour {{ destinataire }} vient de partir, avec le bouton « Ouvrir mon cadeau »."
+  }
+}

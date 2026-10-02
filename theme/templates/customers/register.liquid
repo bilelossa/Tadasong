@@ -1,0 +1,36 @@
+{%- capture account_eyebrow -%}{{ 'customer.eyebrow' | t }}{%- endcapture -%}
+{%- capture register_title -%}{{ 'customer.register.title' | t }}{%- endcapture -%}
+{%- capture register_lead -%}{{ 'customer.register.text' | t }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: account_eyebrow, title: register_title, lead: register_lead %}
+
+<section class="page-body">
+  <div class="container page-narrow" style="max-width: 600px">
+    <div class="card">
+      {%- form 'create_customer', class: 'form' %}
+        {%- if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+        {%- endif %}
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field-label" for="register-first">{{ 'customer.register.first_name' | t }}</label>
+            <input class="input" type="text" id="register-first" name="customer[first_name]" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="register-last">{{ 'customer.register.last_name' | t }}</label>
+            <input class="input" type="text" id="register-last" name="customer[last_name]" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="register-email">{{ 'customer.register.email' | t }}</label>
+          <input class="input" type="email" id="register-email" name="customer[email]" autocomplete="email" autocapitalize="off" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="register-password">{{ 'customer.register.password' | t }}</label>
+          <input class="input" type="password" id="register-password" name="customer[password]" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ 'customer.register.submit' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-links"><span>{{ 'customer.register.have_account' | t }}</span><a href="{{ routes.account_login_url }}">{{ 'customer.login.submit' | t }}</a></p>
+      {%- endform %}
+    </div>
+  </div>
+</section>

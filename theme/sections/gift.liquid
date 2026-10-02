@@ -1,0 +1,117 @@
+<section class="section gift" id="offrir" aria-labelledby="offrir-title">
+  <div class="gift-glow" aria-hidden="true"></div>
+  <div class="container gift-grid">
+    <div class="gift-copy" data-reveal>
+      <p class="eyebrow eyebrow--gold">{{ section.settings.eyebrow }}</p>
+      <h2 id="offrir-title">{{ section.settings.heading }}</h2>
+      <p class="lead">{{ section.settings.lead }}</p>
+      <ul class="gift-features">
+        {%- for block in section.blocks %}
+        <li {{ block.shopify_attributes }}><span class="gf-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></span><div><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></div></li>
+        {%- endfor %}
+      </ul>
+      <p class="gift-privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{{ section.settings.privacy }}</span></p>
+    </div>
+
+    <div class="gift-visual" data-reveal style="--rd:.15s">
+      <div class="mail-card" aria-hidden="true">
+        <div class="mail-top"><span class="mail-dots"><i></i><i></i><i></i></span><span class="mail-subject">{{ section.settings.mail_subject }}</span></div>
+        <div class="mail-meta"><span><b>De</b>{{ section.settings.mail_from }}</span><span><b>À</b>{{ section.settings.mail_to }}</span></div>
+        <div class="mail-body">
+          <svg class="mail-logo" viewBox="4 6 92 92"><use href="#sym"/></svg>
+          <p class="mail-h">{{ section.settings.mail_title }}</p>
+          <p class="mail-msg">{{ section.settings.mail_message }}</p>
+          <span class="mail-btn">{{ section.settings.mail_button }}</span>
+          <p class="mail-legal">{{ section.settings.mail_legal }}</p>
+        </div>
+      </div>
+
+      <div class="phone" data-gift>
+        <div class="phone-screen">
+          <svg class="phone-logo" viewBox="4 6 92 92" aria-hidden="true"><use href="#sym"/></svg>
+          <p class="gift-from">{{ section.settings.phone_from }}</p>
+          <div class="gift-stage arch">
+            <img src="{% render 'file-url', src: section.settings.phone_image %}" alt="{{ section.settings.phone_image_alt | escape }}" loading="lazy" width="671" height="1200">
+            <svg class="gift-burst" viewBox="14 28 72 70" aria-hidden="true">
+              <defs><radialGradient id="g-burst2" cx="50%" cy="43%" r="58%"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".18" stop-color="#FFEBB5" stop-opacity=".95"/><stop offset=".5" stop-color="#F7D98B" stop-opacity=".45"/><stop offset="1" stop-color="#EDB445" stop-opacity="0"/></radialGradient></defs>
+              <use href="#beam-path" fill="url(#g-burst2)"/>
+            </svg>
+            <p class="gift-tada" aria-hidden="true">{{ section.settings.phone_tada }}</p>
+            <div class="gift-pan gift-pan-l" aria-hidden="true"></div>
+            <div class="gift-pan gift-pan-r" aria-hidden="true"></div>
+            <button class="gift-open" type="button" data-gift-open>{{ section.settings.open_label }}</button>
+          </div>
+          <div class="gift-actions" aria-hidden="true">
+            <span class="mini-btn gold"><svg class="ico ico-fill"><use href="#i-play"/></svg>{{ section.settings.action_play }}</span>
+            <span class="mini-btn"><svg class="ico"><use href="#i-heart"/></svg>{{ section.settings.action_thanks }}</span>
+          </div>
+        </div>
+      </div>
+      <button class="gift-replay" type="button" data-gift-replay><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg>{{ section.settings.replay_label }}</button>
+
+      <div class="chip chip-schedule" aria-hidden="true"><svg class="ico"><use href="#i-clock"/></svg>{{ section.settings.chip_schedule }}</div>
+      <div class="chip chip-opened" aria-hidden="true"><span class="chip-dot"></span>{{ section.settings.chip_opened }}</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Offrir",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Offrir" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Le cadeau arrive tout seul, <em>le jour que vous choisissez.</em>", "info": "La partie en italique s'affiche en or." },
+    { "type": "inline_richtext", "id": "lead", "label": "Introduction", "default": "Donnez-nous l’email du destinataire, votre message et la date d’envoi. Le jour J, il reçoit « Mamie Jo t’a préparé une surprise », puis une page qui s’ouvre sur un lever de rideau." },
+    { "type": "inline_richtext", "id": "privacy", "label": "Note confidentialité", "default": "Rien ne part avant que la chanson soit prête et vérifiée par nous. Aucune publicité ni pistage dans l’email cadeau." },
+    { "type": "header", "content": "Illustration : l'email cadeau" },
+    { "type": "text", "id": "mail_subject", "label": "Objet", "default": "Mamie Jo t’a préparé une surprise" },
+    { "type": "text", "id": "mail_from", "label": "De", "default": "Tadasong" },
+    { "type": "text", "id": "mail_to", "label": "À", "default": "Les parents d’Adam" },
+    { "type": "text", "id": "mail_title", "label": "Titre", "default": "Mamie Jo t’a préparé une surprise" },
+    { "type": "textarea", "id": "mail_message", "label": "Message", "default": "« Joyeux Noël, mon petit capitaine. Je t’aime jusqu’à la lune, et retour. »" },
+    { "type": "text", "id": "mail_button", "label": "Bouton", "default": "Ouvrir mon cadeau" },
+    { "type": "text", "id": "mail_legal", "label": "Mention", "default": "Mamie Jo nous a donné votre adresse pour ce cadeau. · Confidentialité" },
+    { "type": "header", "content": "Illustration : la page cadeau (téléphone)" },
+    { "type": "text", "id": "phone_from", "label": "Pour… de la part de…", "default": "Pour Adam, de la part de Mamie Jo" },
+    { "type": "text", "id": "phone_image", "label": "Image (fichier du thème ou adresse)", "default": "hero-adam.jpg" },
+    { "type": "text", "id": "phone_image_alt", "label": "Description de l'image (accessibilité)", "default": "Adam, personnage fictif, en astronaute avec son chien Pixel sous un feu d’artifice" },
+    { "type": "text", "id": "phone_tada", "label": "Texte doré", "default": "Ta-da !" },
+    { "type": "text", "id": "open_label", "label": "Bouton d'ouverture", "default": "Ouvrir mon cadeau" },
+    { "type": "text", "id": "action_play", "label": "Bouton 1", "default": "Lire le clip" },
+    { "type": "text", "id": "action_thanks", "label": "Bouton 2", "default": "Remercier Mamie Jo" },
+    { "type": "text", "id": "replay_label", "label": "Bouton rejouer", "default": "Rejouer l’ouverture" },
+    { "type": "text", "id": "chip_schedule", "label": "Pastille envoi programmé", "default": "Envoi programmé · 25 déc., 8 h 00" },
+    { "type": "text", "id": "chip_opened", "label": "Pastille cadeau ouvert", "default": "Adam vient de vous dire merci" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Point fort",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icône", "default": "mail",
+          "options": [
+            { "value": "mail", "label": "Email" }, { "value": "clock", "label": "Horloge" }, { "value": "gift", "label": "Cadeau" },
+            { "value": "bell", "label": "Cloche" }, { "value": "heart", "label": "Cœur" }, { "value": "share", "label": "Partage" },
+            { "value": "shield", "label": "Bouclier" }, { "value": "music", "label": "Note" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Son email et votre message" },
+        { "type": "textarea", "id": "text", "label": "Texte", "default": "Celui d’un parent si c’est pour un enfant. Signé de votre prénom, ou anonyme." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offrir",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "feature", "settings": { "icon": "clock", "title": "Une date d’envoi programmée", "text": "Le matin de son anniversaire, ou le 25 décembre à 8 h. Modifiable jusqu’au départ." } },
+        { "type": "feature", "settings": { "icon": "gift", "title": "Une page cadeau qui s’ouvre", "text": "Le rideau se lève : clip, paroles, téléchargement et partage WhatsApp." } },
+        { "type": "feature", "settings": { "icon": "bell", "title": "Il peut vous dire merci", "text": "Un bouton lui permet de vous écrire." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

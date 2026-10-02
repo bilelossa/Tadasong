@@ -1,0 +1,26 @@
+{
+  "description": "Piège date « 2019 » en chiffres (+ « 3 mai », « 5 ans », « 1er ») : à écrire en lettres, avec la suggestion « deux mille dix-neuf ».",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "nombres",
+      "age"
+    ]
+  },
+  "suggestions_contiennent": [
+    "deux mille dix-neuf",
+    "trois",
+    "cinq",
+    "premier"
+  ],
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "accords",
+      "prenom",
+      "entourage"
+    ]
+  }
+}

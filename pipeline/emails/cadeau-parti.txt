@@ -1,0 +1,13 @@
+{# E5, version texte brut. #}Ça y est, le cadeau est parti !
+
+Bonjour{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+L’email cadeau pour {{ destinataire }} vient de partir vers {{ destinataire_email }}{% if avec_message %}, avec votre message{% endif %} et le bouton « Ouvrir mon cadeau ». Il arrive en général en quelques minutes.
+
+Pas de nouvelles ? L’email est peut-être rangé dans ses courriers indésirables. Vous pouvez aussi lui envoyer directement le lien de sa page :
+{{ lien }}
+
+Et si on vous raconte sa réaction, on adorerait l’entendre !
+
+Avec toute notre joie,
+L’équipe Tadasong

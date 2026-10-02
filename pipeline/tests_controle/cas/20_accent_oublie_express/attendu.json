@@ -1,0 +1,24 @@
+{
+  "description": "La cliente a tapé « Lea » sans accent : on garde « Lea » à l’écrit, on chante « Lé-a », et on pose la question « faut-il écrire Léa ? ». Commande express : pas de fenêtre de relecture, donc avertissement. « petite sirène » en minuscules : simple image ou personnage ? à vérifier, sans bloquer.",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 0,
+  "doit_contenir": {
+    "question": [
+      "prenom.accent_saisi"
+    ],
+    "a_verifier": [
+      "fenetre",
+      "marques.evocation"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "questions_contiennent": [
+    "« Léa »"
+  ]
+}

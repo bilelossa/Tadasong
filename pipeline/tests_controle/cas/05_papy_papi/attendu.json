@@ -1,0 +1,23 @@
+{
+  "description": "Piège « Papy » vs « Papi » : le client écrit « Papi Jo », les paroles « Papy Jo » ; il écrit « son grand-père Marcel » et les paroles disent « Pépé Marcel » (surnom deviné → question).",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "appellation.orthographe"
+    ],
+    "question": [
+      "appellation.surnom"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "entourage.absent",
+      "prenom",
+      "accords"
+    ]
+  },
+  "questions_contiennent": [
+    "Pépé Marcel",
+    "Léon l’appelle"
+  ]
+}

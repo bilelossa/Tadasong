@@ -1,0 +1,2910 @@
+{
+ "_note": "FICHIER GÉNÉRÉ par paroles-ia/outils/exporter_listes.py depuis pipeline/controle_paroles.py. Ne pas modifier à la main : modifier le script Python, puis relancer l’export.",
+ "adj_relation": [
+  "adore",
+  "adoree",
+  "cher",
+  "chere",
+  "demi",
+  "grand",
+  "grande",
+  "grandes",
+  "grands",
+  "meilleur",
+  "meilleure",
+  "nouveau",
+  "nouvelle",
+  "petit",
+  "petite",
+  "petites",
+  "petits",
+  "tout",
+  "toute",
+  "vieille",
+  "vieux"
+ ],
+ "adverbes": [
+  "alors",
+  "assez",
+  "aujourd",
+  "aussi",
+  "autant",
+  "beaucoup",
+  "bientot",
+  "dedans",
+  "dehors",
+  "deja",
+  "demain",
+  "desormais",
+  "encore",
+  "enfin",
+  "ensemble",
+  "hier",
+  "hui",
+  "ici",
+  "jamais",
+  "maintenant",
+  "moins",
+  "pareil",
+  "partout",
+  "plus",
+  "souvent",
+  "tant",
+  "tellement",
+  "toujours",
+  "trop",
+  "vraiment"
+ ],
+ "apostrophes": "’‘ʼʹ`´′＇",
+ "appellations": {
+  "bonnemaman": [
+   "bonne-maman",
+   "bonnemaman"
+  ],
+  "bonpapa": [
+   "bon-papa",
+   "bonpapa"
+  ],
+  "mamie": [
+   "mamie",
+   "mamy",
+   "mami",
+   "mammy"
+  ],
+  "mamina": [
+   "mamina"
+  ],
+  "mamou": [
+   "mamou"
+  ],
+  "meme": [
+   "mémé",
+   "mémée"
+  ],
+  "nounou": [
+   "nounou"
+  ],
+  "papet": [
+   "papet"
+  ],
+  "papi": [
+   "papi",
+   "papy",
+   "papie"
+  ],
+  "papou": [
+   "papou"
+  ],
+  "pepe": [
+   "pépé",
+   "pepe",
+   "pépè"
+  ],
+  "tata": [
+   "tata"
+  ],
+  "tatie": [
+   "tatie",
+   "tati",
+   "taty"
+  ],
+  "tonton": [
+   "tonton"
+  ]
+ },
+ "artistes": [
+  "Adele",
+  "Aldebert",
+  "Aya Nakamura",
+  "Beyoncé",
+  "Billie Eilish",
+  "Bob Marley",
+  "Bruno Mars",
+  "Chantal Goya",
+  "Coldplay",
+  "Céline Dion",
+  "Daft Punk",
+  "Disney",
+  "DreamWorks",
+  "Ed Sheeran",
+  "Gims",
+  "Griezmann",
+  "Henri Dès",
+  "Imagine Dragons",
+  "Indila",
+  "Johnny Hallyday",
+  "Kendji",
+  "Mbappé",
+  "Messi",
+  "Michael Jackson",
+  "Neymar",
+  "Pixar",
+  "Ronaldo",
+  "Squeezie",
+  "Stromae",
+  "Taylor Swift",
+  "Zidane"
+ ],
+ "balises_en": [
+  "verse(\\s*\\d+)?",
+  "pre-?\\s?chorus(\\s*\\d+)?",
+  "post-?\\s?chorus(\\s*\\d+)?",
+  "(final|last) chorus(\\s*\\d+)?",
+  "(chorus|hook)(\\s*\\d+)?",
+  "bridge(\\s*\\d+)?",
+  "outro(\\s*\\d+)?",
+  "intro(\\s*\\d+)?"
+ ],
+ "balises_en_types": [
+  "verse",
+  "prechorus",
+  "postchorus",
+  "finalchorus",
+  "chorus",
+  "bridge",
+  "outro",
+  "intro"
+ ],
+ "balises_fr": [
+  [
+   "couplet(\\s*\\d+)?",
+   "verse",
+   "[Verse {n}]"
+  ],
+  [
+   "pr[eé]-?\\s?refrain",
+   "prechorus",
+   "[Pre-Chorus]"
+  ],
+  [
+   "(refrain final|dernier refrain)",
+   "finalchorus",
+   "[Final Chorus]"
+  ],
+  [
+   "refrain(\\s*\\d+)?",
+   "chorus",
+   "[Chorus]"
+  ],
+  [
+   "pont",
+   "bridge",
+   "[Bridge]"
+  ],
+  [
+   "(fin|final|conclusion)",
+   "outro",
+   "[Outro]"
+  ],
+  [
+   "introduction",
+   "intro",
+   "[Intro]"
+  ],
+  [
+   "(chuchot[eé]e?|murmur[eé]e?|parl[eé]e?)",
+   "modif",
+   "[Whispered]"
+  ]
+ ],
+ "controle_empreinte": "21d5795329b7f104",
+ "controle_version": 2,
+ "crochets_exotiques": [
+  "【〔［〖〘〚⟦⦋⦍⦏⁅〈⟨",
+  "】〕］〗〙〛⟧⦌⦎⦐⁆〉⟩"
+ ],
+ "det_simples": [
+  "l",
+  "la",
+  "le",
+  "les",
+  "leur",
+  "leurs",
+  "ma",
+  "mes",
+  "mon",
+  "nos",
+  "notre",
+  "sa",
+  "ses",
+  "son",
+  "ta",
+  "tes",
+  "ton",
+  "un",
+  "une",
+  "vos",
+  "votre"
+ ],
+ "determinants": [
+  "a",
+  "au",
+  "aussi",
+  "aux",
+  "avec",
+  "cinq",
+  "d",
+  "de",
+  "des",
+  "deux",
+  "du",
+  "en",
+  "est",
+  "et",
+  "l",
+  "la",
+  "le",
+  "les",
+  "leur",
+  "leurs",
+  "ma",
+  "mes",
+  "mon",
+  "nos",
+  "notre",
+  "ont",
+  "quatre",
+  "qui",
+  "sa",
+  "ses",
+  "son",
+  "sont",
+  "ta",
+  "tes",
+  "ton",
+  "trois",
+  "un",
+  "une",
+  "vos",
+  "votre"
+ ],
+ "entete_sans_crochets": "(couplet|refrain|pont|verse|chorus|bridge|outro|intro|pre-?\\s?chorus|pre-?\\s?refrain|refrain final|final chorus|dernier refrain)\\s*\\d*",
+ "espaces": "       　",
+ "familles": {
+  "ami": [
+   "ami",
+   "amie",
+   "copain",
+   "copine",
+   "pote",
+   "camarade"
+  ],
+  "bebe": [
+   "bebe"
+  ],
+  "chat": [
+   "chat",
+   "chatte",
+   "chaton",
+   "minou"
+  ],
+  "cheval": [
+   "cheval",
+   "jument",
+   "poney"
+  ],
+  "chien": [
+   "chien",
+   "chienne",
+   "chiot",
+   "toutou"
+  ],
+  "cochondinde": [
+   "cochon d'inde",
+   "cobaye"
+  ],
+  "cousin": [
+   "cousin",
+   "cousine"
+  ],
+  "doudou": [
+   "doudou",
+   "peluche"
+  ],
+  "filleul": [
+   "filleul",
+   "filleule"
+  ],
+  "frere": [
+   "frere",
+   "demi-frere",
+   "frerot",
+   "frangin"
+  ],
+  "furet": [
+   "furet"
+  ],
+  "grandmere": [
+   "grand-mere",
+   "grand-maman"
+  ],
+  "grandpere": [
+   "grand-pere",
+   "grand-papa"
+  ],
+  "grandsparents": [
+   "grands-parents",
+   "grand-parents"
+  ],
+  "hamster": [
+   "hamster"
+  ],
+  "jumeau": [
+   "jumeau",
+   "jumelle",
+   "jumeaux",
+   "jumelles"
+  ],
+  "lapin": [
+   "lapin",
+   "lapine"
+  ],
+  "maitre": [
+   "maitre",
+   "maitresse"
+  ],
+  "marraine": [
+   "marraine"
+  ],
+  "mere": [
+   "maman",
+   "mere"
+  ],
+  "neveu": [
+   "neveu",
+   "niece"
+  ],
+  "nounou": [
+   "nounou",
+   "nourrice"
+  ],
+  "oiseau": [
+   "oiseau",
+   "perruche",
+   "perroquet",
+   "canari"
+  ],
+  "oncle": [
+   "oncle",
+   "tonton"
+  ],
+  "parents": [
+   "parents"
+  ],
+  "parrain": [
+   "parrain"
+  ],
+  "pere": [
+   "papa",
+   "pere"
+  ],
+  "poisson": [
+   "poisson"
+  ],
+  "soeur": [
+   "soeur",
+   "demi-soeur",
+   "soeurette",
+   "frangine"
+  ],
+  "souris": [
+   "souris"
+  ],
+  "tante": [
+   "tante",
+   "tata",
+   "tatie",
+   "tati",
+   "taty"
+  ],
+  "tortue": [
+   "tortue"
+  ],
+  "voisin": [
+   "voisin",
+   "voisine"
+  ]
+ },
+ "figees_eviter": [
+  [
+   "mere",
+   "noel"
+  ],
+  [
+   "papa",
+   "noel"
+  ],
+  [
+   "pere",
+   "fouettard"
+  ],
+  [
+   "pere",
+   "noel"
+  ]
+ ],
+ "ignorables": [
+  "accords.pronom",
+  "accords.qualite",
+  "age",
+  "appellation.ajout",
+  "balises.debut",
+  "balises.inconnue",
+  "balises.section_vide",
+  "contenu.anecdote",
+  "contenu.passion",
+  "contenu.qualite",
+  "entourage.appellation",
+  "entourage.guillemets",
+  "entourage.inconnu",
+  "fenetre",
+  "longueur.section",
+  "longueur.total",
+  "longueur.vers",
+  "message_fin",
+  "mode_b.adaptation",
+  "mode_b.auteur",
+  "mode_b.refrains",
+  "occasion",
+  "prenom.anglais",
+  "prenom.frequence",
+  "prenom.minuscule",
+  "prenom.prononciation",
+  "prenom.refrain",
+  "prenom.ressemblance",
+  "prenom.suno_absent",
+  "prenom.tiret",
+  "structure.premium",
+  "structure.refrain",
+  "style.genre",
+  "style.prononciation",
+  "style.ton",
+  "titre.absent"
+ ],
+ "impersonnel": "\\bil (y a|y avait|y aura|est temps|etait une fois|faut|fallait|fait|faisait|pleut|neige|suffit|reste|parait|vaut mieux|s'agit|se peut|manque|etait|sera une fois)\\b",
+ "lexique": {
+  "acteur": [
+   "m",
+   "actrice"
+  ],
+  "acteurs": [
+   "m",
+   "actrice"
+  ],
+  "actrice": [
+   "f",
+   "acteur"
+  ],
+  "actrices": [
+   "f",
+   "acteur"
+  ],
+  "adoré": [
+   "m",
+   "adorée"
+  ],
+  "adorée": [
+   "f",
+   "adoré"
+  ],
+  "adorées": [
+   "f",
+   "adoré"
+  ],
+  "adorés": [
+   "m",
+   "adorée"
+  ],
+  "aimé": [
+   "m",
+   "aimée"
+  ],
+  "aimée": [
+   "f",
+   "aimé"
+  ],
+  "aimées": [
+   "f",
+   "aimé"
+  ],
+  "aimés": [
+   "m",
+   "aimée"
+  ],
+  "audacieuse": [
+   "f",
+   "audacieux"
+  ],
+  "audacieuses": [
+   "f",
+   "audacieux"
+  ],
+  "audacieux": [
+   "m",
+   "audacieuse"
+  ],
+  "audacieuxs": [
+   "m",
+   "audacieuse"
+  ],
+  "aventurier": [
+   "m",
+   "aventurière"
+  ],
+  "aventuriers": [
+   "m",
+   "aventurière"
+  ],
+  "aventurière": [
+   "f",
+   "aventurier"
+  ],
+  "aventurières": [
+   "f",
+   "aventurier"
+  ],
+  "bavard": [
+   "m",
+   "bavarde"
+  ],
+  "bavarde": [
+   "f",
+   "bavard"
+  ],
+  "bavardes": [
+   "f",
+   "bavard"
+  ],
+  "bavards": [
+   "m",
+   "bavarde"
+  ],
+  "beau": [
+   "m",
+   "belle"
+  ],
+  "beaus": [
+   "m",
+   "belle"
+  ],
+  "belle": [
+   "f",
+   "beau"
+  ],
+  "belles": [
+   "f",
+   "beau"
+  ],
+  "champion": [
+   "m",
+   "championne"
+  ],
+  "championne": [
+   "f",
+   "champion"
+  ],
+  "championnes": [
+   "f",
+   "champion"
+  ],
+  "champions": [
+   "m",
+   "championne"
+  ],
+  "chanteur": [
+   "m",
+   "chanteuse"
+  ],
+  "chanteurs": [
+   "m",
+   "chanteuse"
+  ],
+  "chanteuse": [
+   "f",
+   "chanteur"
+  ],
+  "chanteuses": [
+   "f",
+   "chanteur"
+  ],
+  "chevalier": [
+   "m",
+   "chevalière"
+  ],
+  "chevaliers": [
+   "m",
+   "chevalière"
+  ],
+  "chevalière": [
+   "f",
+   "chevalier"
+  ],
+  "chevalières": [
+   "f",
+   "chevalier"
+  ],
+  "chéri": [
+   "m",
+   "chérie"
+  ],
+  "chérie": [
+   "f",
+   "chéri"
+  ],
+  "chéries": [
+   "f",
+   "chéri"
+  ],
+  "chéris": [
+   "m",
+   "chérie"
+  ],
+  "coquin": [
+   "m",
+   "coquine"
+  ],
+  "coquine": [
+   "f",
+   "coquin"
+  ],
+  "coquines": [
+   "f",
+   "coquin"
+  ],
+  "coquins": [
+   "m",
+   "coquine"
+  ],
+  "courageuse": [
+   "f",
+   "courageux"
+  ],
+  "courageuses": [
+   "f",
+   "courageux"
+  ],
+  "courageux": [
+   "m",
+   "courageuse"
+  ],
+  "courageuxs": [
+   "m",
+   "courageuse"
+  ],
+  "créatif": [
+   "m",
+   "créative"
+  ],
+  "créatifs": [
+   "m",
+   "créative"
+  ],
+  "créative": [
+   "f",
+   "créatif"
+  ],
+  "créatives": [
+   "f",
+   "créatif"
+  ],
+  "curieuse": [
+   "f",
+   "curieux"
+  ],
+  "curieuses": [
+   "f",
+   "curieux"
+  ],
+  "curieux": [
+   "m",
+   "curieuse"
+  ],
+  "curieuxs": [
+   "m",
+   "curieuse"
+  ],
+  "câlin": [
+   "m",
+   "câline"
+  ],
+  "câline": [
+   "f",
+   "câlin"
+  ],
+  "câlines": [
+   "f",
+   "câlin"
+  ],
+  "câlins": [
+   "m",
+   "câline"
+  ],
+  "danseur": [
+   "m",
+   "danseuse"
+  ],
+  "danseurs": [
+   "m",
+   "danseuse"
+  ],
+  "danseuse": [
+   "f",
+   "danseur"
+  ],
+  "danseuses": [
+   "f",
+   "danseur"
+  ],
+  "douce": [
+   "f",
+   "doux"
+  ],
+  "douces": [
+   "f",
+   "doux"
+  ],
+  "doux": [
+   "m",
+   "douce"
+  ],
+  "douxs": [
+   "m",
+   "douce"
+  ],
+  "explorateur": [
+   "m",
+   "exploratrice"
+  ],
+  "explorateurs": [
+   "m",
+   "exploratrice"
+  ],
+  "exploratrice": [
+   "f",
+   "explorateur"
+  ],
+  "exploratrices": [
+   "f",
+   "explorateur"
+  ],
+  "farceur": [
+   "m",
+   "farceuse"
+  ],
+  "farceurs": [
+   "m",
+   "farceuse"
+  ],
+  "farceuse": [
+   "f",
+   "farceur"
+  ],
+  "farceuses": [
+   "f",
+   "farceur"
+  ],
+  "fier": [
+   "m",
+   "fière"
+  ],
+  "fiers": [
+   "m",
+   "fière"
+  ],
+  "fille": [
+   "f",
+   "garçon"
+  ],
+  "filles": [
+   "f",
+   "garçon"
+  ],
+  "fière": [
+   "f",
+   "fier"
+  ],
+  "fières": [
+   "f",
+   "fier"
+  ],
+  "fort": [
+   "m",
+   "forte"
+  ],
+  "forte": [
+   "f",
+   "fort"
+  ],
+  "fortes": [
+   "f",
+   "fort"
+  ],
+  "forts": [
+   "m",
+   "forte"
+  ],
+  "garçon": [
+   "m",
+   "fille"
+  ],
+  "garçons": [
+   "m",
+   "fille"
+  ],
+  "gentil": [
+   "m",
+   "gentille"
+  ],
+  "gentille": [
+   "f",
+   "gentil"
+  ],
+  "gentilles": [
+   "f",
+   "gentil"
+  ],
+  "gentils": [
+   "m",
+   "gentille"
+  ],
+  "gourmand": [
+   "m",
+   "gourmande"
+  ],
+  "gourmande": [
+   "f",
+   "gourmand"
+  ],
+  "gourmandes": [
+   "f",
+   "gourmand"
+  ],
+  "gourmands": [
+   "m",
+   "gourmande"
+  ],
+  "grand": [
+   "m",
+   "grande"
+  ],
+  "grande": [
+   "f",
+   "grand"
+  ],
+  "grandes": [
+   "f",
+   "grand"
+  ],
+  "grands": [
+   "m",
+   "grande"
+  ],
+  "généreuse": [
+   "f",
+   "généreux"
+  ],
+  "généreuses": [
+   "f",
+   "généreux"
+  ],
+  "généreux": [
+   "m",
+   "généreuse"
+  ],
+  "généreuxs": [
+   "m",
+   "généreuse"
+  ],
+  "heureuse": [
+   "f",
+   "heureux"
+  ],
+  "heureuses": [
+   "f",
+   "heureux"
+  ],
+  "heureux": [
+   "m",
+   "heureuse"
+  ],
+  "heureuxs": [
+   "m",
+   "heureuse"
+  ],
+  "héros": [
+   "m",
+   "héroïne"
+  ],
+  "héross": [
+   "m",
+   "héroïne"
+  ],
+  "héroïne": [
+   "f",
+   "héros"
+  ],
+  "héroïnes": [
+   "f",
+   "héros"
+  ],
+  "inventeur": [
+   "m",
+   "inventrice"
+  ],
+  "inventeurs": [
+   "m",
+   "inventrice"
+  ],
+  "inventrice": [
+   "f",
+   "inventeur"
+  ],
+  "inventrices": [
+   "f",
+   "inventeur"
+  ],
+  "joli": [
+   "m",
+   "jolie"
+  ],
+  "jolie": [
+   "f",
+   "joli"
+  ],
+  "jolies": [
+   "f",
+   "joli"
+  ],
+  "jolis": [
+   "m",
+   "jolie"
+  ],
+  "joyeuse": [
+   "f",
+   "joyeux"
+  ],
+  "joyeuses": [
+   "f",
+   "joyeux"
+  ],
+  "joyeux": [
+   "m",
+   "joyeuse"
+  ],
+  "joyeuxs": [
+   "m",
+   "joyeuse"
+  ],
+  "lion": [
+   "m",
+   "lionne"
+  ],
+  "lionne": [
+   "f",
+   "lion"
+  ],
+  "lionnes": [
+   "f",
+   "lion"
+  ],
+  "lions": [
+   "m",
+   "lionne"
+  ],
+  "lumineuse": [
+   "f",
+   "lumineux"
+  ],
+  "lumineuses": [
+   "f",
+   "lumineux"
+  ],
+  "lumineux": [
+   "m",
+   "lumineuse"
+  ],
+  "lumineuxs": [
+   "m",
+   "lumineuse"
+  ],
+  "magicien": [
+   "m",
+   "magicienne"
+  ],
+  "magicienne": [
+   "f",
+   "magicien"
+  ],
+  "magiciennes": [
+   "f",
+   "magicien"
+  ],
+  "magiciens": [
+   "m",
+   "magicienne"
+  ],
+  "malicieuse": [
+   "f",
+   "malicieux"
+  ],
+  "malicieuses": [
+   "f",
+   "malicieux"
+  ],
+  "malicieux": [
+   "m",
+   "malicieuse"
+  ],
+  "malicieuxs": [
+   "m",
+   "malicieuse"
+  ],
+  "maligne": [
+   "f",
+   "malin"
+  ],
+  "malignes": [
+   "f",
+   "malin"
+  ],
+  "malin": [
+   "m",
+   "maligne"
+  ],
+  "malins": [
+   "m",
+   "maligne"
+  ],
+  "meilleur": [
+   "m",
+   "meilleure"
+  ],
+  "meilleure": [
+   "f",
+   "meilleur"
+  ],
+  "meilleures": [
+   "f",
+   "meilleur"
+  ],
+  "meilleurs": [
+   "m",
+   "meilleure"
+  ],
+  "merveilleuse": [
+   "f",
+   "merveilleux"
+  ],
+  "merveilleuses": [
+   "f",
+   "merveilleux"
+  ],
+  "merveilleux": [
+   "m",
+   "merveilleuse"
+  ],
+  "merveilleuxs": [
+   "m",
+   "merveilleuse"
+  ],
+  "mignon": [
+   "m",
+   "mignonne"
+  ],
+  "mignonne": [
+   "f",
+   "mignon"
+  ],
+  "mignonnes": [
+   "f",
+   "mignon"
+  ],
+  "mignons": [
+   "m",
+   "mignonne"
+  ],
+  "né": [
+   "m",
+   "née"
+  ],
+  "née": [
+   "f",
+   "né"
+  ],
+  "nées": [
+   "f",
+   "né"
+  ],
+  "nés": [
+   "m",
+   "née"
+  ],
+  "petit": [
+   "m",
+   "petite"
+  ],
+  "petite": [
+   "f",
+   "petit"
+  ],
+  "petites": [
+   "f",
+   "petit"
+  ],
+  "petits": [
+   "m",
+   "petite"
+  ],
+  "plein": [
+   "m",
+   "pleine"
+  ],
+  "plein d'énergie": [
+   "m",
+   "pleine d’énergie"
+  ],
+  "pleine": [
+   "f",
+   "plein"
+  ],
+  "pleine d'énergie": [
+   "f",
+   "plein d’énergie"
+  ],
+  "pleines": [
+   "f",
+   "plein"
+  ],
+  "pleins": [
+   "m",
+   "pleine"
+  ],
+  "premier": [
+   "m",
+   "première"
+  ],
+  "premiers": [
+   "m",
+   "première"
+  ],
+  "première": [
+   "f",
+   "premier"
+  ],
+  "premières": [
+   "f",
+   "premier"
+  ],
+  "prince": [
+   "m",
+   "princesse"
+  ],
+  "princes": [
+   "m",
+   "princesse"
+  ],
+  "princesse": [
+   "f",
+   "prince"
+  ],
+  "princesses": [
+   "f",
+   "prince"
+  ],
+  "précieuse": [
+   "f",
+   "précieux"
+  ],
+  "précieuses": [
+   "f",
+   "précieux"
+  ],
+  "précieux": [
+   "m",
+   "précieuse"
+  ],
+  "précieuxs": [
+   "m",
+   "précieuse"
+  ],
+  "reine": [
+   "f",
+   "roi"
+  ],
+  "reines": [
+   "f",
+   "roi"
+  ],
+  "rigolo": [
+   "m",
+   "rigolote"
+  ],
+  "rigolos": [
+   "m",
+   "rigolote"
+  ],
+  "rigolote": [
+   "f",
+   "rigolo"
+  ],
+  "rigolotes": [
+   "f",
+   "rigolo"
+  ],
+  "roi": [
+   "m",
+   "reine"
+  ],
+  "rois": [
+   "m",
+   "reine"
+  ],
+  "rêveur": [
+   "m",
+   "rêveuse"
+  ],
+  "rêveurs": [
+   "m",
+   "rêveuse"
+  ],
+  "rêveuse": [
+   "f",
+   "rêveur"
+  ],
+  "rêveuses": [
+   "f",
+   "rêveur"
+  ],
+  "sorcier": [
+   "m",
+   "sorcière"
+  ],
+  "sorciers": [
+   "m",
+   "sorcière"
+  ],
+  "sorcière": [
+   "f",
+   "sorcier"
+  ],
+  "sorcières": [
+   "f",
+   "sorcier"
+  ],
+  "sportif": [
+   "m",
+   "sportive"
+  ],
+  "sportifs": [
+   "m",
+   "sportive"
+  ],
+  "sportive": [
+   "f",
+   "sportif"
+  ],
+  "sportives": [
+   "f",
+   "sportif"
+  ],
+  "tout petit": [
+   "m",
+   "toute petite"
+  ],
+  "tout petits": [
+   "m",
+   "toute petite"
+  ],
+  "toute petite": [
+   "f",
+   "tout petit"
+  ],
+  "toute petites": [
+   "f",
+   "tout petit"
+  ]
+ },
+ "lignes_section": {
+  "bridge": [
+   1,
+   6
+  ],
+  "chorus": [
+   2,
+   8
+  ],
+  "finalchorus": [
+   2,
+   8
+  ],
+  "intro": [
+   1,
+   4
+  ],
+  "outro": [
+   1,
+   4
+  ],
+  "postchorus": [
+   1,
+   4
+  ],
+  "prechorus": [
+   1,
+   4
+  ],
+  "verse": [
+   2,
+   8
+  ]
+ },
+ "marques": [
+  [
+   "Pat’Patrouille",
+   [
+    "Pat Patrouille",
+    "Patpatrouille",
+    "Paw Patrol"
+   ],
+   false
+  ],
+  [
+   "Pyjamasques",
+   [
+    "PJ Masks"
+   ],
+   false
+  ],
+  [
+   "Peppa Pig",
+   [
+    "Peppa"
+   ],
+   false
+  ],
+  [
+   "Bluey",
+   [],
+   false
+  ],
+  [
+   "T’choupi",
+   [
+    "Tchoupi"
+   ],
+   false
+  ],
+  [
+   "Petit Ours Brun",
+   [],
+   false
+  ],
+  [
+   "Trotro",
+   [],
+   false
+  ],
+  [
+   "Simba",
+   [],
+   true
+  ],
+  [
+   "Mufasa",
+   [],
+   false
+  ],
+  [
+   "Roi Lion",
+   [],
+   false
+  ],
+  [
+   "Elsa",
+   [],
+   true
+  ],
+  [
+   "Anna",
+   [],
+   true
+  ],
+  [
+   "Olaf",
+   [],
+   true
+  ],
+  [
+   "Reine des neiges",
+   [
+    "Frozen"
+   ],
+   false
+  ],
+  [
+   "Raiponce",
+   [
+    "Rapunzel"
+   ],
+   false
+  ],
+  [
+   "Cendrillon",
+   [],
+   false
+  ],
+  [
+   "Blanche-Neige",
+   [],
+   false
+  ],
+  [
+   "Ariel",
+   [],
+   true
+  ],
+  [
+   "Petite Sirène",
+   [],
+   false
+  ],
+  [
+   "Vaiana",
+   [
+    "Moana"
+   ],
+   true
+  ],
+  [
+   "Mulan",
+   [],
+   false
+  ],
+  [
+   "Pocahontas",
+   [],
+   false
+  ],
+  [
+   "Jasmine",
+   [],
+   true
+  ],
+  [
+   "Aladdin",
+   [],
+   false
+  ],
+  [
+   "La Belle et la Bête",
+   [],
+   false
+  ],
+  [
+   "Mickey",
+   [],
+   false
+  ],
+  [
+   "Minnie",
+   [],
+   false
+  ],
+  [
+   "Donald Duck",
+   [],
+   false
+  ],
+  [
+   "Pluto",
+   [],
+   false
+  ],
+  [
+   "Winnie l’ourson",
+   [
+    "Winnie"
+   ],
+   true
+  ],
+  [
+   "Tigrou",
+   [],
+   false
+  ],
+  [
+   "Bourriquet",
+   [],
+   false
+  ],
+  [
+   "Porcinet",
+   [],
+   false
+  ],
+  [
+   "Stitch",
+   [],
+   false
+  ],
+  [
+   "Nemo",
+   [],
+   true
+  ],
+  [
+   "Buzz l’Éclair",
+   [
+    "Buzz Lightyear"
+   ],
+   false
+  ],
+  [
+   "Toy Story",
+   [],
+   false
+  ],
+  [
+   "Flash McQueen",
+   [
+    "McQueen"
+   ],
+   false
+  ],
+  [
+   "Shrek",
+   [],
+   false
+  ],
+  [
+   "Minions",
+   [
+    "Minion"
+   ],
+   false
+  ],
+  [
+   "Kung Fu Panda",
+   [],
+   false
+  ],
+  [
+   "Spider-Man",
+   [
+    "Spiderman"
+   ],
+   false
+  ],
+  [
+   "Batman",
+   [],
+   false
+  ],
+  [
+   "Superman",
+   [],
+   false
+  ],
+  [
+   "Iron Man",
+   [],
+   false
+  ],
+  [
+   "Hulk",
+   [],
+   false
+  ],
+  [
+   "Captain America",
+   [],
+   false
+  ],
+  [
+   "Avengers",
+   [],
+   false
+  ],
+  [
+   "Marvel",
+   [],
+   false
+  ],
+  [
+   "Wonder Woman",
+   [],
+   false
+  ],
+  [
+   "Barbie",
+   [],
+   false
+  ],
+  [
+   "Polly Pocket",
+   [],
+   false
+  ],
+  [
+   "Playmobil",
+   [],
+   false
+  ],
+  [
+   "Lego",
+   [
+    "Duplo"
+   ],
+   false
+  ],
+  [
+   "Pokémon",
+   [
+    "Pokemon"
+   ],
+   false
+  ],
+  [
+   "Pikachu",
+   [],
+   false
+  ],
+  [
+   "Super Mario",
+   [
+    "Mario"
+   ],
+   true
+  ],
+  [
+   "Luigi",
+   [],
+   true
+  ],
+  [
+   "Sonic",
+   [],
+   false
+  ],
+  [
+   "Zelda",
+   [],
+   true
+  ],
+  [
+   "Minecraft",
+   [],
+   false
+  ],
+  [
+   "Fortnite",
+   [],
+   false
+  ],
+  [
+   "Roblox",
+   [],
+   false
+  ],
+  [
+   "Among Us",
+   [],
+   false
+  ],
+  [
+   "Nintendo",
+   [],
+   false
+  ],
+  [
+   "PlayStation",
+   [],
+   false
+  ],
+  [
+   "Xbox",
+   [],
+   false
+  ],
+  [
+   "YouTube",
+   [],
+   false
+  ],
+  [
+   "TikTok",
+   [],
+   false
+  ],
+  [
+   "Disney",
+   [],
+   false
+  ],
+  [
+   "Pixar",
+   [],
+   false
+  ],
+  [
+   "DreamWorks",
+   [],
+   false
+  ],
+  [
+   "Hello Kitty",
+   [],
+   false
+  ],
+  [
+   "Barbapapa",
+   [],
+   false
+  ],
+  [
+   "Babar",
+   [],
+   false
+  ],
+  [
+   "Tintin",
+   [],
+   false
+  ],
+  [
+   "Astérix",
+   [
+    "Asterix"
+   ],
+   false
+  ],
+  [
+   "Obélix",
+   [
+    "Obelix"
+   ],
+   false
+  ],
+  [
+   "Schtroumpf",
+   [
+    "Smurf"
+   ],
+   false
+  ],
+  [
+   "Sophie la girafe",
+   [],
+   false
+  ],
+  [
+   "Kinder",
+   [],
+   false
+  ],
+  [
+   "Nutella",
+   [],
+   false
+  ],
+  [
+   "Haribo",
+   [],
+   false
+  ],
+  [
+   "Coca-Cola",
+   [
+    "Coca"
+   ],
+   false
+  ],
+  [
+   "McDonald’s",
+   [
+    "McDo",
+    "Happy Meal"
+   ],
+   false
+  ],
+  [
+   "Nike",
+   [],
+   false
+  ],
+  [
+   "Adidas",
+   [],
+   false
+  ],
+  [
+   "PSG",
+   [
+    "Paris Saint-Germain"
+   ],
+   false
+  ],
+  [
+   "Real Madrid",
+   [],
+   false
+  ],
+  [
+   "Barça",
+   [],
+   false
+  ],
+  [
+   "Mbappé",
+   [
+    "Mbappe"
+   ],
+   false
+  ],
+  [
+   "Messi",
+   [],
+   false
+  ],
+  [
+   "Ronaldo",
+   [],
+   false
+  ],
+  [
+   "Neymar",
+   [],
+   false
+  ],
+  [
+   "Griezmann",
+   [],
+   false
+  ],
+  [
+   "Zidane",
+   [],
+   false
+  ],
+  [
+   "Harry Potter",
+   [],
+   false
+  ],
+  [
+   "Hermione",
+   [],
+   true
+  ],
+  [
+   "Poudlard",
+   [
+    "Hogwarts"
+   ],
+   false
+  ],
+  [
+   "Star Wars",
+   [],
+   false
+  ],
+  [
+   "Dark Vador",
+   [
+    "Darth Vader"
+   ],
+   false
+  ],
+  [
+   "Yoda",
+   [],
+   false
+  ],
+  [
+   "Jedi",
+   [],
+   false
+  ],
+  [
+   "Totoro",
+   [],
+   false
+  ],
+  [
+   "Miraculous",
+   [
+    "Ladybug"
+   ],
+   false
+  ],
+  [
+   "Gabby",
+   [
+    "Gabby’s Dollhouse"
+   ],
+   true
+  ],
+  [
+   "Encanto",
+   [],
+   false
+  ],
+  [
+   "Bambi",
+   [],
+   false
+  ],
+  [
+   "Dumbo",
+   [],
+   false
+  ],
+  [
+   "Peter Pan",
+   [],
+   false
+  ],
+  [
+   "Fée Clochette",
+   [],
+   false
+  ],
+  [
+   "Pinocchio",
+   [],
+   false
+  ],
+  [
+   "Bob l’éponge",
+   [
+    "SpongeBob"
+   ],
+   false
+  ],
+  [
+   "Dora",
+   [],
+   true
+  ],
+  [
+   "Oui-Oui",
+   [],
+   false
+  ],
+  [
+   "Masha et Michka",
+   [],
+   false
+  ],
+  [
+   "Maya l’abeille",
+   [],
+   false
+  ],
+  [
+   "Titeuf",
+   [],
+   false
+  ],
+  [
+   "Sam le pompier",
+   [],
+   false
+  ],
+  [
+   "Thomas le petit train",
+   [],
+   false
+  ],
+  [
+   "Robocar Poli",
+   [],
+   false
+  ],
+  [
+   "Power Rangers",
+   [],
+   false
+  ],
+  [
+   "Transformers",
+   [],
+   false
+  ],
+  [
+   "Hot Wheels",
+   [],
+   false
+  ],
+  [
+   "Monster High",
+   [],
+   false
+  ],
+  [
+   "LOL Surprise",
+   [],
+   false
+  ],
+  [
+   "Squishmallows",
+   [
+    "Squishmallow"
+   ],
+   false
+  ],
+  [
+   "Taylor Swift",
+   [],
+   false
+  ],
+  [
+   "Stromae",
+   [],
+   false
+  ],
+  [
+   "Aya Nakamura",
+   [],
+   false
+  ],
+  [
+   "Michael Jackson",
+   [],
+   false
+  ],
+  [
+   "Beyoncé",
+   [
+    "Beyonce"
+   ],
+   false
+  ],
+  [
+   "Céline Dion",
+   [],
+   false
+  ],
+  [
+   "Johnny Hallyday",
+   [],
+   false
+  ],
+  [
+   "Kendji",
+   [],
+   false
+  ],
+  [
+   "Squeezie",
+   [],
+   false
+  ],
+  [
+   "Gims",
+   [],
+   false
+  ],
+  [
+   "Indila",
+   [],
+   false
+  ],
+  [
+   "Chantal Goya",
+   [],
+   false
+  ],
+  [
+   "Henri Dès",
+   [],
+   false
+  ],
+  [
+   "Aldebert",
+   [],
+   false
+  ],
+  [
+   "Ed Sheeran",
+   [],
+   false
+  ],
+  [
+   "Billie Eilish",
+   [],
+   false
+  ],
+  [
+   "Bruno Mars",
+   [],
+   false
+  ],
+  [
+   "Coldplay",
+   [],
+   false
+  ],
+  [
+   "Imagine Dragons",
+   [],
+   false
+  ],
+  [
+   "Daft Punk",
+   [],
+   false
+  ],
+  [
+   "Bob Marley",
+   [],
+   false
+  ],
+  [
+   "Adele",
+   [],
+   true
+  ]
+ ],
+ "marques_forme_exacte": [
+  "Oui-Oui"
+ ],
+ "marques_mots_courants": [
+  "Fée Clochette",
+  "La Belle et la Bête",
+  "Petit Ours Brun",
+  "Petite Sirène",
+  "Reine des neiges",
+  "Roi Lion"
+ ],
+ "modifs_en": "(whisper(ed)?|spoken( word)?|instrumental( break)?|break|interlude|(guitar |piano )?solo|drop|fade ?out|end|beat|build ?up|silence|applause|(kids )?choir|harmon(y|ies)|soft(ly)?|slow(er)?|faster|key change|gang vocals|humming|(male|female) vocals?|duet|spoken intro|melodic interlude)",
+ "mots_non_noms": [
+  "a",
+  "adore",
+  "adorent",
+  "ai",
+  "aime",
+  "aiment",
+  "alors",
+  "aout",
+  "apres",
+  "as",
+  "au",
+  "aussi",
+  "autre",
+  "autres",
+  "aux",
+  "avant",
+  "avec",
+  "avoir",
+  "avril",
+  "beaucoup",
+  "bien",
+  "c",
+  "ca",
+  "car",
+  "ce",
+  "ceci",
+  "cela",
+  "celle",
+  "celles",
+  "celui",
+  "certains",
+  "ces",
+  "cet",
+  "cette",
+  "ceux",
+  "chaque",
+  "chez",
+  "comme",
+  "d",
+  "dans",
+  "de",
+  "decembre",
+  "deja",
+  "depuis",
+  "des",
+  "dimanche",
+  "disent",
+  "dit",
+  "donc",
+  "dont",
+  "du",
+  "elle",
+  "elles",
+  "en",
+  "encore",
+  "enfin",
+  "ensuite",
+  "entre",
+  "es",
+  "est",
+  "et",
+  "etait",
+  "etre",
+  "eu",
+  "eux",
+  "fait",
+  "fevrier",
+  "font",
+  "habite",
+  "habitent",
+  "halloween",
+  "ici",
+  "il",
+  "ils",
+  "j",
+  "janvier",
+  "je",
+  "jeudi",
+  "joue",
+  "jouent",
+  "juillet",
+  "juin",
+  "jusqu",
+  "jusque",
+  "l",
+  "la",
+  "la-bas",
+  "le",
+  "les",
+  "leur",
+  "leurs",
+  "lorsque",
+  "lui",
+  "lundi",
+  "m",
+  "ma",
+  "mai",
+  "mais",
+  "mardi",
+  "mars",
+  "me",
+  "meme",
+  "mercredi",
+  "mes",
+  "moi",
+  "mon",
+  "n",
+  "ne",
+  "ni",
+  "noel",
+  "non",
+  "nos",
+  "notre",
+  "nous",
+  "novembre",
+  "octobre",
+  "on",
+  "ont",
+  "or",
+  "ou",
+  "oui",
+  "paques",
+  "par",
+  "parfois",
+  "pas",
+  "pendant",
+  "personne",
+  "peu",
+  "plus",
+  "plusieurs",
+  "pour",
+  "puis",
+  "qu",
+  "quand",
+  "que",
+  "qui",
+  "quoi",
+  "rien",
+  "s",
+  "sa",
+  "samedi",
+  "sans",
+  "se",
+  "septembre",
+  "sera",
+  "ses",
+  "si",
+  "son",
+  "sont",
+  "sous",
+  "souvent",
+  "sur",
+  "surtout",
+  "t",
+  "ta",
+  "te",
+  "tes",
+  "toi",
+  "ton",
+  "toujours",
+  "tous",
+  "tout",
+  "toute",
+  "toutes",
+  "tres",
+  "tu",
+  "un",
+  "une",
+  "va",
+  "vendredi",
+  "vers",
+  "vit",
+  "vivent",
+  "voici",
+  "voila",
+  "vont",
+  "vos",
+  "votre",
+  "vous",
+  "y"
+ ],
+ "occasions": {
+  "anniversaire": [
+   "anniversaire",
+   "bougie",
+   "gâteau",
+   "souffle",
+   "fête",
+   "happy birthday"
+  ],
+  "histoire du soir": [
+   "nuit",
+   "dodo",
+   "dors",
+   "dormir",
+   "endors",
+   "endort",
+   "rêve",
+   "étoile",
+   "lune",
+   "bonne nuit",
+   "oreiller",
+   "couette",
+   "berce",
+   "sommeil"
+  ],
+  "juste pour dire je t'aime": [
+   "aime",
+   "amour",
+   "cœur",
+   "je t'aime",
+   "tendresse"
+  ],
+  "naissance": [
+   "naissance",
+   "née",
+   "tu es né",
+   "il est né",
+   "naître",
+   "bienvenue",
+   "berceau",
+   "nouveau-né",
+   "arrivée",
+   "arrivé",
+   "premier cri",
+   "venu au monde",
+   "venue au monde"
+  ],
+  "noel": [
+   "Noël",
+   "sapin",
+   "réveillon",
+   "guirlande",
+   "lutin",
+   "traîneau",
+   "renne",
+   "décembre",
+   "flocon",
+   "neige",
+   "Père Noël"
+  ]
+ },
+ "parente_appel": {
+  "grand-maman": [
+   "bonnemaman",
+   "mamie",
+   "mamina",
+   "mamou",
+   "meme"
+  ],
+  "grand-mere": [
+   "bonnemaman",
+   "mamie",
+   "mamina",
+   "mamou",
+   "meme"
+  ],
+  "grand-papa": [
+   "bonpapa",
+   "papi",
+   "papou",
+   "pepe"
+  ],
+  "grand-pere": [
+   "bonpapa",
+   "papet",
+   "papi",
+   "papou",
+   "pepe"
+  ],
+  "grands-parents": [
+   "bonnemaman",
+   "bonpapa",
+   "mamie",
+   "mamina",
+   "mamou",
+   "meme",
+   "papi",
+   "papou",
+   "pepe"
+  ],
+  "nourrice": [
+   "nounou"
+  ],
+  "oncle": [
+   "tonton"
+  ],
+  "tante": [
+   "tata",
+   "tatie"
+  ]
+ },
+ "parentheses_exotiques": [
+  "（﹙⁽₍❨❪⸨⦅⟮",
+  "）﹚⁾₎❩❫⸩⦆⟯"
+ ],
+ "passion_mots": {
+  "animaux": [
+   "animaux",
+   "animal",
+   "chien",
+   "chat",
+   "lapin",
+   "lion",
+   "elephant",
+   "girafe",
+   "oiseau",
+   "zoo",
+   "ferme",
+   "poney",
+   "cheval",
+   "singe"
+  ],
+  "astronaute": [
+   "astronaute",
+   "cosmonaute",
+   "fusee",
+   "casque",
+   "decollage",
+   "espace",
+   "combinaison",
+   "apesanteur"
+  ],
+  "cheval": [
+   "cheval",
+   "chevaux",
+   "poney",
+   "galop",
+   "criniere",
+   "cavalier",
+   "cavaliere",
+   "sabot",
+   "ecurie",
+   "trot"
+  ],
+  "danse": [
+   "danse",
+   "danser",
+   "danseur",
+   "danseuse",
+   "ballerine",
+   "pirouette",
+   "tutu",
+   "choregraphie",
+   "entrechat"
+  ],
+  "dessin": [
+   "dessin",
+   "dessine",
+   "crayon",
+   "feutre",
+   "colorie",
+   "couleur",
+   "peinture",
+   "peindre",
+   "pinceau"
+  ],
+  "dinosaure": [
+   "dino",
+   "dinosaure",
+   "t-rex",
+   "trex",
+   "tyrannosaure",
+   "triceratops",
+   "diplodocus",
+   "diplo",
+   "raptor",
+   "velociraptor",
+   "brachiosaure",
+   "stegosaure",
+   "pterodactyle",
+   "fossile",
+   "jurassique"
+  ],
+  "espace": [
+   "espace",
+   "etoile",
+   "planete",
+   "fusee",
+   "lune",
+   "comete",
+   "galaxie",
+   "astronaute",
+   "voie lactee",
+   "cosmos",
+   "decollage",
+   "orbite",
+   "navette",
+   "cosmonaute",
+   "univers"
+  ],
+  "foot": [
+   "foot",
+   "football",
+   "ballon",
+   "but",
+   "buts",
+   "match",
+   "maillot",
+   "crampon",
+   "gardien",
+   "stade",
+   "dribble",
+   "penalty",
+   "champion"
+  ],
+  "licorne": [
+   "licorne",
+   "arc-en-ciel",
+   "criniere",
+   "paillette"
+  ],
+  "mer": [
+   "mer",
+   "vague",
+   "ocean",
+   "plage",
+   "sable",
+   "poisson",
+   "bateau",
+   "coquillage",
+   "dauphin",
+   "baleine",
+   "marin"
+  ],
+  "musique": [
+   "musique",
+   "chante",
+   "chanson",
+   "guitare",
+   "piano",
+   "tambour",
+   "note",
+   "melodie",
+   "batterie",
+   "micro",
+   "violon"
+  ],
+  "superheros": [
+   "heros",
+   "super",
+   "cape",
+   "pouvoir",
+   "heroine",
+   "masque",
+   "sauve",
+   "voler"
+  ],
+  "voiture": [
+   "voiture",
+   "auto",
+   "moteur",
+   "course",
+   "vroum",
+   "bolide",
+   "pilote",
+   "circuit",
+   "roue",
+   "camion",
+   "klaxon"
+  ]
+ },
+ "roles_lx": [
+  "acteur",
+  "acteurs",
+  "actrice",
+  "actrices",
+  "aventurier",
+  "aventuriers",
+  "aventurière",
+  "aventurières",
+  "champion",
+  "championne",
+  "championnes",
+  "champions",
+  "chanteur",
+  "chanteurs",
+  "chanteuse",
+  "chanteuses",
+  "chevalier",
+  "chevaliers",
+  "chevalière",
+  "chevalières",
+  "danseur",
+  "danseurs",
+  "danseuse",
+  "danseuses",
+  "explorateur",
+  "explorateurs",
+  "exploratrice",
+  "exploratrices",
+  "farceur",
+  "farceurs",
+  "farceuse",
+  "farceuses",
+  "fille",
+  "filles",
+  "garçon",
+  "garçons",
+  "héros",
+  "héross",
+  "héroïne",
+  "héroïnes",
+  "inventeur",
+  "inventeurs",
+  "inventrice",
+  "inventrices",
+  "magicien",
+  "magicienne",
+  "magiciennes",
+  "magiciens",
+  "prince",
+  "princes",
+  "princesse",
+  "princesses",
+  "reine",
+  "reines",
+  "roi",
+  "rois",
+  "sorcier",
+  "sorciers",
+  "sorcière",
+  "sorcières"
+ ],
+ "stop": [
+  "a",
+  "ai",
+  "as",
+  "au",
+  "aussi",
+  "aux",
+  "avec",
+  "avoir",
+  "bien",
+  "c",
+  "ca",
+  "ce",
+  "ces",
+  "cet",
+  "cette",
+  "chez",
+  "comme",
+  "d",
+  "dans",
+  "de",
+  "des",
+  "du",
+  "elle",
+  "elles",
+  "en",
+  "es",
+  "est",
+  "et",
+  "etre",
+  "eu",
+  "il",
+  "ils",
+  "j",
+  "je",
+  "jusqu",
+  "jusque",
+  "l",
+  "la",
+  "le",
+  "les",
+  "leur",
+  "leurs",
+  "lui",
+  "m",
+  "ma",
+  "mais",
+  "me",
+  "mes",
+  "moi",
+  "mon",
+  "n",
+  "ne",
+  "ni",
+  "nos",
+  "notre",
+  "nous",
+  "on",
+  "ont",
+  "ou",
+  "par",
+  "pas",
+  "plus",
+  "pour",
+  "qu",
+  "que",
+  "qui",
+  "s",
+  "sa",
+  "se",
+  "ses",
+  "si",
+  "son",
+  "sont",
+  "sur",
+  "t",
+  "ta",
+  "te",
+  "tes",
+  "toi",
+  "ton",
+  "tous",
+  "tout",
+  "toute",
+  "toutes",
+  "tres",
+  "tu",
+  "un",
+  "une",
+  "vos",
+  "votre",
+  "vous",
+  "y"
+ ],
+ "suffixes": [
+  "issements",
+  "issement",
+  "ements",
+  "ement",
+  "ations",
+  "ation",
+  "euses",
+  "euse",
+  "eurs",
+  "eur",
+  "eux",
+  "ances",
+  "ance",
+  "ences",
+  "ence",
+  "ites",
+  "ite",
+  "ives",
+  "ive",
+  "ifs",
+  "if",
+  "ions",
+  "ons",
+  "ent",
+  "ez",
+  "ais",
+  "ait",
+  "ant",
+  "er",
+  "es",
+  "e",
+  "s",
+  "x"
+ ],
+ "synonymes_eviter": {
+  "araignee": [
+   "mygale",
+   "tarentule"
+  ],
+  "dinosaure": [
+   "dino",
+   "t-rex",
+   "trex",
+   "tyrannosaure",
+   "triceratops",
+   "diplodocus",
+   "diplo",
+   "raptor",
+   "velociraptor",
+   "brachiosaure",
+   "stegosaure",
+   "pterodactyle",
+   "pteranodon",
+   "jurassique"
+  ],
+  "divorce": [
+   "separation",
+   "separes",
+   "divorces"
+  ],
+  "fantome": [
+   "spectre",
+   "revenant"
+  ],
+  "hopital": [
+   "malade"
+  ],
+  "loup": [
+   "louve",
+   "louveteau"
+  ],
+  "maladie": [
+   "malade",
+   "hopital"
+  ],
+  "monstre": [
+   "monstrueux",
+   "monstrueuse"
+  ],
+  "mort": [
+   "mourir",
+   "meurt",
+   "meurent",
+   "mourra",
+   "mourront",
+   "mourrait",
+   "decede",
+   "decedee",
+   "deces",
+   "defunt",
+   "defunte"
+  ],
+  "noir": [
+   "obscurite"
+  ],
+  "requin": [],
+  "serpent": [
+   "vipere",
+   "cobra",
+   "boa",
+   "python",
+   "couleuvre",
+   "crotale"
+  ],
+  "sorciere": [
+   "sorcier"
+  ]
+ },
+ "tirets": "‐‑‒–—―−﹘﹣－"
+}

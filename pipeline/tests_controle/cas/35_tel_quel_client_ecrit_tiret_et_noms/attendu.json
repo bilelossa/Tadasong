@@ -1,0 +1,17 @@
+{
+  "description": "« Tel quel » : le client écrit déjà « A-dam », cite sa sœur « Lina » (chantée « Li-na ») et « Simba le chat ». Texte identique : rien à corriger, pas de « personne inventée », Simba est le vrai chat.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ],
+    "a_verifier": [
+      "entourage.inconnu"
+    ]
+  },
+  "doit_contenir": {
+    "a_verifier": [
+      "marques.prenom"
+    ]
+  }
+}

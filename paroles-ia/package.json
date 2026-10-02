@@ -1,0 +1,27 @@
+{
+  "name": "tadasong-paroles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Espace paroles Tadasong : Worker Cloudflare (lecture, validation, retouches IA des paroles).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "listes": "python3 outils/exporter_listes.py",
+    "dev": "wrangler dev",
+    "verifier-bundle": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "deploy": "wrangler deploy",
+    "dev:atelier": "wrangler dev -c wrangler.atelier.toml",
+    "verifier-bundle-atelier": "wrangler deploy --dry-run -c wrangler.atelier.toml --outdir .wrangler/dry-run-atelier",
+    "deploy:atelier": "wrangler deploy -c wrangler.atelier.toml"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.131.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.146.0"
+  }
+}

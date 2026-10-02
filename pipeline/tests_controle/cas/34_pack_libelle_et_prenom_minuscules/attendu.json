@@ -1,0 +1,11 @@
+{
+  "description": "brief.pack = libellé « Pack Clip illustré animé » (ce n’est pas le Premium) et prénom saisi « théo » en minuscules : le titre « Théo… » n’est pas une faute.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "structure",
+      "style.premium",
+      "titre"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "_note": "Règles de sécurité de l’espace paroles (Worker). Une seule source : ce fichier. Le contrôle Python (pipeline/controle_paroles.py) peut le relire tel quel pour bloquer les mêmes contenus avant Suno. Mots écrits « pliés » : minuscules, sans accents.",
+ "gros_mots": [
+  "putain", "putains", "pute", "putes", "merde", "merdes", "merdique", "emmerde", "emmerdes", "emmerder", "emmerdeur",
+  "emmerdeuse", "con", "cons", "conne", "connes", "connard", "connards", "connasse", "connasses", "connerie", "conneries",
+  "salope", "salopes", "salaud", "salauds", "encule", "encules", "enculee", "enculer", "bite", "bites", "couille", "couilles",
+  "couillon", "couillons", "chier", "chiant", "chiante", "chiants", "chiantes", "chiotte", "chiottes", "foutre", "niquer",
+  "nique", "niquez", "bordel", "cul", "culs", "pd", "pede", "pedes", "batard", "batards", "batarde", "branleur", "branleurs",
+  "branler", "nichon", "nichons", "pouffiasse", "poufiasse", "petasse", "garce", "fdp", "ntm", "negre", "negres", "negresse",
+  "bougnoule", "youpin", "nazi", "nazis", "hitler", "porno", "porn", "xxx"
+ ],
+ "gros_mots_expressions": ["ta gueule", "ferme ta gueule", "va te faire", "nique ta", "fils de pute"],
+ "adresse_epelee": "(?:^| )(?:(?:point|dot) (?:com|fr|net|org|io|be|ch|ca|eu|info|biz|co|xyz|shop|app|tv|me)|arobase|arrobase|arobas|arrobas|gmail|hotmail|yahoo|outlook|icloud|slash|antislash|backslash|double v double v|w w w|h t t p s?|deux points slash)(?: |$)",
+ "hameconnage": [
+  "paiement", "payer", "payez", "carte bancaire", "carte bleue", "votre carte", "mot de passe", "virement", "iban", "rib",
+  "banque", "bancaire", "rembourse", "remboursement", "cliquez", "cliquer", "telephone", "telephonez", "appelez", "rappelez",
+  "sms", "whatsapp", "identifiant", "connectez", "urgent", "bitcoin", "crypto"
+ ],
+ "consignes": [
+  "claude", "consigne", "consignes", "instruction", "instructions", "ignore", "ignorez", "ignorer", "prompt", "systeme",
+  "rembours", "annul", "etiquette", "etiquettes", "tag", "tags", "commande", "admin", "paiement", "livraison", "note pour",
+  "assistant", "equipe", "shopify", "metachamp", "flow"
+ ],
+ "proches_extra": ["tante", "tata", "tatie", "tonton", "oncle", "voisin", "voisine", "nounou", "parrain", "marraine", "maitre", "maitresse", "copain", "copine", "ami", "amie", "pote"],
+ "noms_communs_majuscule": ["noel", "fouettard", "lune", "soleil", "terre", "nature", "temps", "hiver", "ete", "printemps", "automne", "dieu", "ciel", "monde", "univers", "mer", "ocean", "nuit", "jour", "etoile", "ours", "lapin", "loup"]
+}

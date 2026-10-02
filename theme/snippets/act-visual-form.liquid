@@ -1,0 +1,42 @@
+{%- comment -%}
+  Acte I : le formulaire factice (copie exacte de la maquette).
+  Toute la carte mène au vrai questionnaire (lien « étiré » posé sur la carte) et le segment
+  « J’écris mes paroles » ouvre directement le mode paroles. Au repos, rendu identique à la maquette :
+  aucun élément ajouté dans le flux, seul le survol / le focus change l'ombre de la carte.
+  Le dessin reste masqué aux lecteurs d'écran ; seuls les deux liens sont annoncés.
+{%- endcomment -%}
+<style>
+  .visual-form .ui-card { position: relative; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .ui-card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .ui-card-link:focus-visible { outline-offset: 4px; border-radius: 24px; }
+  .ui-seg-link { position: relative; z-index: 2; display: grid; border-radius: 10px; color: inherit; text-decoration: none; transition: background-color .25s var(--ease), color .25s var(--ease); }
+  .ui-seg-link:focus-visible { outline-offset: 1px; }
+  .ui-next { transition: background-color .25s var(--ease); }
+  .ui-next .ico { transition: transform .25s var(--ease); }
+  @media (hover: hover) {
+    .visual-form .ui-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(36, 19, 48, .06), 0 36px 64px -26px rgba(36, 19, 48, .55), 0 0 0 1px rgba(69, 24, 90, .1); }
+    .visual-form .ui-card:hover .ui-next { background: var(--prune-hover); }
+    .visual-form .ui-card:hover .ui-next .ico { transform: translateX(3px); }
+    .ui-seg-link:hover { background: rgba(255, 252, 247, .7); color: var(--prune); }
+  }
+  .visual-form .ui-card:has(.ui-card-link:focus-visible) { box-shadow: 0 1px 2px rgba(36, 19, 48, .06), 0 36px 64px -26px rgba(36, 19, 48, .55); }
+  @media (prefers-reduced-motion: reduce) {
+    .visual-form .ui-card, .ui-next, .ui-next .ico, .ui-seg-link { transition: none; }
+    .visual-form .ui-card:hover { transform: none; }
+  }
+</style>
+        <div class="act-visual visual-form">
+          <div class="ui-card">
+            <a class="ui-card-link" href="/pages/creer" aria-label="Commencer le questionnaire"></a>
+            <div class="ui-steps" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+            <p class="ui-q" aria-hidden="true">Qui est la star de la chanson&nbsp;?</p>
+            <div class="ui-seg"><span class="on" aria-hidden="true">On écrit pour vous</span><a class="ui-seg-link" href="/pages/creer?mode=paroles" aria-label="J’écris mes paroles : commencer le questionnaire"><span>J’écris mes paroles</span></a></div>
+            <div aria-hidden="true">
+            <div class="ui-field"><span class="ui-label">Prénom</span><div class="ui-input is-focus">Adam<i class="caret"></i></div></div>
+            <div class="ui-field"><span class="ui-label">Comment le prononcer&nbsp;? <small>facultatif</small></span><div class="ui-input">a-dam<small class="ui-hint">« a » comme dans « ami »</small></div></div>
+            <div class="ui-field"><span class="ui-label">Ses passions <small>3 max.</small></span><div class="ui-chips"><span>L’espace</span><span>Son chien Pixel</span><span>Les fusées</span></div></div>
+            <div class="ui-field"><span class="ui-label">Le ton</span><div class="ui-radios"><span>Tendre</span><span>Rigolo</span><span class="on">Épique</span></div></div>
+            <div class="ui-next">Continuer<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+            </div>
+          </div>
+        </div>

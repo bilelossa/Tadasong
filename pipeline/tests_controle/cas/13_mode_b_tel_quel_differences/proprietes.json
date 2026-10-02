@@ -1,0 +1,70 @@
+[
+  {
+    "key": "Prénom",
+    "value": "Elio"
+  },
+  {
+    "key": "Âge",
+    "value": "3 ans"
+  },
+  {
+    "key": "Pour",
+    "value": "Il"
+  },
+  {
+    "key": "Lien",
+    "value": "Mon petit-enfant"
+  },
+  {
+    "key": "Occasion",
+    "value": "Noël"
+  },
+  {
+    "key": "De la part de",
+    "value": "Mamie Jo"
+  },
+  {
+    "key": "Mode",
+    "value": "J’écris mes paroles"
+  },
+  {
+    "key": "Paroles – Couplet 1",
+    "value": "Elio regarde la neige tomber\nSur la maison (la maison) toute illuminée\nIl compte 3 flocons sur son nez\nEt rit de tout son cœur emmitouflé"
+  },
+  {
+    "key": "Paroles – Refrain",
+    "value": "Petit Elio, petit lutin\nTu fais briller nos matins"
+  },
+  {
+    "key": "Paroles – Couplet 2",
+    "value": "Sous le sapin il attend sans bruit\nLe traîneau qui passera cette nuit"
+  },
+  {
+    "key": "Chanter",
+    "value": "Tel quel"
+  },
+  {
+    "key": "Auteur des paroles",
+    "value": "Oui (déclaré par le client)"
+  },
+  {
+    "key": "Style",
+    "value": "Berceuse"
+  },
+  {
+    "key": "Voix",
+    "value": "Féminine"
+  },
+  {
+    "key": "Ton",
+    "value": "Tendre"
+  },
+  {
+    "key": "_commande_id",
+    "value": "test13"
+  },
+  {
+    "key": "_pack",
+    "value": "chanson"
+  }
+]

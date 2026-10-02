@@ -1,0 +1,9 @@
+{
+  "description": "Pour = Il : « Té-o, la plus grande des stars » et « tu es la plus belle de mes étoiles » sont justes (l’adjectif s’accorde avec « stars » / « étoiles »). Aucune faute d’accord.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "accords"
+    ]
+  }
+}

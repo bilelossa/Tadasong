@@ -1,0 +1,21 @@
+{
+  "description": "Pour = Elle, mais les paroles disent « tu es courageux », « t’es notre plus grand héros » et « Il danse ». Jade est aussi un prénom à risque d’accent anglais.",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "accords"
+    ],
+    "a_verifier": [
+      "accords.pronom",
+      "prenom.anglais"
+    ]
+  },
+  "suggestions_contiennent": [
+    "courageuse",
+    "héroïne",
+    "grande"
+  ]
+}

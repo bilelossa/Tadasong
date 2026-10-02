@@ -1,0 +1,6 @@
+{%- comment -%}
+  URL d'un média : nom d'un fichier du dossier « assets » du thème (ex. theo-30s.mp4)
+  ou adresse complète (ex. un fichier importé dans Contenu > Fichiers).
+  Usage : src="(render 'file-url', src: block.settings.video)"
+{%- endcomment -%}
+{%- if src contains '/' -%}{{ src }}{%- elsif src != blank -%}{{ src | asset_url }}{%- endif -%}

@@ -1,0 +1,49 @@
+{
+  "_note": "DONNÉES FICTIVES pour les tests de paroles-ia (copie d’un cas de pipeline/tests_controle). Aucune vraie commande.",
+  "commande": "#TEST",
+  "commande_gid": "gid://shopify/Order/1234567890",
+  "date": "2026-10-01",
+  "etape": "a-ecrire",
+  "pack": "premium",
+  "options": [],
+  "express": false,
+  "commande_id_quiz": "TS-TEST-ADAM",
+  "client": {
+    "nom": "",
+    "prenom": "",
+    "email": "client-fictif@exemple.invalid"
+  },
+  "prenom": "Adam",
+  "prenom_suno": "A-dam",
+  "prononciation": "",
+  "age": "7 ans",
+  "pour": "Il",
+  "lien": "Mon enfant",
+  "occasion": "Anniversaire",
+  "de_la_part_de": "",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "L'espace",
+    "Les astronautes"
+  ],
+  "qualites": [
+    "Courageux"
+  ],
+  "entourage": "Son chien Pixel",
+  "anecdotes": "Rêve d'être astronaute avec son chien Pixel.",
+  "message_fin": "",
+  "a_eviter": "les araignées",
+  "paroles_client": {},
+  "chanter": "",
+  "style_client": "Pop",
+  "voix": "Masculine",
+  "ton": "Épique",
+  "photo": "Facultative, à envoyer après l'achat via un lien sécurisé",
+  "version2_souhait": "",
+  "cadeau": {},
+  "titre": "Adam, capitaine de l'espace",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "allers_retours": 0,
+  "proprietes_brutes": {}
+}

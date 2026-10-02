@@ -1,0 +1,613 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Chansons et clips personnalisés à offrir",
+        "title_tada": "Ta-da !",
+        "title_line1": "La star,",
+        "title_line2": "c’est",
+        "title_accent": "votre enfant.",
+        "subtitle": "Une chanson originale à son prénom, et même un clip où votre enfant devient le héros. Vous validez les paroles avant la création, puis tout est livré en 48 h.",
+        "cta_primary_label": "Créer sa chanson",
+        "cta_primary_url": "#offres",
+        "cta_secondary_label": "Écouter une démo",
+        "cta_secondary_url": "#demos",
+        "show_stars": true,
+        "proof_text": "",
+        "proof_tag": "",
+        "loop_video": "adam-loop-muet.mp4",
+        "loop_poster": "adam-loop-poster.jpg",
+        "loop_label": "Extrait muet en boucle du clip Premium d’Adam, capitaine de l’espace",
+        "full_video": "adam-30s.mp4",
+        "full_poster": "adam-poster.jpg",
+        "full_label": "Démo avec le son : Adam, capitaine de l’espace (30 secondes)",
+        "stage_tag": "Démo · Premium 3D",
+        "sound_label": "Écouter la démo",
+        "caption": "<strong>Adam, 7 ans</strong>, capitaine de l’espace · personnage fictif",
+        "programme_title": "Au programme",
+        "programme_sub": "4 actes",
+        "replay_label": "Rejouer le lever de rideau",
+        "rampe_label": "Pour toutes les occasions"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "num": "I",
+            "text": "Vous nous racontez son histoire",
+            "value": "5 min"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "num": "II",
+            "text": "Vous validez les paroles",
+            "value": "avant création"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "num": "III",
+            "text": "On crée la chanson et le clip",
+            "value": "48 h"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "num": "IV",
+            "text": "Ta-da ! Vous l’offrez",
+            "value": "le jour J"
+          }
+        },
+        "occasion_5": {
+          "type": "occasion",
+          "settings": {
+            "label": "Anniversaires"
+          }
+        },
+        "occasion_6": {
+          "type": "occasion",
+          "settings": {
+            "label": "Naissances"
+          }
+        },
+        "occasion_7": {
+          "type": "occasion",
+          "settings": {
+            "label": "Noël"
+          }
+        },
+        "occasion_8": {
+          "type": "occasion",
+          "settings": {
+            "label": "Histoires du soir"
+          }
+        },
+        "occasion_9": {
+          "type": "occasion",
+          "settings": {
+            "label": "Pour mamie et papi"
+          }
+        },
+        "occasion_10": {
+          "type": "occasion",
+          "settings": {
+            "label": "Baptêmes"
+          }
+        },
+        "occasion_11": {
+          "type": "occasion",
+          "settings": {
+            "label": "Rentrée des classes"
+          }
+        },
+        "occasion_12": {
+          "type": "occasion",
+          "settings": {
+            "label": "Fête des pères"
+          }
+        },
+        "occasion_13": {
+          "type": "occasion",
+          "settings": {
+            "label": "Saint-Valentin"
+          }
+        },
+        "occasion_14": {
+          "type": "occasion",
+          "settings": {
+            "label": "Juste pour dire je t’aime"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "occasion_5",
+        "occasion_6",
+        "occasion_7",
+        "occasion_8",
+        "occasion_9",
+        "occasion_10",
+        "occasion_11",
+        "occasion_12",
+        "occasion_13",
+        "occasion_14"
+      ]
+    },
+    "demos": {
+      "type": "demos",
+      "settings": {
+        "eyebrow": "À l’affiche",
+        "heading": "Trois démos, <em>trois façons de dire Ta-da.</em>",
+        "lead": "Quelques lignes d’un parent suffisent. Voici ce que nous en faisons, pack par pack : montez le son.",
+        "note": "Théo, Inès et Adam sont des enfants imaginaires, créés pour ces démos. Extraits de 30 secondes ; les chansons complètes durent 2 à 3 minutes."
+      },
+      "blocks": {
+        "demo_1": {
+          "type": "demo",
+          "settings": {
+            "premium": false,
+            "video": "theo-30s.mp4",
+            "poster": "theo-poster.jpg",
+            "video_label": "Démo du pack Chanson : « Le roi des dinos », pour Théo",
+            "play_label": "Écouter la démo de Théo, avec le son (30 secondes)",
+            "pack": "Chanson",
+            "number": "N° 1",
+            "title": "Le roi des dinos",
+            "format": "Audio seul (MP3) + pochette",
+            "brief": "« Théo, 6 ans, fan de dinosaures et de foot, fête son anniversaire. Il a une grande sœur, Margot. »",
+            "foot_left": "Anniversaire · pop-rock enfant",
+            "foot_pack": "Pack Chanson",
+            "product": "chanson-personnalisee",
+            "foot_price": "34,90 €"
+          }
+        },
+        "demo_2": {
+          "type": "demo",
+          "settings": {
+            "premium": false,
+            "video": "ines-30s.mp4",
+            "poster": "ines-poster.jpg",
+            "video_label": "Démo du pack Clip illustré animé : « Inès, princesse arc-en-ciel »",
+            "play_label": "Regarder la démo d’Inès, avec le son (30 secondes)",
+            "pack": "Clip illustré animé",
+            "number": "N° 2",
+            "title": "Inès, princesse <span class=\"nowrap\">arc-en-ciel</span>",
+            "format": "Chanson + clip façon livre de contes",
+            "brief": "« Inès, 4 ans, adore les licornes et sa petite sœur Lina. Elle console Lina en lui prêtant son doudou. »",
+            "foot_left": "Histoire du soir · pop douce",
+            "foot_pack": "Pack Clip",
+            "product": "clip-illustre-anime",
+            "foot_price": "54,90 €"
+          }
+        },
+        "demo_3": {
+          "type": "demo",
+          "settings": {
+            "premium": true,
+            "video": "adam-30s.mp4",
+            "poster": "adam-poster.jpg",
+            "video_label": "Démo du pack Premium dessin animé 3D : « Adam, capitaine de l’espace »",
+            "play_label": "Regarder la démo d’Adam, avec le son (30 secondes)",
+            "pack": "Premium dessin animé 3D",
+            "number": "N° 3",
+            "title": "Adam, capitaine de l’espace",
+            "format": "Chanson + clip 100 % animé, l’enfant en avatar",
+            "brief": "« Adam, 7 ans, rêve d’être astronaute avec son chien Pixel. »",
+            "foot_left": "Anniversaire · pop orchestrale",
+            "foot_pack": "Pack Premium",
+            "product": "premium-dessin-anime-3d",
+            "foot_price": "99 €"
+          }
+        }
+      },
+      "block_order": [
+        "demo_1",
+        "demo_2",
+        "demo_3"
+      ]
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "settings": {
+        "eyebrow": "Dans les coulisses",
+        "heading": "Quatre actes, <em>et le rideau se lève.</em>",
+        "lead": "Vous racontez, nous écrivons, vous validez en un clic. Un mot à changer ? Demandez une retouche.",
+        "act_word": "Acte"
+      },
+      "blocks": {
+        "act_1": {
+          "type": "act",
+          "settings": {
+            "numeral": "I",
+            "title": "Racontez-nous",
+            "description": "Son prénom et comment le prononcer, son âge, ses passions, le doudou, le chien, la grande sœur… Quelques minutes sur votre téléphone, comme un petit quiz.",
+            "visual": "form",
+            "mode_1_icon": "feather",
+            "mode_2_icon": "pen",
+            "link_url": "#offrir",
+            "mode_1_title": "On écrit pour vous",
+            "mode_1_text": "3 passions, 3 qualités, son entourage, une anecdote : on trouve les rimes.",
+            "mode_2_title": "J’écris mes paroles",
+            "mode_2_text": "Couplets et refrain pré-découpés, chantés tels quels ou adaptés pour la rime."
+          }
+        },
+        "act_2": {
+          "type": "act",
+          "settings": {
+            "numeral": "II",
+            "title": "Validez les paroles",
+            "description": "Vous recevez les paroles par email avant toute composition : validez-les en un clic, ou demandez une retouche. Sans nouvelles sous 12 h, on lance la création. Prénom mal prononcé ? On corrige gratuitement.",
+            "visual": "lyrics",
+            "mode_1_icon": "feather",
+            "mode_2_icon": "pen",
+            "link_url": "#offrir",
+            "point_1": "Un clic pour valider vos paroles",
+            "point_2": "2 allers-retours inclus"
+          }
+        },
+        "act_3": {
+          "type": "act",
+          "settings": {
+            "numeral": "III",
+            "title": "On crée la chanson et le clip",
+            "description": "Musique, voix et mixage, puis les illustrations ou l’animation 3D. Pour le Premium, une fiche personnage à son image (d’après une photo, si vous le souhaitez), puis chaque scène du clip. Tout est écouté et vérifié avant de partir.",
+            "visual": "fan",
+            "mode_1_icon": "feather",
+            "mode_2_icon": "pen",
+            "link_url": "#offrir",
+            "point_1": "Prénom bien prononcé, paroles calées",
+            "point_2": "Jamais de personnage de dessin animé existant"
+          }
+        },
+        "act_4": {
+          "type": "act",
+          "settings": {
+            "numeral": "IV",
+            "title": "Ta-da ! Vous l’offrez",
+            "description": "En 48 h, un email vous mène à votre page cadeau privée : lecture, paroles, téléchargement MP3 et MP4, partage WhatsApp. Vous pouvez aussi la faire envoyer directement au destinataire, le jour choisi.",
+            "visual": "deliver",
+            "mode_1_icon": "feather",
+            "mode_2_icon": "pen",
+            "link_url": "#offrir",
+            "link_label": "Voir comment on l’offre"
+          }
+        }
+      },
+      "block_order": [
+        "act_1",
+        "act_2",
+        "act_3",
+        "act_4"
+      ]
+    },
+    "offers": {
+      "type": "offers",
+      "settings": {
+        "eyebrow": "Le programme",
+        "heading": "Choisissez <em>son spectacle.</em>",
+        "lead": "Un prix clair, payé une fois : pas d’abonnement, pas de faux prix barrés. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau.",
+        "options_title": "Les options",
+        "options_subtitle": "À ajouter au moment de la commande, sur tous les packs.",
+        "note": "Prénom mal prononcé ou erreur de notre part : on corrige, toujours gratuitement. Une retouche offerte après la livraison, les suivantes à [prix_retouche]. Paiement sécurisé : carte, Apple Pay, Google Pay, Bancontact."
+      },
+      "blocks": {
+        "plan_1": {
+          "type": "plan",
+          "settings": {
+            "premium": false,
+            "name": "Chanson",
+            "pitch": "Sa chanson originale, à son prénom.",
+            "product": "chanson-personnalisee",
+            "price_amount": "34,90",
+            "price_currency": "€",
+            "button_label": "Choisir Chanson",
+            "button_url": "/pages/creer?pack=chanson",
+            "features": "Chanson originale de 2 à 3 min (MP3)\nPochette illustrée à son prénom\nÉcrite pour vous, ou avec vos paroles\nParoles à valider avant la création\nPage cadeau et envoi programmé",
+            "image_1": "theo-cover.png",
+            "image_width": 800,
+            "image_height": 800,
+            "image_alt": "Pochette « Le roi des dinos », créée pour Théo"
+          }
+        },
+        "plan_2": {
+          "type": "plan",
+          "settings": {
+            "premium": false,
+            "name": "Clip illustré animé",
+            "pitch": "Sa chanson, et son histoire en images.",
+            "product": "clip-illustre-anime",
+            "price_amount": "54,90",
+            "price_currency": "€",
+            "button_label": "Choisir le Clip",
+            "button_url": "/pages/creer?pack=clip",
+            "features": "Tout le pack Chanson\nClip vertical façon livre de contes\nProfondeur, paillettes et paroles karaoké\nAu bon format pour WhatsApp et les stories",
+            "image_1": "ines-scene-01.jpg",
+            "image_width": 391,
+            "image_height": 700,
+            "image_2": "ines-scene-03.jpg",
+            "image_3": "ines-scene-06.jpg"
+          }
+        },
+        "plan_3": {
+          "type": "plan",
+          "settings": {
+            "premium": true,
+            "name": "Premium dessin animé 3D",
+            "pitch": "Votre enfant, héros de son propre film.",
+            "product": "premium-dessin-anime-3d",
+            "price_amount": "99",
+            "price_currency": "€",
+            "button_label": "Choisir le Premium",
+            "button_url": "/pages/creer?pack=premium",
+            "features": "Tout le pack Chanson\nClip 100 % animé, façon film d’animation\nVotre enfant en avatar, d’après une photo (facultative)\nPhoto supprimée 30 jours après la livraison",
+            "image_1": "adam-poster.jpg",
+            "image_width": 540,
+            "image_height": 960,
+            "badge": "Le plus magique",
+            "image_alt": "Image du clip Premium : Adam et son chien Pixel dans l’espace"
+          }
+        },
+        "option_4": {
+          "type": "option",
+          "settings": {
+            "icon": "bolt",
+            "title": "Express 24 h",
+            "text": "Livrée en 24 h après paiement",
+            "product": "option-express-24-h",
+            "price": "+9,90 €"
+          }
+        },
+        "option_5": {
+          "type": "option",
+          "settings": {
+            "icon": "music",
+            "title": "2<sup>e</sup> version",
+            "text": "Un autre style ou une autre voix",
+            "product": "option-2e-version",
+            "price": "+9,90 €"
+          }
+        },
+        "option_6": {
+          "type": "option",
+          "settings": {
+            "icon": "print",
+            "title": "Paroles illustrées",
+            "text": "À imprimer et à encadrer",
+            "product": "option-paroles-illustrees",
+            "price": "+4,90 €"
+          }
+        }
+      },
+      "block_order": [
+        "plan_1",
+        "plan_2",
+        "plan_3",
+        "option_4",
+        "option_5",
+        "option_6"
+      ]
+    },
+    "gift": {
+      "type": "gift",
+      "settings": {
+        "eyebrow": "Offrir",
+        "heading": "Le cadeau arrive tout seul, <em>le jour que vous choisissez.</em>",
+        "lead": "Donnez-nous l’email du destinataire, votre message et la date d’envoi. Le jour J, il reçoit « Mamie Jo t’a préparé une surprise », puis une page qui s’ouvre sur un lever de rideau.",
+        "privacy": "Rien ne part avant que la chanson soit prête et vérifiée par nous. Aucune publicité ni pistage dans l’email cadeau.",
+        "mail_subject": "Mamie Jo t’a préparé une surprise",
+        "mail_from": "Tadasong",
+        "mail_to": "Les parents d’Adam",
+        "mail_title": "Mamie Jo t’a préparé une surprise",
+        "mail_message": "« Joyeux Noël, mon petit capitaine. Je t’aime jusqu’à la lune, et retour. »",
+        "mail_button": "Ouvrir mon cadeau",
+        "mail_legal": "Mamie Jo nous a donné votre adresse pour ce cadeau. · Confidentialité",
+        "phone_from": "Pour Adam, de la part de Mamie Jo",
+        "phone_image": "hero-adam.jpg",
+        "phone_image_alt": "Adam, personnage fictif, en astronaute avec son chien Pixel sous un feu d’artifice",
+        "phone_tada": "Ta-da !",
+        "open_label": "Ouvrir mon cadeau",
+        "action_play": "Lire le clip",
+        "action_thanks": "Remercier Mamie Jo",
+        "replay_label": "Rejouer l’ouverture",
+        "chip_schedule": "Envoi programmé · 25 déc., 8 h 00",
+        "chip_opened": "Adam vient de vous dire merci"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "mail",
+            "title": "Son email et votre message",
+            "text": "Celui d’un parent si c’est pour un enfant. Signé de votre prénom, ou anonyme."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Une date d’envoi programmée",
+            "text": "Le matin de son anniversaire, ou le 25 décembre à 8 h. Modifiable jusqu’au départ."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "gift",
+            "title": "Une page cadeau qui s’ouvre",
+            "text": "Le rideau se lève : clip, paroles, téléchargement et partage WhatsApp."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Il peut vous dire merci",
+            "text": "Un bouton lui permet de vous écrire."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "eyebrow": "Applaudissements",
+        "heading": "Le rideau tombe, <em>les yeux brillent.</em>",
+        "show": false,
+        "flag": ""
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "flag": "Exemple",
+            "quote": "Léna a demandé sa chanson onze fois de suite le jour de son anniversaire. Son prénom est parfaitement prononcé, et elle connaît déjà le refrain par cœur.",
+            "initial": "S",
+            "name": "Sophie",
+            "meta": "maman de Léna, 5 ans · Nantes",
+            "pack": "Clip illustré animé"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "flag": "Exemple",
+            "quote": "J’ai programmé l’envoi pour 8 h le matin de Noël. Mon neveu a ouvert la page, le rideau s’est levé… et il s’est reconnu en astronaute. Trois minutes de danse dans le salon.",
+            "initial": "K",
+            "name": "Karim",
+            "meta": "parrain de Nolan, 6 ans · Lille",
+            "pack": "Premium dessin animé 3D"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "flag": "Exemple",
+            "quote": "Tout y était : le chat Biscotte, la cabane au fond du jardin, les crêpes du dimanche. J’ai juste fait changer un mot aux paroles. Ma mère a pleuré avant la fin du premier refrain.",
+            "initial": "É",
+            "name": "Élodie",
+            "meta": "pour les 70 ans de sa mère · Bruxelles",
+            "pack": "Chanson"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Vos questions",
+        "heading": "Tout savoir <em>avant le lever de rideau.</em>",
+        "lead_before": "Une autre question ? Écrivez-nous à",
+        "email": "bonjour@tadasong.com",
+        "lead_after": "une vraie personne vous répond sous 24 h."
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "En combien de temps vais-je recevoir la chanson ?",
+            "answer": "<p>Livraison en <strong>48 h</strong>. Paroles par email : validez-les en un clic ou demandez une retouche (48 h depuis la version validée). Sans nouvelles sous 12 h, nous lançons la création. Express <strong>24 h</strong> sans attente : +[prix_express].</p>",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Comment être sûr que son prénom sera bien prononcé ?",
+            "answer": "<p>Dans le formulaire, vous nous indiquez comment le dire (« Maël = ma-èl »). L’email des paroles vous dit comment il sera chanté : un doute, vous répondez. Nous écoutons chaque chanson avant de la livrer. Et si le prénom est malgré tout mal prononcé, nous corrigeons <strong>gratuitement</strong>, sans discussion.</p>",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Mon enfant adore un personnage de dessin animé. Pouvez-vous le citer ?",
+            "answer": "<p>Nous ne citons ni personnages de dessins animés ni marques. Dites-nous ce que votre enfant aime chez eux : nous l’évoquerons à notre façon, par exemple « une princesse aux cheveux d’or si longs qu’ils touchent les nuages ». Même règle pour les images : jamais de ressemblance avec un personnage existant.</p>",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Faut-il envoyer une photo pour le pack Premium ?",
+            "answer": "<p>C’est facultatif. Après l’achat, envoyez-la en réponse à l’email des paroles, en confirmant être titulaire de l’autorité parentale. La photo sert uniquement à créer l’avatar de ce clip, puis elle est <strong>supprimée automatiquement 30 jours après la livraison</strong>. Jamais d’usage publicitaire sans votre accord séparé.</p>",
+            "open": false
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je écrire mes propres paroles ?",
+            "answer": "<p>Oui, choisissez « J’écris mes paroles ». Couplets et refrain sont pré-découpés, avec un compteur de caractères. Vous décidez si on les chante tels quels ou si on les adapte pour la rime.</p>",
+            "open": false
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Qui crée la chanson et le clip ?",
+            "answer": "<p>Les paroles sont écrites sur mesure à partir de vos réponses. La musique, les voix et les images sont créées avec des outils d’intelligence artificielle, puis chaque création est écoutée et vérifiée par notre équipe avant de vous être livrée.</p>",
+            "open": false
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Et si je change d’avis après la commande ?",
+            "answer": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, rien n’est composé avant que vous ayez validé les paroles, deux allers-retours sont inclus et une retouche après livraison est offerte.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ]
+    },
+    "finale": {
+      "type": "finale",
+      "settings": {
+        "eyebrow": "Rappel",
+        "heading": "Et maintenant, <em>place à la star.</em>",
+        "lead": "Racontez-nous son histoire en quelques minutes. Vous validez les paroles, on s’occupe du reste : livrée en 48 h, à partir de [prix_chanson].",
+        "cta_primary_label": "Créer sa chanson",
+        "cta_primary_url": "#offres",
+        "cta_secondary_label": "Revoir les démos",
+        "cta_secondary_url": "#demos"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "demos",
+    "how_it_works",
+    "offers",
+    "gift",
+    "reviews",
+    "faq",
+    "finale"
+  ]
+}

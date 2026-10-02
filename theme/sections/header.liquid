@@ -1,0 +1,71 @@
+{%- assign nav_links = section.blocks | where: 'type', 'link' -%}
+<header class="site-header" data-header>
+  <div class="header-bar">
+    <a class="brand" href="{% render 'link-href', url: section.settings.logo_url %}" aria-label="{{ section.settings.logo_label | escape }}">
+      <svg class="brand-logo" viewBox="0 0 1014 227" aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {%- for block in nav_links %}
+        <li {{ block.shopify_attributes }}><a href="{% render 'link-href', url: block.settings.url %}">{{ block.settings.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-header" href="{% render 'link-href', url: section.settings.cta_url %}">{{ section.settings.cta_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        <span class="sr-only">Ouvrir le menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu-mobile" id="menu-mobile" data-menu hidden>
+    <ul>
+      {%- for block in nav_links %}
+      <li><a href="{% render 'link-href', url: block.settings.url %}">{{ block.settings.label }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      {%- endfor %}
+    </ul>
+    <a class="btn btn-prune btn-lg btn-block" href="{% render 'link-href', url: section.settings.cta_url %}">{{ section.settings.cta_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="menu-note">{{ section.settings.menu_note }}</p>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "text", "id": "logo_url", "label": "Lien du logo", "default": "#top", "info": "Ancre de l'accueil (#top) ou adresse (/pages/...)." },
+    { "type": "text", "id": "logo_label", "label": "Texte d'accessibilité du logo", "default": "Tadasong — retour en haut de page" },
+    { "type": "header", "content": "Bouton" },
+    { "type": "text", "id": "cta_label", "label": "Texte du bouton", "default": "Créer sa chanson" },
+    { "type": "text", "id": "cta_url", "label": "Lien du bouton", "default": "#offres", "info": "Exemple : #offres ou /pages/creer" },
+    { "type": "header", "content": "Menu mobile" },
+    { "type": "text", "id": "menu_note", "label": "Note sous le bouton", "default": "Livrée en 48\u00a0h · paroles à valider avant la création" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Lien",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Texte", "default": "Démos" },
+        { "type": "text", "id": "url", "label": "Lien", "default": "#demos", "info": "Ancre de l'accueil (#demos) ou adresse (/pages/...)." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "En-tête Tadasong",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Comment ça marche", "url": "#comment" } },
+        { "type": "link", "settings": { "label": "Démos", "url": "#demos" } },
+        { "type": "link", "settings": { "label": "Offres", "url": "#offres" } },
+        { "type": "link", "settings": { "label": "Offrir", "url": "#offrir" } },
+        { "type": "link", "settings": { "label": "FAQ", "url": "#faq" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

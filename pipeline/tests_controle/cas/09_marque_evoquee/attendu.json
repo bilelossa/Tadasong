@@ -1,0 +1,16 @@
+{
+  "description": "Même commande que le cas 08, mais les marques sont évoquées à notre façon : rien à corriger, et l’email E2 explique au client qu’on ne cite pas « Pat’Patrouille » ni « Spider-Man ».",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "informations_contiennent": [
+    "Pat’Patrouille",
+    "Spider-Man"
+  ]
+}

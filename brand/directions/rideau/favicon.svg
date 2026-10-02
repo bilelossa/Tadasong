@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 7 90 90" width="90" height="90" role="img" aria-labelledby="titre">
+  <title id="titre">Tadasong — favicon</title>
+  <!-- Favicon 16/32 px. Onglet sombre : le rideau passe en Lilas et l'étoile est retirée (l'ouverture devient le vide). -->
+  <style><![CDATA[
+    .rideau { fill: #45185A; }
+    .etoile { fill: #EDB445; }
+    @media (prefers-color-scheme: dark) { .rideau { fill: #D8CCF0; } .etoile { display: none; } }
+  ]]></style>
+  <path class="etoile" d="M50,33.58C52,47.01 61.5,56.2 83,58C60,61.6 55.2,68 54.6,77C54.6,83 59.3,88 62.5,96H37.5C40.7,88 45.4,83 45.4,77C44.8,68 40,61.6 17,58C38.5,56.2 48,47.01 50,33.58Z"/>
+  <path class="rideau" fill-rule="evenodd" d="M8,11Q8,8 11,8H89Q92,8 92,11V21C88.08,29.5 67.92,29.5 64,21C60.08,29.5 39.92,29.5 36,21C32.08,29.5 11.92,29.5 8,21ZM50,33.58C43.98,33.58 37.96,31.45 36,27.2C32.08,35.7 11.92,35.7 8,27.2V64C8,71 13.6,73 13.6,77C13.6,82 8,86 8,93Q8,96 11,96H37.5C40.7,88 45.4,83 45.4,77C44.8,68 40,61.6 17,58C38.5,56.2 48,47.01 50,33.58ZM50,33.58C56.02,33.58 62.04,31.45 64,27.2C67.92,35.7 88.08,35.7 92,27.2V64C92,71 86.4,73 86.4,77C86.4,82 92,86 92,93Q92,96 89,96H62.5C59.3,88 54.6,83 54.6,77C55.2,68 60,61.6 83,58C61.5,56.2 52,47.01 50,33.58Z"/>
+</svg>

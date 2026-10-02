@@ -1,0 +1,29 @@
+{# E2b, version texte brut. #}Paroles modifiées : la chanson {{ de_prenom }}
+
+Bonjour{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+Merci pour votre retour ! Voici la version {{ version }} des paroles de « {{ titre }} », avec les changements demandés.
+{% if changements %}
+Ce que nous avons changé :
+{{ changements }}
+{% endif %}
+{% if express %}La création continue avec cette version. Une autre erreur ? Répondez à cet email au plus vite.{% else %}>> Validez cette version (ou répondez OK à cet email) pour lancer la création tout de suite, ou dites-nous quoi changer.{% endif %}
+{% if lien_paroles %}
+>> Lire et valider mes paroles : {{ lien_paroles }}
+{% endif %}{% if not express %}
+Sans nouvelles de vous avant {{ limite }} (heure de Paris), nous lançons la création avec cette version pour tenir le délai.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if not express %}Tout vous plaît ? {% if lien_paroles %}Un clic sur « C’est parfait » sur la page de vos paroles, ou une réponse « OK » à cet email, et la création démarre dans les heures qui suivent.{% else %}Répondez simplement « OK » à cet email : la création démarre dans les heures qui suivent.{% endif %}
+
+Le délai de livraison repart de cette nouvelle version : votre chanson arrivera au plus tard le {{ livraison }}.
+
+{% endif %}Les prénoms sont écrits normalement dans ces paroles ; à l’enregistrement, nous soignons leur prononciation.
+
+À très vite,
+L’équipe Tadasong

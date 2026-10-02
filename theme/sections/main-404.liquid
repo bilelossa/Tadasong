@@ -1,0 +1,13 @@
+{% render 'page-hero', eyebrow: section.settings.eyebrow, title: section.settings.heading, lead: section.settings.text, cta_label: section.settings.button_label, cta_url: routes.root_url, full: true %}
+
+{% schema %}
+{
+  "name": "Page introuvable",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Erreur 404" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Le rideau est tombé sur cette page." },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Elle n’existe pas ou a changé d’adresse. La scène principale vous attend." },
+    { "type": "text", "id": "button_label", "label": "Bouton", "default": "Retour à l’accueil" }
+  ]
+}
+{% endschema %}

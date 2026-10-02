@@ -1,0 +1,17 @@
+{
+  "description": "Exception assumée notée dans brief.json : \"controle_ignorer\": [\"prenom.tiret\"] (Suno prononçait mal « Ya-nis », on garde « Yanis »). Le point passe en « ignoré », plus rien à corriger.",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 0,
+  "doit_contenir": {
+    "ignore": [
+      "prenom.tiret"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  }
+}

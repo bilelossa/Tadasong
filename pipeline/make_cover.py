@@ -1,0 +1,135 @@
+"""Pochette titrée : cover.png (image générée, sans texte) -> cover_titled.png.
+
+Titre « Le roi des dinos » en haut (dégradé jaune, contour bleu nuit, ombre douce)
+et bandeau « Chanson personnalisée pour Théo » en bas.
+Usage : python make_cover.py [layout]   (layout = top | split, défaut split)
+"""
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parent
+POLICE_MAC = "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf"
+POLICES_LIBRES = ("Nunito-Black.ttf", "Nunito-ExtraBold.ttf", "VarelaRound-Regular.ttf")   # pipeline/polices/ (OFL)
+
+
+def choisir_police():
+    """Même ordre que build_clip.py : TADASONG_POLICE, sinon la police du Mac, sinon pipeline/polices/ (cloud)."""
+    import os
+    v = os.environ.get("TADASONG_POLICE", "").strip()
+    if v:
+        if not Path(v).is_file():
+            raise SystemExit(f"TADASONG_POLICE : fichier introuvable ({v})")
+        return v
+    if Path(POLICE_MAC).is_file():
+        return POLICE_MAC
+    for nom in POLICES_LIBRES:
+        p = Path(__file__).resolve().parent / "polices" / nom
+        if p.is_file():
+            return str(p)
+    raise SystemExit("Aucune police : ni TADASONG_POLICE, ni la police du Mac, ni pipeline/polices/ "
+                     "(" + ", ".join(POLICES_LIBRES) + ") : voir pipeline/polices/LISEZMOI.md")
+
+
+FONT = choisir_police()
+TITLE = "Le roi des dinos"
+SUB = "Chanson personnalisée pour Théo"
+NAVY = (27, 52, 125)
+SS = 2  # sur-échantillonnage du texte
+
+
+def fit_font(text, max_w, size):
+    while True:
+        f = ImageFont.truetype(FONT, size)
+        if f.getlength(text) <= max_w or size < 20:
+            return f
+        size -= 2
+
+
+def gradient(w, h, top, bottom):
+    g = Image.new("RGB", (1, h))
+    for y in range(h):
+        k = y / max(h - 1, 1)
+        g.putpixel((0, y), tuple(int(top[i] + (bottom[i] - top[i]) * k) for i in range(3)))
+    return g.resize((w, h))
+
+
+def shadowed_text(size_wh, xy, text, font, fill, stroke, stroke_w, shadow_off, shadow_blur, shadow_alpha):
+    """Renvoie un calque RGBA (taille size_wh) avec texte + contour + ombre douce."""
+    W, H = size_wh
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # ombre
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).text((xy[0] + shadow_off[0], xy[1] + shadow_off[1]), text, font=font, fill=255,
+                            stroke_width=stroke_w, stroke_fill=255)
+    sh = sh.filter(ImageFilter.GaussianBlur(shadow_blur)).point(lambda v: int(v * shadow_alpha))
+    layer.paste(Image.new("RGBA", (W, H), (10, 20, 50, 255)), (0, 0), sh)
+    # contour
+    st = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(st).text(xy, text, font=font, fill=255, stroke_width=stroke_w, stroke_fill=255)
+    layer.paste(Image.new("RGBA", (W, H), stroke + (255,)), (0, 0), st)
+    # remplissage (couleur unie ou dégradé)
+    fm = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(fm).text(xy, text, font=font, fill=255)
+    if isinstance(fill, Image.Image):
+        layer.paste(fill.convert("RGBA"), (0, 0), fm)
+    else:
+        layer.paste(Image.new("RGBA", (W, H), fill + (255,)), (0, 0), fm)
+    return layer
+
+
+def build(layout="split"):
+    base = Image.open(ROOT / "cover.png").convert("RGBA")
+    W0, H0 = base.size
+    W, H = W0 * SS, H0 * SS
+    img = base.resize((W, H), Image.LANCZOS)
+
+    # léger voile en haut pour la lisibilité du titre
+    veil = Image.new("L", (1, H), 0)
+    for y in range(H):
+        k = max(0.0, 1 - y / (H * 0.24))
+        veil.putpixel((0, y), int(70 * k * k))
+    veil = veil.resize((W, H))
+    img.paste(Image.new("RGBA", (W, H), NAVY + (255,)), (0, 0), veil)
+
+    # titre
+    tf = fit_font(TITLE, W * 0.86, int(112 * SS))
+    tw = tf.getlength(TITLE)
+    asc, desc = tf.getmetrics()
+    tx, ty = (W - tw) / 2, 26 * SS
+    grad = gradient(W, H, (255, 236, 110), (255, 172, 30))
+    # dégradé aligné sur la hauteur du titre
+    grad = Image.new("RGB", (W, H), (255, 190, 40))
+    grad.paste(gradient(W, asc + desc, (255, 240, 120), (255, 165, 25)), (0, int(ty)))
+    title = shadowed_text((W, H), (tx, ty), TITLE, tf, grad, NAVY, 9 * SS, (0, 7 * SS), 7 * SS, 0.75)
+    img.alpha_composite(title)
+
+    sf = ImageFont.truetype(FONT, int(40 * SS))
+    sw = sf.getlength(SUB)
+    if layout == "top":
+        sy = ty + asc + desc + 8 * SS
+        sub = shadowed_text((W, H), ((W - sw) / 2, sy), SUB, sf, (255, 255, 255), NAVY, 5 * SS,
+                            (0, 4 * SS), 5 * SS, 0.7)
+        img.alpha_composite(sub)
+    else:
+        # bandeau bas : dégradé bleu nuit + texte blanc
+        band = Image.new("L", (1, H), 0)
+        for y in range(H):
+            k = (y - H * 0.84) / (H * 0.16)
+            band.putpixel((0, y), int(215 * min(1, max(0, k)) ** 1.3))
+        band = band.resize((W, H))
+        img.paste(Image.new("RGBA", (W, H), (20, 36, 92, 255)), (0, 0), band)
+        sy = H - 66 * SS
+        sub = shadowed_text((W, H), ((W - sw) / 2, sy), SUB, sf, (255, 255, 255), NAVY, 3 * SS,
+                            (0, 3 * SS), 4 * SS, 0.6)
+        img.alpha_composite(sub)
+
+    out = img.resize((W0, H0), Image.LANCZOS).convert("RGB")
+    return out
+
+
+if __name__ == "__main__":
+    layout = sys.argv[1] if len(sys.argv) > 1 else "split"
+    dest = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "cover_titled.png")
+    build(layout).save(dest)
+    print("->", dest)

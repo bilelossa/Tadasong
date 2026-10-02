@@ -1,0 +1,44 @@
+{
+  "settings_schema": {
+    "seo": {
+      "name": "SEO",
+      "home_title": "Homepage title",
+      "home_description": "Homepage description"
+    },
+    "cart": {
+      "name": "Cart"
+    }
+  },
+  "sections": {
+    "hero": {
+      "name": "Hero: curtain rise"
+    },
+    "demos": {
+      "name": "Demos"
+    },
+    "how_it_works": {
+      "name": "How it works"
+    },
+    "offers": {
+      "name": "Offers"
+    },
+    "gift": {
+      "name": "Gift"
+    },
+    "reviews": {
+      "name": "Reviews"
+    },
+    "faq": {
+      "name": "FAQ"
+    },
+    "finale": {
+      "name": "Finale"
+    },
+    "header": {
+      "name": "Header"
+    },
+    "footer": {
+      "name": "Footer"
+    }
+  }
+}

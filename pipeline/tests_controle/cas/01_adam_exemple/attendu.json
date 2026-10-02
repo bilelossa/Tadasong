@@ -1,0 +1,26 @@
+{
+  "description": "L’exemple officiel commandes/_exemple (Adam, version courte de la démo) tel quel : le contrôle doit voir que l’anniversaire n’est pas évoqué et que 9 vers ne font pas une chanson de 2 min.",
+  "dossier": "commandes/_exemple",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "occasion",
+      "longueur.total"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "prenom",
+      "entourage",
+      "parentheses",
+      "nombres",
+      "balises",
+      "accords",
+      "marques",
+      "style",
+      "titre",
+      "age"
+    ]
+  },
+  "ligne_prononciation": "A-dam"
+}

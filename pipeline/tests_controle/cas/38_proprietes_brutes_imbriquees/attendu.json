@@ -1,0 +1,10 @@
+{
+  "description": "brief.json → proprietes_brutes rangées autrement ({\"ligne\": […]}) : elles sont retrouvées ; brief.json a oublié « À éviter : dinosaures » → à corriger, et les dinos des paroles aussi.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "entrees.a_eviter",
+      "a_eviter"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_note": "CAS DE TEST FICTIF (pipeline/tests_controle) : aucune vraie commande.",
+  "commande": "#TEST",
+  "commande_gid": "",
+  "date": "2026-10-01",
+  "etape": "a-ecrire",
+  "pack": "chanson",
+  "options": [
+    "express"
+  ],
+  "express": true,
+  "commande_id_quiz": "test",
+  "client": {
+    "nom": "",
+    "email": ""
+  },
+  "prenom": "Lea",
+  "prenom_suno": "Lé-a",
+  "prononciation": "",
+  "age": "",
+  "pour": "Elle",
+  "lien": "Mon enfant",
+  "occasion": "Juste pour dire je t’aime",
+  "de_la_part_de": "",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "La mer"
+  ],
+  "qualites": [],
+  "entourage": "",
+  "anecdotes": "",
+  "message_fin": "",
+  "a_eviter": "",
+  "paroles_client": {},
+  "chanter": "",
+  "style_client": "Pop",
+  "voix": "Féminine",
+  "ton": "Tendre",
+  "photo": "",
+  "version2_souhait": "",
+  "cadeau": {},
+  "titre": "Lea et la mer",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "allers_retours": 0,
+  "proprietes_brutes": {}
+}

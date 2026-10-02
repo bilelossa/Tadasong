@@ -1,0 +1,17 @@
+{
+  "description": "Prénom avec prononciation donnée « ma-èl » → forme chantée « Ma-ël » (même découpage), message de fin dans l’Outro, lapin Caramel cité : rien à corriger.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "doit_contenir": {
+    "ok": [
+      "message_fin",
+      "entourage",
+      "prenom"
+    ]
+  },
+  "ligne_prononciation": "Ma-ël"
+}

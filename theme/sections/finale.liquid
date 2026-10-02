@@ -1,0 +1,35 @@
+<section class="finale" aria-labelledby="finale-title" data-finale>
+  <div class="finale-bg" aria-hidden="true">
+    <svg class="finale-beam" viewBox="14 28 72 70"><use href="#beam-path" fill="url(#g-beam)"/></svg>
+  </div>
+  <div class="container finale-inner">
+    <p class="eyebrow eyebrow--gold">{{ section.settings.eyebrow }}</p>
+    <h2 id="finale-title">{{ section.settings.heading }}</h2>
+    <p class="lead">{% render 'price-text', text: section.settings.lead %}</p>
+    <div class="finale-ctas">
+      <a class="btn btn-or btn-lg" href="{% render 'link-href', url: section.settings.cta_primary_url %}">{{ section.settings.cta_primary_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      {%- if section.settings.cta_secondary_label != blank %}
+      <a class="btn btn-glass btn-lg" href="{% render 'link-href', url: section.settings.cta_secondary_url %}"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-play"/></svg>{{ section.settings.cta_secondary_label }}</a>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="finale-curtain" aria-hidden="true"><div class="pan pan-l"></div><div class="pan pan-r"></div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Rappel (finale)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Rappel" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Et maintenant, <em>place à la star.</em>", "info": "La partie en italique s'affiche en or." },
+    { "type": "inline_richtext", "id": "lead", "label": "Texte", "default": "Racontez-nous son histoire en quelques minutes. Vous validez les paroles, on s’occupe du reste : livrée en 48 h, à partir de [prix_chanson].", "info": "Repères de prix, remplacés par le prix dans la devise du visiteur (« 9,90 € » ou « 9,90 CHF ») : [prix_chanson], [prix_clip], [prix_premium], [prix_express], [prix_version], [prix_paroles], [prix_retouche]." },
+    { "type": "text", "id": "cta_primary_label", "label": "Bouton principal : texte", "default": "Créer sa chanson" },
+    { "type": "text", "id": "cta_primary_url", "label": "Bouton principal : lien", "default": "#offres" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Bouton secondaire : texte", "info": "Laisser vide pour masquer.", "default": "Revoir les démos" },
+    { "type": "text", "id": "cta_secondary_url", "label": "Bouton secondaire : lien", "default": "#demos" }
+  ],
+  "presets": [
+    { "name": "Rappel (finale)" }
+  ]
+}
+{% endschema %}

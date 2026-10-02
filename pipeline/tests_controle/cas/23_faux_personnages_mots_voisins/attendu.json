@@ -1,0 +1,13 @@
+{
+  "description": "Mots voisins recollés pris pour des personnages : « Je dis bravo » (Jedi), « Oui, oui » (Oui-Oui), « un cœur d’or à » (Dora) dans les paroles et l’anecdote ; « bright sonic textures » (Sonic) dans le style. Rien à corriger, et l’email E2 ne doit parler d’aucun personnage.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "marques",
+      "style.artiste"
+    ],
+    "a_dire_au_client": [
+      "marques"
+    ]
+  }
+}

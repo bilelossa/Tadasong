@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "a_faire": "suno",
+  "texte": "Chanson à créer dans Suno (version 2, validée par le client le 12/10 à 8 h 10)",
+  "mp3": null,
+  "credits": [{"le": "2026-10-12T09:12:00+02:00", "quoi": "pochette", "cout": 0.25, "jobs": ["job_fictif_0001"]}],
+  "credits_total": 0.25,
+  "accord": null,
+  "mac": null,
+  "erreurs": []
+}

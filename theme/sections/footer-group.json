@@ -1,0 +1,49 @@
+{
+  "type": "footer",
+  "name": "Groupe pied de page",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "tagline": "Ta-da ! La star, c’est toi.",
+        "instagram_url": "",
+        "tiktok_url": "",
+        "facebook_url": "",
+        "handle": "@tadasong.fr",
+        "copyright": "© 2026 Tadasong · Chansons et clips personnalisés, créés avec l’aide de l’intelligence artificielle et vérifiés un par un.",
+        "note": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "heading": "Tadasong",
+            "links": "Comment ça marche | #comment\nDémos | #demos\nOffres et prix | #offres\nOffrir | #offrir"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "heading": "Aide",
+            "links": "FAQ | #faq\nSuivre ma commande | /account\nEspace client | /account\nContact | /pages/contact"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "heading": "Légal",
+            "links": "Conditions générales de vente | /policies/terms-of-service\nMentions légales | /policies/legal-notice\nConfidentialité | /policies/privacy-policy\nCookies | /pages/cookies"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

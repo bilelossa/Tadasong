@@ -1,0 +1,25 @@
+<section class="hero page-hero" aria-labelledby="page-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow eyebrow--gold">{{ blog.title }}</p>
+    <h1 class="page-title" id="page-title">{{ article.title }}</h1>
+    <p class="article-meta">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container page-narrow">
+    {%- if article.image %}
+    <figure class="article-image">{{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1400', sizes: '(min-width: 800px) 760px, 100vw', alt: article.image.alt }}</figure>
+    {%- endif %}
+    <div class="card rte">{{ article.content }}</div>
+    <p class="form-links" style="margin-top: 24px"><a href="{{ blog.url }}">← {{ 'blogs.back' | t }}</a></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

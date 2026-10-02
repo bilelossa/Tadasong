@@ -1,0 +1,24 @@
+{
+  "description": "Mode « J’écris mes paroles » + « Chanter tel quel », propriétés BRUTES seules (format customAttributes, clés exactes du questionnaire, sans brief.json). Autorisé : balises, « E-lio », « 3 » → « trois », parenthèses retirées. Interdit : « maison » → « cabane » et une [Outro] ajoutée.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "mode_b.difference",
+      "mode_b.ajout"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "nombres",
+      "parentheses",
+      "prenom",
+      "longueur",
+      "occasion",
+      "age"
+    ]
+  },
+  "messages_contiennent": [
+    "maison",
+    "cabane"
+  ]
+}

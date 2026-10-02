@@ -1,0 +1,83 @@
+{%- assign reveal_delays = '0s,.12s,.24s,.36s,.48s,.6s' | split: ',' -%}
+<section class="section demos" id="demos" aria-labelledby="demos-title">
+  <div class="container">
+    <header class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 id="demos-title">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="lead">{{ section.settings.lead }}</p>
+    </header>
+  </div>
+
+  <div class="demos-scroller">
+    <div class="demos-grid">
+{% for block in section.blocks %}
+      <article class="demo{% if block.settings.premium %} demo--premium{% endif %}" data-reveal style="--rd:{{ reveal_delays[forloop.index0] | default: '.6s' }}" {{ block.shopify_attributes }}>
+        <div class="demo-media arch" data-player>
+          <video src="{% render 'file-url', src: block.settings.video %}" poster="{% render 'file-url', src: block.settings.poster %}" preload="none" playsinline controls aria-label="{{ block.settings.video_label | escape }}"></video>
+          <button class="play" type="button" data-play aria-label="{{ block.settings.play_label | escape }}">
+            <svg class="ico ico-fill i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ico ico-fill i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          </button>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+        </div>
+        <div class="demo-body">
+          <p class="demo-kicker"><span class="demo-pack">{{ block.settings.pack }}</span><span class="num">{{ block.settings.number }}</span></p>
+          <h3 class="demo-title">{{ block.settings.title }}</h3>
+          <p class="demo-format">{{ block.settings.format }}</p>
+          <p class="demo-brief">{{ block.settings.brief }}</p>
+          {%- assign demo_variant = block.settings.product.selected_or_first_available_variant | default: block.settings.product.variants.first %}
+          <p class="demo-foot"><span>{{ block.settings.foot_left }}</span><span>{{ block.settings.foot_pack }} <strong>{% if demo_variant %}{% render 'price', amount: demo_variant.price, compare_at: demo_variant.compare_at_price %}{% else %}{{ block.settings.foot_price }}{% endif %}</strong></span></p>
+        </div>
+      </article>
+{% endfor %}
+    </div>
+  </div>
+  <p class="container demos-note">{{ section.settings.note }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Démos",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "À l’affiche" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Trois démos, <em>trois façons de dire Ta-da.</em>", "info": "La partie en italique s'affiche en framboise." },
+    { "type": "inline_richtext", "id": "lead", "label": "Introduction", "default": "Quelques lignes d’un parent suffisent. Voici ce que nous en faisons, pack par pack : montez le son." },
+    { "type": "inline_richtext", "id": "note", "label": "Note sous les démos", "default": "Théo, Inès et Adam sont des enfants imaginaires, créés pour ces démos. Extraits de 30 secondes ; les chansons complètes durent 2 à 3 minutes." }
+  ],
+  "blocks": [
+    {
+      "type": "demo",
+      "name": "Démo",
+      "settings": [
+        { "type": "checkbox", "id": "premium", "label": "Style Premium (bordure dorée)", "default": false },
+        { "type": "paragraph", "content": "Médias : nom d'un fichier du dossier assets du thème, ou adresse complète d'un fichier importé dans Contenu > Fichiers." },
+        { "type": "text", "id": "video", "label": "Vidéo (MP4)", "default": "theo-30s.mp4" },
+        { "type": "text", "id": "poster", "label": "Image d'affiche", "default": "theo-poster.jpg" },
+        { "type": "text", "id": "video_label", "label": "Description de la vidéo (accessibilité)", "default": "Démo du pack Chanson : « Le roi des dinos », pour Théo" },
+        { "type": "text", "id": "play_label", "label": "Bouton lecture (accessibilité)", "default": "Écouter la démo de Théo, avec le son (30 secondes)" },
+        { "type": "text", "id": "pack", "label": "Pack", "default": "Chanson" },
+        { "type": "text", "id": "number", "label": "Numéro", "default": "N° 1" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Le roi des dinos" },
+        { "type": "text", "id": "format", "label": "Format", "default": "Audio seul (MP3) + pochette" },
+        { "type": "textarea", "id": "brief", "label": "Ce que le parent a écrit", "default": "« Théo, 6 ans, fan de dinosaures et de foot, fête son anniversaire. Il a une grande sœur, Margot. »" },
+        { "type": "text", "id": "foot_left", "label": "Occasion · style", "default": "Anniversaire · pop-rock enfant" },
+        { "type": "text", "id": "foot_pack", "label": "Nom du pack (bas de carte)", "default": "Pack Chanson" },
+        { "type": "product", "id": "product", "label": "Produit (prix affiché)", "info": "Prix (et prix barré) du produit, dans la devise du visiteur. Sans produit (ou produit pas encore en vente), le texte ci-dessous s'affiche." },
+        { "type": "text", "id": "foot_price", "label": "Prix de secours (texte)", "default": "34,90 €" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Démos",
+      "blocks": [
+        { "type": "demo" },
+        { "type": "demo", "settings": { "video": "ines-30s.mp4", "poster": "ines-poster.jpg", "video_label": "Démo du pack Clip illustré animé : « Inès, princesse arc-en-ciel »", "play_label": "Regarder la démo d’Inès, avec le son (30 secondes)", "pack": "Clip illustré animé", "number": "N° 2", "title": "Inès, princesse <span class=\"nowrap\">arc-en-ciel</span>", "format": "Chanson + clip façon livre de contes", "brief": "« Inès, 4 ans, adore les licornes et sa petite sœur Lina. Elle console Lina en lui prêtant son doudou. »", "foot_left": "Histoire du soir · pop douce", "foot_pack": "Pack Clip", "foot_price": "54,90 €" } },
+        { "type": "demo", "settings": { "premium": true, "video": "adam-30s.mp4", "poster": "adam-poster.jpg", "video_label": "Démo du pack Premium dessin animé 3D : « Adam, capitaine de l’espace »", "play_label": "Regarder la démo d’Adam, avec le son (30 secondes)", "pack": "Premium dessin animé 3D", "number": "N° 3", "title": "Adam, capitaine de l’espace", "format": "Chanson + clip 100 % animé, l’enfant en avatar", "brief": "« Adam, 7 ans, rêve d’être astronaute avec son chien Pixel. »", "foot_left": "Anniversaire · pop orchestrale", "foot_pack": "Pack Premium", "foot_price": "99 €" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

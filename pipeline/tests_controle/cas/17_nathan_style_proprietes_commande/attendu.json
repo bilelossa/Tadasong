@@ -1,0 +1,21 @@
+{
+  "description": "Propriétés au format « commande entière » (lineItems + variante Premium). « Nathan » sans tiret alors que la prononciation « na-tan » a 2 syllabes ; risque d’accent anglais ; style.txt sur 2 lignes, voix féminine au lieu de masculine, nom d’artiste, sans « native French pronunciation » ni « no intro » (Premium).",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "prenom.tiret",
+      "prenom.prononciation",
+      "style.lignes",
+      "style.voix",
+      "style.artiste",
+      "style.prononciation",
+      "style.premium"
+    ],
+    "a_verifier": [
+      "prenom.anglais"
+    ]
+  }
+}

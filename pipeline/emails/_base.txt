@@ -1,0 +1,8 @@
+{# Version texte brut commune (affichée par les messageries sans HTML, et lue par les filtres anti-spam). #}TADASONG
+
+{{ contenu }}
+
+--
+{% if pour_acheteur %}Vous recevez cet email au sujet de votre commande{% if commande %} {{ commande }}{% endif %} sur {{ site_affiche }}. Une question ? Répondez simplement à cet email.
+{% endif %}Confidentialité : {{ confidentialite_url }}
+Tadasong · {{ site }}

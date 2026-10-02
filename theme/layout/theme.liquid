@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+{%- if template.suffix == 'paroles' %}
+<script>
+  /* Espace paroles : lit le jeton du lien (#c=…) et l'efface de l'adresse AVANT les scripts de Shopify
+     (statistiques, pixels). Même logique que sections/lyrics-review.liquid ; un lien abîmé ou un ancien « ?c= » vide le jeton. */
+  (function () {
+    try {
+      var m = /(?:^|[#&])c=([A-Za-z0-9_.\-]{16,600})(?:&|$)/.exec(location.hash);
+      var dansHash = /(?:^|[#&])c=/.test(location.hash);
+      var ancien = /(?:^|[?&])c=/.test(location.search.replace(/^\?/, ''));
+      if (!dansHash && !ancien) return;
+      if (m) {
+        window.__tadaParolesJeton = m[1];
+        try { sessionStorage.setItem('tadasong-paroles', m[1]); } catch (e) {}
+      } else {
+        window.__tadaParolesJeton = '';
+        try { sessionStorage.removeItem('tadasong-paroles'); } catch (e) {}
+      }
+      var q = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^c=/.test(x); }).join('&');
+      history.replaceState(history.state, '', location.pathname + (q ? '?' + q : ''));
+    } catch (e) {}
+  })();
+</script>
+{%- endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- liquid
+  if request.page_type == 'index' and settings.home_title != blank
+    assign seo_title = settings.home_title
+  else
+    assign seo_title = page_title
+    if current_tags
+      assign seo_title = seo_title | append: ' – ' | append: current_tags.first
+    endif
+    if current_page != 1
+      assign seo_title = seo_title | append: ' – page ' | append: current_page
+    endif
+    unless seo_title contains shop.name
+      assign seo_title = seo_title | append: ' — ' | append: shop.name
+    endunless
+  endif
+  if request.page_type == 'index' and settings.home_description != blank
+    assign seo_description = settings.home_description
+  else
+    assign seo_description = page_description | default: settings.home_description
+  endif
+-%}
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ seo_description | escape }}">
+{%- if template.suffix == 'cadeau' %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta name="theme-color" content="#1B1640">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if request.page_type == 'product' and product.featured_media %}
+<meta property="og:image" content="https:{{ product.featured_media | image_url: width: 1200 }}">
+{%- elsif template.suffix == 'cadeau' %}
+{%- comment %} Page cadeau privée : aperçu WhatsApp neutre (logo), jamais le visuel d'Adam ni l'affiche de l'enfant {% endcomment %}
+<meta property="og:image" content="https:{{ 'apple-touch-icon.png' | asset_url }}">
+{%- else %}
+<meta property="og:image" content="https:{{ 'hero-adam.jpg' | asset_url }}">
+{%- endif %}
+<meta name="twitter:card" content="{% if template.suffix == 'cadeau' %}summary{% else %}summary_large_image{% endif %}">
+<link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ 'favicon-32.png' | asset_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+{%- if request.page_type != 'index' %}
+<link rel="stylesheet" href="{{ 'templates.css' | asset_url }}">
+{%- endif %}
+<script>
+  /* Les états « avant animation » ne s'appliquent qu'avec JS ; filet de sécurité : si main.js ne démarre pas, tout s'affiche. */
+  document.documentElement.classList.add('js');
+  setTimeout(function () { if (!window.__tada) document.documentElement.classList.add('no-anim'); }, 2500);
+</script>
+<script src="{{ 'main.js' | asset_url }}" defer></script>
+{%- if request.design_mode %}
+<script src="{{ 'theme-editor.js' | asset_url }}" defer></script>
+{%- endif %}
+{{ content_for_header }}
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+{% render 'icons-sprite' %}
+
+{% sections 'header-group' %}
+
+<main id="contenu">
+{{ content_for_layout }}
+</main>
+
+{% sections 'footer-group' %}
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

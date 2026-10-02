@@ -1,0 +1,32 @@
+{%- capture collection_lead -%}{{ collection.description | strip_html | truncatewords: 40 }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: section.settings.eyebrow, title: collection.title, lead: collection_lead %}
+
+<section class="page-body">
+  <div class="container">
+    {%- paginate collection.products by section.settings.per_page %}
+      {%- if collection.products.size > 0 %}
+      <div class="cards">
+        {%- for product in collection.products %}
+        {% render 'product-card', product: product %}
+        {%- endfor %}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+      {%- else %}
+      <div class="card empty-state page-narrow">
+        <p>{{ 'collections.empty' | t }}</p>
+        <a class="btn btn-prune btn-lg" href="{{ routes.root_url }}#offres">{{ 'general.see_offers' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      {%- endif %}
+    {%- endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Nos créations" },
+    { "type": "range", "id": "per_page", "label": "Produits par page", "min": 3, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}

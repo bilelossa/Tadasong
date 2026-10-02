@@ -1,0 +1,24 @@
+{# Email récapitulatif de la routine cloud, version texte brut. Listes construites par pipeline/recap_resend.py. #}{{ titre }}
+Passage du {{ passage_date }}
+{% if texte_alertes %}
+PROBLÈMES
+{{ texte_alertes }}
+{% endif %}
+À FAIRE
+{% if texte_a_faire %}{{ texte_a_faire }}{% else %}Rien à faire pour vous.{% endif %}
+{% if atelier_url %}
+Ouvrir l’Atelier : {{ atelier_url }}
+(le lien ne contient pas votre clé : si l’Atelier la demande, prenez le lien complet dans vos Mots de passe)
+{% endif %}{% if texte_fait %}
+FAIT PENDANT CE PASSAGE
+{{ texte_fait }}
+{% endif %}{% if texte_attente %}
+EN ATTENTE
+{{ texte_attente }}
+{% endif %}{% if texte_chiffres %}
+CHIFFRES
+{{ texte_chiffres }}
+{% endif %}{% if session_url %}
+Détail du passage : {{ session_url }} (connexion demandée)
+{% endif %}
+Pas d’email comme celui-ci vers 9 h 30 ou 19 h 30 ? Le passage n’a pas eu lieu : claude.ai/code/routines, puis « Run now ».

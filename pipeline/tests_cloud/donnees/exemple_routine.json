@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "maj_le": "2026-10-12T09:12:40+02:00",
+  "session": "https://claude.ai/code/session_FICTIVE",
+  "passage": null,
+  "etape": "en-production",
+  "chansons": [
+    {"id": "TS-MG8K2L1Q-INES0001", "dossier": "9042", "prenom": "Inès", "pack": "clip", "express": false,
+     "etape": "en-production", "a_faire": "suno", "texte": "Chanson à créer dans Suno",
+     "fin_fenetre": null, "livraison_max": "2026-10-13T14:20:00+02:00",
+     "suno": {"titre": "Inès et la licorne", "style": "French children's pop, warm female vocals, native French pronunciation",
+              "paroles": "[Verse 1]\nI-nès galope sur sa licorne…", "prenom_chante": "I-nès", "versions": 1},
+     "mp3_attendu": {"duree_min_s": 60, "duree_max_s": 360},
+     "page_cadeau": null}
+  ],
+  "demandes": [
+    {"id": "d_9043_k7q2", "type": "credits_premium", "chanson": "TS-MG8K2L1Q-ADAM0001",
+     "texte": "Dessin animé 3D d’Adam : environ 72 crédits (≈ 3,60 €). Solde : 143.",
+     "cout_credits": 72, "choix": ["oui", "non"], "le": "2026-10-12T09:10:00+02:00"}
+  ],
+  "notes_lues_jusqua": 4,
+  "infos": ["E2 envoyé le 10/10 à 19 h 12", "Validée par le client le 11/10 à 8 h 10"]
+}

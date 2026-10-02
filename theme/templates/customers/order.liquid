@@ -1,0 +1,72 @@
+{%- capture account_eyebrow -%}{{ 'customer.eyebrow' | t }}{%- endcapture -%}
+{%- capture order_title -%}{{ 'customer.order.title' | t: name: order.name }}{%- endcapture -%}
+{%- capture order_date -%}{{ order.created_at | date: '%d/%m/%Y' }}{%- endcapture -%}
+{%- capture order_lead -%}{{ 'customer.order.date' | t: date: order_date }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: account_eyebrow, title: order_title, lead: order_lead %}
+
+<section class="page-body">
+  <div class="container account-grid">
+    <div class="card">
+      {%- if order.cancelled %}
+      {%- capture cancelled_date -%}{{ order.cancelled_at | date: '%d/%m/%Y' }}{%- endcapture -%}
+      <p class="form-message form-message--error" style="margin-bottom: 18px">{{ 'customer.order.cancelled' | t: date: cancelled_date }}</p>
+      {%- endif %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'customer.order.product' | t }}</th>
+              <th scope="col">{{ 'customer.order.price' | t }}</th>
+              <th scope="col">{{ 'customer.order.quantity' | t }}</th>
+              <th scope="col">{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items %}
+            <tr>
+              <td>
+                <strong>{{ line_item.product.title | default: line_item.title }}</strong>
+                {%- unless line_item.variant.title == 'Default Title' or line_item.variant == blank %}<br><span class="summary-note">{{ line_item.variant.title }}</span>{% endunless %}
+                {%- for property in line_item.properties %}
+                  {%- assign property_first_char = property.first | slice: 0 -%}
+                  {%- if property.last != blank and property_first_char != '_' %}<br><span class="summary-note">{{ property.first }} : {{ property.last }}</span>{% endif %}
+                {%- endfor %}
+              </td>
+              <td>{% render 'price', amount: line_item.final_price, compare_at: line_item.original_price %}</td>
+              <td>{{ line_item.quantity }}</td>
+              <td>{% render 'price', amount: line_item.final_line_price, compare_at: line_item.original_line_price %}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">{{ 'customer.order.subtotal' | t }}</td><td>{% render 'price', amount: order.line_items_subtotal_price %}</td></tr>
+            {%- for discount_application in order.cart_level_discount_applications %}
+            <tr><td colspan="3">{{ 'customer.order.discount' | t }} · {{ discount_application.title }}</td><td>{% render 'price', amount: discount_application.total_allocated_amount, prefix: '−' %}</td></tr>
+            {%- endfor %}
+            {%- for shipping_method in order.shipping_methods %}
+            <tr><td colspan="3">{{ 'customer.order.shipping' | t }} · {{ shipping_method.title }}</td><td>{% render 'price', amount: shipping_method.price %}</td></tr>
+            {%- endfor %}
+            {%- for tax_line in order.tax_lines %}
+            <tr><td colspan="3">{{ 'customer.order.tax' | t }} · {{ tax_line.title }} {{ tax_line.rate | times: 100 }} %</td><td>{% render 'price', amount: tax_line.price %}</td></tr>
+            {%- endfor %}
+            <tr><td colspan="3"><strong>{{ 'customer.order.total' | t }}</strong></td><td><strong>{% render 'price', amount: order.total_price, with_currency: true %}</strong></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <aside class="card">
+      <p class="summary-note">{{ 'customer.order.payment_status' | t: status: order.financial_status_label }}</p>
+      <p class="summary-note" style="margin-top: 6px">{{ 'customer.order.fulfillment_status' | t: status: order.fulfillment_status_label }}</p>
+      {%- if order.billing_address %}
+      <h2 class="card-title" style="margin-top: 22px">{{ 'customer.order.billing' | t }}</h2>
+      <address class="address">{{ order.billing_address | format_address }}</address>
+      {%- endif %}
+      {%- if order.shipping_address %}
+      <h2 class="card-title" style="margin-top: 22px">{{ 'customer.order.shipping_address' | t }}</h2>
+      <address class="address">{{ order.shipping_address | format_address }}</address>
+      {%- endif %}
+      <p class="form-links" style="margin-top: 22px"><a href="{{ routes.account_url }}">← {{ 'customer.order.back' | t }}</a></p>
+    </aside>
+  </div>
+</section>

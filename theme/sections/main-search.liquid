@@ -1,0 +1,52 @@
+<section class="hero page-hero" aria-labelledby="page-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow eyebrow--gold">{{ 'search.eyebrow' | t }}</p>
+    <h1 class="page-title" id="page-title">
+      {%- if search.performed -%}{{ 'search.results' | t: terms: search.terms }}{%- else -%}{{ 'search.title' | t }}{%- endif -%}
+    </h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label class="sr-only" for="search-input">{{ 'search.submit' | t }}</label>
+      <input class="input" id="search-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <button class="btn btn-or btn-lg" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container page-narrow">
+    {%- if search.performed %}
+      {%- paginate search.results by 12 %}
+        {%- if search.results_count > 0 %}
+        <div class="results">
+          {%- for item in search.results %}
+          <a class="result" href="{{ item.url }}">
+            <span class="result-media">
+              {%- if item.featured_image -%}{{ item.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+            </span>
+            <div>
+              <p class="result-title">{{ item.title }}</p>
+              {%- if item.object_type == 'product' %}
+              <p class="result-text">{% if item.price_varies %}{{ 'products.product.from_price' | t }} {% render 'price', amount: item.price_min %}{% else %}{% assign result_variant = item.selected_or_first_available_variant %}{% render 'price', amount: result_variant.price, compare_at: result_variant.compare_at_price %}{% endif %}</p>
+              {%- else %}
+              <p class="result-text">{{ item.content | strip_html | truncatewords: 18 }}</p>
+              {%- endif %}
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+        {%- else %}
+        <div class="card empty-state"><p>{{ 'search.no_results' | t: terms: search.terms }}</p></div>
+        {%- endif %}
+      {%- endpaginate %}
+    {%- endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Résultats de recherche",
+  "settings": []
+}
+{% endschema %}

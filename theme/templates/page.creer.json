@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "order-quiz",
+      "settings": {
+        "pack_chanson": "chanson-personnalisee",
+        "pack_clip": "clip-illustre-anime",
+        "pack_premium": "premium-dessin-anime-3d",
+        "opt_express": "option-express-24-h",
+        "opt_version2": "option-2e-version",
+        "opt_paroles": "option-paroles-illustrees",
+        "eyebrow": "Votre commande",
+        "heading": "Créons <em>sa chanson</em>",
+        "note": "Vos paroles à valider en un clic · Livraison en 48 h"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

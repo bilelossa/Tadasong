@@ -1,0 +1,59 @@
+{%- capture account_eyebrow -%}{{ 'customer.eyebrow' | t }}{%- endcapture -%}
+{%- capture addresses_title -%}{{ 'customer.addresses.title' | t }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: account_eyebrow, title: addresses_title %}
+
+<section class="page-body">
+  <div class="container page-narrow">
+    <details class="card"{% if customer.addresses.size == 0 %} open{% endif %}>
+      <summary class="btn btn-prune">{{ 'customer.addresses.add' | t }}</summary>
+      {%- form 'customer_address', customer.new_address, class: 'form address-form' %}
+        {%- if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+        {%- endif %}
+        {% render 'address-fields', form: form, prefix: 'new' %}
+      {%- endform %}
+    </details>
+
+    {%- paginate customer.addresses by 10 %}
+      {%- for address in customer.addresses %}
+      <div class="card">
+        {%- if address == customer.default_address %}<p class="badge" style="margin: 0 0 12px">{{ 'customer.addresses.default' | t }}</p>{% endif %}
+        <address class="address">{{ address | format_address }}</address>
+        <details>
+          <summary class="btn btn-ghost btn-sm" style="margin-top: 14px">{{ 'customer.addresses.edit' | t }}</summary>
+          {%- form 'customer_address', address, class: 'form address-form' %}
+            {%- if form.errors %}
+            <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+            {%- endif %}
+            {% render 'address-fields', form: form, prefix: address.id %}
+          {%- endform %}
+        </details>
+        <form class="address-actions" method="post" action="{{ address.url }}" data-confirm="{{ 'customer.addresses.delete_confirm' | t | escape }}">
+          <input type="hidden" name="_method" value="delete">
+          <button type="submit" class="btn-link">{{ 'customer.addresses.delete' | t }}</button>
+        </form>
+      </div>
+      {%- endfor %}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate %}
+
+    <p class="form-links" style="margin-top: 24px"><a href="{{ routes.account_url }}">← {{ 'customer.addresses.back' | t }}</a></p>
+  </div>
+</section>
+
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.Shopify && Shopify.CountryProvinceSelector) {
+      document.querySelectorAll('[data-address-country]').forEach(function (select) {
+        var id = select.getAttribute('data-address-country');
+        new Shopify.CountryProvinceSelector('address-country-' + id, 'address-province-' + id, { hideElement: 'address-province-wrap-' + id });
+      });
+    }
+    document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        if (!window.confirm(form.getAttribute('data-confirm'))) e.preventDefault();
+      });
+    });
+  });
+</script>

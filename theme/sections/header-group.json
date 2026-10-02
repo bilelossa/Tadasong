@@ -1,0 +1,63 @@
+{
+  "type": "header",
+  "name": "Groupe en-tête",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_url": "#top",
+        "logo_label": "Tadasong — retour en haut de page",
+        "cta_label": "Créer sa chanson",
+        "cta_url": "#offres",
+        "menu_note": "Livrée en 48 h · paroles à valider avant la création"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Comment ça marche",
+            "url": "#comment"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Démos",
+            "url": "#demos"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Offres",
+            "url": "#offres"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Offrir",
+            "url": "#offrir"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "url": "#faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ]
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

@@ -1,0 +1,26 @@
+{%- capture account_eyebrow -%}{{ 'customer.eyebrow' | t }}{%- endcapture -%}
+{%- capture activate_title -%}{{ 'customer.activate_account.title' | t }}{%- endcapture -%}
+{%- capture activate_lead -%}{{ 'customer.activate_account.text' | t }}{%- endcapture -%}
+{% render 'page-hero', eyebrow: account_eyebrow, title: activate_title, lead: activate_lead %}
+
+<section class="page-body">
+  <div class="container page-narrow" style="max-width: 600px">
+    <div class="card">
+      {%- form 'activate_customer_password', class: 'form' %}
+        {%- if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+        {%- endif %}
+        <div class="field">
+          <label class="field-label" for="activate-password">{{ 'customer.activate_account.password' | t }}</label>
+          <input class="input" type="password" id="activate-password" name="customer[password]" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="activate-confirm">{{ 'customer.activate_account.confirm' | t }}</label>
+          <input class="input" type="password" id="activate-confirm" name="customer[password_confirmation]" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ 'customer.activate_account.submit' | t }}</button>
+        <button class="btn btn-ghost btn-block" type="submit" name="decline" value="1" formnovalidate>{{ 'customer.activate_account.decline' | t }}</button>
+      {%- endform %}
+    </div>
+  </div>
+</section>

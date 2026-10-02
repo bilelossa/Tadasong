@@ -1,0 +1,46 @@
+# Worker « tadasong-atelier » : la page privée « Atelier » (iPhone) et le pont de la routine cloud.
+# Contrat : boutique/ROUTINE-CLOUD.md §3. Mise en place pas à pas : paroles-ia/ATELIER.md.
+# Toutes les commandes wrangler de ce Worker prennent « -c wrangler.atelier.toml » (sinon c’est l’espace paroles).
+#
+# Les SECRETS ne vont JAMAIS ici. Chacun se range par : npx wrangler secret put NOM -c wrangler.atelier.toml
+#   SHOPIFY_CLIENT_ID          appli « Tadasong – Atelier » du Dev Dashboard (write_orders, write_files, read_products)
+#   SHOPIFY_CLIENT_SECRET      idem
+#   ATELIER_CLE                votre clé « atl1_… » (lien secret) : outils/atelier_cles.py atelier --vers-wrangler | …
+#   ROUTINE_CLE                clé du pont « rtn1_… » : outils/atelier_cles.py routine --vers-wrangler | …
+#   ROUTINE_DECLENCHEUR_JETON  facultatif : jeton API de la routine (bouton « Lancer la suite maintenant »)
+name = "tadasong-atelier"
+main = "src/atelier/index.js"
+compatibility_date = "2026-09-01"
+# account_id = "…"   # à décommenter si votre connexion Cloudflare voit plusieurs comptes (README.md, étape 4)
+workers_dev = true
+preview_urls = false
+# Garde les variables réglées depuis le tableau de bord Cloudflare (ex. ROUTINE_DECLENCHEUR_URL ajoutée depuis l’iPhone)
+# quand on redéploie depuis le Mac. Les variables écrites ci-dessous gardent toujours la valeur de ce fichier.
+keep_vars = true
+
+[vars]
+SHOPIFY_BOUTIQUE = "eak722-v2.myshopify.com"
+SHOPIFY_API_VERSION = "2026-10"
+# « non » coupe la page ET le pont de la routine (urgence). Se change aussi depuis l’iPhone (ATELIER.md).
+ATELIER_ACTIF = "oui"
+# Facultatif : adresse « /fire » de la routine (bouton « Lancer la suite maintenant », ATELIER.md étape 8).
+# Exemple : https://api.anthropic.com/v1/claude_code/routines/trig_…/fire  (pas un secret : le jeton, lui, est un secret)
+# Enlever le « # » et remplir, OU la créer dans Cloudflare → tadasong-atelier → Settings → Variables (texte).
+# ROUTINE_DECLENCHEUR_URL = ""
+
+# Journaux : seulement ce que le Worker écrit lui-même (route, code, durée, n° de commande).
+# Les journaux d’appels automatiques (qui gardent l’adresse et les en-têtes) sont coupés.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false
+
+# Limiteur de débit Cloudflare (facultatif : disponibilité sur l’offre gratuite à vérifier, ATELIER.md).
+# Sans lui, les limites en mémoire du Worker s’appliquent quand même.
+# [[ratelimits]]
+# name = "LIMITEUR"
+# namespace_id = "1002"
+#   [ratelimits.simple]
+#   limit = 60
+#   period = 60

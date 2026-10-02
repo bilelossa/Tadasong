@@ -1,0 +1,119 @@
+{%- comment -%}
+  Prix au format Tadasong, dans la devise du visiteur (marché Europe = EUR, marché Suisse = CHF).
+  Calcul fait ici, à la main : les réglages de format de Shopify ne valent que pour l'USD
+  (devise de la boutique) et le format par défaut de l'EUR peut donner « €34,90 ».
+
+  EUR → « 34,90 € »   CHF → « 34,90 CHF »   (espace insécable avant le symbole)
+  Montant rond → sans décimales : « 99 € ». Milliers : « 1 234,56 € », « 1 000 000 € ».
+  Autre devise (ex. USD) → filtres money de Shopify : « $40.90 ».
+
+  Paramètres :
+  - amount (obligatoire) : montant en centimes (prix Liquid, déjà dans la devise du marché).
+    Absent ou vide : rien n'est affiché (jamais de « 0 € » par erreur) ; 0 donne « 0 € ».
+  - compare_at (facultatif) : prix habituel en centimes ; s'il est positif et supérieur à amount,
+    il est affiché barré avant le prix, avec « Prix habituel » / « Prix réduit » pour les lecteurs d'écran
+  - prefix (facultatif) : texte collé devant le montant (ex. '+' pour les options, '−' pour une remise)
+  - part (facultatif) : 'amount' = nombre seul (« 34,90 »), 'currency' = symbole seul (« € ») ;
+    sert à .plan-price (.amount / .cur). Sans prix barré.
+  - with_currency (facultatif) : true = code devise pour les autres devises (« $40.90 USD »)
+  - currency_code (facultatif) : code ISO à forcer (sinon cart.currency, puis localization)
+
+  Exemples :
+  {% render 'price', amount: product.price %}
+  {% render 'price', amount: variant.price, compare_at: variant.compare_at_price %}
+  {% render 'price', amount: 990, prefix: '+' %}
+  <span class="amount">{% render 'price', amount: 3490, part: 'amount' %}</span><span class="cur">{% render 'price', amount: 3490, part: 'currency' %}</span>
+{%- endcomment -%}
+{%- unless amount == blank -%}
+{%- liquid
+  assign nbsp = ' '
+  assign iso = currency_code | default: cart.currency.iso_code | default: localization.country.currency.iso_code | upcase
+  assign sym = ''
+  if iso == 'EUR'
+    assign sym = '€'
+  elsif iso == 'CHF'
+    assign sym = 'CHF'
+  endif
+
+  assign now_cents = amount | default: 0 | plus: 0 | round
+  assign was_cents = compare_at | default: 0 | plus: 0 | round
+  assign on_sale = false
+  if part == blank and was_cents > 0 and was_cents > now_cents
+    assign on_sale = true
+  endif
+
+  if on_sale
+    assign list = was_cents | append: ',' | append: now_cents | split: ','
+  else
+    assign list = now_cents | append: '' | split: ','
+  endif
+
+  assign out_was = ''
+  assign out_now = ''
+  for raw in list
+    assign c = raw | plus: 0
+    assign sign = ''
+    if c < 0
+      assign sign = '−'
+      assign c = c | abs
+    endif
+
+    if sym != blank
+      assign cents = c | modulo: 100
+      assign units = c | minus: cents | divided_by: 100
+      assign units_txt = units | append: ''
+      if units >= 1000
+        # groupes de 3 chiffres séparés par une espace insécable : 1 234 / 1 000 000
+        assign rest = units
+        assign units_txt = ''
+        for g in (1..5)
+          if rest < 1000
+            break
+          endif
+          assign low = rest | modulo: 1000
+          assign rest = rest | minus: low | divided_by: 1000
+          assign low_txt = low | plus: 1000 | append: '' | slice: 1, 3
+          assign units_txt = nbsp | append: low_txt | append: units_txt
+        endfor
+        assign units_txt = rest | append: units_txt
+      endif
+      assign number = units_txt
+      if cents > 0
+        assign cents_txt = cents | plus: 100 | append: '' | slice: 1, 2
+        assign number = units_txt | append: ',' | append: cents_txt
+      endif
+      if part == 'amount'
+        assign f = sign | append: number
+      elsif part == 'currency'
+        assign f = sym
+      else
+        assign f = sign | append: number | append: nbsp | append: sym
+      endif
+    else
+      if part == 'currency'
+        assign f = ''
+      elsif with_currency and part == blank
+        assign f = c | money_with_currency
+        assign f = sign | append: f
+      else
+        assign f = c | money_without_trailing_zeros
+        assign f = sign | append: f
+      endif
+    endif
+
+    if part != 'currency'
+      assign f = prefix | append: f
+    endif
+    if forloop.last
+      assign out_now = f
+    else
+      assign out_was = f
+    endif
+  endfor
+-%}
+{%- if on_sale -%}
+  <span class="price-sale"><span class="sr-only">{{ 'products.product.regular_price' | t }}{{ nbsp }}: </span><s class="price-was">{{ out_was }}</s> <span class="sr-only">{{ 'products.product.sale_price' | t }}{{ nbsp }}: </span>{{ out_now }}</span>
+{%- else -%}
+  {{ out_now }}
+{%- endif -%}
+{%- endunless -%}

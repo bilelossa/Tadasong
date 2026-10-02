@@ -1,0 +1,49 @@
+{
+  "_note": "CAS DE TEST FICTIF (pipeline/tests_controle) : aucune vraie commande.",
+  "commande": "#TEST",
+  "commande_gid": "",
+  "date": "2026-10-01",
+  "etape": "a-ecrire",
+  "pack": "chanson",
+  "options": [],
+  "express": false,
+  "commande_id_quiz": "exemple-adam",
+  "client": {
+    "nom": "",
+    "email": ""
+  },
+  "prenom": "Adam",
+  "prenom_suno": "A-dam",
+  "prononciation": "",
+  "age": "7 ans",
+  "pour": "Il",
+  "lien": "Mon enfant",
+  "occasion": "Anniversaire",
+  "de_la_part_de": "",
+  "mode": "J’écris mes paroles",
+  "passions": [],
+  "qualites": [],
+  "entourage": "",
+  "anecdotes": "",
+  "message_fin": "",
+  "a_eviter": "",
+  "paroles_client": {
+    "couplet1": "A-dam joue avec sa sœur Lina\nEt Simba le chat dort dans ses bras\nIls rient ensemble tout le jour\nDans la maison pleine d'amour",
+    "refrain": "A-dam, A-dam, notre petit roi\nOn t'aime fort, tu sais pourquoi"
+  },
+  "chanter": "Tel quel",
+  "style_client": "Pop",
+  "voix": "Masculine",
+  "ton": "Épique",
+  "photo": "Facultative, à envoyer après l'achat via un lien sécurisé",
+  "version2_souhait": "",
+  "cadeau": {},
+  "titre": "Adam, capitaine de l'espace",
+  "remplacements_pdf": {
+    "Li-na": "Lina"
+  },
+  "dedicace": "",
+  "allers_retours": 0,
+  "proprietes_brutes": {},
+  "auteur_paroles": "Oui (déclaré par le client)"
+}

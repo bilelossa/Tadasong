@@ -1,0 +1,181 @@
+{
+  "general": {
+    "skip_to_content": "Aller au contenu",
+    "back_home": "Retour à l’accueil",
+    "continue": "Continuer",
+    "see_offers": "Voir les offres",
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "eyebrow": "Création sur mesure",
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Indisponible",
+      "unavailable": "Indisponible",
+      "choose": "Choisissez votre formule",
+      "price": "Prix",
+      "regular_price": "Prix habituel",
+      "sale_price": "Prix réduit",
+      "from_price": "dès",
+      "reassurance": {
+        "lyrics": "Paroles à valider avant la création",
+        "delivery": "Livrée en 48 h après la commande",
+        "gift": "Page cadeau et envoi programmé"
+      }
+    }
+  },
+  "cart": {
+    "eyebrow": "Votre panier",
+    "title": "Prêt pour le lever de rideau",
+    "empty": "Votre panier est vide pour l’instant.",
+    "empty_cta": "Découvrir les offres",
+    "product": "Création",
+    "quantity": "Quantité",
+    "remove": "Retirer",
+    "update": "Mettre à jour",
+    "subtotal": "Sous-total",
+    "taxes": "Taxes incluses le cas échéant. Paiement sécurisé à l’étape suivante.",
+    "checkout": "Passer au paiement",
+    "waiver_hint": "Cochez la case ci-dessus pour passer au paiement.",
+    "summary": "Récapitulatif"
+  },
+  "collections": {
+    "eyebrow": "Nos créations",
+    "empty": "Aucune création dans cette collection pour l’instant.",
+    "view": "Découvrir",
+    "all_title": "Toutes les collections"
+  },
+  "search": {
+    "eyebrow": "Recherche",
+    "title": "Que cherchez-vous ?",
+    "placeholder": "Une chanson, un pack, une occasion…",
+    "submit": "Rechercher",
+    "results": "Résultats pour « {{ terms }} »",
+    "no_results": "Aucun résultat pour « {{ terms }} ». Essayez un autre mot."
+  },
+  "not_found": {
+    "eyebrow": "Erreur 404",
+    "title": "Le rideau est tombé sur cette page.",
+    "text": "Elle n’existe pas ou a changé d’adresse. La scène principale vous attend.",
+    "cta": "Retour à l’accueil"
+  },
+  "password": {
+    "eyebrow": "Bientôt",
+    "title": "Le rideau se lève bientôt.",
+    "text": "Tadasong prépare sa première représentation : des chansons et des clips où votre enfant est la star.",
+    "label": "Mot de passe de la boutique",
+    "submit": "Entrer",
+    "admin": "Vous êtes le propriétaire ?",
+    "admin_link": "Se connecter ici"
+  },
+  "blogs": {
+    "eyebrow": "Le journal",
+    "read_more": "Lire la suite",
+    "back": "Retour au journal",
+    "empty": "Aucun article pour l’instant."
+  },
+  "customer": {
+    "eyebrow": "Espace client",
+    "login": {
+      "title": "Connexion",
+      "text": "Retrouvez vos commandes et suivez leur livraison.",
+      "email": "Adresse email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "create": "Créer un compte",
+      "guest": "Continuer sans compte",
+      "no_account": "Pas encore de compte ?"
+    },
+    "recover": {
+      "title": "Réinitialiser le mot de passe",
+      "text": "Nous vous envoyons un email pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer",
+      "cancel": "Annuler",
+      "success": "Un email vient de vous être envoyé."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "text": "Pour retrouver vos commandes et suivre leur livraison.",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "Adresse email",
+      "password": "Mot de passe",
+      "submit": "Créer mon compte",
+      "have_account": "Déjà un compte ?"
+    },
+    "account": {
+      "title": "Mon compte",
+      "hello": "Bonjour {{ name }}",
+      "orders": "Mes commandes",
+      "no_orders": "Vous n’avez pas encore passé de commande.",
+      "order": "Commande",
+      "date": "Date",
+      "payment": "Paiement",
+      "status": "Statut",
+      "total": "Total",
+      "details": "Mes coordonnées",
+      "addresses": "Mes adresses ({{ number }})",
+      "logout": "Se déconnecter"
+    },
+    "order": {
+      "title": "Commande {{ name }}",
+      "date": "Passée le {{ date }}",
+      "cancelled": "Commande annulée le {{ date }}",
+      "product": "Création",
+      "price": "Prix",
+      "quantity": "Quantité",
+      "total": "Total",
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "tax": "Taxes",
+      "discount": "Remise",
+      "billing": "Adresse de facturation",
+      "shipping_address": "Adresse de livraison",
+      "payment_status": "Paiement : {{ status }}",
+      "fulfillment_status": "Livraison : {{ status }}",
+      "back": "Retour à mon compte"
+    },
+    "addresses": {
+      "title": "Mes adresses",
+      "add": "Ajouter une adresse",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "delete_confirm": "Supprimer cette adresse ?",
+      "default": "Adresse par défaut",
+      "set_default": "Utiliser comme adresse par défaut",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "company": "Société",
+      "address1": "Adresse",
+      "address2": "Complément d’adresse",
+      "city": "Ville",
+      "country": "Pays",
+      "province": "Région",
+      "zip": "Code postal",
+      "phone": "Téléphone",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "back": "Retour à mon compte"
+    },
+    "reset_password": {
+      "title": "Nouveau mot de passe",
+      "text": "Choisissez un nouveau mot de passe pour votre compte.",
+      "password": "Mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Enregistrer"
+    },
+    "activate_account": {
+      "title": "Activer mon compte",
+      "text": "Choisissez un mot de passe pour activer votre compte.",
+      "password": "Mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Activer mon compte",
+      "decline": "Refuser l’invitation"
+    }
+  }
+}

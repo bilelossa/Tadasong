@@ -1,0 +1,21 @@
+{
+  "description": "Piège parenthèse dans une ligne + balise en français [Couplet 1] + « Refrain : » sans crochets + « (bis) ».",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "parentheses",
+      "balises.francais",
+      "balises.sans_crochets",
+      "balises.repetition"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "prenom",
+      "nombres"
+    ]
+  }
+}

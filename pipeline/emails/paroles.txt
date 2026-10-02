@@ -1,0 +1,30 @@
+{# E2, version texte brut. #}Les paroles de la chanson {{ de_prenom }} sont prêtes
+
+Bonjour{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+{% if express %}Voici les paroles de « {{ titre }} ». Vous avez choisi l’option express : la création de la chanson est déjà lancée, pour qu’elle soit prête dans les 24 h.
+
+Une erreur dans un prénom, un proche, un détail ? Répondez à cet email au plus vite : nous ferons tout pour la corriger avant la livraison.{% else %}Voici les paroles de « {{ titre }} ». Lisez-les tranquillement, à voix haute si possible : c’est comme ça qu’on les entend le mieux.
+
+>> Validez vos paroles (ou répondez OK à cet email) pour lancer la création tout de suite, ou dites-nous quoi changer.{% endif %}
+{% if lien_paroles %}
+>> Lire et valider mes paroles : {{ lien_paroles }}
+{% endif %}{% if not express %}
+Sans nouvelles de vous avant {{ limite }} (heure de Paris), nous lançons la création pour tenir le délai de 48 h.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if express %}Votre chanson arrive dans les 24 h qui suivent votre commande, avec sa page privée.{% else %}Tout vous plaît ? {% if lien_paroles %}Un clic sur « C’est parfait » sur la page de vos paroles, ou une réponse « OK » à cet email, et la création démarre dans les heures qui suivent.{% else %}Répondez simplement « OK » à cet email : la création démarre dans les heures qui suivent.{% endif %}
+
+Un mot à changer, un détail à ajouter ? {% if lien_paroles %}Dites-le sur la page (la nouvelle version s’affiche en quelques secondes), ou répondez à cet email en nous disant quoi modifier.{% else %}Répondez simplement à cet email en nous disant quoi modifier. Deux allers-retours sont inclus.{% endif %}
+
+{% if livraison %}Votre chanson arrivera au plus tard le {{ livraison }}.{% else %}Votre chanson arrivera au plus tard 48 h après votre commande.{% endif %} Si vous demandez un changement, ce délai repart de la nouvelle version.{% endif %}
+
+Les prénoms sont écrits normalement dans ces paroles ; à l’enregistrement, nous soignons leur prononciation.
+
+À très vite,
+L’équipe Tadasong

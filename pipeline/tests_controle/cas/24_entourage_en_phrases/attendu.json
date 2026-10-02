@@ -1,0 +1,17 @@
+{
+  "description": "Entourage rédigé en phrases : « Il », « Ils », « Mme » ne sont pas des proches ; « Pixel » (chien) et « Lili » (la nounou) forment un seul proche avec leur lien ; « Gribouille » en début de phrase reste incertain.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "entourage"
+    ]
+  },
+  "doit_contenir": {
+    "a_verifier": [
+      "entourage.absent"
+    ]
+  },
+  "messages_contiennent": [
+    "Gribouille"
+  ]
+}

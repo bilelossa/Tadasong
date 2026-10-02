@@ -1,0 +1,16 @@
+{%- comment -%} Carte produit (collections, recherche). Paramètre : product. {%- endcomment -%}
+<a class="p-card" href="{{ product.url }}">
+  <div class="p-card-media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 980px) 33vw, (min-width: 640px) 50vw, 100vw', alt: product.featured_media.alt }}
+    {%- endif -%}
+  </div>
+  <div class="p-card-body">
+    <h3 class="p-card-title">{{ product.title }}</h3>
+    {%- if product.description != blank %}
+    <p class="p-card-text">{{ product.description | strip_html | truncatewords: 16 }}</p>
+    {%- endif %}
+    {%- comment -%} Prix variable : « dès » le prix le plus bas, sans prix barré (il pourrait venir d'une autre variante). Sinon : prix et prix barré de la même variante. {%- endcomment -%}
+    <p class="p-card-price">{% if product.price_varies %}{{ 'products.product.from_price' | t }} {% render 'price', amount: product.price_min %}{% else %}{% assign card_variant = product.selected_or_first_available_variant %}{% render 'price', amount: card_variant.price, compare_at: card_variant.compare_at_price %}{% endif %}</p>
+  </div>
+</a>

@@ -1,0 +1,8 @@
+# Python 3.9+ — installer avec : python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+faster-whisper==1.2.1
+numpy==2.0.2
+pillow==11.3.0
+rembg[cpu]==2.0.61
+onnxruntime==1.19.2
+opencv-python-headless==5.0.0.93
+playwright==1.60.0

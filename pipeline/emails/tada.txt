@@ -1,0 +1,28 @@
+{# E3, version texte brut. #}Ta-da ! La chanson {{ de_prenom }} est prête
+
+Bonjour{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+« {{ titre }} » vous attend sur sa page privée : vous pouvez l’écouter, lire les paroles et télécharger vos fichiers.
+
+Ouvrir la page de la chanson :
+{{ lien }}
+{% if telechargements_texte %}
+À télécharger sur la page :
+{{ telechargements_texte }}
+{% endif %}
+Téléchargez vos fichiers dès maintenant pour en garder une copie chez vous.
+
+{% if cadeau_programme %}{{ destinataire }} la recevra le {{ cadeau_date }}, par email{% if avec_message %}, avec votre message{% endif %}.
+
+C’est la même page que la sienne : pour garder la surprise, ne partagez pas ce lien avant. Pour changer la date ou annuler l’envoi, répondez à cet email avant le jour J.
+
+{% endif %}{% if cadeau_immediat %}{{ destinataire }} vient de la recevoir par email{% if avec_message %}, avec votre message{% endif %}.
+
+{% endif %}{% if not cadeau_programme %}{% if not cadeau_immediat %}Pour l’offrir, partagez simplement le lien de la page (WhatsApp, SMS, email)… ou faites-la écouter en vrai !
+
+{% endif %}{% endif %}Un prénom mal prononcé ? Répondez à cet email : nous corrigeons gratuitement.
+
+Et si vous filmez sa réaction, on adorerait la voir !
+
+Avec toute notre joie,
+L’équipe Tadasong

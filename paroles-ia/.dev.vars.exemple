@@ -1,0 +1,6 @@
+# Modèle pour « npx wrangler dev » (essai local). Copier en .dev.vars et remplir AVEC DES VALEURS DE TEST.
+# .dev.vars n’est jamais envoyé ni versionné. Ne mettez jamais ici la vraie clé Anthropic ni le vrai secret.
+PAROLES_HMAC_SECRET=
+ANTHROPIC_API_KEY=
+SHOPIFY_CLIENT_ID=
+SHOPIFY_CLIENT_SECRET=

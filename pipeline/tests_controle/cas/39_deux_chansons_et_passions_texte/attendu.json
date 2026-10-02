@@ -1,0 +1,12 @@
+{
+  "description": "proprietes_brutes = commande entière à deux chansons : la bonne ligne est choisie grâce à brief.commande_id_quiz (avant : code 2). Les passions saisies en texte ne donnent pas un constat par lettre.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_verifier": [
+      "contenu"
+    ],
+    "a_corriger": [
+      ""
+    ]
+  }
+}

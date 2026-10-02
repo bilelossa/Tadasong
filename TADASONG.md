@@ -1,0 +1,366 @@
+# TADASONG — Dossier de reprise du projet
+
+> Ce fichier est la mémoire du projet. Il a été rédigé le **30/09/2026** à la fin de la première session de travail (recherche, tests, démos, choix du nom). Il contient toutes les décisions prises, ce qui a été testé, et tout ce qu'il faut pour continuer dans Claude Code. Lis-le en entier avant de commencer ; les détails chiffrés sont dans `recherche/`.
+
+---
+
+## 0. Comment reprendre
+
+```bash
+cd ~/Documents/Tadasong
+claude
+```
+
+Claude Code charge automatiquement `CLAUDE.md` (résumé des règles), qui renvoie vers ce fichier.
+
+**Prochaine étape : la liste de §11, détaillée dans `boutique/MISE-EN-PLACE.md` (envoi des dernières versions du thème, tests de `boutique/TESTS-LANCEMENT.md`, publication)** (mise à jour du 01/10/2026 au soir ; le thème sur mesure est installé, non publié, et le questionnaire construit). Décision du 01/10 : **Shopify + thème sur mesure** (`recherche/brief-shopify-faisabilite.md`).
+
+---
+
+## 1. La personne à l'origine du projet et les règles de travail (IMPORTANT)
+
+- Répondre **en français**, de façon **concise et concrète**. Niveau débutant côté technique : expliquer simplement, donner des étapes « clique ici, colle ça ».
+- **Budget très serré.** Toujours chercher l'option la moins chère, **demander avant de dépenser** de l'argent ou des crédits (Higgsfield, domaines, abonnements, pubs). Préférer les outils gratuits / locaux.
+- Le projet passe par une **LLC aux USA**. Impôts, TVA, statut et juridique sont gérés directement par la personne, pas par Claude.
+  - **Ne jamais** proposer de dépôt de marque, d'avocat, de conseil en propriété industrielle, de démarche fiscale ou juridique. C'est une demande explicite.
+  - Ne pas inclure impôts/cotisations dans les calculs de rentabilité.
+  - **Inclure** en revanche les frais de paiement/conversion : Stripe (compte US) sur carte européenne en euros ≈ **5,4 % + 0,30 $** par transaction.
+- Noms / marques : **rien qui ressemble à un prénom** (« Chantoile » a été refusé parce que ça évoque « Chantal »).
+- Objectif : un **site magnifique, sur mesure, niveau framer.com** — surtout pas un site Shopify générique « dropshipping ».
+- Abonnements déjà pris : **Claude, Suno Pro, Higgsfield (Starter), TrendTrack (Starter)**. TrendTrack peut être résilié : la recherche produit est terminée.
+- Claude ne crée pas de comptes et ne paie rien : c'est la personne qui achète (domaines, etc.). Ne jamais saisir ses mots de passe.
+
+---
+
+## 2. Le projet en bref
+
+**Tadasong** vend des **chansons personnalisées créées par IA** (+ clips vidéo), offertes en cadeau — surtout **pour les enfants**, aussi pour les adultes (anniversaires, mamie, couple, naissance…).
+
+- **Marchés** : phase 1 = **France, Belgique, Suisse romande** (en euros / CHF). Phase 2 (2027) = **US en anglais**.
+- **Modèle** : 100 % numérique, aucun stock. Coût de production par commande très faible (voir §4).
+- **Positionnement** : la chanson où l'enfant est le héros, avec un vrai clip (illustré ou dessin animé 3D), et un cadeau qu'on peut **envoyer directement au destinataire** avec une page qui « s'ouvre » (« Ta-da ! »).
+
+### Calendrier (non négociable)
+
+| Date | Étape |
+|---|---|
+| **d'ici le 27/10/2026** | **V1 du site en ligne** : pages, formulaire, paiement Stripe, validation des paroles, livraison par email |
+| **à partir du 28/10/2026** | **Vendre au prix normal** (obligatoire : un prix barré doit être le prix le plus bas des 30 jours précédents — article L112-1-1 — pour afficher la promo Black Friday) |
+| 28/10 → 14/11 | Espace client, envoi programmé du cadeau, page de déballage, finitions d'animation |
+| 15/11 → 19/11 | Tests et correctifs (faire une vraie commande test de chaque pack) |
+| 20/11 | Lancement des pubs Meta (+ TikTok si budget) |
+| **27/11/2026** | **Black Friday** — puis Cyber Monday, puis Noël (vente « dernière minute » jusqu'au 24/12 car livraison numérique) |
+| Janvier 2027 | Saint-Valentin, puis version US |
+
+---
+
+## 3. La marque
+
+- **Nom : Tadasong** (« Ta-da ! » + song). Toujours **en un seul mot** : « tada song » en deux mots mène à du rap explicite sur Google.
+- **Domaines achetés le 01/10/2026 par la personne** : **tadasong.com** (principal) + **tadasong.fr** (redirige vers le .com). Registraire : OVH (DNS chez OVH). Branchés à Shopify le 01/10/2026 : domaine principal `https://tadasong.com` ; `http://`, `www.tadasong.com`, `tadasong.fr` et `www.tadasong.fr` renvoient vers `https://tadasong.com` (contrôlé le 01/10/2026 vers 21 h 30).
+- **Réseaux** : `@tadasong` est **déjà pris** sur Instagram, YouTube, Facebook et X (comptes tiers, vides). Utiliser **`@tadasong.fr`** (ou `@tadasongfr`). `@tadasong` est libre sur TikTok et Pinterest.
+- **Écosystème « Tada » encombré** (TADAAA en Suisse, TaDaKids, TA-DAH MUSIC, TADABOOM!, Tadam Kids, **Tadaaz** = cadeaux personnalisés NL/BE très actif en pub). Ce n'est pas un blocage, mais : ne pas copier leurs codes visuels, éviter de viser la Suisse en priorité. **Aucune démarche juridique à proposer** (règle §1).
+- **Idées d'identité** :
+  - Concept : le moment du « **Ta-da !** » — un rideau de scène, une boîte cadeau ou une étoile qui s'ouvre et libère une note de musique.
+  - Slogans possibles : « Ta-da ! Une chanson rien que pour toi. » / « La chanson où ton enfant devient le héros. »
+  - Ton : magique, chaleureux, premium, jamais « cheap ». Palette pastel lumineuse (lilas, rose poudré, or, bleu nuit pour les scènes étoilées) cohérente avec les démos.
+### Identité choisie (01/10/2026) : « Lever de rideau »
+- Choix de la personne : piste **Lever de rideau** (fichiers : `brand/directions/rideau/`, spec complète dans `spec.json`, planche : https://claude.ai/artifact/7ABBdYA3mhpcpPPLmhLZT1).
+- Symbole : rideau de scène prune dont l'ouverture dessine l'étoile dorée du « Ta-da ! ». Slogan : « Ta-da ! La star, c'est toi. »
+- Palette : Prune velours `#45185A` (principal), Nuit de scène `#1B1640` (fonds sombres/hero), Or projecteur `#EDB445` (lumière, karaoké — jamais en texte sur fond clair), Crème `#FBF5EC`, Blanc lin `#FFFCF7`, Encre prune `#241330` (texte), Lilas `#D8CCF0`, Brume lilas `#EFEAFB`, Framboise `#B53A6E` (touches), Velours framboise `#8E2A58` (rideau animé).
+- Typo de la maquette validée : **Bodoni Moda** (titres) + **Figtree** (texte/interface). Point à revoir : les traits d'union fins de la Bodoni disparaissent en très grand.
+- Maquette de page d'accueil validée (base du vrai site) : `mockups/rideau/` — en ligne : https://claude.ai/artifact/TrgwxuFcGWNDM6R8G1tTwi. Pistes non retenues gardées dans `mockups/etoile`, `mockups/boite`.
+- Aperçu local : le serveur lancé par l'outil de prévisualisation ne peut pas lire `~/Documents` (protection macOS) → lancer `python3 -m http.server` depuis le terminal dans `mockups/`, ou publier en Artifact privé.
+- Historique de la recherche de nom (3 séries, ~130 noms) : `recherche/noms-de-marque.md`, `recherche/noms-verifications.json`. Surprisong a été écarté (lecture « sur prison », Google corrige en « surprising », concurrent néerlandais SongSurprise).
+
+---
+
+## 4. L'offre, les prix et les coûts
+
+### Packs (prix recommandés d'après l'étude concurrentielle)
+
+| Pack | Contenu | Prix normal | Prix Black Friday |
+|---|---|---|---|
+| **Chanson** | Chanson personnalisée 2–3 min (MP3) + pochette | **34,90 €** | 29,90 € |
+| **Clip illustré animé** | Chanson + clip vertical style livre de contes (profondeur, paillettes, paroles karaoké) | **54,90 €** | 49,90 € |
+| **Premium dessin animé 3D** | Chanson + clip 100 % animé style film d'animation, l'enfant en avatar (à partir d'une photo, optionnel) | **99 €** | 89 € |
+
+**Options** : express 24 h **+9,90 €** · 2e version (autre style/voix) **+9,90 €** · paroles illustrées à imprimer **+4,90 €** · retouche au-delà de la 1re offerte **9,90 €**.
+Ne pas descendre sous ~20 € (les chansons enfant IA bas de gamme sont à 2,99–19,99 €). Pas de faux prix barrés « ×2 » comme certains concurrents.
+
+### Coûts de production par commande (mesurés)
+
+| Poste | Coût |
+|---|---|
+| Paroles | 0 € (écrites par Claude) |
+| Musique Suno | ~0,45 € (Suno Pro 10 $/mois ÷ 20 téléchargements) |
+| Images clip illustré (12–15 images Higgsfield à 0,25 crédit) | ~3–4 crédits ≈ 0,20 € |
+| Dessin animé 3D (Kling, 1,5 crédit/s, ~40 s + plans ratés) | ~65–80 crédits ≈ 3–4 € |
+| Paiement Stripe (carte UE, conversion) | ~5,4 % + 0,30 $ → 2,14 € / 3,22 € / 5,61 € selon le pack |
+
+Crédit Higgsfield ≈ 0,05 € (pack 1 000 crédits = 49 €). Solde au 30/09 : **143,75 crédits** (plan Starter, 280/mois).
+
+### ⚠️ Goulot : quota Suno
+
+**Suno Pro = 20 téléchargements/mois** (limite depuis le 03/09/2026). Chaque chanson livrée **et** chaque correction livrée consomme un téléchargement. Au-delà de ~20 commandes/mois → passer à **Suno Premier** (60/mois, et exports via Suno Studio non plafonnés d'après plusieurs sources — à vérifier au moment voulu). D'où l'importance de **faire valider les paroles avant de composer**.
+
+---
+
+## 5. Marché et concurrence (résumé — détails dans `recherche/brief-concurrence.md`)
+
+- Marché en explosion depuis 2026 (ère Suno). Leaders FR en pub : **MeCantara** (~200 pubs Meta actives) et **Votre Mélodie** (~375 k visites/mois). 60+ petites boutiques derrière.
+- Prix courant d'une chanson : **29,90–39,95 €**, délai 48–72 h, express 24 h ≈ +9,90 €.
+- **Les 3 trous du marché à exploiter** :
+  1. **Les enfants sont quasi absents des pubs** (48 pubs sur 708 pour « chanson personnalisée »). Les leaders parlent couples/parents.
+  2. **La vraie vidéo est rare** (22 pubs sur 708 parlent de clip ; en France la vidéo = karaoké à 3–25 €). Nos démos sont un différenciateur fort.
+  3. **Noël n'a pas démarré** au 30/09 (6 pubs sur 708) alors que décembre fait 1,7 à 4,5× septembre/octobre pour ce type de cadeau.
+- **Aucun concurrent n'a d'application mobile**, et **aucun concurrent français ne propose l'envoi direct au destinataire** avec date programmée → avantage Tadasong.
+- Angles pub qui marchent chez les concurrents : réactions émotionnelles (« il a pleuré dès les 10 premières secondes »), prénom, livraison rapide, extrait gratuit avant paiement, avis clients.
+
+---
+
+## 6. Parcours client (spécifications)
+
+### 6.1 Formulaire de commande (multi-étapes, façon « quiz », mobile d’abord)
+
+**Champs communs** : pack · délai (standard / express) · occasion · **prénom** + aide à la prononciation (« Maël = ma-èl ») · âge · il/elle · style musical (berceuse, comptine, pop, pop-rock, rap enfant, variété…) · voix (femme/homme/enfant) · ton (tendre, rigolo, épique) · « de la part de ».
+
+**Mode A — « On écrit pour vous »** (par défaut) : 3 passions max · 3 qualités · entourage à citer (frère, cousine « jumelle », doudou, animal) · 1–2 anecdotes · message de fin · ce qu’il faut éviter.
+
+**Mode B — « J’écris mes paroles »** (rare en France = plus) : zones pré-découpées Couplet / Refrain avec compteur de caractères · choix « chanter tel quel » ou « adapter pour la rime » · case « Je suis l’auteur de ces paroles ».
+
+**Personnages de dessins animés** (ex. « elle adore Raiponce ») — texte à afficher :
+> « Nous ne citons ni personnages de dessins animés ni marques. Dites-nous ce que votre enfant aime chez eux : nous l’évoquerons à notre façon, par exemple "une princesse aux cheveux d’or si longs qu’ils touchent les nuages". »
+Même règle pour les visuels (jamais de ressemblance avec un personnage de studio) et les pubs. Suno bloque d’ailleurs souvent ces noms.
+
+**Photo (Premium uniquement, optionnelle)** : envoyée après achat via un lien sécurisé. Cases : « Je suis titulaire de l’autorité parentale » + « J’accepte que la photo soit traitée par l’IA uniquement pour ce clip ». Photo supprimée automatiquement 30 jours après livraison. Jamais d’usage pub sans accord séparé.
+
+**Case obligatoire au paiement** : « Je demande la fourniture immédiate de ce contenu numérique personnalisé et reconnais perdre mon droit de rétractation » (recopiée dans l’email de confirmation).
+
+### 6.2 Validation des paroles (tacite, décision du 01/10/2026, §13)
+- Au 1er passage après le paiement (sous 24 h maximum), le client reçoit ses paroles **dans le texte d’un email** (E2, Resend), avec en tête les questions de vérification (prononciation du prénom « Té-o », surnom deviné…).
+- Il a **12 h pour répondre** s’il veut un changement ; **sans réponse, la création démarre** (validation tacite). Une réponse « c’est parfait » lance la création tout de suite.
+- **2 allers-retours inclus** (version 2 = email E2b, nouvelle fenêtre de 12 h) ; **le délai de livraison repart de la nouvelle version**.
+- **Express 24 h** : pas de fenêtre, la chanson est créée dans le même passage ; une erreur signalée avant Suno est corrigée (Claude redemande s’il y a une réponse juste avant Suno, puis avant l’email « Ta-da ! »).
+- Mode « J’écris mes paroles » (tel quel ou adapté) : même email, même fenêtre de 12 h.
+- Avant l’email, Claude passe le contrôle automatique `pipeline/controle_paroles.py` (code 0 obligatoire, §8.1).
+- Retouches après livraison : erreur de notre part ou prénom mal prononcé = toujours gratuit ; 1 retouche offerte ; ensuite 9,90 €.
+
+### 6.3 Livraison — email ET espace client
+- **Email « Ta-da ! »** (E3, par Resend ; la notification Shopify « Confirmation d’expédition » seulement si son test réussit, `boutique/NOTIFICATIONS.md` §2) avec le lien vers une **page privée par chanson** (`/pages/cadeau-<12 caractères>`, fichiers dans Shopify Fichiers) : lecteur audio/vidéo, paroles, téléchargement MP3/MP4/PDF, bouton partager (WhatsApp), « Remercier » si l’acheteur l’a accepté.
+- **Espace client Shopify** (connexion par code, sans mot de passe) : la commande passe « Traitée » et garde le lien de la page (lien de suivi de l’exécution, à vérifier sur la commande test). Statut détaillé (paroles envoyées → en création → prêt), bouton « Ma chanson » et « Offrir par email » : après le lancement (petite appli privée gratuite, §13).
+- Liens secrets, non indexés (`seo.hidden` + `noindex`).
+
+### 6.4 Envoyer le cadeau au destinataire (fonctionnalité phare)
+1. À la dernière étape de commande : option **« Envoyer directement au destinataire »** — prénom, **email** (celui d’un parent si enfant), **message**, **date et heure d’envoi** (défaut : dès que prêt), expéditeur nommé ou anonyme.
+2. Bouton « Offrir par email » dans l’espace client : après le lancement (en V1, l’acheteur partage le lien de la page, ou répond à l’email « Ta-da ! »).
+3. L’envoi part **une fois la chanson livrée** (page créée), à la date choisie : Resend le programme dès la livraison si la date est à 30 jours ou moins ; au-delà, il est programmé lors d’un passage ultérieur (étiquette `cadeau-a-programmer`). L’acheteur peut modifier ou annuler en répondant à l’email « Ta-da ! » (`page_cadeau.py corriger-envoi`, `email_resend.py reschedule` / `cancel`).
+4. **Email cadeau** : « {Prénom} t’a envoyé un cadeau », bouton « Ouvrir mon cadeau ». **Aucune pub dans cet email, aucun pixel de suivi**, mention « {Prénom} nous a donné votre adresse pour ce cadeau » + lien confidentialité.
+5. **Page de déballage** : animation (boîte/rideau qui s’ouvre, « Ta-da ! »), puis clip + paroles + téléchargement + partage WhatsApp + « Remercier {prénom} ».
+6. Plus bas sur la page (pas dans l’email) : **« Crée la tienne –10 % »** + case newsletter **non cochée**.
+7. L’acheteur est prévenu quand l’email cadeau **part** (E5, facultatif). Être prévenu quand le cadeau est **ouvert** demande un serveur : reporté. Invitation à partager la vidéo de réaction ; **parrainage** gagnant-gagnant (plus tard).
+8. Email du destinataire effacé 30–90 jours après livraison.
+
+---
+
+## 7. Le site — décisions techniques
+
+> ⚠️ **MISE À JOUR 01/10/2026 : on part finalement sur Shopify (plan Basic) avec un thème 100 % sur mesure** (voir §12). La stack Next.js/Stripe ci-dessous reste une alternative documentée, non retenue pour le lancement.
+
+**Ancienne décision (30/09) : site 100 % sur mesure, pas Shopify, pas d'application mobile avant le Black Friday.**
+- Pourquoi pas d'app : aucun concurrent n'en a ; Apple imposerait probablement son paiement (EU : 15–26 %, Suisse : 30 % obligatoire) ; acquisition pub bien plus chère ; délais de validation. → Faire une **PWA** (site installable sur l'écran d'accueil + notifications « paroles à valider », « ta chanson est prête »). Vraie app éventuelle en 2027 si usage récurrent.
+- Pourquoi pas Framer seul : pas de paiement, pas d'espace client, pas de livraison de fichiers par commande.
+
+### Stack
+
+| Brique | Choix | Notes |
+|---|---|---|
+| Front + back | **Next.js** (App Router, TypeScript) | Mobile-first, SEO |
+| Animations | **Motion** (ex-Framer Motion), **GSAP**, **Lottie** | Gratuits, usage commercial OK. Viser le niveau framer.com : scroll, transitions, déballage du cadeau |
+| Hébergement | **Vercel Pro** (20 $/mois dès l'ouverture de la vente — l'offre gratuite interdit l'usage commercial) | Alternative : Cloudflare |
+| Paiement | **Stripe Checkout**, compte de la LLC US | Cartes, Apple Pay, Google Pay, Bancontact. **Pas** de Klarna ni TWINT sur compte US ; PayPal = intégration séparée |
+| Base de données + comptes | **Supabase** (Postgres, auth par lien magique, stockage) | Offre gratuite au début |
+| Emails | **Resend** (transactionnels + envoi programmé) | Gratuit jusqu'à 3 000 emails/mois |
+| Fichiers MP3/MP4 | **Cloudflare R2** (pas de frais de téléchargement), liens signés | Suppression automatique des photos |
+
+Coût fixe estimé : ~0 € avant lancement, ~56 €/mois vers 100 commandes (hors frais Stripe).
+
+### Pages / écrans V1
+1. **Accueil** (très soignée, animée) : promesse, les **3 démos** (avec leur description), comment ça marche, packs et prix, avis, FAQ, CTA.
+2. **Commande** (quiz multi-étapes, §6.1) → Stripe Checkout.
+3. **Confirmation** + email.
+4. **Validation des paroles** (lien privé).
+5. **Page cadeau / livraison** (lien privé, déballage animé).
+6. **Espace client** (lien magique).
+7. Pages légales : CGV (clause fourniture immédiate), confidentialité, mentions, contact.
+8. **Back-office** simple (protégé) : liste des commandes par statut (payée → paroles à écrire → paroles envoyées → validées → en production → livrée), fiche commande avec les réponses du formulaire, zone pour déposer les fichiers finaux (upload vers R2), bouton « livrer » (déclenche email + envoi cadeau programmé).
+
+### Démos à intégrer (déjà prêtes — `assets/demos/`)
+
+| Démo | Pack | Description à afficher |
+|---|---|---|
+| `Démo 1 - Chanson - Théo.mp4` (+ `1-chanson-theo/cover_titled.png`) | Chanson | « Théo, 6 ans, fan de dinosaures et de foot, fête son anniversaire. Il a une grande sœur, Margot. » |
+| `Démo 2 - Clip illustré - Inès.mp4` | Clip illustré animé | « Inès, 4 ans, adore les licornes et sa petite sœur Lina. » |
+| `Démo 3 - Premium dessin animé - Adam.mp4` | Premium dessin animé 3D | « Adam, 7 ans, rêve d'être astronaute avec son chien Pixel. » |
+
+Toutes les infos (titre, occasion, centres d'intérêt, paroles, style Suno) : `assets/demos/demos.json` et `description.txt` dans chaque dossier. Les enfants des démos sont **fictifs** (aucune vraie photo).
+Les vidéos sont lourdes (19–56 Mo) : les réencoder en versions web légères (720p, ~2–4 Mo par 30 s, + poster image) pour le site.
+
+---
+
+## 8. Chaîne de production d’une commande (testée et validée)
+
+### 8.1 Paroles (Claude)
+- Structure Suno avec balises **entre crochets** (non chantées) : `[Verse 1] [Pre-Chorus] [Chorus] [Bridge] [Final Chorus] [Outro]`.
+- **Jamais de parenthèses** (Suno les chante comme des chœurs). Pour un murmure : balise `[Whispered]`.
+- **Prénoms : les écrire avec un tiret** pour la prononciation française : `Li-lia`, `Té-o`, `I-nès`, `A-dam`. « Nathan » était prononcé à l’anglaise → prénom changé ; en cas de souci, tester sans tiret ou passer à une voix féminine.
+- Ajouter au style : **`native French pronunciation`** (règle, comme le skill `commandes` §5). `clear French pronunciation` n’est que toléré : le contrôle l’accepte avec un avertissement « à vérifier », et on le remplace.
+- **Contrôle automatique avant l’email des paroles** : `python3 pipeline/controle_paroles.py commandes/<n°>` doit finir au **code 0** (prénom, entourage, « À éviter », marques, nombres en lettres, parenthèses, accords, âge, occasion, message de fin, longueur, style). Ses questions et informations (`email_e2`) vont en tête de l’email E2. Tests : `python3 pipeline/tests_controle/lancer_tests.py`.
+- Chanson complète ≈ 2–2 min 30 ; version courte pour dessin animé ≈ 20–40 s (mettre le refrain en premier + `no intro, vocals start immediately`).
+- Exemples de styles utilisés (voir `demos.json`) : `French children's pop, magical fairytale, bright and bubbly, cute sweet young female vocal, glockenspiel, sparkly synths…`
+
+### 8.2 Musique (Suno — manuel)
+- **L’automatisation de Suno est bloquée** (clics simulés refusés, protections anti-robot à ne pas contourner). Workflow : Claude prépare paroles + style + titre → **la personne colle dans suno.com (mode Advanced) et clique Create** → écoute les 2 versions → télécharge la meilleure en MP3.
+- Mode gratuit = usage non commercial ; **Suno Pro** requis pour vendre (déjà pris).
+
+### 8.3 Transcription / calage des paroles
+`pipeline/transcribe.py <dossier> "<prénoms, mots clés>"` → `transcript.json` (faster-whisper small, mots horodatés). Le prompt initial avec les prénoms aide la reconnaissance.
+
+### 8.4 Clip illustré animé (pack 2)
+1. Images Higgsfield : modèle **`gpt_image_2_5`**, 9:16, **0,25 crédit/image**. Générer d’abord **1 image de référence du personnage**, puis chaque scène avec cette référence (`image_references`) pour garder le même visage. Style « soft 2D storybook watercolor ». Demander « no text » et **garder le tiers bas calme** (paroles). Max ~6 générations en parallèle (sinon erreur 429).
+2. Détourage : `rembg` modèle **`isnet-anime`** (+ `post_process_mask=True`) → `layers/<nom>_fg.png` ; décor : `cv2.inpaint` (masque dilaté 31 px, Telea 12) + flou 1,2 → `layers/<nom>_bg.png` (voir `assets/demos/2-clip-ines/make_layers.py`). Mettre `"parallax": false` pour les scènes au détourage raté.
+3. `scenes.json` = `[{ "image": "images/x.png", "from_line": <index ligne>, "parallax": true }]` ; `config.json` = `{ "title": "…" }` (+ options `title_window`, `line_spans`, `line_words` pour corriger un timing).
+4. Rendu : depuis le dossier du clip, `python ../pipeline/build_clip_v2.py` (effet de profondeur, paillettes, transitions « poussière d’étoiles », karaoké doré mot à mot) → `clip_v2.mp4`, ~2 min 30 de calcul.
+
+### 8.5 Dessin animé 3D (pack Premium)
+1. Avatar : `gpt_image_2_5` avec la/les photo(s) en `image_references` (upload via `media_upload` + PUT + `media_confirm`), style « high-end 3D animated feature film, stylized CGI… Original character design, not resembling any existing studio character ».
+2. 6–8 images clés (une par ligne de paroles) avec l’avatar en référence.
+3. Animation : **`kling3_0`**, **`mode: "std"`** (le mode `pro` est refusé sur le plan Starter), **`sound: "off"`** (divise le coût par 2), 9:16, durée 3–15 s = durée du segment. **1,5 crédit/seconde**. Refaire ~1 plan sur 4–8 (grimace, déformation).
+4. `shots.json` = `{ "end": <s>, "shots": [{ "video": "shots/s1.mp4", "from_line": 0 }, …] }` puis `python pipeline/build_anime.py <dossier_du_clip>` (fondus, karaoké, paillettes, fondu final).
+5. **Pas de synchronisation des lèvres** (choix fait : on s’en passe). Si besoin un jour : Sync Lipsync 3 dans Higgsfield (3,6 crédits/s) sur les plans chantés face caméra, ou Kling Lip Sync via fal.ai (~0,30 $ pour 3 plans).
+6. Refusé / bloqué sur Starter : Kling `pro`, Seedance 2.5.
+
+### 8.6 Contrôle qualité avant livraison
+Extraire ~10 images (ffmpeg) et vérifier : même visage d’un plan à l’autre, aucun texte parasite dans les images, pas de bande noire, paroles au bon moment, audio présent, durée = chanson, rien qui ressemble à un personnage de studio.
+
+### 8.7 Références Higgsfield
+- Workspace : `952690e2-67cd-4cf1-9822-e096b1b8b3e5` · dossier projet : `050f0ab4-c4e0-4a4e-9c61-6165781c6546`.
+- Connexion MCP dans Claude Code : `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` puis `/mcp` pour se connecter.
+- Toujours faire un `get_cost: true` avant une génération coûteuse et annoncer le coût avant de lancer.
+
+---
+
+## 9. Environnement technique local
+
+```bash
+cd ~/Documents/Tadasong
+python3 -m venv .venv
+.venv/bin/pip install -r pipeline/requirements.txt
+# ffmpeg est installé via Homebrew (/opt/homebrew/bin/ffmpeg) — il n'a PAS drawtext/subtitles : le texte est dessiné avec Pillow
+```
+- Police utilisée pour les paroles : `/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf`.
+- Mac Apple Silicon, 10 cœurs : les rendus sont parallélisés (multiprocessing).
+- TrendTrack (plan Starter) : pas de connecteur MCP (réservé au plan Pro) ; utilisable via le navigateur (la recherche interne `POST /api/v1/explorer/websites/search?workspaceId=f3f5dca7-4261-479f-b7c9-b6a4e1a9c5b0` fonctionne depuis une page connectée). Probablement à résilier.
+
+---
+
+## 10. Inventaire du dossier
+
+```
+Tadasong/
+├── TADASONG.md              ← ce fichier
+├── CLAUDE.md                ← règles courtes chargées automatiquement par Claude Code
+├── pipeline/                ← scripts de production réutilisables (testés)
+│   ├── build_clip.py        ← fonctions communes (normalisation, lecture des paroles)
+│   ├── build_clip_v2.py     ← clip illustré animé (profondeur, paillettes, karaoké)
+│   ├── build_anime.py       ← montage du dessin animé 3D (plans Kling + karaoké)
+│   ├── transcribe.py        ← transcription horodatée (faster-whisper)
+│   ├── make_audio_demo.py   ← vidéo « lecteur audio » du pack Chanson
+│   ├── make_cover.py        ← pochette titrée
+│   ├── make_layers.py       ← détourage + décors pour la profondeur
+│   └── requirements.txt
+├── assets/
+│   ├── demos/               ← les 3 démos finales + tous leurs fichiers sources
+│   │   ├── demos.json       ← descriptions, paroles, styles (pour le site)
+│   │   ├── 1-chanson-theo/  2-clip-ines/  3-premium-adam/
+│   │   └── Démo 1/2/3 ….mp4 ← versions prêtes à partager
+│   └── tests-lylia/         ← premiers tests perso (cousine, mineure :
+│                              usage privé uniquement, jamais sur le site ni en pub)
+└── recherche/
+    ├── brief-concurrence.md        ← concurrence, prix, formulaire, trous du marché
+    ├── concurrents-verifies.json   ← 59 concurrents vérifiés (prix, packs, trafic)
+    ├── brief-app-site-cadeau.md    ← app vs site, envoi cadeau, stack technique
+    ├── noms-de-marque.md / noms-verifications.json / verification-3-noms.json
+    └── shopify-livraison-legal.json ← ANCIEN (quand Shopify était envisagé) — ignoré
+```
+
+Les scripts dans `assets/demos/*/` sont des copies historiques (chemins de l'ancienne session) : **utiliser ceux de `pipeline/`**.
+
+---
+
+## 11. Prochaines étapes (dans l’ordre)
+
+> Mise à jour du 01/10/2026 : on est sur **Shopify** (§12), plus sur Next.js. La liste détaillée et ordonnée de tout ce qui reste avant le 27/10 (qui fait quoi, opérations Shopify validées) est dans **`boutique/MISE-EN-PLACE.md`**.
+
+- [x] **Toi** : acheter **tadasong.com** + **tadasong.fr** (fait le 01/10/2026, chez OVH) et brancher tadasong.com à Shopify (fait : domaine principal en https ; tadasong.fr redirige ; expéditeur `bonjour@tadasong.com` authentifié, DMARC `p=none`).
+- [x] **Claude** : identité visuelle « Lever de rideau », maquette, thème sur mesure (non publié), prix en € et CHF, code CADEAU10, page cadeau, scripts du process après achat (`pipeline/email_resend.py`, `controle_paroles.py`, `page_cadeau.py`), skill `commandes` réécrit.
+- [x] **Toi** : choisir les 2 heures fixes des passages « traite les commandes » : **9 h et 19 h** (§13).
+- [x] **Toi** : compte **Resend** gratuit + domaine `tadasong.com` (expéditeur `bonjour@tadasong.com`, le même que Shopify) + DNS OVH + clé sur le Mac + 1er envoi réel de test (fait le 01/10/2026 au soir, `boutique/RESEND.md` §3).
+- [ ] **Toi** : contrôles de l’envoi réel qui restent (SPF/DKIM/DMARC « PASS », envoi programmé sur l’offre gratuite, Gmail/Outlook) : `boutique/MISE-EN-PLACE.md` étape 3. Boîte `bonjour@tadasong.com` et réponse : faites (§13).
+- [x] **Claude** : métachamps (16), clip de démo d’Adam dans Fichiers, vidéo de démo de la page cadeau, prix en € et CHF et page cadeau sur le thème non publié (vérifié par l’API le 01/10/2026 vers 21 h 30).
+- [ ] **Claude** (avec ton « oui ») : envoyer les dernières versions du thème : questionnaire (`theme/CADEAU_PUSH.md`, zone quiz) et textes du site (`theme/TEXTES_PUSH.md`), 19 fichiers.
+- [ ] **Claude** : espace paroles avec IA (décision du 01/10 au soir, §13), en cours dans `paroles-ia/` et le thème.
+- [ ] **Toi** : Flow (`boutique/FLOW.md`), notifications (`boutique/NOTIFICATIONS.md`), mode test des paiements.
+- [ ] **Toi + Claude** : commande test complète (paroles, réponse, page cadeau, « Ta-da ! », cadeau programmé, avis J+3) : liste des tests dans l’ordre dans `boutique/TESTS-LANCEMENT.md`.
+- [ ] **Toi** : publier le thème, modèle `creer` de la page « Créer sa chanson », retirer le mot de passe **au plus tard le 27/10** ; vente au prix normal **dès le 28/10**.
+- [ ] **Toi** : créer **@tadasong.fr** sur Instagram et TikTok (+ `@tadasong` sur TikTok/Pinterest s’il est encore libre) ; résilier le renouvellement TrendTrack.
+- [ ] Contenu organique TikTok/Reels dès la mise en ligne (démos, coulisses) ; pubs Meta le 20/11. Le budget pub reste à définir ensemble.
+- [ ] Après le lancement : petite appli privée d’espace client (« Ma chanson », avancement, « Je valide », « Offrir par email »).
+
+## 12. Boutique Shopify (décision du 01/10/2026 : thème sur mesure sur Shopify)
+
+- Boutique : `eak722-v2.myshopify.com` (plan **Basic**, pays de l'entreprise **États-Unis**, devise boutique USD — prix en euros et CHF via Shopify Markets, fait). Nom de la boutique : « Tadasong » ; domaine principal `https://tadasong.com`. Connecteur Shopify branché dans Claude.
+- Pourquoi Shopify : même design (thème codé sur mesure depuis `mockups/rideau/`), + paiement/PayPal, espace client, promos BF, relance panier, pixels, appli mobile avec notifications. Détails : `recherche/brief-shopify-faisabilite.md`.
+- Applis : **remplacé par §13** (décision du 01/10/2026) : ni Proofer, ni Filemonk, ni Mechanic (Mechanic = plan B documenté). Restent Flow, Facebook & Instagram, TikTok. Petite appli privée plus tard pour l’espace client.
+- Produits numériques (sans livraison), **actifs et publiés sur la Boutique en ligne** (vérifié le 01/10/2026). Prix de base en USD (≈ prix € visés) ; prix fixes en € et CHF ci-dessous :
+
+| Produit | Product ID | Variant ID | Prix USD | Prix € visé |
+|---|---|---|---|---|
+| Chanson personnalisée | gid://shopify/Product/16603055489415 | gid://shopify/ProductVariant/67609403163015 | 40.90 | 34,90 |
+| Clip illustré animé | gid://shopify/Product/16603055915399 | gid://shopify/ProductVariant/67609403621767 | 63.90 | 54,90 |
+| Premium dessin animé 3D | gid://shopify/Product/16603055948167 | gid://shopify/ProductVariant/67609403654535 | 114.90 | 99,00 |
+| Option express 24 h | gid://shopify/Product/16603055980935 | gid://shopify/ProductVariant/67609403687303 | 11.90 | 9,90 |
+| Option 2e version | gid://shopify/Product/16603056013703 | gid://shopify/ProductVariant/67609403720071 | 11.90 | 9,90 |
+| Option paroles illustrées | gid://shopify/Product/16603056046471 | gid://shopify/ProductVariant/67609403752839 | 5.90 | 4,90 |
+
+- Thème : `theme/` (OS 2.0) → zip `tadasong-theme-rideau.zip` à importer (Boutique en ligne → Thèmes → Ajouter un thème → Importer un fichier zip). L'API autorise l'écriture de fichiers de thème uniquement sur un thème NON publié.
+- **Prix par pays (fait le 01/10/2026)** : marché Europe (FR, BE, LU, MC) en EUR et marché Suisse (CH, LI) en CHF, avec prix fixes (34,90 / 54,90 / 99 / 9,90 / 9,90 / 4,90) et catalogues actifs. Vérifié par l'API. Le reste du monde voit les prix USD. Identifiants dans `boutique/MARCHES-EUR.md` §8.
+- **Code CADEAU10** (01/10/2026) : –10 % sur tout, une fois par client, sans date de fin, non cumulable. Utilisé par le bouton « Crée la tienne » de la page cadeau.
+
+## 13. Process après achat — décisions du 01/10/2026 (voir `recherche/process-apres-achat.md`)
+
+- **Plus de Proofer, Filemonk ni Mechanic** (0 $/mois d’applis). Emails : notifications Shopify natives + **Resend gratuit** (3 000/mois, envoi programmable jusqu’à 30 jours) lancé par Claude pendant la routine ; Brevo gratuit en secours. Mechanic reste un **plan B** documenté (`boutique/MECHANIC-cadeau.md`, réglage `canal_cadeau` = `mechanic`).
+- **Validation des paroles TACITE** (choix de la personne) : paroles envoyées dans le corps d’un email (avec question de prononciation si doute) ; le client a **12 h** pour demander un changement ; sans réponse, la création démarre. Express 24 h : pas de fenêtre, création dans le même passage.
+- **Promesse « Livraison en 48 h » conservée** (choix de la personne) → **2 passages « traite les commandes » par jour, à heures fixes, sans exception**. Paroles au 1er passage après la commande ; production au 1er passage après la fin de la fenêtre de 12 h. Passages **espacés de 10 à 14 h** (ex. 9 h et 19 h) : pire cas ≈ 40 h pour une Chanson, ≈ 42 h pour un Clip ou un Premium (+1 h la semaine du changement d’heure), ≈ 19 h en express ; des passages rapprochés (ex. 8 h et 12 h) feraient dépasser 48 h (`boutique/MISE-EN-PLACE.md` §3.1). En cas de demande de modification, le délai repart de la validation de la nouvelle version (à dire dans la FAQ).
+- **Livraison** : page privée par commande (fichiers dans Shopify Files) + email « Ta-da ! ». **Cadeau** : email au destinataire programmé via Resend (≤ 30 jours ; au-delà, programmé lors d’un passage ultérieur).
+- **Domaines tadasong.com / tadasong.fr achetés chez OVH** : DNS géré chez OVH (brancher à Shopify, authentifier l’expéditeur Shopify, ajouter les enregistrements Resend).
+- Espace perso (« Ma chanson », « Je valide ») : après le lancement, appli privée gratuite.
+
+**Mise en œuvre (01/10/2026)**
+- **Routine** : `.claude/skills/commandes/SKILL.md` (« traite les commandes », 6 temps par passage : réponses des clients → nouvelles paroles + E2 → production → livraison → cadeaux → modifications E2b). Étiquettes : `a-ecrire` → `paroles-envoyees` → `en-production` → `livre` ; `valide` supprimée (la validation est notée dans `brief.json`) ; repères `express`, `cadeau`, `page-cadeau`, `cadeau-a-programmer`, `cadeau-programme`, `cadeau-envoye`, `cadeau-annule`, `avis-demande`. Les étiquettes cadeau résument toutes les chansons de la commande (`cadeau-envoye` seulement quand plus aucun cadeau n’attend) ; l’état de chaque chanson est dans son `brief.json` (`cadeau_etat`). Commande à plusieurs chansons : étape de la commande = la chanson la moins avancée, fin de fenêtre = la plus tardive. Retouche après livraison : SKILL §9.6.
+- **Heure limite** : dans `brief.json` (`fin_fenetre`, recopiée de `paroles_limite` écrit par `email_resend.py`) et sur la commande (métachamp `tadasong.fin_fenetre`, « Paroles – réponse attendue avant »).
+- **Scripts** : `pipeline/controle_paroles.py` (code 0 avant E2), `pipeline/email_resend.py` (E2, E2b, E3, E4, E5 ; `--etiquettes`), `pipeline/page_cadeau.py` (page privée ; `corriger-envoi` donne les commandes Resend), `pipeline/paroles_pdf.py` (PDF livré, plus une épreuve).
+- **Réglages** : `pipeline/emails/config.json` → `expediteur` = `Tadasong <bonjour@tadasong.com>` (domaine `tadasong.com` vérifié chez Resend le 01/10/2026 au soir), `canal_cadeau` = `resend`, `canal_tada` = `resend` (E3 par Resend, exécution Shopify sans notification ; `shopify` seulement après le test de `boutique/NOTIFICATIONS.md` §2).
+- **Livraison dans Shopify** : mutation `LivrerCommande` (liens de la page + `fulfillmentCreate` + `livre`) ; Flow envoie l’avis J+3 sur « Order fulfilled » (`boutique/FLOW.md`).
+- **Guides** : `boutique/MISE-EN-PLACE.md` (ce qui reste avant le 27/10), `NOTIFICATIONS.md`, `RESEND.md`, `PAGE-CADEAU.md`, `FLOW.md`, `EMAILS.md`, `GUIDE-APPLIS.md` (plus que Flow, Messaging et les applis pub).
+- **Simulation** du 01/10/2026 (4 commandes fictives, faux serveur Resend, réponses Shopify simulées) : Chanson standard, Clip + cadeau à J+10 + remerciement, Premium express, Chanson avec demande de modification → toutes livrées dans les délais. Vérification adverse puis correctifs le soir même : deux chansons-cadeaux dans une commande (le 2e cadeau était bloqué par `cadeau-envoye`), express relu avant Suno, retouche après livraison, cadeau anonyme, « Remercier » sans nom, cadeau déplacé à plus de 30 jours.
+- **Emails opérationnels (01/10/2026)** : boîte `bonjour@tadasong.com` (OVH, sur Mac + iPhone) ; expéditeur Shopify authentifié (6 CNAME + DMARC `p=none` chez OVH) ; Resend : team « Tadasong », domaine **tadasong.com** (racine, région Irlande) **Verified**, expéditeur `Tadasong <bonjour@tadasong.com>` (pipeline/emails/config.json), clé « Sending access » dans `~/.tadasong/resend.env` (600). Test réel E2 envoyé à l'iCloud de la personne : arrivé en boîte de réception, réponse bien reçue sur bonjour@. RayanKnows utilisera une autre team Resend.
+- **Heures des 2 passages « traite les commandes » : 9 h et 19 h** (heure de Paris), tous les jours (choix de la personne, 01/10/2026). Pire cas ≈ 39 h 30 (Chanson), ≈ 42 h (Clip/Premium), ≈ 19 h (Express).
+- **Décision du 01/10/2026 (soir)** : on **encourage le client à répondre** (« Répondez OK pour lancer la création tout de suite, ou dites-nous quoi changer ») ; dès qu'il valide, production au passage suivant. Sans réponse sous 12 h : on lance quand même (mention discrète). **Espace paroles avec IA à construire dès maintenant (avant le 27/10)** : page privée par commande (lien dans l'email E2, sans compte) façon tchat, boutons « C'est parfait » / « Changer quelque chose », IA (API Claude) qui réécrit selon nos règles, 3 retouches IA max puis la personne reprend la main ; backend Cloudflare Worker ; la personne a déjà des comptes Cloudflare et Anthropic (autre business) → clés/espace dédiés à Tadasong.
+- **Conservation (choix de la personne, 01/10/2026)** : pages cadeau/livraison et fichiers livrés (vidéo, MP3, PDF) supprimés **6 mois** après la livraison (à dire dans l'email « Ta-da ! ») — `PAGE-CADEAU.md` §6.
+- **Avis et chiffres (02/10/2026)** : réaffichés avec étiquettes puis RETIRÉS à la demande de la personne (section Avis masquée, preuve sociale du hero vide) ; à remettre avec de vrais avis. Historique : réaffichés, **avec leurs étiquettes « Exemple » / « chiffres d'exemple »** (envoyé sur le thème non publié, index.json md5 9c8d96ee…). Claude ne retire pas ces étiquettes tant que les avis/chiffres sont fictifs ; à remplacer par de vrais avis clients (avec accord) dès que possible — piste : 5 à 10 chansons offertes à l'entourage en octobre contre un avis honnête.
+- **Reste à faire (02/10/2026)** : mettre en ligne l'espace paroles (accès Anthropic workspace « Tadasong » + plafond, appli Shopify Dev Dashboard `write_orders`, compte Cloudflare séparé → `paroles-ia/README.md` §2), créer la page « Mes paroles » (PAROLES_PUSH.md), Flow, notifications (NOTIFICATIONS.md), commande test (TESTS-LANCEMENT.md), textes légaux (personne), publication du thème + modèle `creer` + retrait du mot de passe le jour J.
+- **Espace paroles, mise en place (02/10/2026)** : tests Worker 138/138 ; secret des liens créé (`~/.tadasong/paroles.env`, 600) — NE PLUS LE RECRÉER ; métachamps de commande `tadasong.paroles` et `tadasong.paroles_journal` créés ; page « Mes paroles » créée (`gid://shopify/Page/762766066055`, handle `mes-paroles`, modèle `paroles`, seo.hidden = 1). Reste : accès Shopify Dev Dashboard, compte Cloudflare + `wrangler login`, workspace/clé Anthropic, `wrangler deploy` + secrets, adresse du Worker dans la section, Flow « 3 · Espace paroles : alerte », essai complet.
+- **Espace paroles EN LIGNE (02/10/2026)** : Worker `https://tadasong-paroles.serveur-traduction.workers.dev` (compte Cloudflare de la personne, sous-domaine `serveur-traduction`), 4 secrets rangés par la personne (Shopify client credentials de l'appli Dev Dashboard « Tadasong – Espace paroles » installée, clé Anthropic du workspace « Tadasong », secret des liens). Testé : santé OK, 401 sans jeton, CORS limité à tadasong.com, accès Shopify OK (commande inventée → `commande_introuvable`). `page.paroles.json` pointe sur le Worker (md5 4989dfac…, envoyé). `pipeline/emails/config.json` → `espace_paroles` reste à `false` jusqu'à la commande test complète. Scripts : `paroles-ia/outils/mise-en-ligne.sh` et `mise-en-ligne-suite.sh`. `src/shopify.js` journalise maintenant la raison d'un refus de jeton (ex. app_not_installed).
+- **Test espace paroles réussi (02/10/2026, commande test #1001)** : E2 envoyé, client (la personne) a posé une question vague → l'IA a demandé des précisions → « refrain plus rigolo » → version 2 → validée ; étiquettes `paroles-validees` + `alerte-paroles` posées par le Worker ; coût IA ≈ 0,04 $. Test arrêté avant production (choix de la personne). Thème sur mesure PUBLIÉ par la personne (boutique toujours sous mot de passe). `pipeline/emails/config.json` → `espace_paroles` = true.
+- **Décision (02/10/2026)** : la routine doit tourner SANS le Mac → routine cloud Anthropic 9 h / 19 h (chantier en cours, `boutique/ROUTINE-CLOUD.md`). Emails clients envoyés automatiquement après contrôles (doute = demander) ; crédits Higgsfield : Clip automatique, Premium sur accord ; Suno sur iPhone + dépôt du MP3 via une page « Atelier » privée ; notes pour Claude (réponses clients) dans l'Atelier.

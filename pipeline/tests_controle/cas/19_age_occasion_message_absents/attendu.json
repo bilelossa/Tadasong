@@ -1,0 +1,16 @@
+{
+  "description": "Âge (8 ans), occasion (Noël) et message de fin absents des paroles ; un couplet de 10 vers et un vers interminable ; « Oscar » ajouté alors que le client ne l’a pas cité.",
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "age",
+      "occasion",
+      "message_fin"
+    ],
+    "a_verifier": [
+      "longueur.section",
+      "longueur.vers",
+      "entourage.inconnu"
+    ]
+  }
+}

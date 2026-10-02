@@ -1,0 +1,16 @@
+{
+  "description": "Champ « À éviter » : « le mot « bébé », le surnom Loulou ». Les paroles disent « bébés » et « Loulou » : consigne impérative non respectée.",
+  "options": [
+    "--version-courte"
+  ],
+  "code": 1,
+  "doit_contenir": {
+    "a_corriger": [
+      "a_eviter"
+    ]
+  },
+  "messages_contiennent": [
+    "« bébé »",
+    "« Loulou »"
+  ]
+}

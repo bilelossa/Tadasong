@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tadasong — Direction Rideau</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="png/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="png/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,50,0;1,9..144,400..500,100,1&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --prune: #45185A;
+    --prune-hover: #56216E;
+    --framboise: #B53A6E;
+    --velours: #8E2A58;
+    --or: #EDB445;
+    --or-clair: #F7D98B;
+    --creme: #FBF5EC;
+    --lin: #FFFCF7;
+    --encre: #241330;
+    --fumee: #655470;
+    --nuit: #1B1640;
+    --loge: #29225A;
+    --lilas: #D8CCF0;
+    --brume: #EFEAFB;
+    --rose: #F3D9E2;
+    --ligne: rgba(69, 24, 90, .12);
+    --ombre: 0 1px 2px rgba(36, 19, 48, .05), 0 18px 40px -22px rgba(36, 19, 48, .28);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --ease-rideau: cubic-bezier(.76, 0, .24, 1);
+    --display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --texte: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--encre);
+    font: 400 17px/1.6 var(--texte);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--or); outline-offset: 3px; border-radius: 12px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
+
+  /* ---------- Typographie : Fraunces SOFT 50 (plus net), italique SOFT 100 pour l'accent ---------- */
+  .display, h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+    margin: 0;
+  }
+  h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.03; letter-spacing: -0.022em; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.016em; }
+  h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+  .accent, h1 em, h2 em { font-family: var(--display); font-style: italic; font-weight: 500; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  .overline {
+    font: 600 12px/1.2 var(--texte);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--prune);
+    margin: 0 0 14px;
+  }
+  .lead { font-size: clamp(17px, 2vw, 19px); line-height: 1.6; color: var(--fumee); max-width: 60ch; }
+  p { margin: 0; }
+
+  /* ---------- Icônes d'interface : flèche, lecture, coche. L'étoile est réservée au logo et à la révélation. ---------- */
+  .ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ico-plein { fill: currentColor; stroke: none; }
+
+  /* ---------- Boutons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 26px;
+    border-radius: 999px; border: 0;
+    font: 600 16px/1 var(--texte); letter-spacing: .005em;
+    text-decoration: none; cursor: pointer;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease);
+  }
+  .btn .ico { transition: transform .25s var(--ease); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover .fleche { transform: translateX(3px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primaire { background: var(--prune); color: var(--creme); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px -12px rgba(69,24,90,.7); }
+  .btn-primaire:hover { background: var(--prune-hover); }
+  .btn-secondaire { background: var(--lilas); color: var(--prune); }
+  .btn-secondaire:hover { background: #CDBEEB; }
+  .btn-or { background: var(--or); color: var(--encre); box-shadow: 0 12px 30px -12px rgba(237,180,69,.7); }
+  .btn-or:hover { background: #F2C15E; }
+  .btn-clair { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(251,245,236,.38); }
+  .btn-clair:hover { box-shadow: inset 0 0 0 1.5px var(--creme); background: rgba(251,245,236,.06); }
+  .btn-petit { min-height: 42px; padding: 0 18px; font-size: 15px; }
+
+  /* ---------- En-tête ---------- */
+  .entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  .entete .logo { height: 34px; width: auto; display: block; }
+  .nav { display: flex; gap: 28px; font: 500 15px/1 var(--texte); color: var(--fumee); }
+  .nav a { text-decoration: none; transition: color .2s; }
+  .nav a:hover { color: var(--prune); }
+  @media (max-width: 760px) { .nav { display: none; } .entete .logo { height: 28px; } }
+
+  /* logos : couleurs pilotées par variables */
+  .l-clair { --rideau: var(--prune); --etoile: var(--or); --logo-texte: var(--prune); }
+  .l-sombre { --rideau: var(--framboise); --etoile: var(--or); --logo-texte: var(--creme); }
+  .l-blanc { --rideau: #FFFFFF; --etoile: transparent; --logo-texte: #FFFFFF; }
+  .l-creme { --rideau: var(--creme); --etoile: transparent; --logo-texte: var(--creme); }
+
+  /* ---------- Hero : la scène (nuit bleu-violet) ---------- */
+  .scene {
+    position: relative; overflow: hidden; isolation: isolate;
+    margin: 0 12px; border-radius: 32px;
+    background:
+      radial-gradient(55% 60% at 78% 10%, rgba(120, 104, 220, .28), rgba(120, 104, 220, 0) 70%),
+      radial-gradient(40% 40% at 10% 100%, rgba(181, 58, 110, .16), rgba(181, 58, 110, 0) 70%),
+      linear-gradient(180deg, #221C52 0%, var(--nuit) 60%, #151133 100%);
+    color: var(--creme);
+    padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 72px);
+  }
+  .hero {
+    display: grid; gap: 0 clamp(32px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-areas: ". clip" "titre clip" "lead clip" "ctas clip" "rass clip" ". clip";
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    align-items: start;
+    max-width: 1080px; margin: 0 auto;
+  }
+  .hero h1 { grid-area: titre; align-self: end; }
+  .hero h1 em { color: var(--or); }
+  .hero .lead { grid-area: lead; color: rgba(251,245,236,.8); margin-top: 22px; }
+  .hero .ctas { grid-area: ctas; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero .rassurance { grid-area: rass; margin-top: 18px; font-size: 14px; color: rgba(251,245,236,.66); }
+  .hero .clip-zone { grid-area: clip; display: grid; justify-items: center; gap: 14px; }
+
+  /* Le clip 9:16, dévoilé par le rideau */
+  .clip {
+    position: relative; width: min(100%, 320px); aspect-ratio: 9 / 16;
+    border-radius: 26px; overflow: hidden; isolation: isolate;
+    background: #0E0B24;
+    box-shadow: 0 0 0 1px rgba(251,245,236,.08), 0 40px 80px -30px rgba(5, 3, 20, .9), 0 0 120px -40px rgba(237,180,69,.35);
+  }
+  .clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clip .voile { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,10,36,.88) 0%, rgba(14,10,36,.62) 22%, rgba(14,10,36,0) 46%); }
+  .clip .puce-demo {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    font: 600 11px/1 var(--texte); letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(27,22,64,.72); color: var(--creme); padding: 7px 10px; border-radius: 999px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .pan {
+    position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 3;
+    /* deux pans en dégradé uni, un seul reflet doux : pas de rayures, pas de lambrequin */
+    background:
+      linear-gradient(180deg, rgba(20, 8, 30, 0) 50%, rgba(20, 8, 30, .45) 100%),
+      linear-gradient(90deg, #7A2350 0%, #A6376A 42%, #8E2A58 70%, #6E1F48 100%);
+    transition: transform 1.1s var(--ease-rideau);
+  }
+  .pan.gauche { left: 0; box-shadow: 10px 0 24px rgba(10,4,16,.35); }
+  .pan.droite { right: 0; transform-origin: right; background:
+      linear-gradient(180deg, rgba(20, 8, 30, 0) 50%, rgba(20, 8, 30, .45) 100%),
+      linear-gradient(270deg, #7A2350 0%, #A6376A 42%, #8E2A58 70%, #6E1F48 100%);
+    box-shadow: -10px 0 24px rgba(10,4,16,.35); }
+  .fente { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 4; background: linear-gradient(180deg, rgba(247,217,139,0), rgba(247,217,139,.95) 55%, rgba(247,217,139,.6)); box-shadow: 0 0 18px 4px rgba(237,180,69,.55); transition: opacity .35s ease .15s; }
+  .scene.ouverte .pan.gauche { transform: translateX(-100%); }
+  .scene.ouverte .pan.droite { transform: translateX(100%); }
+  .scene.ouverte .fente { opacity: 0; }
+  /* Le « Ta-da » : la lumière de l'ouverture prend la forme de l'étoile du logo, puis s'efface */
+  .eclat { position: absolute; left: 50%; top: 54%; width: 72%; aspect-ratio: 72 / 70; transform: translate(-50%, -50%) scale(.12, .9); z-index: 2; opacity: 0; filter: blur(.5px) drop-shadow(0 0 22px rgba(237,180,69,.85)); mix-blend-mode: screen; pointer-events: none; }
+  .scene.ouverte .eclat { animation: eclat 1.3s var(--ease) .35s forwards; }
+  /* la fente de lumière s'élargit en étoile (un seul léger dépassement), puis s'efface */
+  @keyframes eclat { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.12, .9); } 35% { opacity: .9; transform: translate(-50%, -50%) scale(1.06); } 50% { transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.04); } }
+  /* Indice musical : les paroles montent de la fente et passent à l'or mot à mot */
+  .paroles-clip { position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2; text-align: center; padding-inline: 16px; font: 800 clamp(18px, 2vw, 22px)/1.25 var(--texte); }
+  .paroles-clip span { display: inline-block; color: #fff; opacity: 0; transform: translateY(26px) scale(.92); text-shadow: 0 0 14px rgba(150,120,255,.85), 0 0 2px rgba(60,40,140,.9); }
+  .scene.ouverte .paroles-clip span { animation: monte .6s var(--ease) forwards, dore .45s var(--ease) forwards; animation-delay: calc(1.05s + var(--i) * .07s), calc(1.9s + var(--i) * .42s); }
+  @keyframes monte { to { opacity: 1; transform: none; } }
+  @keyframes dore { to { color: var(--or); text-shadow: 0 0 16px rgba(237,180,69,.5), 0 1px 2px rgba(20,10,0,.6); } }
+  .legende-clip { font-size: 13px; color: rgba(251,245,236,.62); text-align: center; }
+  .rejouer {
+    background: rgba(251,245,236,.08); color: rgba(251,245,236,.85);
+    border: 1px solid rgba(251,245,236,.18); border-radius: 999px;
+    font: 500 13px/1 var(--texte); padding: 7px 12px; margin-left: 4px; cursor: pointer;
+  }
+  .rejouer:hover { background: rgba(251,245,236,.14); }
+  .glint { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--or-clair); box-shadow: 0 0 10px 3px rgba(247,217,139,.6); opacity: 0; z-index: 1; }
+  .scene.ouverte .glint { animation: scintille 3.2s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes scintille { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: .85; transform: scale(1); } }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "titre" "clip" "ctas" "lead" "rass"; text-align: center; }
+    .hero h1 { margin-bottom: 22px; }
+    .hero .ctas { justify-content: center; margin-top: 22px; }
+    .hero .lead { margin: 22px auto 0; }
+    .clip { width: min(60vw, 240px); }
+  }
+  @media (max-width: 600px) { .scene { margin: 0 8px; border-radius: 24px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pan, .fente { transition: none; }
+    .scene .pan.gauche { transform: translateX(-100%); }
+    .scene .pan.droite { transform: translateX(100%); }
+    .scene .fente, .eclat { display: none; }
+    .scene .paroles-clip span { animation: none !important; opacity: 1; transform: none; }
+    .scene .paroles-clip span.or { color: var(--or); text-shadow: 0 0 16px rgba(237,180,69,.5); }
+    .glint { animation: none !important; opacity: .6; }
+    .btn, .btn .ico { transition: none; }
+  }
+
+  /* ---------- Sections ---------- */
+  section.bloc { padding-block: clamp(64px, 9vw, 112px) 0; }
+  .bande { background: var(--brume); border-radius: 32px; margin: clamp(64px, 9vw, 112px) 12px 0; padding-block: clamp(56px, 8vw, 96px); }
+  .bande section.bloc { padding-top: 0; }
+  @media (max-width: 600px) { .bande { margin-inline: 8px; border-radius: 24px; } }
+  .titre-bloc { display: grid; gap: 16px; margin-bottom: 36px; max-width: 760px; }
+  .grille { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .grille.lockups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .carte {
+    background: var(--lin); border: 1px solid var(--ligne); border-radius: 24px;
+    padding: 28px; box-shadow: var(--ombre);
+  }
+  .carte.sombre { background: var(--nuit); border-color: transparent; color: var(--creme); }
+  .carte.prune { background: var(--prune); border-color: transparent; color: var(--creme); }
+  .carte.lilas { background: var(--lilas); border-color: transparent; }
+  .legende { margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--fumee); }
+  .carte.sombre .legende, .carte.prune .legende { color: rgba(251,245,236,.72); }
+  .carte.lilas .legende { color: #4F3F5E; }
+  .scene-logo { display: grid; place-items: center; min-height: 170px; }
+  .scene-logo svg.logo { width: min(100%, 380px); height: auto; }
+
+  .tailles { display: flex; align-items: flex-end; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .tailles figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--fumee); }
+  .carte.sombre .tailles figure { color: rgba(251,245,236,.7); }
+
+  /* construction du symbole */
+  .construction { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .construction ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: n; }
+  .construction li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--fumee); counter-increment: n; }
+  .construction li::before { content: counter(n); width: 28px; height: 28px; border-radius: 50%; background: var(--lilas); color: var(--prune); font: 700 13px/28px var(--texte); text-align: center; }
+  .construction li strong { color: var(--encre); font-weight: 600; }
+  @media (max-width: 700px) { .construction { grid-template-columns: 1fr; justify-items: center; } }
+
+  /* onglets de navigateur (favicon) */
+  .onglets { display: grid; gap: 10px; width: 100%; max-width: 340px; }
+  .onglet { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px 10px 0 0; font: 500 13px/1 var(--texte); }
+  .onglet.clair { background: #F1F1F3; color: #333; box-shadow: inset 0 -1px 0 #DDD; }
+  .onglet.fonce { background: #35363A; color: #E8E8E8; }
+  .onglet svg { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- Palette ---------- */
+  .nuancier { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+  .nuance { background: var(--lin); border: 1px solid var(--ligne); border-radius: 20px; overflow: hidden; }
+  .nuance .puce { height: 100px; display: flex; align-items: flex-end; padding: 12px 14px; font: 600 12px/1 var(--texte); letter-spacing: .02em; }
+  .nuance .infos { padding: 14px 16px 16px; display: grid; gap: 4px; }
+  .nuance .nom { font: 600 17px/1.25 var(--display); font-variation-settings: 'SOFT' 50; }
+  .nuance .role { font: 600 11px/1.3 var(--texte); letter-spacing: .12em; text-transform: uppercase; color: var(--prune); }
+  .nuance .hex { font: 500 14px/1.4 var(--texte); font-variant-numeric: tabular-nums; color: var(--encre); }
+  .nuance .usage { font-size: 13px; line-height: 1.45; color: var(--fumee); }
+  .dosage { display: flex; height: 44px; border-radius: 14px; overflow: hidden; margin-top: 22px; box-shadow: inset 0 0 0 1px var(--ligne); }
+  .dosage span { display: grid; place-items: center; font: 600 11px/1 var(--texte); letter-spacing: .04em; white-space: nowrap; overflow: hidden; }
+  .contrastes { margin-top: 18px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .contraste { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--ligne); background: var(--lin); font-size: 14px; }
+  .contraste .aa { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 700 16px/1 var(--display); flex: none; }
+  .contraste b { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Typographie ---------- */
+  .specimen { display: grid; border-top: 1px solid var(--ligne); }
+  .ligne-type { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding-block: 24px; border-bottom: 1px solid var(--ligne); }
+  .ligne-type .meta { font-size: 13px; line-height: 1.5; color: var(--fumee); }
+  .ligne-type .meta strong { display: block; font: 600 11px/1.3 var(--texte); letter-spacing: .12em; text-transform: uppercase; color: var(--prune); margin-bottom: 4px; }
+  @media (max-width: 700px) { .ligne-type { grid-template-columns: 1fr; gap: 10px; } }
+
+  /* ---------- Composants ---------- */
+  .composants { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  @media (max-width: 900px) { .composants { grid-template-columns: 1fr; } }
+  .rangee-btn { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sous-titre { font: 600 11px/1.3 var(--texte); letter-spacing: .12em; text-transform: uppercase; color: var(--fumee); margin: 0 0 14px; }
+  .carte.sombre .sous-titre { color: rgba(251,245,236,.62); }
+  .badge { display: inline-block; background: var(--or); color: var(--encre); font: 700 12px/1 var(--texte); letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; }
+  .badge.lilas { background: var(--lilas); color: var(--prune); }
+
+  .produit { background: var(--lin); border: 1px solid var(--ligne); border-radius: 28px; overflow: hidden; box-shadow: var(--ombre); max-width: 460px; justify-self: center; width: 100%; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .produit:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(36,19,48,.05), 0 28px 50px -26px rgba(36,19,48,.4); }
+  .apercu { position: relative; aspect-ratio: 4 / 3.6; overflow: hidden; background: var(--lilas); }
+  .apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* voile sombre sous les paroles : blanc ≥ 7:1 et or ≥ 4:1 partout où le texte se pose */
+  .apercu .voile { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background: linear-gradient(0deg, rgba(20,14,48,.86) 0%, rgba(20,14,48,.78) 40%, rgba(20,14,48,0) 100%); }
+  .apercu .badge { position: absolute; top: 16px; left: 16px; box-shadow: 0 6px 16px -6px rgba(120,70,0,.5); }
+  .lecture {
+    position: absolute; top: 42%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    border-radius: 50%; background: rgba(255,252,247,.94); display: grid; place-items: center; color: var(--prune);
+    box-shadow: 0 10px 30px -8px rgba(69,24,90,.5); border: 0; cursor: pointer; transition: transform .3s var(--ease);
+  }
+  .lecture:hover { transform: scale(1.06); }
+  .lecture svg { width: 22px; height: 22px; margin-left: 3px; }
+  .paroles { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font: 800 20px/1.25 var(--texte); color: #fff; text-shadow: 0 0 14px rgba(150,120,255,.7), 0 1px 2px rgba(10,6,30,.8); padding-inline: 16px; }
+  .paroles .mot-or { color: var(--or); text-shadow: 0 0 14px rgba(237,180,69,.45), 0 1px 2px rgba(20,10,0,.7); }
+  .produit .corps { padding: 24px 24px 26px; display: grid; gap: 14px; }
+  .produit .entete-prix { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .prix { font: 600 26px/1 var(--display); font-variation-settings: 'SOFT' 50; color: var(--prune); white-space: nowrap; }
+  .produit p.desc { color: var(--fumee); font-size: 16px; line-height: 1.55; }
+  .inclus { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+  .inclus li { display: flex; gap: 10px; align-items: flex-start; }
+  .inclus .coche { width: 20px; height: 20px; border-radius: 50%; background: var(--lilas); color: var(--prune); display: grid; place-items: center; flex: none; margin-top: 2px; }
+  .inclus .coche svg { width: 12px; height: 12px; stroke-width: 2.6; }
+  .produit .btn { width: 100%; margin-top: 6px; }
+  .produit .lien { text-align: center; font: 600 15px/1 var(--texte); color: var(--prune); text-decoration: none; padding: 8px; }
+  .produit .lien:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- Kit pub ---------- */
+  .kit { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 300px)); align-items: start; justify-content: start; }
+  .format-9x16 { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: var(--nuit); box-shadow: var(--ombre); }
+  .format-9x16 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .filigrane { position: absolute; }
+  .verdict { display: flex; align-items: center; gap: 8px; margin-top: 12px; font: 600 14px/1.3 var(--texte); }
+  .verdict .pastille { font: 700 11px/1 var(--texte); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
+  .verdict .non { background: var(--rose); color: #7A1F48; }
+  .verdict .oui { background: var(--lilas); color: var(--prune); }
+  .verdict + p { font-size: 14px; color: var(--fumee); margin-top: 6px; line-height: 1.5; }
+  .plan { position: absolute; inset: 0; }
+  .plan img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plan.reaction { display: grid; place-items: center; text-align: center; padding: 24px; color: var(--creme); background: radial-gradient(70% 50% at 50% 40%, #3A2F7A, var(--nuit)); opacity: 0; }
+  .plan.reaction strong { display: block; font: 600 22px/1.2 var(--display); font-variation-settings: 'SOFT' 50; margin-bottom: 8px; }
+  .plan.reaction span { font-size: 13px; color: rgba(251,245,236,.7); }
+  .balai { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 3; background: linear-gradient(90deg, #7A2350, #A6376A 45%, #8E2A58); transform: translateX(-101%); }
+  .balai.d { right: 0; background: linear-gradient(270deg, #7A2350, #A6376A 45%, #8E2A58); transform: translateX(101%); }
+  .balai.g { left: 0; }
+  .format-9x16.joue .balai.g { animation: balai-g .35s linear forwards; }
+  .format-9x16.joue .balai.d { animation: balai-d .35s linear forwards; }
+  .format-9x16.joue .plan.reaction { animation: bascule .35s steps(1, end) forwards; }
+  @keyframes balai-g { 0% { transform: translateX(-101%); animation-timing-function: cubic-bezier(.7,0,.9,.4); } 48%, 52% { transform: translateX(0); animation-timing-function: cubic-bezier(.1,.6,.3,1); } 100% { transform: translateX(-101%); } }
+  @keyframes balai-d { 0% { transform: translateX(101%); animation-timing-function: cubic-bezier(.7,0,.9,.4); } 48%, 52% { transform: translateX(0); animation-timing-function: cubic-bezier(.1,.6,.3,1); } 100% { transform: translateX(101%); } }
+  @keyframes bascule { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+  .chrono { position: absolute; left: 12px; bottom: 12px; z-index: 4; font: 600 11px/1 var(--texte); letter-spacing: .06em; background: rgba(27,22,64,.78); color: var(--creme); padding: 7px 10px; border-radius: 999px; }
+  @media (prefers-reduced-motion: reduce) { .format-9x16.joue .balai { animation: none; } }
+
+  .mouvement { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .mouvement .carte { padding: 22px; }
+  .mouvement h3 { font-size: 20px; margin-bottom: 8px; }
+  .mouvement p { font-size: 15px; color: var(--fumee); line-height: 1.55; }
+
+  footer { padding-block: clamp(72px, 9vw, 110px) 48px; text-align: center; display: grid; justify-items: center; gap: 16px; }
+  footer p { color: var(--fumee); font-size: 14px; }
+  footer .signature { font: 400 italic 26px/1.2 var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--prune); }
+</style>
+</head>
+<body>
+
+<!-- Sprite : symbole, logotype vectorisé et icônes (couleurs pilotées par --rideau, --etoile, --logo-texte) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="rideau" viewBox="4 6 92 92">
+      <path style="fill:var(--etoile,#EDB445)" d="M50,32.5C52,46.52 61.5,56.2 83,58C60,61.6 54.8,68 54.2,77C54.2,83 58.8,88 62,96H38C41.2,88 45.8,83 45.8,77C45.2,68 40,61.6 17,58C38.5,56.2 48,46.52 50,32.5Z"/>
+      <path style="fill:var(--rideau,#45185A)" fill-rule="evenodd" d="M8,11Q8,8 11,8H89Q92,8 92,11V21C88.08,29 67.92,29 64,21C60.08,29 39.92,29 36,21C32.08,29 11.92,29 8,21ZM50,32.5C43.98,32.5 37.96,30.5 36,26.5C32.08,34.5 11.92,34.5 8,26.5V64C8,71 13,73 13,77C13,82 8,86 8,93Q8,96 11,96H38C41.2,88 45.8,83 45.8,77C45.2,68 40,61.6 17,58C38.5,56.2 48,46.52 50,32.5ZM50,32.5C56.02,32.5 62.04,30.5 64,26.5C67.92,34.5 88.08,34.5 92,26.5V64C92,71 87,73 87,77C87,82 92,86 92,93Q92,96 89,96H62C58.8,88 54.2,83 54.2,77C54.8,68 60,61.6 83,58C61.5,56.2 52,46.52 50,32.5Z"/>
+    </symbol>
+    <symbol id="rideau-complet" viewBox="4 6 92 92">
+      <path style="fill:var(--etoile,#EDB445)" d="M50,31.31C52,45.99 61.5,56.2 83,58C60,61.6 54.6,68 54,77C54,83 58.8,88 62,96H38C41.2,88 46,83 46,77C45.4,68 40,61.6 17,58C38.5,56.2 48,45.99 50,31.31Z"/>
+      <path style="fill:var(--rideau,#45185A)" fill-rule="evenodd" d="M8,11Q8,8 11,8H89Q92,8 92,11V21C88.08,28.75 67.92,28.75 64,21C60.08,28.75 39.92,28.75 36,21C32.08,28.75 11.92,28.75 8,21ZM50,31.31C43.98,31.31 37.96,29.38 36,25.5C32.08,33.25 11.92,33.25 8,25.5V64C8,71 12.5,73 12.5,77C12.5,82 8,86 8,93Q8,96 11,96H38C41.2,88 46,83 46,77C45.4,68 40,61.6 17,58C38.5,56.2 48,45.99 50,31.31ZM25.5,36.6C22.8,45.5 17.4,52.2 11.2,55.6C18.6,50.4 23.8,44.8 25.5,36.6ZM19,83C18.8,88.6 20.8,92.6 27.2,95.2C25.2,91.6 22.6,88 19,83ZM50,31.31C56.02,31.31 62.04,29.38 64,25.5C67.92,33.25 88.08,33.25 92,25.5V64C92,71 87.5,73 87.5,77C87.5,82 92,86 92,93Q92,96 89,96H62C58.8,88 54,83 54,77C54.6,68 60,61.6 83,58C61.5,56.2 52,45.99 50,31.31ZM74.5,36.6C77.2,45.5 82.6,52.2 88.8,55.6C81.4,50.4 76.2,44.8 74.5,36.6ZM81,83C81.2,88.6 79.2,92.6 72.8,95.2C74.8,91.6 77.4,88 81,83Z"/>
+    </symbol>
+    <symbol id="favi" viewBox="5 7 90 90">
+      <path style="fill:var(--etoile,#EDB445)" d="M50,33.58C52,47.01 61.5,56.2 83,58C60,61.6 55.2,68 54.6,77C54.6,83 59.3,88 62.5,96H37.5C40.7,88 45.4,83 45.4,77C44.8,68 40,61.6 17,58C38.5,56.2 48,47.01 50,33.58Z"/>
+      <path style="fill:var(--rideau,#45185A)" fill-rule="evenodd" d="M8,11Q8,8 11,8H89Q92,8 92,11V21C88.08,29.5 67.92,29.5 64,21C60.08,29.5 39.92,29.5 36,21C32.08,29.5 11.92,29.5 8,21ZM50,33.58C43.98,33.58 37.96,31.45 36,27.2C32.08,35.7 11.92,35.7 8,27.2V64C8,71 13.6,73 13.6,77C13.6,82 8,86 8,93Q8,96 11,96H37.5C40.7,88 45.4,83 45.4,77C44.8,68 40,61.6 17,58C38.5,56.2 48,47.01 50,33.58ZM50,33.58C56.02,33.58 62.04,31.45 64,27.2C67.92,35.7 88.08,35.7 92,27.2V64C92,71 86.4,73 86.4,77C86.4,82 92,86 92,93Q92,96 89,96H62.5C59.3,88 54.6,83 54.6,77C55.2,68 60,61.6 83,58C61.5,56.2 52,47.01 50,33.58Z"/>
+    </symbol>
+    <!-- la lumière du « Ta-da » : exactement l'ouverture du logo -->
+    <symbol id="lumiere" viewBox="14 28 72 70"><path d="M50,32.5C52,46.52 61.5,56.2 83,58C60,61.6 54.8,68 54.2,77C54.2,83 58.8,88 62,96H38C41.2,88 45.8,83 45.8,77C45.2,68 40,61.6 17,58C38.5,56.2 48,46.52 50,32.5Z"/></symbol>
+    <path id="logotype" style="fill:var(--logo-texte,#45185A)" d="M28.9,-126L91,-126Q94,-126 96.1,-126.9Q98.2,-127.7 99.9,-128.5Q101.7,-129.3 103.4,-129.3Q106.2,-129.3 107.7,-127.8Q109.2,-126.3 110.1,-122.8L115.8,-95Q116.5,-92.4 115.5,-90.8Q114.6,-89.1 112.5,-88.6Q110.6,-88.3 109.1,-89.1Q107.6,-89.9 106.6,-92.2Q102.3,-102.3 99,-107.5Q95.7,-112.7 92.3,-114.5Q88.9,-116.4 84.5,-116.4L73.3,-116.4L73.3,-16Q73.3,-13.6 74.5,-12.3Q75.7,-11.1 77.9,-10.3L83.7,-9.2Q87.3,-7.8 87.3,-4.4Q87.3,0 82.1,0L37.9,0Q35.2,0 33.9,-1.2Q32.6,-2.3 32.6,-4.4Q32.6,-7.8 36.3,-9.2L42,-10.3Q44.3,-11.1 45.4,-12.3Q46.6,-13.6 46.6,-16L46.6,-116.4L35.3,-116.4Q31,-116.4 27.6,-114.5Q24.2,-112.6 20.9,-107.4Q17.6,-102.2 13.3,-92.2Q12.3,-89.9 10.8,-89.1Q9.4,-88.3 7.4,-88.6Q5.3,-89.1 4.4,-90.8Q3.5,-92.4 4.1,-95L9.8,-122.8Q10.7,-126.3 12.2,-127.8Q13.7,-129.3 16.5,-129.3Q18.3,-129.3 20,-128.5Q21.7,-127.7 23.8,-126.9Q25.8,-126 28.9,-126ZM163.5,-11L163.5,-13L161.8,-13.4L161.8,-64.7Q161.8,-70.8 158.8,-74.1Q155.8,-77.4 150.3,-77.4Q145.2,-77.4 142.4,-75.1Q139.7,-72.9 139.7,-69.7L139.7,-63.3Q139.7,-58 136.3,-55.1Q132.9,-52.2 126.9,-52.2Q121.8,-52.2 119.1,-54.7Q116.4,-57.2 116.4,-61.7Q116.4,-67.2 120.8,-72.4Q125.2,-77.6 133.8,-81Q142.5,-84.3 155.1,-84.3Q170.4,-84.3 177.9,-77.8Q185.5,-71.3 185.5,-60L185.5,-15.5Q185.5,-13.1 186.5,-11.9Q187.5,-10.6 189.4,-10.6Q190.8,-10.6 191.7,-11.3Q192.7,-12 193.2,-13Q193.6,-13.5 194,-13.8Q194.5,-14.1 195.1,-14.1Q196.3,-14.1 196.9,-13.3Q197.5,-12.4 197.5,-11.1Q197.5,-8.2 195.5,-5.2Q193.5,-2.2 189.6,-0.1Q185.8,2 180.2,2Q172.5,2 168,-1.5Q163.5,-5 163.5,-11ZM112.6,-18.4Q112.6,-29.4 122.1,-36.1Q131.7,-42.8 148.9,-42.8Q154.3,-42.8 158.6,-41.9Q162.9,-40.9 166.1,-39.5L164.2,-33.8Q161.3,-35.1 158.2,-35.8Q155.2,-36.5 151.5,-36.5Q144.5,-36.5 140.6,-32.9Q136.7,-29.2 136.7,-22.6Q136.7,-16.1 140.1,-12.7Q143.6,-9.4 149,-9.4Q153.6,-9.4 157.8,-11.5Q162,-13.6 164.8,-17.3L166.6,-12Q162.1,-5.3 154.2,-1.7Q146.3,2 137.4,2Q126.3,2 119.4,-3.6Q112.6,-9.3 112.6,-18.4ZM265,-14.8L264.2,-15.4L264.2,-113.2Q264.2,-115.5 263.5,-116.5Q262.8,-117.4 261.4,-117.8L256.9,-118.1Q255.4,-118.6 254.7,-119.4Q254,-120.2 254,-121.5Q254,-123 254.9,-124Q255.9,-125 258,-125.8L275.6,-131.8Q278.4,-132.8 280.1,-133.2Q281.9,-133.7 283.4,-133.7Q285.7,-133.7 286.8,-132.4Q288,-131 288,-128.9L288,-14.6Q288,-11.8 288.8,-10.5Q289.5,-9.2 291.1,-8.6L294.3,-7.8Q295.8,-7.1 296.6,-6.2Q297.4,-5.2 297.4,-3.8Q297.4,-2.1 296.2,-1Q295,0 292.9,0L274.2,0Q270.2,0 267.6,-2.5Q265,-5 265,-9.1L265,-14.8ZM203,-39Q203,-53 208.4,-63.2Q213.8,-73.3 223,-78.8Q232.2,-84.3 243.6,-84.3Q253.7,-84.3 261.2,-79.7Q268.7,-75.1 273.5,-66.5L268.3,-60.5Q264.6,-67.5 259.5,-70.9Q254.3,-74.3 248.1,-74.3Q242.4,-74.3 237.7,-70.7Q233,-67.1 230.3,-59.9Q227.6,-52.6 227.6,-41.5Q227.6,-31 230.2,-23.9Q232.8,-16.9 237.4,-13.4Q241.9,-9.9 247.8,-9.9Q253.8,-9.9 259,-13.5Q264.2,-17 268.5,-24.1L271.9,-19.4Q265.1,-9.1 256.7,-3.5Q248.3,2.1 238,2.1Q227.8,2.1 219.9,-3.1Q212,-8.2 207.5,-17.5Q203,-26.7 203,-39ZM356.2,-11L356.2,-13L354.5,-13.4L354.5,-64.7Q354.5,-70.8 351.5,-74.1Q348.5,-77.4 343,-77.4Q337.9,-77.4 335.1,-75.1Q332.4,-72.9 332.4,-69.7L332.4,-63.3Q332.4,-58 329,-55.1Q325.6,-52.2 319.6,-52.2Q314.5,-52.2 311.8,-54.7Q309.1,-57.2 309.1,-61.7Q309.1,-67.2 313.5,-72.4Q317.9,-77.6 326.5,-81Q335.2,-84.3 347.8,-84.3Q363.1,-84.3 370.6,-77.8Q378.2,-71.3 378.2,-60L378.2,-15.5Q378.2,-13.1 379.2,-11.9Q380.2,-10.6 382.1,-10.6Q383.5,-10.6 384.4,-11.3Q385.4,-12 385.9,-13Q386.3,-13.5 386.7,-13.8Q387.2,-14.1 387.8,-14.1Q389,-14.1 389.6,-13.3Q390.1,-12.4 390.1,-11.1Q390.1,-8.2 388.2,-5.2Q386.2,-2.2 382.3,-0.1Q378.4,2 372.9,2Q365.2,2 360.7,-1.5Q356.2,-5 356.2,-11ZM305.3,-18.4Q305.3,-29.4 314.8,-36.1Q324.4,-42.8 341.6,-42.8Q346.9,-42.8 351.3,-41.9Q355.6,-40.9 358.7,-39.5L356.9,-33.8Q354,-35.1 350.9,-35.8Q347.9,-36.5 344.2,-36.5Q337.2,-36.5 333.3,-32.9Q329.4,-29.2 329.4,-22.6Q329.4,-16.1 332.8,-12.7Q336.2,-9.4 341.7,-9.4Q346.3,-9.4 350.5,-11.5Q354.7,-13.6 357.5,-17.3L359.3,-12Q354.8,-5.3 346.9,-1.7Q339,2 330.1,2Q319,2 312.1,-3.6Q305.3,-9.3 305.3,-18.4ZM432.3,-5.8Q438.1,-5.8 441.4,-8.7Q444.6,-11.6 444.6,-16Q444.6,-19.1 443.1,-21.5Q441.6,-23.8 438.2,-25.8Q434.7,-27.7 428.8,-29.2Q416.6,-32.3 409.5,-36.4Q402.3,-40.5 399.2,-45.9Q396.1,-51.4 396.1,-58.5Q396.1,-70.2 404.3,-77.3Q412.5,-84.4 428.1,-84.4Q433.7,-84.4 437.4,-83.4Q441.1,-82.3 443.5,-81.3Q445.9,-80.3 447.3,-80.3Q448.7,-80.3 450,-81.3Q451.3,-82.3 452.7,-83.4Q454,-84.4 455.5,-84.4Q456.9,-84.4 458.1,-83.5Q459.4,-82.5 460.1,-80L464.8,-63.4Q465.7,-60.2 465.3,-58.1Q464.8,-56 462.9,-55.3Q461,-54.5 459.1,-55.3Q457.3,-56.1 455.8,-58.1Q452.1,-64.8 447.9,-68.8Q443.8,-72.9 439.2,-74.8Q434.6,-76.7 429.3,-76.7Q422.4,-76.7 418.9,-73.6Q415.5,-70.5 415.5,-65.6Q415.5,-62.4 417.2,-59.8Q418.9,-57.2 423,-55.2Q427.1,-53.2 434.1,-51.4Q444.6,-49.1 451.2,-45.3Q457.7,-41.5 460.9,-36Q464,-30.6 464,-23.2Q464,-15.8 460.2,-10Q456.3,-4.3 449.5,-1.2Q442.6,2 433.6,2Q427.7,2 424,0.8Q420.3,-0.4 418.2,-1.5Q416.1,-2.7 414.8,-2.7Q413.5,-2.7 412.2,-1.5Q410.8,-0.4 409.5,0.8Q408.2,1.9 406.8,1.9Q405.4,1.9 404.4,0.9Q403.4,0 402.8,-2.4L399.6,-18.5Q398.9,-21.9 399.3,-23.8Q399.7,-25.8 401.7,-26.5Q403.4,-27.1 405,-26.1Q406.7,-25.2 408.2,-22.8Q413.4,-13.8 419.4,-9.8Q425.4,-5.8 432.3,-5.8ZM519.4,-84.3Q532.4,-84.3 542.3,-78.8Q552.2,-73.3 557.8,-63.5Q563.3,-53.7 563.3,-40.9Q563.3,-28.6 557.6,-18.9Q551.9,-9.2 541.8,-3.6Q531.7,2 518.4,2Q505.3,2 495.5,-3.5Q485.6,-9 480.1,-18.8Q474.5,-28.5 474.5,-41.3Q474.5,-53.6 480.2,-63.4Q485.9,-73.1 496,-78.7Q506.1,-84.3 519.4,-84.3ZM525.4,-7.4Q531,-8.4 534.5,-13Q537.9,-17.6 538.9,-25.6Q539.9,-33.5 537.9,-44.3Q535.9,-55.4 532.2,-62.6Q528.5,-69.8 523.4,-72.9Q518.4,-76 512.5,-75Q507,-74.1 503.5,-69.4Q499.9,-64.8 499,-56.9Q498.1,-49 499.9,-38.1Q502,-27 505.8,-19.8Q509.6,-12.7 514.6,-9.6Q519.7,-6.5 525.4,-7.4ZM605.5,-79.1L605.5,-14.6Q605.5,-11.6 606.2,-10.3Q607,-9 608.5,-8.4L611.8,-7.5Q614.3,-6.2 614.3,-3.9Q614.3,0 610.1,0L576.8,0Q574.6,0 573.5,-1Q572.3,-2 572.3,-3.8Q572.3,-5.2 573.1,-6.2Q573.8,-7.1 575.3,-7.7L578.7,-8.6Q580.2,-9.2 581,-10.4Q581.8,-11.7 581.8,-14.6L581.8,-63.4Q581.8,-65.8 581.1,-66.7Q580.4,-67.7 579,-68L574.4,-68.3Q572.9,-68.8 572.3,-69.7Q571.6,-70.5 571.6,-71.8Q571.6,-73.3 572.5,-74.2Q573.4,-75.2 575.5,-76L593.1,-82Q595.9,-83.1 597.6,-83.5Q599.4,-84 601,-84Q603.2,-84 604.3,-82.6Q605.5,-81.3 605.5,-79.1ZM603.1,-58.9L599.2,-63.2L603,-66.6Q613,-76 620.6,-80.2Q628.3,-84.3 635.2,-84.3Q645.3,-84.3 650.7,-77.9Q656.2,-71.5 657.5,-60.2L662.8,-14.8Q663.2,-11.9 663.8,-10.5Q664.5,-9.2 666.1,-8.6L669.2,-7.7Q670.7,-7 671.4,-6.1Q672.2,-5.2 672.2,-3.8Q672.2,-2 671,-1Q669.9,0 667.7,0L634,0Q629.7,0 629.7,-3.9Q629.7,-6.2 632.3,-7.5L635.8,-8.4Q637.4,-9 638.2,-10.3Q639.1,-11.7 638.8,-14.6L634,-55.1Q633.1,-62.4 630.4,-65.9Q627.6,-69.4 622,-69.4Q618.5,-69.4 614.6,-67.6Q610.7,-65.8 606.3,-61.8L603.1,-58.9ZM729,-7Q718.4,-8.8 713.1,-10.2Q707.8,-11.5 706.2,-12.9Q704.5,-14.2 704.5,-15.9Q704.5,-17.5 705.7,-18.8Q706.9,-20.1 709.2,-21.1L707.7,-22.5Q698.9,-21.7 693.8,-19.4Q688.7,-17.1 686.5,-13.8Q684.4,-10.5 684.4,-6.8Q684.4,-2.5 686.9,0.7Q689.5,4 696.3,6.4Q703.1,8.9 715.8,10.9Q726.1,12.5 731.8,14.3Q737.5,16 739.7,18.4Q742,20.7 742,23.8Q742,27.4 739.5,30.1Q737,32.8 731.7,34.2Q726.5,35.6 718.1,35.6Q703.1,35.6 697,31.1Q690.8,26.6 690.8,19.4Q690.8,15.4 694.1,12.1Q697.3,8.8 703.7,7.5L702,5.2Q686,6.9 679.3,12.2Q672.6,17.4 672.6,24.8Q672.6,30.5 676.8,34.9Q681,39.2 690.3,41.7Q699.5,44.2 714.4,44.2Q738,44.2 750.2,36.5Q762.5,28.9 762.5,16.7Q762.5,10.1 759.3,5.4Q756.1,0.8 748.8,-2.2Q741.4,-5.2 729,-7ZM730.3,-76.3L735.8,-75.3Q738.4,-80.5 740.5,-82.8Q742.6,-85.1 745.2,-85.1Q747.3,-85.1 748.6,-83.9Q750,-82.7 751.2,-81.1Q752.5,-79.5 754.2,-78.3Q755.8,-77 758.5,-77Q762.7,-77 765,-79.9Q767.2,-82.7 767.2,-87.5Q767.2,-92.9 763.8,-96Q760.4,-99.1 754.8,-99.1Q748.1,-99.1 742.5,-94.7Q736.9,-90.3 732.9,-81.6L730.3,-76.3ZM755.5,-52.6Q755.5,-61.4 750.9,-68.5Q746.2,-75.7 737.5,-80Q728.8,-84.2 716.7,-84.2Q704.1,-84.2 694.8,-80Q685.5,-75.7 680.4,-68.1Q675.4,-60.6 675.4,-50.6Q675.4,-41.7 680.2,-34.6Q685.1,-27.5 694.1,-23.5Q703.1,-19.4 715.5,-19.4Q727.3,-19.4 736.3,-23.6Q745.3,-27.8 750.4,-35.3Q755.5,-42.8 755.5,-52.6ZM712.6,-76.9Q720.1,-77.2 725,-70.3Q730,-63.4 731.1,-51Q732.1,-39.9 728.5,-33.5Q725,-27.2 718.1,-26.9Q713.2,-26.7 709.3,-29.7Q705.4,-32.8 702.9,-38.7Q700.4,-44.5 699.7,-52.9Q699,-60.2 700.4,-65.5Q701.7,-70.7 704.9,-73.7Q708,-76.7 712.6,-76.9Z"/>
+    <symbol id="logo-h" viewBox="0 0 1014 227">
+      <use href="#rideau" x="8" y="12" width="184" height="184"/>
+      <use href="#logotype" transform="translate(230.49 167)"/>
+    </symbol>
+    <symbol id="logo-v" viewBox="0 0 700 441">
+      <use href="#rideau" x="230.4" y="10.8" width="239.2" height="239.2"/>
+      <use href="#logotype" transform="translate(28.85 387.8) scale(.8333)"/>
+    </symbol>
+    <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-cadeau" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap entete">
+  <svg class="logo l-clair" viewBox="0 0 1014 227" role="img" aria-label="Tadasong"><use href="#logo-h"/></svg>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#logo">Chansons</a><a href="#composants">Clips</a><a href="#kit">Offrir</a><a href="#typo">Avis</a>
+  </nav>
+  <a class="btn btn-primaire btn-petit" href="#composants">Créer sa chanson<svg class="ico fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="scene" id="scene" aria-labelledby="titre-hero">
+  <span class="glint" style="top:14%;left:8%;--d:.2s" aria-hidden="true"></span>
+  <span class="glint" style="top:70%;left:44%;--d:1.4s;width:4px;height:4px" aria-hidden="true"></span>
+  <span class="glint" style="top:22%;right:6%;--d:2.1s" aria-hidden="true"></span>
+  <span class="glint" style="bottom:12%;right:12%;--d:.8s;width:5px;height:5px" aria-hidden="true"></span>
+
+  <div class="hero">
+    <h1 id="titre-hero">Le rideau s’ouvre.<br><em>La star, c’est votre enfant.</em></h1>
+    <p class="lead">Une chanson originale à son prénom, et même un clip où il ou elle devient le héros. Un cadeau qui s’ouvre sur un «&nbsp;Ta-da&nbsp;!&nbsp;».</p>
+    <div class="ctas">
+      <a class="btn btn-or" href="#composants">Créer sa chanson<svg class="ico fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a class="btn btn-clair" href="#composants"><svg class="ico ico-plein" aria-hidden="true"><use href="#i-lecture"/></svg>Écouter un exemple</a>
+    </div>
+    <p class="rassurance">Paroles validées par vous avant la composition · Livrée sur une page cadeau</p>
+
+    <div class="clip-zone">
+      <div class="clip">
+        <img src="medias/hero-adam.jpg" alt="Image du clip Premium : Adam, 7 ans, en astronaute avec son chien Pixel, sous un feu d’artifice doré" width="671" height="1200">
+        <div class="voile" aria-hidden="true"></div>
+        <span class="puce-demo">Démo · dessin animé 3D</span>
+        <svg class="eclat" viewBox="14 28 72 70" aria-hidden="true">
+          <defs><radialGradient id="g-eclat" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#FFF7DC"/><stop offset=".5" stop-color="#F7D98B"/><stop offset="1" stop-color="#EDB445" stop-opacity=".15"/></radialGradient></defs>
+          <path fill="url(#g-eclat)" d="M50,32.5C52,46.52 61.5,56.2 83,58C60,61.6 54.8,68 54.2,77C54.2,83 58.8,88 62,96H38C41.2,88 45.8,83 45.8,77C45.2,68 40,61.6 17,58C38.5,56.2 48,46.52 50,32.5Z"/>
+        </svg>
+        <p class="paroles-clip" aria-label="Paroles : Adam, capitaine de l’espace">
+          <span style="--i:0" class="or">Adam,</span> <span style="--i:1" class="or">capitaine</span> <span style="--i:2">de</span> <span style="--i:3">l’espace</span>
+        </p>
+        <div class="pan gauche" aria-hidden="true"></div>
+        <div class="pan droite" aria-hidden="true"></div>
+        <div class="fente" aria-hidden="true"></div>
+      </div>
+      <p class="legende-clip">Exemple fictif · Pack Premium, 99&nbsp;€ · <button class="rejouer" type="button" id="rejouer">Rejouer</button></p>
+    </div>
+  </div>
+</section>
+
+<main>
+<div class="wrap">
+
+  <!-- ============ LOGO ============ -->
+  <section class="bloc" id="logo" aria-labelledby="t-logo">
+    <div class="titre-bloc">
+      <p class="overline">01 — Logo</p>
+      <h2 id="t-logo">Un vrai rideau de scène, dont l’ouverture dessine l’étoile.</h2>
+      <p class="lead">Lambrequin à festons, pans retenus par leurs embrasses, et entre les deux la lumière du «&nbsp;Ta-da&nbsp;!&nbsp;» qui descend jusqu’au plancher comme un projecteur. Le logotype est vectorisé&nbsp;: il s’affiche à l’identique en image, dans un e-mail ou dans un outil pub.</p>
+    </div>
+
+    <div class="grille lockups">
+      <div class="carte">
+        <div class="scene-logo">
+          <svg class="logo l-clair" viewBox="0 0 1014 227" role="img" aria-label="Tadasong, fond clair"><use href="#logo-h"/></svg>
+        </div>
+        <p class="legende">Fond clair : rideau Prune velours, lumière Or projecteur.</p>
+      </div>
+      <div class="carte sombre">
+        <div class="scene-logo">
+          <svg class="logo l-sombre" viewBox="0 0 1014 227" role="img" aria-label="Tadasong, fond sombre"><use href="#logo-h"/></svg>
+        </div>
+        <p class="legende">Fond Nuit de scène : rideau Framboise (3,1:1 sur la nuit), logotype Crème.</p>
+      </div>
+      <div class="carte prune">
+        <div class="scene-logo">
+          <svg class="logo l-blanc" viewBox="0 0 1014 227" role="img" aria-label="Tadasong, monochrome blanc"><use href="#logo-h"/></svg>
+        </div>
+        <p class="legende">Une couleur : l’étoile devient le vide découpé dans le rideau.</p>
+      </div>
+      <div class="carte lilas">
+        <div class="scene-logo">
+          <svg class="logo l-clair" viewBox="0 0 700 441" role="img" aria-label="Tadasong, version empilée" style="width:min(100%,230px)"><use href="#logo-v"/></svg>
+        </div>
+        <p class="legende">Version empilée, sur Lilas : réseaux sociaux, écran de fin des clips.</p>
+      </div>
+    </div>
+
+    <div class="grille" style="margin-top:16px">
+      <div class="carte">
+        <div class="construction">
+          <svg class="l-clair" viewBox="4 6 92 92" width="240" height="240" role="img" aria-label="Symbole complet"><use href="#rideau-complet"/></svg>
+          <ol>
+            <li><span><strong>Le lambrequin et ses trois festons.</strong> Le haut est plat&nbsp;: plus d’arche, donc plus de fenêtre cintrée ni de pierre tombale. Les festons restent lisibles à 16&nbsp;px.</span></li>
+            <li><span><strong>Les embrasses.</strong> Chaque pan se pince en bas, côté extérieur&nbsp;: un indice de tissu présent à toutes les tailles.</span></li>
+            <li><span><strong>La lumière.</strong> L’ouverture forme l’étoile du «&nbsp;Ta-da&nbsp;!&nbsp;», puis s’évase en faisceau de projecteur jusqu’au plancher. Plus une étincelle «&nbsp;IA&nbsp;» à quatre branches, ni une croix dans une porte.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="grille" style="margin-top:16px">
+      <div class="carte">
+        <div class="scene-logo">
+          <div class="tailles l-clair">
+            <figure><svg width="80" height="80" aria-hidden="true"><use href="#rideau-complet"/></svg><figcaption>80 px, plis</figcaption></figure>
+            <figure><svg width="48" height="48" aria-hidden="true"><use href="#rideau-complet"/></svg><figcaption>48 px</figcaption></figure>
+            <figure><svg width="32" height="32" aria-hidden="true"><use href="#rideau"/></svg><figcaption>32 px</figcaption></figure>
+            <figure><svg width="24" height="24" aria-hidden="true"><use href="#rideau"/></svg><figcaption>24</figcaption></figure>
+            <figure><svg width="16" height="16" aria-hidden="true"><use href="#favi"/></svg><figcaption>16</figcaption></figure>
+            <figure style="--etoile:transparent"><svg width="32" height="32" aria-hidden="true"><use href="#rideau"/></svg><figcaption>1 couleur</figcaption></figure>
+          </div>
+        </div>
+        <p class="legende">Plis seulement à partir de 48&nbsp;px. En dessous, le symbole garde festons, embrasses et lumière.</p>
+      </div>
+      <div class="carte">
+        <div class="scene-logo">
+          <div class="onglets">
+            <div class="onglet clair"><svg aria-hidden="true" style="--rideau:#45185A;--etoile:#EDB445"><use href="#favi"/></svg>Tadasong · Chanson personnalisée</div>
+            <div class="onglet fonce"><svg aria-hidden="true" style="--rideau:#D8CCF0;--etoile:transparent"><use href="#favi"/></svg>Tadasong · Chanson personnalisée</div>
+          </div>
+        </div>
+        <p class="legende">Favicon 16&nbsp;px. En onglet sombre, le rideau passe en Lilas et l’étoile devient le vide (le prune n’y ferait que 1,2:1).</p>
+      </div>
+      <div class="carte sombre">
+        <div class="scene-logo">
+          <div class="tailles">
+            <figure>
+              <svg width="100" height="100" viewBox="0 0 512 512" role="img" aria-label="Icône d’application Tadasong">
+                <defs><linearGradient id="fond-icone" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E1846"/><stop offset="1" stop-color="#120E2A"/></linearGradient></defs>
+                <rect width="512" height="512" rx="114" fill="url(#fond-icone)"/>
+                <use href="#rideau" x="74.09" y="74.09" width="363.82" height="363.82" style="--rideau:#8E2A58;--etoile:#EDB445"/>
+              </svg>
+              <figcaption>512</figcaption>
+            </figure>
+            <figure>
+              <svg width="60" height="60" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="url(#fond-icone)"/><use href="#rideau" x="74.09" y="74.09" width="363.82" height="363.82" style="--rideau:#8E2A58;--etoile:#EDB445"/></svg>
+              <figcaption>60</figcaption>
+            </figure>
+            <figure>
+              <svg width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="url(#fond-icone)"/><use href="#rideau" x="74.09" y="74.09" width="363.82" height="363.82" style="--rideau:#8E2A58;--etoile:#EDB445"/></svg>
+              <figcaption>40</figcaption>
+            </figure>
+            <figure>
+              <svg width="29" height="29" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="url(#fond-icone)"/><use href="#rideau" x="74.09" y="74.09" width="363.82" height="363.82" style="--rideau:#8E2A58;--etoile:#EDB445"/></svg>
+              <figcaption>29</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="legende">Icône d’application : symbole à 68&nbsp;% du canevas, rideau Velours framboise (étoile à 4,3:1), sans plis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PALETTE ============ -->
+  <section class="bloc" id="palette" aria-labelledby="t-palette">
+    <div class="titre-bloc">
+      <p class="overline">02 — Couleurs</p>
+      <h2 id="t-palette">Une nuit bleu-violet, du lilas, un rideau prune et la lumière dorée.</h2>
+      <p class="lead">La nuit de scène rejoint les ciels étoilés des clips (l’astronaute comme la licorne), le lilas porte les pages claires, et le prune reste réservé au rideau et aux actions. Le framboise n’apparaît qu’en petites touches.</p>
+    </div>
+    <div class="nuancier">
+      <div class="nuance"><div class="puce" style="background:#45185A;color:#FBF5EC">Aa</div><div class="infos"><span class="role">Principale</span><span class="nom">Prune velours</span><span class="hex">#45185A</span><span class="usage">Rideau du logo, boutons, titres forts.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#1B1640;color:#FBF5EC">Aa</div><div class="infos"><span class="role">Fond sombre</span><span class="nom">Nuit de scène</span><span class="hex">#1B1640</span><span class="usage">Hero, page cadeau, mode sombre. Surface&nbsp;: Loge #29225A.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#EDB445;color:#241330">Aa</div><div class="infos"><span class="role">Accent</span><span class="nom">Or projecteur</span><span class="hex">#EDB445</span><span class="usage">La lumière du logo, le karaoké, le bouton sur fond sombre. Jamais en texte sur clair.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#D8CCF0;color:#241330">Aa</div><div class="infos"><span class="role">Teinte principale</span><span class="nom">Lilas</span><span class="hex">#D8CCF0</span><span class="usage">Cartes, badges, boutons secondaires, coches.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#EFEAFB;color:#241330;box-shadow:inset 0 -1px 0 rgba(69,24,90,.1)">Aa</div><div class="infos"><span class="role">Fond de section</span><span class="nom">Brume lilas</span><span class="hex">#EFEAFB</span><span class="usage">Grandes bandes des pages claires.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#FBF5EC;color:#241330;box-shadow:inset 0 -1px 0 rgba(69,24,90,.1)">Aa</div><div class="infos"><span class="role">Fond</span><span class="nom">Crème</span><span class="hex">#FBF5EC</span><span class="usage">Fond de page. Surface&nbsp;: Blanc lin #FFFCF7.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:#241330;color:#FBF5EC">Aa</div><div class="infos"><span class="role">Texte</span><span class="nom">Encre prune</span><span class="hex">#241330</span><span class="usage">Texte courant. Secondaire&nbsp;: Prune fumée #655470.</span></div></div>
+      <div class="nuance"><div class="puce" style="background:linear-gradient(90deg,#B53A6E 50%,#8E2A58 50%);color:#fff">Aa</div><div class="infos"><span class="role">Touches</span><span class="nom">Framboise · Velours</span><span class="hex">#B53A6E · #8E2A58</span><span class="usage">Logo sur fond sombre, icône d’application, rideau animé.</span></div></div>
+    </div>
+    <div class="dosage" aria-label="Dosage indicatif sur une page claire">
+      <span style="flex:40;background:#FBF5EC;color:#655470">Crème 40</span>
+      <span style="flex:22;background:#EFEAFB;color:#45185A">Brume 22</span>
+      <span style="flex:12;background:#D8CCF0;color:#45185A">Lilas 12</span>
+      <span style="flex:12;background:#1B1640;color:#FBF5EC">Nuit 12</span>
+      <span style="flex:8;background:#45185A;color:#FBF5EC">Prune 8</span>
+      <span style="flex:4;background:#EDB445;color:#241330">Or</span>
+      <span style="flex:2;background:#B53A6E"></span>
+    </div>
+    <div class="contrastes">
+      <div class="contraste"><span class="aa" style="background:#FBF5EC;color:#241330;border:1px solid var(--ligne)">Aa</span><span>Encre prune sur Crème <b>16,0&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#45185A;color:#FBF5EC">Aa</span><span>Crème sur Prune velours <b>12,7&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#EFEAFB;color:#655470;border:1px solid var(--ligne)">Aa</span><span>Prune fumée sur Brume lilas <b>5,8&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#D8CCF0;color:#45185A">Aa</span><span>Prune velours sur Lilas <b>9,0&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#EDB445;color:#241330">Aa</span><span>Encre prune sur Or <b>9,3&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#1B1640;color:#FBF5EC">Aa</span><span>Crème sur Nuit de scène <b>15,7&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#1B1640;color:#EDB445">Aa</span><span>Or sur Nuit de scène <b>9,1&nbsp;:&nbsp;1</b></span></div>
+      <div class="contraste"><span class="aa" style="background:#8E2A58"><svg width="24" height="24" style="fill:#EDB445" aria-hidden="true"><use href="#lumiere"/></svg></span><span>Étoile Or sur Velours (icône) <b>4,3&nbsp;:&nbsp;1</b></span></div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHIE ============ -->
+  <section class="bloc" id="typo" aria-labelledby="t-typo">
+    <div class="titre-bloc">
+      <p class="overline">03 — Typographie</p>
+      <h2 id="t-typo">Fraunces plus net pour raconter, Figtree pour la clarté.</h2>
+      <p class="lead">Deux familles gratuites (Google Fonts, licence OFL). Fraunces passe à SOFT 50&nbsp;: des terminaisons tenues, moins «&nbsp;guimauve&nbsp;», plus propres à la marque. L’italique garde toute sa douceur (SOFT 100) pour les «&nbsp;Ta-da&nbsp;!&nbsp;».</p>
+    </div>
+    <div class="specimen">
+      <div class="ligne-type"><div class="meta"><strong>H1 · Titre</strong>Fraunces 600 · SOFT 50 · WONK 0<br>72 / 74 px (mobile 40 px) · −0,022 em</div><div class="display" style="font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.022em">La star, c’est toi.</div></div>
+      <div class="ligne-type"><div class="meta"><strong>H2 · Section</strong>Fraunces 600 · SOFT 50<br>46 / 50 px (mobile 30 px) · −0,016 em</div><h3 style="font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.016em">Offrez-lui sa propre chanson</h3></div>
+      <div class="ligne-type"><div class="meta"><strong>Accent</strong>Fraunces Italic 500 · SOFT 100, WONK 1<br>«&nbsp;Ta-da&nbsp;!&nbsp;», citations, 2<sup>e</sup> ligne des titres</div><div class="accent" style="font-size:clamp(26px,3.4vw,36px);line-height:1.2;color:var(--prune)">«&nbsp;Ta-da&nbsp;! Il a chanté tout le week-end.&nbsp;»</div></div>
+      <div class="ligne-type"><div class="meta"><strong>Texte courant</strong>Figtree 400 · 17 / 27 px<br>Mobile 16 / 26 px</div><p style="max-width:60ch">Racontez-nous ce qu’il aime, les dinosaures, la mer, son doudou, et nous écrivons une chanson qui n’existe nulle part ailleurs. Vous validez les paroles avant que la musique ne soit composée.</p></div>
+      <div class="ligne-type"><div class="meta"><strong>Bouton</strong>Figtree 600 · 16 px · +0,005 em<br>Hauteur 52 px, pilule, flèche</div><div><a class="btn btn-primaire" href="#composants">Créer sa chanson<svg class="ico fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a></div></div>
+      <div class="ligne-type"><div class="meta"><strong>Sur-titre</strong>Figtree 600 · 12 px · capitales · +0,14 em</div><p class="overline" style="margin:0">Chanson · Clip · Dessin animé</p></div>
+      <div class="ligne-type"><div class="meta"><strong>Paroles karaoké</strong>Figtree 800 · blanc, halo violet<br>Chaque mot passe à l’Or projecteur</div><div class="carte sombre" style="padding:18px 22px;border-radius:18px;box-shadow:none;width:fit-content;max-width:100%"><span class="paroles" style="position:static;font-size:22px;padding:0">Et ce soir, c’est toi <span class="mot-or">la star</span></span></div></div>
+      <div class="ligne-type"><div class="meta"><strong>Logotype</strong>Fraunces 600 · opsz 72 · SOFT 50<br>Vectorisé, crénage manuel «&nbsp;Ta&nbsp;» et «&nbsp;ng&nbsp;»</div><svg class="l-clair" viewBox="0 0 1014 227" width="300" role="img" aria-label="Tadasong"><use href="#logo-h"/></svg></div>
+    </div>
+  </section>
+</div>
+
+  <!-- ============ COMPOSANTS (bande Brume lilas) ============ -->
+<div class="bande">
+  <div class="wrap">
+  <section class="bloc" id="composants" aria-labelledby="t-comp">
+    <div class="titre-bloc">
+      <p class="overline">04 — Composants</p>
+      <h2 id="t-comp">Des boutons nets, une carte qui montre le produit.</h2>
+      <p class="lead">Plus d’étincelles en puces ni dans les boutons&nbsp;: flèche, lecture et coche suffisent. L’étoile reste au logo et au moment de la révélation.</p>
+    </div>
+    <div class="composants">
+      <div style="display:grid;gap:16px">
+        <div class="carte">
+          <p class="sous-titre">Sur fond clair</p>
+          <div class="rangee-btn">
+            <a class="btn btn-primaire" href="#composants">Créer sa chanson<svg class="ico fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+            <a class="btn btn-secondaire" href="#composants"><svg class="ico ico-plein" aria-hidden="true"><use href="#i-lecture"/></svg>Écouter un exemple</a>
+          </div>
+        </div>
+        <div class="carte sombre">
+          <p class="sous-titre">Sur fond sombre</p>
+          <div class="rangee-btn">
+            <a class="btn btn-or" href="#composants"><svg class="ico" aria-hidden="true"><use href="#i-cadeau"/></svg>Ouvrir mon cadeau</a>
+            <a class="btn btn-clair" href="#composants">Offrir par e-mail</a>
+          </div>
+        </div>
+        <div class="carte">
+          <p class="sous-titre">Lien et badges</p>
+          <div class="rangee-btn" style="align-items:center">
+            <a href="#composants" style="color:var(--prune);font-weight:600;text-underline-offset:4px">Comment ça marche&nbsp;?</a>
+            <span class="badge">Le plus offert</span>
+            <span class="badge lilas">Nouveau</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="produit" aria-labelledby="t-produit">
+        <div class="apercu">
+          <img src="medias/clip-ines.jpg" alt="Image du clip illustré : Inès s’envole sur sa licorne dans un ciel pastel" width="562" height="1000" loading="lazy">
+          <div class="voile" aria-hidden="true"></div>
+          <span class="badge">Le plus offert</span>
+          <button class="lecture" type="button" aria-label="Voir un extrait du clip"><svg class="ico ico-plein" aria-hidden="true"><use href="#i-lecture"/></svg></button>
+          <p class="paroles">Inès, Inès, <span class="mot-or">princesse arc-en-ciel</span></p>
+        </div>
+        <div class="corps">
+          <p class="overline" style="margin:0">Chanson + clip</p>
+          <div class="entete-prix">
+            <h3 id="t-produit">Clip illustré animé</h3>
+            <span class="prix">54,90&nbsp;€</span>
+          </div>
+          <p class="desc">Sa chanson, mise en images comme un livre de contes&nbsp;: aquarelle en profondeur, paillettes et paroles karaoké qui s’illuminent.</p>
+          <ul class="inclus">
+            <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Une chanson originale à son prénom</li>
+            <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Un clip vertical, prêt à partager</li>
+            <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Paroles validées par vous avant la composition</li>
+            <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Une page cadeau à offrir par e-mail</li>
+          </ul>
+          <a class="btn btn-primaire" href="#composants">Choisir ce clip<svg class="ico fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+          <a class="lien" href="#composants">Voir un exemple complet</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ============ KIT PUB ============ -->
+  <section class="bloc" id="kit" aria-labelledby="t-kit">
+    <div class="titre-bloc">
+      <p class="overline">05 — Kit pub (Meta, TikTok)</p>
+      <h2 id="t-kit">Un filigrane qui tient partout, un rideau qui ne retarde rien.</h2>
+      <p class="lead">Sur les aquarelles pastel, le logo blanc disparaît&nbsp;: on utilise le badge (symbole + logotype sur une pilule Nuit de scène). Et le rideau n’est jamais une ouverture lente&nbsp;: c’est un balayage de 0,35&nbsp;s qui mène à la réaction de l’enfant.</p>
+    </div>
+    <div class="kit">
+      <div>
+        <div class="format-9x16">
+          <img src="medias/pub-ines.jpg" alt="Image du clip d’Inès, aquarelle pastel, avec le logo blanc en filigrane" width="562" height="1000" loading="lazy">
+          <svg class="filigrane l-blanc" viewBox="0 0 1014 227" style="top:5%;right:6%;width:42%;opacity:.9" aria-hidden="true"><use href="#logo-h"/></svg>
+        </div>
+        <p class="verdict"><span class="pastille non">À éviter</span>Logo blanc sur aquarelle</p>
+        <p>Blanc sur ciel rose pâle&nbsp;: 1,5 à 1,8:1 seulement (mesuré sur l’image), illisible dans le fil.</p>
+      </div>
+      <div>
+        <div class="format-9x16">
+          <img src="medias/pub-ines.jpg" alt="Le même plan avec le badge Tadasong en filigrane" width="562" height="1000" loading="lazy">
+          <img class="filigrane" src="badge-filigrane.svg" alt="" style="position:absolute;inset:auto 6% 5% auto;width:44%;height:auto">
+        </div>
+        <p class="verdict"><span class="pastille oui">À utiliser</span>Badge filigrane</p>
+        <p>Pilule Nuit de scène à 90&nbsp;%, symbole et logotype Crème (12,5:1 sur ce ciel)&nbsp;: lisible sur le pastel comme sur l’espace. En bas à droite, hors des zones d’interface TikTok.</p>
+      </div>
+      <div>
+        <div class="format-9x16" id="balayage">
+          <div class="plan"><img src="medias/pub-adam.jpg" alt="Plan 1 : le clip d’Adam dans sa fusée" width="562" height="1000" loading="lazy"></div>
+          <div class="plan reaction"><div><strong>Plan 2 · la réaction</strong><span>Vidéo filmée par le client&nbsp;: l’enfant qui s’entend chanter</span></div></div>
+          <div class="balai g" aria-hidden="true"></div>
+          <div class="balai d" aria-hidden="true"></div>
+          <span class="chrono">Balayage 0,35 s</span>
+        </div>
+        <p class="verdict"><span class="pastille oui">Transition</span><button class="rejouer" type="button" id="rejouer-pub" style="background:var(--lilas);color:var(--prune);border:0">Rejouer le balayage</button></p>
+        <p>L’accroche montre un visage avant 1&nbsp;s. Le rideau se ferme et se rouvre en 0,35&nbsp;s pour passer du clip à la réaction, jamais avant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOUVEMENT ============ -->
+  <section class="bloc" id="mouvement" aria-labelledby="t-mvt">
+    <div class="titre-bloc">
+      <p class="overline">06 — Mouvement</p>
+      <h2 id="t-mvt">Le rideau s’ouvre, la lumière dit «&nbsp;Ta-da&nbsp;», la chanson monte.</h2>
+    </div>
+    <div class="mouvement">
+      <div class="carte"><h3>Lever de rideau (site)</h3><p>Deux pans en dégradé uni s’écartent du centre en 1,1&nbsp;s, courbe lente-rapide-lente. Un filet d’or passe par la fente avant l’ouverture. Jamais de rebond.</p></div>
+      <div class="carte"><h3>Le Ta-da</h3><p>La lumière de l’ouverture prend la forme de l’étoile du logo, avec son faisceau, puis s’efface en 1,5&nbsp;s et laisse voir l’enfant.</p></div>
+      <div class="carte"><h3>La chanson monte</h3><p>Les paroles sortent de la fente, mot après mot, puis passent à l’or au rythme de la voix. C’est la seule animation répétée.</p></div>
+      <div class="carte"><h3>Pub : 0,35 s</h3><p>En vidéo courte, le rideau n’est qu’un balayage de transition vers la réaction. L’accroche (un visage) arrive avant 1&nbsp;s.</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="wrap">
+  <svg class="l-clair" viewBox="0 0 700 441" role="img" aria-label="Tadasong" style="height:92px;width:auto"><use href="#logo-v"/></svg>
+  <p class="signature">Ta-da&nbsp;! La star, c’est toi.</p>
+  <p>Direction «&nbsp;Rideau&nbsp;», proposition d’identité visuelle, révision du 30 septembre 2026. Démos&nbsp;: enfants fictifs.</p>
+</footer>
+
+<script>
+  (function () {
+    var scene = document.getElementById('scene');
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function lever() {
+      scene.classList.remove('ouverte');
+      void scene.offsetWidth; // relance les animations
+      setTimeout(function () { scene.classList.add('ouverte'); }, reduit ? 0 : 500);
+    }
+    lever();
+    document.getElementById('rejouer').addEventListener('click', lever);
+
+    var pub = document.getElementById('balayage');
+    function balayer() {
+      pub.classList.remove('joue');
+      void pub.offsetWidth;
+      pub.classList.add('joue');
+    }
+    document.getElementById('rejouer-pub').addEventListener('click', balayer);
+    if ('IntersectionObserver' in window) {
+      var vu = false;
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && !vu) { vu = true; setTimeout(balayer, 700); }
+      }, { threshold: .6 }).observe(pub);
+    }
+  })();
+</script>
+</body>
+</html>

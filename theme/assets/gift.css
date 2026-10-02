@@ -1,0 +1,153 @@
+/* =====================================================================
+   Tadasong — page cadeau privée (modèle page.cadeau, section gift-reveal)
+   Réutilise la scène du hero de style.css : fond, faisceau, paillettes,
+   rideau (.curtain .pan .slit), étoile « Ta-da » (.burst), carte-scène
+   (.stage-card.arch), cartes « programme » et finale. Les états « rideau
+   fermé » n'existent qu'avec JS + mouvement autorisé (comme l'accueil).
+   Règles de lisibilité : Bodoni ≥ 24 px en 600, aucun texte sous 13 px.
+   ===================================================================== */
+
+.gr [hidden] { display: none !important; }
+
+/* ---------- La scène ---------- */
+.gr-inner { padding-bottom: clamp(44px, 6vw, 80px); }
+.gr-title { margin-top: 18px; font-size: clamp(64px, 8.4vw, 112px); }
+.gr-title:focus { outline: none; }
+.gr-title .tada { padding-bottom: .04em; }
+.hero-title .gr-song {
+  display: block; margin-top: .32em;
+  font-size: clamp(26px, 3vw, 40px); line-height: 1.12; letter-spacing: -.018em;
+  color: var(--creme);
+}
+
+.gr-row { margin-top: clamp(28px, 3.6vw, 44px); gap: 28px; grid-template-areas: "stage" "left" "right"; }
+/* Vraie page : les textes viennent de la commande (prénoms, signature, titre, message, paroles) → un mot trop long
+   pour la ligne passe à la ligne au lieu d'élargir la page. Réservé aux vraies pages : la démo reste identique au pixel. */
+.gr--reel :is(.hero-eyebrow, .gr-song, .gr-quote, .gr-sign, .gr-note .programme-title, .gr-tag-kicker, .gr-tag-name,
+.gr-lyrics-title, .gr-lyrics-text) { overflow-wrap: anywhere; }
+.gr-stage { width: min(76vw, 320px); }
+.gr-figure { margin: 0; }
+.gr-scene .stage-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.gr-scene .stage-card video { background: #0E0B24; }
+.gr-cover { aspect-ratio: 1 / 1; border-radius: 26px; }
+.gr-audio { display: block; width: 100%; margin-top: 16px; color-scheme: dark; }
+.gr--audio .gr-stage { width: min(84vw, 340px); }
+
+@media (min-width: 1024px) {
+  .gr-row {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, min(19vw, (100svh - 430px) * .5625), 288px) minmax(0, 1fr);
+    grid-template-areas: "left stage right";
+    gap: clamp(36px, 4.4vw, 72px);
+  }
+  .gr--audio .gr-row { grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 340px) minmax(0, 1fr); }
+  .gr-stage { width: 100%; }
+}
+
+/* Le mot de la personne qui offre, et la carte des boutons (cartes « programme » du hero) */
+.gr-note, .gr-gifts { width: 100%; text-align: left; }
+.gr-note { padding-bottom: 20px; }
+.gr-quote { margin: 12px 0 0; }
+.gr-quote p { margin: 0; font: 500 18px/1.6 var(--texte); color: var(--creme); }
+.gr-quote p::before { content: "« "; color: var(--or); }
+.gr-quote p::after { content: " »"; color: var(--or); }
+.gr-sign { margin: 16px 0 0; font: 600 15px/1.3 var(--texte); color: var(--or-clair); }
+.gr-sign::before { content: "— "; }
+
+.gr-actions { display: grid; gap: 10px; margin-top: 14px; }
+.gr-actions .btn { --h: 50px; font-size: 15.5px; white-space: normal; text-align: center; line-height: 1.2; }
+/* « Remercier {de} » : la signature vient de la commande (jusqu'à 60 caractères) → le bouton grandit au lieu de déborder.
+   Une seule ligne : 50 px, comme avant. */
+.gr-actions .btn { height: auto; min-height: var(--h); padding-block: 12px; overflow-wrap: anywhere; }
+/* Démo : explication affichée par le bouton « Remercier » (au lieu d'un email sans destinataire) */
+.gr-thanks-note { margin: 0; padding: 12px 14px; border-radius: 14px; background: rgba(251, 245, 236, .07); border: 1px solid rgba(247, 217, 139, .3); font: 500 14px/1.5 var(--texte); color: var(--creme); text-align: left; }
+.gr-files { list-style: none; margin: 14px 0 0; padding: 0; }
+.gr-files li { display: block; padding: 0; border-top: 1px dashed rgba(251, 245, 236, .16); }
+.gr-files a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 14px 2px; color: var(--creme); text-decoration: none; font: 600 15px/1.3 var(--texte); border-radius: 10px; }
+.gr-files .ico { width: 18px; height: 18px; color: var(--or); }
+.gr-files .val { font: 600 13px/1 var(--texte); letter-spacing: .06em; color: rgba(251, 245, 236, .62); }
+.gr-files a:hover .txt { color: var(--or); }
+.gr-tools { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; border-top: 1px solid rgba(251, 245, 236, .1); }
+.gr-tools:not(:has(> :not([hidden]))) { display: none; }
+.gr-tools .replay { width: auto; margin: 0; padding: 13px 0 4px; border-top: 0; }
+.gr-tools .replay span { font-size: 13.5px; }
+
+.gr-down { display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(30px, 4vw, 44px); padding: 10px 8px; border-radius: 999px; font: 600 14px/1 var(--texte); color: rgba(251, 245, 236, .74); text-decoration: none; transition: color .25s var(--ease); }
+.gr-down .ico { color: var(--or); transform: rotate(90deg); transition: transform .3s var(--ease); }
+.gr-down:hover { color: var(--or); }
+.gr-down:hover .ico { transform: rotate(90deg) translateX(3px); }
+
+/* ---------- L'étiquette du cadeau, posée sur le rideau fermé ---------- */
+.gr-tag { display: none; }
+.gr-tag-card {
+  position: relative; display: grid; justify-items: center;
+  width: min(100%, 360px); padding: 34px 26px 24px; border-radius: 28px;
+  background: var(--lin); color: var(--encre); text-align: center;
+  box-shadow: 0 0 0 1px rgba(247, 217, 139, .5), 0 2px 6px rgba(14, 8, 36, .25), 0 44px 90px -30px rgba(8, 3, 14, .9);
+  --rideau: var(--prune); --etoile: var(--or);
+  pointer-events: auto;
+}
+/* le fil d'or auquel pend l'étiquette, dans la fente du rideau */
+.gr-tag-card::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 15px); width: 2px; height: 60vh; margin-left: -1px; background: linear-gradient(180deg, rgba(247, 217, 139, 0), rgba(247, 217, 139, .95) 70%); }
+.gr-tag-card::after { content: ""; position: absolute; left: 50%; top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--creme); box-shadow: inset 0 1px 2px rgba(36, 19, 48, .35), 0 0 0 1.5px var(--or); }
+.gr-tag-logo { width: 52px; height: 52px; margin-top: 6px; }
+.gr-tag-kicker { margin: 14px 0 0; font: 600 16px/1.4 var(--texte); color: var(--fumee); text-wrap: balance; }
+.gr-tag-name {
+  margin: 6px 0 0; font: italic 600 clamp(40px, 11vw, 54px)/1.04 var(--display); letter-spacing: -.025em;
+  color: var(--prune); text-wrap: balance; font-optical-sizing: none; font-variation-settings: 'opsz' 30;
+}
+.gr-open { margin-top: 22px; }
+.gr-open .ico { width: 20px; height: 20px; }
+.gr-tag-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 0; font: 500 14px/1.3 var(--texte); color: var(--fumee); }
+.gr-tag-hint .ico { width: 18px; height: 18px; color: var(--velours); }
+
+/* ---------- Les paroles ---------- */
+.gr-lyrics { background: var(--brume); }
+.gr-lyrics-grid { display: grid; gap: 36px; }
+.gr-lyrics-head { display: grid; gap: 20px; justify-items: start; align-content: start; }
+.gr-lyrics-head h2 { font-size: clamp(38px, 4.6vw, 64px); }
+.gr-lyrics-head .lead { max-width: 40ch; }
+@media (min-width: 980px) {
+  .gr-lyrics-grid { grid-template-columns: .85fr 1.15fr; gap: clamp(48px, 7vw, 110px); align-items: start; }
+  .gr-lyrics-head { position: sticky; top: 120px; }
+}
+.gr-lyrics-card { padding: clamp(26px, 4vw, 52px); border-radius: 30px; background: var(--lin); border: 1px solid var(--ligne); box-shadow: var(--ombre-lg); }
+.gr-lyrics-title { margin: 0 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--ligne); font: 600 clamp(26px, 2.6vw, 34px)/1.12 var(--display); letter-spacing: -.02em; color: var(--prune); font-optical-sizing: none; font-variation-settings: 'opsz' 30; }
+.gr-lyrics-text p { margin: 0 0 1.35em; font: 500 18px/1.75 var(--texte); color: var(--encre); }
+.gr-lyrics-text > :last-child { margin-bottom: 0; }
+.gr-lyrics-text strong { display: inline-block; font: 700 13px/1.2 var(--texte); letter-spacing: .14em; text-transform: uppercase; color: var(--velours); }
+.gr-lyrics-text p:has(> strong:only-child) { margin-bottom: .5em; }
+.gr-lyrics-text em { font-style: italic; }
+.gr-lyrics-text a { color: var(--prune); font-weight: 600; }
+
+/* ---------- À ton tour (finale de l'accueil) ---------- */
+.gr-more h2 { font-size: clamp(42px, 6.6vw, 96px); }
+.gr-privacy { display: flex; gap: 10px; align-items: flex-start; max-width: 520px; margin: 44px 0 0; padding: 14px 16px; border-radius: 18px; background: rgba(41, 34, 90, .65); border: 1px solid rgba(251, 245, 236, .1); font: 500 14px/1.5 var(--texte); color: rgba(251, 245, 236, .78); text-align: left; }
+.gr-privacy .ico { flex: none; width: 20px; height: 20px; color: var(--or); }
+
+/* =====================================================================
+   MOUVEMENT — rideau fermé seulement avec JS + mouvement autorisé.
+   Les pans, le fil d'or, l'étoile, les mots qui montent et la carte-scène
+   suivent déjà les règles « .hero » de style.css (classes is-threading / is-open).
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Rideau fermé : on ne montre que la scène (rien à dévoiler plus bas), sans l'en-tête */
+  .js:not(.no-anim) .gr-scene:not(.is-open) { height: 100vh; height: 100svh; min-height: 0; }
+  .js:not(.no-anim) .gr-scene:not(.is-open) ~ [data-gr-after] { display: none; }
+  .js:not(.no-anim) body:has(.gr-scene:not(.is-open)) .site-header { opacity: 0; visibility: hidden; }
+  /* l'en-tête revient quand les pans sont presque ouverts (seuls l'opacité et le glissement attendent) */
+  .js:not(.no-anim) body:has(.gr-scene.is-open) .site-header { transition-delay: 0s, 0s, .7s, .7s; }
+
+  .js:not(.no-anim) .gr-tag {
+    display: grid; place-items: center; position: absolute; inset: 0; z-index: 7;
+    padding: var(--gutter); pointer-events: none;
+    transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s linear .45s;
+  }
+  .js:not(.no-anim) .gr-scene:is(.is-threading, .is-open, .is-replaying) .gr-tag { opacity: 0; visibility: hidden; transform: translateY(16px) scale(.97); }
+  .js:not(.no-anim) .gr-scene:is(.is-threading, .is-open, .is-replaying) .gr-tag-card { pointer-events: none; }
+  .js:not(.no-anim) .gr-tag-card { animation: gr-swing 4.5s ease-in-out 1s infinite; transform-origin: 50% -40px; }
+}
+@keyframes gr-swing { 0%, 100% { rotate: 0deg; } 30% { rotate: .9deg; } 70% { rotate: -.9deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-down, .gr-down .ico { transition: none; }
+}

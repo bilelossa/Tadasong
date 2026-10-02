@@ -1,0 +1,553 @@
+{
+ "competitors": [
+  {
+   "name": "Votre Mélodie (merged: TrendTrack + francophone entries)",
+   "url": "https://votremelodie.com (checkout: pay.votremelodie.com, Shopify, store country HK)",
+   "market": "FR first, plus BE/CH/CA/Maghreb/US/MX/BR per the regional price table in track.js",
+   "packs_and_prices": "VERIFIED 30/09: 'Chanson personnalisée' 39,00 € TTC. No compare-at price in Shopify; the homepage JSON-LD offer is 39.00 EUR. Express 24h +9,90 € (48,90 € total). CORRECTED: 'Memory Box +24 €' is really called 'Coffret Souvenir' (digital: bonus version + illustrated lyrics PDF). The terms say +24,00 €, but the Shopify product 'Le Coffret Souvenir' is 19,90 €, so the two sources disagree. NEW: 3e couplet 25,80 €. Magnet Photo Musical (physical) 39,90 / 49,90 / 59,90 € for 1/2/3 magnets, with an A/B variant at 39,90 / 59,90 / 69,90. A second 'Chanson personnalisée' product at 29,00 € (test or market variant). Regional table in track.js: EUR 39 (+9,90), CHF 39 (+9,90), CAD 59 (+14,90), USD 29 (+10), Maghreb 25 € (express total 32,90), MAD 199. The price is hidden on the homepage, and the terms say prices are 'dynamiques'.",
+   "upsells": "Express 24h 9,90 €, Coffret Souvenir 19,90–24 €, 3e couplet 25,80 €, magnet 39,90 €+",
+   "video_offer": "None found",
+   "order_form": "Quiz at /quiz: recipient, first name plus pronunciation, genre, voice, qualities, memories, message. No own-lyrics mode, no photo (per earlier agent, not re-checked)",
+   "delivery_method": "Email with a link to a private song page (player, lyrics, revision requests) plus a 'Suivre ma commande' page",
+   "delivery_time": "About 4 days ('Livraison sous 4 jours' in page meta), or 24h express",
+   "trust_signals": "JSON-LD 4.9/540 (verified). Trustpilot 4.8 with 1,771 reviews (TrendTrack) vs ~1,900 (other agent), not re-checked. 30-day guarantee in the terms (verified)",
+   "traffic_ads": "TrendTrack 375,293 visits Aug 2026 and Meta FR ~145–178 ads, both as reported by the other agent (not re-verified)",
+   "ai_or_human": "Ads say 'vrai artiste'. AI not mentioned (not re-checked)",
+   "sources": "https://votremelodie.com/ (JSON-LD 39.00 EUR, 4.9/540) ; https://votremelodie.com/conditions.html (39,00 €, +9,90 €, Coffret Souvenir +24,00 €) ; https://votremelodie.com/track.js (PIX_AMT table) ; https://pay.votremelodie.com/products.json ; https://pay.votremelodie.com/meta.json (EUR, HK)"
+  },
+  {
+   "name": "MeCantara (merged)",
+   "url": "https://mecantara.com",
+   "market": "FR first (OMAD GROUP EURL, Paris). Custom stack with Stripe, not Shopify",
+   "packs_and_prices": "UNVERIFIED / unknown. The price comes from a server-side API after the quiz and is not in the HTML or in quiz.js. Terms say prices are in EUR TTC, VAT franchise. Paid options named in the terms: phrase symbolique, versions multiples, livraison prioritaire, paroles en PDF (amounts not shown).",
+   "upsells": "Extra phrase, multiple versions, priority delivery, lyrics PDF (terms). Streaming and extra verses per the earlier agent, not re-seen",
+   "video_offer": "None seen",
+   "order_form": "Quiz with no account: first name, occasion, style, memories, qualities. A free 30-second audio extract is generated before payment (terms, verified)",
+   "delivery_method": "Email with a unique link. Tracking page /dashboard/suivre/",
+   "delivery_time": "VERIFIED in the terms: standard 48 h max, priority 12 h max. Site marketing claims about 2 h on average",
+   "trust_signals": "Refund within 14 days after delivery if still unhappy after revisions (refund policy, verified). Trustpilot 4.7/234 per TrendTrack (not re-verified)",
+   "traffic_ads": "TrendTrack 76,707 visits Aug 2026. #1 FR Meta advertiser on 'chanson personnalisée' (201 ads). Both per the other agent, not re-verified",
+   "ai_or_human": "CORRECTED: AI. The terms state that songs are 'générées à l'aide de technologies d'intelligence artificielle (IA)'",
+   "sources": "https://mecantara.com/cgv/ ; https://mecantara.com/politique-remboursement/ ; https://mecantara.com/static/quiz/dist/quiz.js (no price constants)"
+  },
+  {
+   "name": "Ma Chanson Unique (merged)",
+   "url": "https://ma-chanson-unique.fr",
+   "market": "FR (Shopify, EUR, FR)",
+   "packs_and_prices": "VERIFIED: 'Votre chanson unique' (handle chanson-unique): Standard 24h 29,99 € (barré 60,00), Express 12h 33,99 € (barré 67,98), Prioritaire 6h 38,99 € (barré 77,98). A second product published 2026-07-01 (votre-chanson-unique): 49,99 (barré 99,99) / 53,99 (barré 107,99) / 58,99 € (barré 117,99), likely a price test. CORRECTED: the blog's '+9 € for 12h / +15 € for 6h' is outdated; the catalog gives +4 € and +9 €.",
+   "upsells": "VERIFIED: karaoke video 3 €, personalised phrase 3 €, duo 10 €, 3 couplets 4 €, 4 couplets 7 €. Spotify 9,99 € appears only on the blog (unverified)",
+   "video_offer": "Karaoke video 3 €",
+   "delivery_method": "MP3 by email (per earlier agent)",
+   "delivery_time": "24h / 12h / 6h",
+   "trust_signals": "Trustpilot 4.8/85, while ads claim 4,000+ families (not re-checked)",
+   "traffic_ads": "TrendTrack 2,753 visits Aug 2026. Meta FR 12 to ~120 ads, depending on the agent (not re-verified)",
+   "ai_or_human": "Not stated. The 6–24h turnaround suggests AI",
+   "sources": "https://ma-chanson-unique.fr/products.json?limit=250 ; https://ma-chanson-unique.fr/meta.json"
+  },
+  {
+   "name": "L'atelier des chansons (merged)",
+   "url": "https://latelierdeschansons.com",
+   "market": "Francophone (FR plus francophone Africa ads). Shopify, EUR, store country US",
+   "packs_and_prices": "VERIFIED: 'Créer votre chanson' 34,00 € (barré 69,00 €). CORRECTED from TrendTrack: the ads' 'dès 29,90 € / -50 %' is not the store price. The micro-options are 4,00 € each, not 2,90 / 3,90 €.",
+   "upsells": "VERIFIED: extra couplet 4 €. Photo added to the song 4 €. Your first name sung 4 €. Symbolic phrase 4 €. 3/4 couplets +5/+8 €. 24h +9 € / 12h +15 €. Karaoke 9 €. Gift page personalisation 17 €. Instrumental 5 €. Voice change 12 €. Duo 12 €. Streaming 12 €",
+   "video_offer": "Karaoke 9 €. 'Photo à la chanson' 4 € (probably a static image or cover)",
+   "delivery_method": "account.latelierdeschansons.com subdomain plus a gift page (not verified in detail)",
+   "delivery_time": "48h per the ads. 24h/12h as options",
+   "trust_signals": "Trustpilot 4.9/666 per TrendTrack (not re-checked)",
+   "traffic_ads": "Meta FR 57–93 ads (other agents, not re-verified)",
+   "sources": "https://latelierdeschansons.com/products.json?limit=250 ; https://latelierdeschansons.com/meta.json"
+  },
+  {
+   "name": "Singift (merged)",
+   "url": "https://mysingift.com",
+   "market": "FR/BE/CH/LU. Shopify, store base currency CHF (store country CH)",
+   "packs_and_prices": "VERIFIED with a currency note: the base catalog is CHF 38,90 (barré CHF 79,90). The FR storefront in EUR (Shopify Markets) shows 37,95 € (barré 76,95 €), while the ads say 38,90 € au lieu de 79,90 €. The EN product 'Surprise Them with a Personalized Song' is 44,90 (barré 90,00).",
+   "upsells": "VERIFIED (CHF base): phrase 4,90. 3 couplets 9,90. 4 couplets 19,90. Streaming 19,90. Photo 4,90. Express 48h 9,90. Ultra-express 24h 19,90. Duo 9,90. The EN options are cheaper (3,90–14,90)",
+   "video_offer": "None. Only a 4,90 photo option",
+   "order_form": "Story form. Lyrics approved before composition (per earlier agent)",
+   "delivery_method": "Email",
+   "delivery_time": "72h standard",
+   "trust_signals": "4.9/5 on-site. Ads claim 500+ clients",
+   "traffic_ads": "Meta FR ~21–29 ads, kids-birthday angle (not re-verified)",
+   "sources": "https://mysingift.com/products.json?limit=250 ; https://mysingift.com/meta.json (CHF) ; https://mysingift.com/products/chanson-personnalisee (EUR display 37,95 / 76,95)"
+  },
+  {
+   "name": "ZikForYou (merged)",
+   "url": "https://zikforyou.com",
+   "market": "FR (Shopify, EUR, FR)",
+   "packs_and_prices": "VERIFIED (the earlier note was right): Chanson numérique seule 29,90 € (barré 39,90). Chanson + support en bois 39,90 € (barré 49,90). Pack Émotion 49,90 € (barré 84,90). CORRECTED: TrendTrack's '49,90 €' is only the Pack Émotion variant.",
+   "upsells": "VERIFIED: Express 24h 29,90 €. 3 couplets 19,90 / 4 couplets 24,90. Karaoke video 14,90. Gift cards 25/50/75/100 €",
+   "video_offer": "Karaoke video 14,90 €",
+   "delivery_method": "Email (MP3 plus lyrics PDF). The wooden stand ships by post",
+   "delivery_time": "About 2 working days after lyrics validation (per earlier agent)",
+   "trust_signals": "Trustpilot 4.8/42 (not re-checked)",
+   "traffic_ads": "0 active Meta ads",
+   "sources": "https://zikforyou.com/products.json?limit=250 ; https://zikforyou.com/meta.json"
+  },
+  {
+   "name": "MyMusic Studio (merged)",
+   "url": "https://mymusic-studio.com",
+   "market": "FR plus DE/NL products (Shopify, EUR, store country US)",
+   "packs_and_prices": "VERIFIED: Chanson seule 39,99 € (barré 79,98). Pack Streaming 54,99 € (barré 137,98), the same on 3 product pages. Extract 1,99 €. 'Débloquez votre chanson complète' 39,00 € (barré 78,00). DE/NL song 39,99 (barré 79,99).",
+   "upsells": "VERIFIED, but the micro-options exist twice: 2,99 € (2024 products) and 4,99 € (June 2025 duplicates) for recipient name, your name and phrase. The live price in the form is unknown. Genre 2,99. 3/4/5 couplets 19/24/26. Express 24h 49 € or 50 €. 2-day delivery 25. Voice message 19 or 29. Instrumental 9,99. Streaming 24,99 (barré 39) or 39. QR 4,99 (barré 9,99)",
+   "video_offer": "3 'Vidéo personnalisée' products at 29,00 / 39,98 / 99,98 € with no description, so the content is unknown",
+   "order_form": "Options app on the product page. The 'own lyrics' product returned 404 (per earlier agent)",
+   "delivery_method": "MP3 by email",
+   "delivery_time": "72h, or 24h express",
+   "trust_signals": "Trustpilot 4.9/1,391 (not re-checked)",
+   "traffic_ads": "~0–4 active Meta ads",
+   "sources": "https://mymusic-studio.com/products.json?limit=250 ; https://mymusic-studio.com/meta.json"
+  },
+  {
+   "name": "Melodfy / 'Melodify' (merged)",
+   "url": "https://melodfy.com",
+   "market": "FR plus en-us (Shopify, EUR, FR)",
+   "packs_and_prices": "VERIFIED: 'Créez votre chanson sur mesure' Standard 72h 34,90 € (no compare-at), Express 24h 44,90 € (barré 54,90). Voix de Lorenza 34,90 (barré 49,90) / 44,90 (barré 59,90). Pack Streaming 44,90 / 54,90 (barré 79,99). Pack Karaoké 69,99 (barré 74,99) / 79,99; its compare-at of 74,99 is lower than the price, a data error. Pack Tout-en-Un 79,99 / 89,99 (barré 119,99). Extract 4,99 €. Full song after the extract 34,90 (barré 49,99).",
+   "upsells": "VERIFIED: karaoke video 25. Streaming 9,90. YouTube 0 (barré 9,99). QR 0 (barré 7,99). Printable lyrics 0 (barré 9,99). Remix 9,90 (barré 14,90) / 16,90 in 24h. Voice change 5. Gift card 49,99",
+   "video_offer": "Karaoke 25 €",
+   "order_form": "One text field that takes either the story or your own lyrics (per earlier agent)",
+   "delivery_method": "Email with a Dropbox link plus PDF",
+   "delivery_time": "72h / 24h",
+   "trust_signals": "Trustpilot 3.7/6 (not re-checked)",
+   "sources": "https://melodfy.com/products.json?limit=250 ; https://melodfy.com/meta.json"
+  },
+  {
+   "name": "Your Melody",
+   "url": "https://yourmelody.org",
+   "market": "FR-speaking. Shopify, base currency USD (store country US); the FR storefront shows EUR",
+   "packs_and_prices": "CORRECTED: TrendTrack's 49,90 USD and the preview-store 29,90 € were not found. Current: 'Chanson personnalisée unique' 39,95 (barré 79,95), shown in EUR on the FR storefront as 39,95 € (barré 79,95 €). 'Chanson personnalisée entière' 48h 39,95 (barré 79,95) / 30 min 55,95 (barré 221,95). Chanson + Plaque QR 74,95 (barré 142,95). Kids product 'Chanson personnalisée pour enfant' 15,95, with every variant (berceuse, comptine, éveil…) unavailable.",
+   "upsells": "CORRECTED (TrendTrack said name +3.90 / 24h +11.90 / photo +4.90): name in song 3,95. Photo 3,95. 24h 9,95. Printable lyrics 7,95. Karaoke video 19,95. Second version 14,95. Streaming 19,95. Extra edits 19,95. 3rd couplet 23,95. Wooden stand 14,95. QR magnet 31,95. Plaque 39,95",
+   "video_offer": "Karaoke video 19,95",
+   "trust_signals": "Unknown",
+   "traffic_ads": "TrendTrack 63,521 visits Aug 2026. Meta FR 37 cards (not re-verified)",
+   "sources": "https://yourmelody.org/products.json?limit=250 ; https://yourmelody.org/meta.json (USD) ; https://yourmelody.org/products/chanson-personnalisee-unique (EUR display)"
+  },
+  {
+   "name": "KDO Music (clone of the Your Melody store template)",
+   "url": "https://kdo-music.com",
+   "market": "FR (Shopify, EUR, FR)",
+   "packs_and_prices": "VERIFIED: 'Chanson personnalisée unique' 19,90 € (barré 50,00). Kids song (berceuse, comptine, éveil…) 14,90 €. Chanson + Plaque QR 49,90 (barré 89,90). The product handles are identical to yourmelody.org, so it is likely the same template or operator (unverified).",
+   "upsells": "Name 3,90. Photo 4,90. 24h 11,90. Karaoke 24,90. Streaming 24,90. Second version 17,90. Printable lyrics 5,90. Wooden stand 17,90. Plaque 19,90. Magnet 24,90. Extra edits 24,90",
+   "video_offer": "Karaoke 24,90 €",
+   "sources": "https://kdo-music.com/products.json?limit=250 ; https://kdo-music.com/meta.json"
+  },
+  {
+   "name": "Tailor Tune",
+   "url": "https://www.tailortune.com",
+   "market": "FR (+EN)",
+   "packs_and_prices": "VERIFIED: Chanson personnalisée 59,90 € (one price, also for the kids page).",
+   "upsells": "VERIFIED (shown with '-50 %' labels): photo video 19,90. Express 24h 25,00. Karaoke 20,00. Instrumental 5,00. Sheet music 15,00. Printable QR 9,90. Private YouTube link free. Physical items: magnet 15,90, postcard 11,90, acrylic plaque 39,90, frame from 39,90, poster from 24,90",
+   "video_offer": "Photo slideshow video 19,90 € plus karaoke 20 €",
+   "order_form": "7-step wizard with an explicit switch between 'Vos paroles' and 'On écrit vos paroles' (per earlier agent)",
+   "delivery_method": "Customer space (/customer-space) with lyrics validation by email (per earlier agent)",
+   "delivery_time": "48h after lyrics validation, or 24h +25 €",
+   "sources": "https://www.tailortune.com/pricing"
+  },
+  {
+   "name": "Chanson Unique (chanson-unique.com — not the same as Ma Chanson Unique or Ta Chanson Unique)",
+   "url": "https://chanson-unique.com",
+   "market": "FR (micro-entreprise)",
+   "packs_and_prices": "VERIFIED: Offre Essentielle 49,99 €. Offre Premium 69,99 € (adds a clip from up to 20 photos or stock footage, delivered as a private YouTube link).",
+   "upsells": "Corrections beyond the first: 15 € each (verified)",
+   "video_offer": "Photo/stock clip with lyrics: +20 € (Premium)",
+   "delivery_time": "Delivery within 5 working days after the questionnaire (verified). Essentielle is 3 days per the earlier agent",
+   "ai_or_human": "Human (SACEM author)",
+   "sources": "https://chanson-unique.com/votre-clip-et-chanson-personnalisee"
+  },
+  {
+   "name": "Ma Chanson Magique",
+   "url": "https://machansonmagique.fr",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: Mini Magique 79 € (50 s–1 min, 1 animated avatar from a photo). Émotion Premium 149 € (about 2 min 30–3 min, 1–2 avatars). Both include a gift box and a USB key (per earlier agent).",
+   "video_offer": "Animated avatar clip plus original song. This is the closest FR analogue to the Premium pack",
+   "order_form": "Required photo. Checkboxes for terms, waiver of the withdrawal right, and photo-use consent. Then a Stripe link (per earlier agent)",
+   "delivery_time": "3–5 working days",
+   "traffic_ads": "0 active Meta ads",
+   "sources": "https://machansonmagique.fr/"
+  },
+  {
+   "name": "Magikiz",
+   "url": "https://www.magikiz.com",
+   "market": "FR + EN",
+   "packs_and_prices": "VERIFIED: personalised book from 39 €. Cartoon from 85 € (homepage FAQ) but from 99 € (questionnaire), so the inconsistency is confirmed. Pack deluxe book + cartoon 129 € (10 € to the foundation).",
+   "upsells": "VERIFIED: extra hero +5 €. Doudou bonus character +3 €. Hard cover +5 €. NEW: bonus mini-game pages +4 €",
+   "video_offer": "3–5 min cartoon starring the child",
+   "order_form": "Interest-based questionnaire, optional photo or appearance pickers",
+   "delivery_time": "2–3 weeks (per earlier agent)",
+   "sources": "https://www.magikiz.com/ ; https://www.magikiz.com/questionnaire"
+  },
+  {
+   "name": "Ma Chanson Personnalisée (machanson-personnalisee.com)",
+   "url": "https://machanson-personnalisee.com",
+   "market": "FR + 7 languages (SureCart, store country PT)",
+   "packs_and_prices": "VERIFIED: the SureCart price object is 24,00 € (scratch 37,00 €). The page text says 'Formule Standard - 37 €'. The 3h express and 'Story vidéo' option prices are still unknown.",
+   "video_offer": "'Story' vertical lyric video (price unknown)",
+   "delivery_time": "48h",
+   "sources": "https://machanson-personnalisee.com/ (SureCart amount 2400, scratch_amount 3700)"
+  },
+  {
+   "name": "chanson-personnalisee.com (hyphenated)",
+   "url": "https://chanson-personnalisee.com",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: one price, 7,99 € per song. Lyrics are generated free and can be edited before payment.",
+   "delivery_time": "Under 2 minutes by email",
+   "ai_or_human": "Fully automated",
+   "sources": "https://chanson-personnalisee.com/"
+  },
+  {
+   "name": "creer-chanson-personnalisee.fr",
+   "url": "https://creer-chanson-personnalisee.fr",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: 'FLASH 48H' 59,90 € → 29,90 € with a countdown timer.",
+   "sources": "https://creer-chanson-personnalisee.fr/"
+  },
+  {
+   "name": "chansonpersonnalisee.com (no hyphen; 'Odessa', legacy, human)",
+   "url": "https://www.chansonpersonnalisee.com",
+   "market": "FR",
+   "packs_and_prices": "CORRECTED (was 'unknown'): new lyrics written by a human on a KNOWN tune (a parody model). Formulas: Confiance 65 €, Cadence 72 €, Canto 95 €, Chant 129 €, Confort 219 €, Cadeau 275 €. Options: speech 65 €, vocal guide track 79 €, lyric video 99 €, photo + lyric video 155 €.",
+   "video_offer": "Lyric video 99 €. Photo slideshow + lyrics 155 €",
+   "delivery_time": "About 1 week",
+   "ai_or_human": "Human ('ce n'est pas une IA')",
+   "trust_signals": "Trustpilot 5/631 per TrendTrack (not re-checked)",
+   "sources": "https://www.chansonpersonnalisee.com/ ; https://www.chansonpersonnalisee.com/commandez-votre-chanson-personnalisee/"
+  },
+  {
+   "name": "Mon Monde à Moi",
+   "url": "https://monmondeamoi.fr",
+   "market": "FR (WooCommerce, EUR)",
+   "packs_and_prices": "VERIFIED: name albums ('Ma Musique pour Moi', 'Chante pour moi') 12,90 €. Licensed albums (Marvel, Spiderman, 4 Fantastiques, Bisounours) 12,90 €. Template cartoon DVDs (Blanche-Neige, Petite Sirène, Super Kid, Mon aventure de Noël…) 12,90 € (barré 18,90). PIXAR/Ghibli-style portrait 5,90 € (barré 14,90). Books 19,90–24,90 €. Twins box 22,90 €. Gift card 20 €.",
+   "video_offer": "Template DVD cartoon with the child's name and photo, 12,90 €",
+   "sources": "https://monmondeamoi.fr/wp-json/wc/store/v1/products?per_page=100"
+  },
+  {
+   "name": "Il était toi (merged)",
+   "url": "https://iletaittoi.shop",
+   "market": "FR, kids",
+   "packs_and_prices": "VERIFIED: books at 10 pages 3,99 €, 15 pages 5,99 € (nursery rhyme included), 25 pages 7,99 €. Standalone song: 40 s free, then 2,99 € for the full MP3.",
+   "order_form": "First name, age, girl/boy (sets the voice), style (berceuse/pop/K-pop/variété/rap/country/rock/reggae), passion, detail (verified on the song page)",
+   "delivery_time": "Minutes",
+   "ai_or_human": "AI",
+   "sources": "https://iletaittoi.shop/ ; https://iletaittoi.shop/comptine_solo.php"
+  },
+  {
+   "name": "Canzonami (kids, WhatsApp)",
+   "url": "https://canzonami.com/fr",
+   "market": "Italy-based, FR page",
+   "packs_and_prices": "CORRECTED: the FR page shows 9,90 € to keep the song after one free listen, no subscription. The ad's 'à partir de 3,90 €' is not what the site shows.",
+   "trust_signals": "Site claims 4.9/5 and 5,400+ families",
+   "ai_or_human": "AI",
+   "sources": "https://canzonami.com/fr (browser, 30/09)"
+  },
+  {
+   "name": "Moment2song",
+   "url": "https://moment2song.com",
+   "market": "FR (Shopify, EUR, FR)",
+   "packs_and_prices": "NEW, verified: 'Chanson personnalisée sur mesure' 34,99 €. 'Clip lyrics vidéo' 15,99 € (barré 19,99). Lyrics PDF 4,99 €.",
+   "video_offer": "Lyric clip 15,99 €",
+   "sources": "https://moment2song.com/products.json?limit=250 ; https://moment2song.com/meta.json"
+  },
+  {
+   "name": "Offre une Chanson (offreunechanson.fr)",
+   "url": "https://offreunechanson.fr",
+   "market": "FR (Shopify, EUR, store country ES)",
+   "packs_and_prices": "VERIFIED: 'Chanson personnalisée' 24,99 € (barré 49,99). Express 9,99 €.",
+   "sources": "https://offreunechanson.fr/products.json ; https://offreunechanson.fr/meta.json"
+  },
+  {
+   "name": "Offrir Une Chanson (offrirunechanson.com — a different site from offreunechanson.fr)",
+   "url": "https://offrirunechanson.com",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: 27 € all-in for two MP3 versions of the same 3–4 min song, 48h, with a 12h option (price not shown), Stripe.",
+   "sources": "https://offrirunechanson.com/"
+  },
+  {
+   "name": "Melotion",
+   "url": "https://melotion.com",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: 29,90 € TTC for the full song after two free 45-second extracts.",
+   "sources": "https://melotion.com/"
+  },
+  {
+   "name": "MelodyBolt",
+   "url": "https://www.melodybolt.com/fr",
+   "market": "FR",
+   "packs_and_prices": "VERIFIED: 11,99 € (barré 23,99 €, 'offre limitée'). Free 60-second preview, pay only if you like it.",
+   "sources": "https://www.melodybolt.com/fr"
+  },
+  {
+   "name": "Ravento Play",
+   "url": "https://www.ravento-play.com/fr",
+   "market": "FR",
+   "packs_and_prices": "NEW (previously 'not visible'): 17,90 € one-off to unlock the full song (with cover and lyrics) after 2 free 30-second extracts. Site claims 13,443 songs.",
+   "sources": "https://www.ravento-play.com/fr"
+  },
+  {
+   "name": "UNIK Song (Dutch origin: Trustpilot link points to uniekliedje.nl)",
+   "url": "https://uniksong.ai/fr/create",
+   "market": "EU multi-country",
+   "packs_and_prices": "NEW (previously 'unknown'): UNIK Song (digital) 29,95 €. UNIK Video (clip from your photos and videos on your song) 59,95 €. UNIK Musicbox (physical) 59,95 €. UNIK Video + Frame 99,95 €. Free demo before paying.",
+   "video_offer": "Photo/video clip 59,95 €",
+   "ai_or_human": "AI",
+   "sources": "https://uniksong.ai/fr/create (product cards, browser 30/09)"
+  },
+  {
+   "name": "Memory to Song = Ta Chanson Unique (tachansonunique.com and memorytosong.com are the SAME store)",
+   "url": "https://tachansonunique.com ; https://memorytosong.com",
+   "market": "FR (Shopify 'Memory to Song', EUR, store country HK)",
+   "packs_and_prices": "VERIFIED: 'Chanson personnalisée' 7 jours 39 € (barré 80), 24h 69 € (barré 140), 6h 149 € (barré 300). 3e couplet 29 €. 'Livraison en 24 h' 99 €. Both domains return the identical catalog: DUPLICATE.",
+   "sources": "https://tachansonunique.com/products.json ; https://memorytosong.com/products.json ; https://tachansonunique.com/meta.json"
+  },
+  {
+   "name": "Votre Chanson (votre-chanson.fr)",
+   "url": "https://votre-chanson.fr",
+   "market": "FR (Shopify, EUR, store country PT)",
+   "packs_and_prices": "CORRECTED: 48 heures 49 € (barré 99). 30 min 59 € (barré 279), not 69 € as TrendTrack said. Lyrics 5 €, not 10 €. The product naming ('… | 30 min') copies Unique Song, and both stores are registered in PT; any link between them is unverified.",
+   "sources": "https://votre-chanson.fr/products.json"
+  },
+  {
+   "name": "ilomee",
+   "url": "https://ilomee.com",
+   "market": "FR (Shopify, EUR, store country EE)",
+   "packs_and_prices": "CORRECTED: the current main product is 29,90 € for standard 3 days (barré 79,90) and 39,90 € for 24h express (barré 79,90). Older occasion products 49,90 € (barré 79,90), 59,90–69,90 € express.",
+   "upsells": "Karaoke video 24,90 € base (up to ~44,90 with options). New version 34,90 / 44,90. Second version 79,90. Extra edit 9,90",
+   "video_offer": "Karaoke from 24,90 €",
+   "sources": "https://ilomee.com/products.json"
+  },
+  {
+   "name": "WaveBeats",
+   "url": "https://wave-beats.com",
+   "market": "FR (+IT) (Shopify, EUR, FR)",
+   "packs_and_prices": "VERIFIED + more: 'Ma Chanson personnalisée' 49,90 € (barré 200). 'Film d'animation 3D personnalisé style Disney Pixar' 49,90 € (barré 200), plus a newer listing at 59,99 € (barré 200). IT song 39 €.",
+   "upsells": "Custom 'Disney' song +29. Voice-over +14. Length 60 s +19 / 90 s +29. Extra character +15. Add a song +19. YouTube +14. Express 14 or 49. Lyric video 9. Instrumental 9. Streaming 19",
+   "video_offer": "3D animated film from 49,90 €. Uses 'Disney Pixar' wording, an IP risk",
+   "sources": "https://wave-beats.com/products.json ; https://wave-beats.com/meta.json"
+  },
+  {
+   "name": "Melodya (melodyastudio.fr)",
+   "url": "https://melodyastudio.fr",
+   "market": "FR (Shopify, EUR)",
+   "packs_and_prices": "VERIFIED: 19,90 € (barré 39,90). Options: phrase / first name 2,90 (barré 5,90), 3 couplets 5,90, express 9,90, karaoke video 39,90, streaming 29,90, YouTube 9,90, QR 6,90, lyrics 3,90.",
+   "sources": "https://melodyastudio.fr/products.json"
+  },
+  {
+   "name": "TonHit",
+   "url": "https://tonhit.fr",
+   "market": "FR (WooCommerce)",
+   "packs_and_prices": "VERIFIED: 'Créer son hit' 39,00 €, 72h.",
+   "sources": "https://tonhit.fr/wp-json/wc/store/v1/products"
+  },
+  {
+   "name": "Ma Chanson Sur Mesure",
+   "url": "https://machansonsurmesure.com",
+   "market": "FR (+DE/ES/EN) (WooCommerce)",
+   "packs_and_prices": "CORRECTED: 29,90 € sale price (regular price 150 €). TrendTrack's '150 €' is the crossed-out price. ES version 19,90 €.",
+   "upsells": "Photo video montage 14,90. Lyric video 7. Instrumental 7. Add your voice 9,90",
+   "video_offer": "Photo video 14,90 €",
+   "trust_signals": "Trustpilot 4.9/489 per TrendTrack (not re-checked)",
+   "sources": "https://machansonsurmesure.com/wp-json/wc/store/v1/products?per_page=50"
+  },
+  {
+   "name": "Notre Chanson (notrechanson.fr)",
+   "url": "https://notrechanson.fr",
+   "market": "FR",
+   "packs_and_prices": "CORRECTED: the site is no longer on Shopify and the old 39,99 € / 15,99 / 5,99 / 39,99 prices are obsolete. Current: Essentiel 59 € (barré 99), Philharmonique 79 € (barré 149), Signature 139 € (adds a video on your photos, 'bientôt'), Gravure 199 € (vinyl/CD/cassette, 'bientôt'). One-off payment, 30-day guarantee.",
+   "video_offer": "Photo video in Signature 139 € (not yet available)",
+   "sources": "https://notrechanson.fr/"
+  },
+  {
+   "name": "The Song For You",
+   "url": "https://thesongforyou.com",
+   "market": "EN",
+   "packs_and_prices": "CORRECTED: $19 (USD), not 19,99 €. Includes a 1-minute preview before payment and lyrics.",
+   "sources": "https://thesongforyou.com/"
+  },
+  {
+   "name": "DEAD / UNREACHABLE long-tail stores (TrendTrack prices unverifiable)",
+   "url": "composemachanson.com ; isadoravox.com ; chansonperso.fr ; machanson.shop ; magicsong.fr ; compoforyou.com ; hitmysong.io ; sing4you.io ; studiolyrica.com ; melunea.com ; mychanson.fr",
+   "market": "FR",
+   "packs_and_prices": "UNVERIFIED. As of 30/09: composemachanson.com, isadoravox.com, chansonperso.fr, machanson.shop and magicsong.fr return NXDOMAIN (via 1.1.1.1); compoforyou.com returns SERVFAIL. hitmysong.io and sing4you.io return Cloudflare error 1001 (domain not connected to a store). studiolyrica.com fails the TLS handshake. melunea.com returns Shopify HTTP 402 (store unavailable). mychanson.fr serves a blank page and its catalog is 403. The earlier prices (29,90 / 24,50 / 39–55 / 29,95 / 49,90 / 19,99 / 34,90 / 34,90 / 39,90 / 140 CHF / 29,99 €) should be dropped.",
+   "sources": "dig @1.1.1.1 and curl, 30/09/2026"
+  },
+  {
+   "name": "Unique Song / UniqueMovie (merged)",
+   "url": "https://unique-song.com",
+   "market": "US (Shopify, USD, store country PT)",
+   "packs_and_prices": "VERIFIED: Custom UniqueSong 48 hours $79 (was $149). 30 min $119 (was $479). 4d $79 (was $149). A/B variants: 48h $89/$99, 30 min $129/$149, 7d $89, 24h $127, 1h $149. Custom UniqueMovie 7 days $149 (was $299) / 48h $249 (was $499). Bundles: $499 (2 genres + 2 versions), VIP Premium $1,599, Unforgettable Year $14,499. VIP Song Club $89.97.",
+   "upsells": "VERIFIED: Lyrics $19 or $24. 3rd verse $49. 5th verse $99. Spotify $49 (was $99). 30-min upgrade $49. 1h $49. 24h $29. 3H $300. 6H $200. Full Song Upgrade $187 or $295. Post-delivery: fix lyrics $29.99, customize lyrics $49.99, new version $49.99, change genre/gender/language $29.99",
+   "video_offer": "UniqueMovie $149 / $249",
+   "delivery_method": "Email link to a private page (per earlier agent)",
+   "traffic_ads": "TrendTrack ~2.48M visits Aug 2026 (not re-verified)",
+   "sources": "https://unique-song.com/products.json?limit=250 ; https://unique-song.com/meta.json"
+  },
+  {
+   "name": "Songfinch (merged)",
+   "url": "https://www.songfinch.com",
+   "market": "US",
+   "packs_and_prices": "PARTIALLY VERIFIED (curl is blocked; checked in the browser): store banner 'custom song in 7 days or less for only $179.99'. Digital gift card $199.99. The FAQ's 'from $199.99' and per-artist prices ($179–$1,099) were not re-checked. The $29.99 AI 'Instant Song' is still UNVERIFIED (not on the store page).",
+   "upsells": "VERIFIED: Personalized Music Video $19.99. Spotify $49.99. Instrumental $19.99. Extra verse from $59.99. Voice recording $29.99. Lyric art $29.99. Sheet music $59.99. CD $24.99. 7-inch vinyl $59.99. QR plaques $49.99. Framed QR poster $79.99. Song-page QR $9.99. Digital greeting $5. Tip $20. Small-business rights from $70. Full buyout $1,299.99",
+   "video_offer": "DIY photo slideshow $19.99",
+   "ai_or_human": "Human artists",
+   "sources": "https://www.songfinch.com/store (browser, 30/09)"
+  },
+  {
+   "name": "Songlorious",
+   "url": "https://www.songlorious.com",
+   "market": "US",
+   "packs_and_prices": "VERIFIED: 2 min $180.00. 3 min $225.00 (most popular). 4 min $265.50. Rush fees (+$20/+$35/+$85) not re-checked.",
+   "order_form": "Own lyrics can be pasted at order (per earlier agent)",
+   "ai_or_human": "Hybrid",
+   "sources": "https://www.songlorious.com/create-my-song (browser, 30/09)"
+  },
+  {
+   "name": "SonglyGift (merged)",
+   "url": "https://app.songlygift.com",
+   "market": "US/EN",
+   "packs_and_prices": "CORRECTED/UNVERIFIED: the app shows $34.99 after a free preview (curl and browser, 30/09). The 29,99 € / 29 EUR from the earlier agent and TrendTrack could not be reproduced; songlygift.com is a Next.js site with no Shopify catalog.",
+   "ai_or_human": "AI",
+   "sources": "https://app.songlygift.com/"
+  },
+  {
+   "name": "OurSong (oursong.com DEAD; oursong.studio active)",
+   "url": "https://oursong.studio",
+   "market": "US/UK/AU",
+   "packs_and_prices": "VERIFIED: oursong.studio charges $49.95 to unlock the full song after a free 90-second preview. oursong.com shows 'suspended its services as of Nov. 15, 2024'. Whether oursong.studio is the same company is unverified.",
+   "sources": "https://oursong.studio/ ; https://oursong.com/"
+  },
+  {
+   "name": "Dear Melodies",
+   "url": "https://dearmelodies.com",
+   "market": "US-first, FR-language ads",
+   "packs_and_prices": "NEW (was 'unknown'): a SUBSCRIPTION model. '4-Week' $33.40, auto-renewing every 4 weeks, 3 songs per 4 weeks. '8-Week' $62.00, auto-renewing every 8 weeks. The code also has 1-week trial and 12-week plans, not displayed. Cancel in account.",
+   "delivery_method": "Buy a plan, fill in details in the app, receive an email with a link to play the song",
+   "delivery_time": "3 days",
+   "trust_signals": "'25,000+ songs', 'Excellent 4.8/5'",
+   "sources": "https://dearmelodies.com/ (homepage HTML, 30/09)"
+  },
+  {
+   "name": "little hum",
+   "url": "https://yourlittlehum.com",
+   "market": "EN (Shopify, USD, store country CA; ships AU/CA/GB/US)",
+   "packs_and_prices": "UNVERIFIED: the catalog is hidden (products.json empty, 0 published products), so $19.99 / $29.99 / $39.99 could not be confirmed. The homepage shows a 'Summer Sale 50% Off' banner. CORRECTED: not kids-focused; it is a general-occasion 7-day custom song.",
+   "sources": "https://yourlittlehum.com/ ; https://yourlittlehum.com/meta.json"
+  },
+  {
+   "name": "Portable North Pole (merged)",
+   "url": "https://www.portablenorthpole.com/en/premium",
+   "market": "Global incl. FR/QC",
+   "packs_and_prices": "CORRECTED: the francophone agent's snippet prices (5,99 / 9,99 / 15,99 €) are wrong. Verified in EUR: Magic Pass 1 year €16.99/year (was €21.49, auto-renew). Magic Pass 5 years €46.99 (was €51.99, one-time). Single premium video €9.99. Single call €9.99. The €7.99 HD download was not re-seen.",
+   "video_offer": "Template Santa videos with name and photo",
+   "sources": "https://www.portablenorthpole.com/en/premium (browser, 30/09)"
+  },
+  {
+   "name": "Mini Studio",
+   "url": "https://www.ministudio.com",
+   "market": "Global, FR UI",
+   "packs_and_prices": "VERIFIED: Twinkle Twinkle Little Star (2:12) $48.00 (was $60.00, back-to-school -20%). Goodnight Rituals $160.00.",
+   "video_offer": "3D animated film starring the child from one photo",
+   "delivery_method": "Private link by email",
+   "delivery_time": "Minutes",
+   "sources": "https://www.ministudio.com/films/twinkle-twinkle-little-star ; https://www.ministudio.com/films/bedtime-rituals"
+  },
+  {
+   "name": "Toon Kids",
+   "url": "https://toonkids.com",
+   "market": "US/global",
+   "packs_and_prices": "VERIFIED: free preview, then $7.99 for the full 2.5-min birthday movie.",
+   "sources": "https://toonkids.com/"
+  },
+  {
+   "name": "Name in Song",
+   "url": "https://nameinsong.com",
+   "market": "UK/global",
+   "packs_and_prices": "VERIFIED: 1 credit £12.99 per video. Longer custom songs cost more credits.",
+   "order_form": "Template, or custom 'describe OR paste lyrics' (per earlier agent)",
+   "sources": "https://nameinsong.com/"
+  },
+  {
+   "name": "CustomLoveStory (Sketchmeup)",
+   "url": "https://customlovestory.com",
+   "market": "US/EU (Shopify, base currency EUR, DE)",
+   "packs_and_prices": "VERIFIED: Love Story movie 60 s 49 / 90 s 69 / 120 s 99 / 120 s + song + poster 199. Family Story 49 / 69 / 99. FR 'Votre histoire de famille en film d'animation' 47 € (barré 70) / 70 (barré 93) / 105 (barré 128). 'Your Song, Animated' 149 (up to 3:00) / 189 (up to 4:30). 'Your Story, Animated' 99 / 149 / 219 / 449. 4 Minutes Movie 174. Custom Love Song 39. Full song 48h 48 / 30 min 119.",
+   "upsells": "VERIFIED: 4 extra characters 35. 3 extra scenes 20. 4 extra scenes 41. Dedication 9. Storybook PDF 19. Vertical video 47. Poster 35. Keepsake 19/29. Lyrics 19. MP3 + licence 39. Rush 1h 14. NEW: 'Personalization Fee – Your Own Song' 7",
+   "video_offer": "3D film from photos",
+   "sources": "https://customlovestory.com/products.json ; https://customlovestory.com/meta.json"
+  },
+  {
+   "name": "LoveStory (lovestoryvideo.com)",
+   "url": "https://www.lovestoryvideo.com",
+   "market": "US",
+   "packs_and_prices": "UNKNOWN: packages are shown only after the free preview. VERIFIED: fast delivery +$19 (24h instead of 2 days).",
+   "sources": "https://www.lovestoryvideo.com/"
+  },
+  {
+   "name": "My Kid Song",
+   "url": "https://mykidsong.com",
+   "market": "US",
+   "packs_and_prices": "VERIFIED: Single Song $9.99. Family Favorites $24.99 (3 songs). Memory Collection $59.99 (10 songs).",
+   "ai_or_human": "AI",
+   "sources": "https://mykidsong.com/"
+  },
+  {
+   "name": "Lalatune (merged)",
+   "url": "https://lalatune.com",
+   "market": "EU (Shopify, EUR, store country GE)",
+   "packs_and_prices": "VERIFIED: 'Personalized Video' 6 s 14,99 (barré 30), 15 s 29,99 (barré 60), 30 s 49,99 (barré 100), 45 s 69,99 (barré 140). NEW: 'Personalized Song + Video' 70,00 € (barré 100). 'Personalized Movie': Movie Trailer 69,99 (Custom Scene 83,99, Rush 80,49), Short Film 249,99–337,49, Full Film 399,99–539,99. Time Travel Video 59,99–199,97. Viral Rap Video 14,99 (barré 29,99).",
+   "upsells": "Fast delivery 14,99. High quality 1,99. Video quality HD 1,99–6,99 / 4K 7,99–34,99. Custom scene 9,99. Extra person 1,99",
+   "video_offer": "Photo to AI video, including song + video 70 €",
+   "sources": "https://lalatune.com/products.json ; https://lalatune.com/meta.json"
+  },
+  {
+   "name": "SlaySong / MoreSong (confirmed same catalog template)",
+   "url": "https://slaysong.com ; https://moresong.com",
+   "market": "EU (Shopify, EUR; SlaySong GE, MoreSong EE)",
+   "packs_and_prices": "VERIFIED: SlaySong love/birthday 24,99 (barré 49,99–50), freestyle 29,99 (barré 60), family 19,99 (barré 40). NEW: 'Personalized Song for Children' 19,99 (barré 40) / 22,99 / 29,99 (1h). 'Personalized Cartoon' 49,99 (barré 99) / 74 (24h, barré 149). 'Video With Song' 49,99 (barré 150) / 74,99. 'Your Personalized Video' 14,99 / 29,99 / 59,99. Many A/B song variants from 9,99 to 39,99. MoreSong: 24,99 (barré 50), two songs 27,98, 14,99 variant, music video 49,99 / 74,99. The product handles are identical across the two domains, so they are DUPLICATES of the same operator.",
+   "upsells": "Karaoke 4,99. Spotify 7,99. Fast 3–5h and express 1h tiers",
+   "video_offer": "Cartoon 49,99 €. Video with song 49,99 €",
+   "ai_or_human": "AI",
+   "sources": "https://slaysong.com/products.json ; https://moresong.com/products.json ; meta.json of both"
+  },
+  {
+   "name": "WonderToon",
+   "url": "https://wondertoon-official.com/fr",
+   "market": "FR/CA/BE ads. The site is no longer served as Shopify: products.json returns 403 (Vercel)",
+   "packs_and_prices": "CORRECTED for FR (EUR): Anniversaire (scene + birthday song) 23,50 € (barré 39,99). Other occasion 14,99 €. The TrendTrack USD prices ($24.99 / $27.99) were not re-checked.",
+   "upsells": "VERIFIED: child's photo in a scene +3,50 €. Express 24h +4,50 €. Party invitation video +6,00 €",
+   "video_offer": "A licensed character says the child's name, 3–5 min. The site lists Raiponce, Elsa, Bluey, Pat'Patrouille and others, so the IP risk is confirmed",
+   "delivery_method": "Email, no account",
+   "delivery_time": "24–48h",
+   "trust_signals": "Site shows 4.9/5 from '2,047+ reviews' (Loox). TrendTrack shows Trustpilot 2.9/9",
+   "sources": "https://wondertoon-official.com/fr/characters ; https://wondertoon-official.com/fr/characters/kpop-birthday-video (browser, 30/09)"
+  },
+  {
+   "name": "L'Être Chanté (Québec)",
+   "url": "https://letrechante.com/chanson-personnalisee/",
+   "market": "Québec",
+   "packs_and_prices": "VERIFIED: $400 / $600 / $750 (Canadian site, currency shown only as '$', assumed CAD).",
+   "ai_or_human": "Human",
+   "sources": "https://letrechante.com/chanson-personnalisee/"
+  },
+  {
+   "name": "Dinkleboo (adjacent)",
+   "url": "https://dinkleboo.fr",
+   "market": "FR (Shopify, EUR)",
+   "packs_and_prices": "VERIFIED: all 103 FR books at 16,99 € soft cover (barré 33,99).",
+   "sources": "https://dinkleboo.fr/products.json"
+  },
+  {
+   "name": "My Story Tale (adjacent)",
+   "url": "https://mystorytale.com",
+   "market": "US (USD)",
+   "packs_and_prices": "VERIFIED: First Birthday book $19.99 (was $44.99). Hard cover or gold $29.98–$39.97. Skip the Queue $6.99. Shipping protection $2.",
+   "sources": "https://mystorytale.com/products.json"
+  },
+  {
+   "name": "UNVERIFIED (ad-only or dynamic pages)",
+   "url": "Ovation Studio (no domain) ; renverson.fr ; offre-un-son.com ; serenade.fm ; Etsy sellers ; Wonderbly",
+   "market": "FR / global",
+   "packs_and_prices": "UNVERIFIED. Ovation Studio's 99 € (was 149) comes from ad text only. Renverson's 9,90 € is an ad claim; no price in its static HTML. Offre Un Son and Serenade.fm show no price in static HTML. The Etsy listing prices (7,97–110,40 €) were not re-fetched and change often. Wonderbly prices were never collected.",
+   "sources": "Meta Ad Library FR (as cited by other agents) ; https://renverson.fr/ ; https://offre-un-son.com/ ; https://serenade.fm/"
+  }
+ ],
+ "insights": "VÉRIFICATION ADVERSARIALE, 30/09/2026. J'ai relu les sources en lecture seule : products.json et meta.json Shopify, l'API WooCommerce, les pages tarifs, et le navigateur quand le prix est rendu en JS. Aucun achat, aucune inscription, aucun formulaire envoyé.\n\n1) CORRECTIONS DE PRIX IMPORTANTES\n- Your Melody : 39,95 (barré 79,95), boutique en USD, affiché 39,95 € en FR. Pas 49,90 ni 29,90. Toutes les options sont en x,95 et non en x,90.\n- L'atelier des chansons : 34 € (barré 69) en boutique. Le « 29,90 € » vient seulement des pubs. Les options sont à 4 €, pas 2,90 ou 3,90.\n- Singift : devise de base CHF 38,90. La vitrine FR affiche 37,95 € (barré 76,95).\n- Votre Mélodie :\n  - Base à 39 € confirmée, express +9,90 €.\n  - La « Memory Box » s'appelle en réalité « Coffret Souvenir » : 24 € dans les CGV, mais 19,90 € dans Shopify.\n  - Nouveaux : 3e couplet 25,80 €, magnet 39,90–59,90 €.\n- MeCantara : prix introuvable (calculé côté serveur). En revanche, les CGV déclarent que les chansons sont faites par IA, avec un extrait gratuit de 30 s.\n- PNP : Pass 16,99 €/an (barré 21,49), 5 ans 46,99 €, vidéo 9,99 €, appel 9,99 €. Le snippet « 5,99 / 15,99 » était faux.\n- Canzonami : 9,90 € sur le site (et non « dès 3,90 € »).\n- SonglyGift : le site affiche 34,99 $. Le prix de 29,99 € n'a pas pu être reproduit.\n- WonderToon FR : 23,50 € (barré 39,99), autre occasion 14,99 €, photo +3,50 €, express +4,50 €.\n- Long tail :\n  - votre-chanson.fr : 30 min à 59 € (pas 69), paroles 5 € (pas 10).\n  - machansonsurmesure.com : 29,90 € (le 150 € est le prix barré).\n  - ilomee : prix actuel 29,90 € (pas 49,90).\n  - notrechanson.fr : n'est plus sur Shopify, 59 € / 79 €, puis 139 et 199 € bientôt.\n  - thesongforyou : 19 $, pas 19,99 €.\n  - chansonpersonnalisee.com : parodie humaine de 65 à 275 €.\n\n2) CONFIRMÉ À L'IDENTIQUE\n- Chansons FR : ZikForYou 29,90 / 39,90 / 49,90 €, MyMusic 39,99 / 54,99 €, Melodfy (toute la grille), Ma Chanson Unique 29,99 / 33,99 / 38,99 €.\n- FR divers : Tailor Tune 59,90 €, Chanson Unique 49,99 / 69,99 €, Ma Chanson Magique 79 / 149 €, Magikiz 39 / 85 ou 99 / 129 €, chanson-personnalisee.com 7,99 €, creer-chanson 29,90 €, machanson-personnalisee 24 € (barré 37), Mon Monde à Moi 12,90 €, Il était toi 2,99 à 7,99 €.\n- Petits sites FR : offreunechanson.fr 24,99 €, MelodyBolt 11,99 €.\n- International : Unique Song (toute la grille, UniqueMovie 149 / 249 $), Songlorious 180 / 225 / 265,50 $, Songfinch (bannière 179,99 $ et add-ons), OurSong.studio 49,95 $, Mini Studio 48 $ (barré 60), Toon Kids 7,99 $, Name in Song 12,99 £, My Kid Song, CustomLoveStory, Lalatune, SlaySong.\n\n3) NOUVEAUX PRIX TROUVÉS\n- Dear Melodies : abonnement 33,40 $ par 4 semaines (3 chansons), ou 62 $ par 8 semaines.\n- UNIK Song : chanson 29,95 €, vidéo photos 59,95 €, cadre 99,95 €.\n- Ravento Play : 17,90 €.\n- Moment2song : 34,99 € + clip lyrics 15,99 €.\n- Offrir Une Chanson : 27 €.\n- Melotion : 29,90 €.\n- Lalatune : « Song + Video » 70 € (barré 100).\n- SlaySong :\n  - chanson enfant 19,99 € ;\n  - « Personalized Cartoon » 49,99 € ;\n  - « Video With Song » 49,99 €.\n- WaveBeats : film 3D 49,90 à 59,99 € (wording « Disney Pixar », risque de propriété intellectuelle).\n\n4) DOUBLONS\n- Doublons entre les listes des agents, fusionnés : Votre Mélodie, MeCantara, L'atelier, Singift, Ma Chanson Unique, ZikForYou, MyMusic, Melodfy (= « Melodify »), Unique Song, SonglyGift, Songfinch, Il était toi, UNIK, Canzonami, Moment2song, PNP, offreunechanson.fr.\n- Mêmes opérateurs (vrais doublons de sites) :\n  - tachansonunique.com = memorytosong.com : même boutique « Memory to Song », HK.\n  - SlaySong = MoreSong : même catalogue.\n  - kdo-music.com reprend le template de Your Melody.\n- Faux doublons (sites distincts) :\n  - offreunechanson.fr (24,99 €) ≠ offrirunechanson.com (27 €).\n  - chanson-unique.com ≠ ma-chanson-unique.fr ≠ tachansonunique.com.\n  - chansonpersonnalisee.com ≠ chanson-personnalisee.com ≠ machanson-personnalisee.com.\n\n5) SITES MORTS\n- DNS inexistant : composemachanson.com, isadoravox.com, chansonperso.fr, machanson.shop, magicsong.fr (NXDOMAIN), compoforyou.com (SERVFAIL).\n- Non joignables : hitmysong.io et sing4you.io (erreur Cloudflare 1001), studiolyrica.com (échec TLS).\n- melunea.com : boutique Shopify fermée (HTTP 402).\n- mychanson.fr : page vide.\n- oursong.com : suspendu depuis le 15/11/2024.\n- Leurs prix TrendTrack sont à retirer.\n\n6) IMPACT SUR LA GRILLE DES 3 PACKS\n- Audio seul FR : ancrage réel à 29,90–39,95 €, avec un barré souvent × 2. Le low-cost IA va de 7,99 à 17,90 €. Pour l'enfant spécifiquement : 2,99 € (Il était toi), 9,90 € (Canzonami), 14,90–19,99 € (KDO, SlaySong).\n- Vidéo :\n  - karaoké / lyric : 3 à 25 € ;\n  - diaporama photos : 14,90–19,90 € en option, 59,95 € en produit (UNIK) ;\n  - dessin animé ou 3D : 47–59,99 € (CustomLoveStory FR, WaveBeats, SlaySong), 48 $ (Mini Studio), 70 € (Lalatune song + video), 79 / 149 € (Ma Chanson Magique), 85–129 € (Magikiz).\n- La suggestion reste valable : Chanson 29,90 €, Clip illustré 49,90–59,90 €, Premium 89–99 €. Mais le Premium doit se différencier de SlaySong et WaveBeats (≈ 50 €).\n\n7) RÉSERVES\n- Les chiffres de trafic et de pubs (TrendTrack / Meta) n'ont pas été re-vérifiés. Ils sont repris des autres agents.\n- Les prix Shopify sont ceux du catalogue au 30/09. Plusieurs acteurs font de l'A/B test de prix (Unique Song, SlaySong, Votre Mélodie, Ma Chanson Unique).\n\n8) INCIDENT NAVIGATEUR\nLe volet est partagé avec d'autres agents. Mon premier preview_start a réutilisé l'onglet tab-1 (nameinsong.com) d'un autre agent pour ouvrir songfinch.com/store. Je l'ai remis sur https://nameinsong.com/ ; si cet agent était sur une sous-page précise de nameinsong.com, elle est perdue. J'ai ouvert puis fermé mon propre onglet tab-3. Je n'ai touché ni à l'onglet TrendTrack ni à l'onglet dearmelodies.\n\nFichiers de travail : /private/tmp/claude-501/-Users-bilelsayy-Library-Application-Support-Claude-scratch-workspaces-1827320e-e86f-49dc-ac19-e0d900116386-fea240bf-067e-4de9-9da0-029f9e2aafdd-scratch-2026-09-29-885d0e/5ad0a9ad-803b-4a51-8f87-99d858c8569c/scratchpad/pj/ (products.json bruts)."
+}

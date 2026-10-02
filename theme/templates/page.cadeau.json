@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "gift-reveal",
+      "settings": {
+        "recipient_name": "Adam",
+        "sender_name": "Mamie Jo",
+        "song_title": "Adam, capitaine de l’espace",
+        "message": "Joyeux anniversaire, mon petit capitaine ! Je t’aime jusqu’à la lune, et retour.",
+        "video": "https://cdn.shopify.com/videos/c/vp/fa3f5e836a3a4f48b75b0b3420dc1b16/fa3f5e836a3a4f48b75b0b3420dc1b16.HD-1080p-4.8Mbps-96155189.mp4",
+        "audio": "",
+        "poster": "adam-poster.jpg",
+        "demo_note": "Démo · Adam est un personnage fictif",
+        "lyrics": "<p><strong>Couplet</strong></p><p>Trois, deux, un, décollage ! Adam enfile son casque argenté<br>Avec Pixel, son petit chien, il part explorer la voie lactée<br>Ils font la course aux comètes et saluent la lune au passage<br>Sept ans et déjà le héros du plus beau des voyages !</p><p><strong>Refrain</strong></p><p>Adam, Adam, capitaine de l’espace<br>Rien ne t’arrête, t’as du courage et de l’audace<br>Avec Pixel à tes côtés, vous allez toujours plus haut<br>Adam, Adam, t’es notre plus grand héros !</p><p><strong>Final</strong></p><p>Trois, deux, un… Adam !</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Mode B « tel quel » respecté. Seul changement : « Elsa » (personnage) remplacé par une évocation, ce qui est permis et doit être dit au client dans l’email E2.",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  },
+  "informations_contiennent": [
+    "Elsa"
+  ],
+  "doit_contenir": {
+    "ok": [
+      "mode_b"
+    ]
+  }
+}

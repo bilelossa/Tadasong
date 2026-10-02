@@ -1,0 +1,17 @@
+{
+  "description": "« Tel quel » + Pour = Neutre : le client a écrit « tu es si gentil ». On ne change pas son mot : question au client, rien à corriger (avant : impasse).",
+  "code": 0,
+  "doit_contenir": {
+    "question": [
+      "accords.client"
+    ]
+  },
+  "questions_contiennent": [
+    "gentil"
+  ],
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  }
+}
