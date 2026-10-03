@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 PARIS = ZoneInfo("Europe/Paris")
 RESERVE = 30            # sous ce solde : plus aucune dépense automatique (SKILL cloud §5)
 JOUR_RENOUVELLEMENT = 29  # dernier ajout « Subscription Credits » vu le 29/09/2026 : ≈ le 29 de chaque mois, à confirmer
-MENSUEL = 280           # plan Starter : ≈ 280 crédits par mois
+MENSUEL = 1200          # plan Plus depuis le 03/10/2026 : 1 200 crédits par mois (ajout du 03/10, crédits non utilisés remis à zéro)
 RECHARGES = ((500, 26), (1000, 49), (2000, 95), (4000, 190))   # crédits, € (relevé du 02/10/2026)
 SEUIL_HORS_ROUTINE = 0.5
 MAX_DEMANDE = 300

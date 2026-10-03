@@ -36,7 +36,7 @@ class TestCredits(unittest.TestCase):
         self.assertEqual(b["renouvellement"], "2026-10-29")              # dernier « Subscription » + 1 mois
         self.assertTrue(b["renouvellement_sur"])
         self.assertEqual(b["alertes"], [])
-        self.assertEqual(b["chiffres"][0], "Higgsfield : 3,75 crédits ce passage (solde 136,25) · renouvellement ≈ 29/10 (+≈ 280)")
+        self.assertEqual(b["chiffres"][0], "Higgsfield : 3,75 crédits ce passage (solde 136,25) · renouvellement ≈ 29/10 (+≈ 1200)")
         self.assertEqual(b["hors_routine"], 0.0)
 
     def test_autre_projet_repere(self):
