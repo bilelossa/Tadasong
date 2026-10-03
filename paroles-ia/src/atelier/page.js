@@ -366,6 +366,11 @@ function atelierClient() {
     if (Array.isArray(x)) { x.forEach((y) => ajouter(el, y)); return; }
     el.append(x instanceof Node ? x : document.createTextNode(String(x)));
   }
+  // Remplace l’écran : null / false ignorés, listes aplaties (vue.replaceChildren écrirait « null » en toutes lettres)
+  function remplacer() {
+    vue.replaceChildren();
+    for (let i = 0; i < arguments.length; i++) ajouter(vue, arguments[i]);
+  }
   const lienSur = (u, debuts) => (typeof u === "string" && debuts.some((d) => u.indexOf(d) === 0) ? u : null);
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   const stock = {
@@ -467,7 +472,7 @@ function atelierClient() {
       location.hash = "#/";
       rendre();
     });
-    vue.replaceChildren(form);
+    remplacer(form);
   }
 
   // ---------- données
@@ -485,7 +490,7 @@ function atelierClient() {
   }
 
   function afficherErreur(message) {
-    vue.replaceChildren(h("div", { class: "carte alerte" },
+    remplacer(h("div", { class: "carte alerte" },
       h("h3", null, "Lecture impossible"),
       h("p", null, message || "Shopify ne répond pas."),
       h("div", { class: "boutons" }, h("button", { type: "button", class: "bouton", onclick: () => { charger().then((ok) => ok && rendre()); } }, "Réessayer"))));
@@ -606,7 +611,7 @@ function atelierClient() {
     for (const c of etat.livrees) elems.push(ligneCommande(c, m));
 
     elems.push(h("p", { class: "pied" }, "Actualisé " + quand(new Date(chargeLe).toISOString(), m)));
-    vue.replaceChildren(...elems);
+    remplacer(...elems);
   }
 
   function ligneCommande(c, m) {
@@ -626,7 +631,7 @@ function atelierClient() {
   function vueCommande(id) {
     vueCourante = "commande";
     const c = commandeParId(id);
-    if (!c) { vue.replaceChildren(retour(), h("p", { class: "carte" }, "Commande introuvable (livrée depuis plus de 10 jours ?).")); return; }
+    if (!c) { remplacer(retour(), h("p", { class: "carte" }, "Commande introuvable (livrée depuis plus de 10 jours ?).")); return; }
     const m = Date.now();
     const elems = [retour(), h("h1", null, c.nom), h("p", null, h("span", { class: "pastille" + (c.etape === "livre" ? " vert" : "") }, libelleEtape(c.etape)), " ", c.express ? h("span", { class: "pastille or" }, "Express") : null)];
     if (c.formatInconnu) elems.push(h("div", { class: "carte alerte" }, h("p", null, "Données d’une version inconnue : l’Atelier n’écrit rien sur cette commande. À voir avec Claude sur le Mac.")));
@@ -670,7 +675,7 @@ function atelierClient() {
       h("a", { class: "bouton", href: "#/note/" + c.id }, "Note pour Claude"),
       c.etape !== "livre" ? boutonAucuneReponse(c) : null,
       shop ? h("a", { class: "bouton secondaire", href: shop, target: "_blank", rel: "noopener noreferrer" }, "Ouvrir dans Shopify") : null));
-    vue.replaceChildren(...elems);
+    remplacer(...elems);
   }
 
   // ---------- Suno
@@ -701,7 +706,7 @@ function atelierClient() {
     vueCourante = "suno";
     const c = commandeParId(id);
     const ch = c && c.chansons.find((x) => x.id === chansonId);
-    if (!ch || !ch.suno) { vue.replaceChildren(retour(), h("p", { class: "carte" }, "Les textes Suno ne sont pas (ou plus) disponibles pour cette chanson.")); return; }
+    if (!ch || !ch.suno) { remplacer(retour(), h("p", { class: "carte" }, "Les textes Suno ne sont pas (ou plus) disponibles pour cette chanson.")); return; }
     const s = ch.suno;
     const elems = [retour("#/commande/" + c.id, c.nom), h("h1", null, "Suno · " + (ch.prenom || "")),
       h("p", { class: "rappel" }, "Mode Custom · le prénom doit être chanté « " + (s.prenom_chante || ch.prenom || "") + " »"),
@@ -718,7 +723,7 @@ function atelierClient() {
       elems.push(h("div", { class: "boutons" }, h("a", { class: "bouton", href: "#/mp3/" + c.id + "/" + encodeURIComponent(ch.id) + "/2" }, "Déposer le MP3 de la 2e version")));
     }
     elems.push(h("p", { class: "aide" }, "Dans Suno : Create, écoutez les 2 propositions, vérifiez le prénom, puis Télécharger → MP3. Revenez ici pour le déposer."));
-    vue.replaceChildren(...elems);
+    remplacer(...elems);
   }
 
   // ---------- dépôt du MP3
@@ -726,7 +731,7 @@ function atelierClient() {
     vueCourante = "mp3";
     const c = commandeParId(id);
     const ch = c && c.chansons.find((x) => x.id === chansonId);
-    if (!ch) { vue.replaceChildren(retour(), h("p", { class: "carte" }, "Chanson introuvable. Actualisez.")); return; }
+    if (!ch) { remplacer(retour(), h("p", { class: "carte" }, "Chanson introuvable. Actualisez.")); return; }
     const cle = version === 2 ? ch.id + "~2" : ch.id;
     const existant = c.mp3[cle];
     const titre = (ch.suno && ch.suno.titre) || "";
@@ -830,7 +835,7 @@ function atelierClient() {
       if (!r.ok) return echec(r.message || "Enregistrement refusé.");
       etatTexte.textContent = "";
       await charger();
-      vue.replaceChildren(retour("#/commande/" + c.id, c.nom),
+      remplacer(retour("#/commande/" + c.id, c.nom),
         h("div", { class: "carte" }, h("h1", null, "MP3 reçu ✓"),
           h("p", null, "Claude le prendra au prochain passage (9 h ou 19 h), ou tout de suite avec le bouton ci-dessous."),
           r.etiquette === false ? h("p", { class: "aide" }, "Note : l’étiquette « atelier-note » n’a pas pu être posée ; ce n’est pas grave pour une commande en cours.") : null,
@@ -846,7 +851,7 @@ function atelierClient() {
     if (existant) elems.push(h("div", { class: "carte alerte" }, h("p", null, "Un MP3 est déjà déposé (" + quand(existant.depose_le, Date.now()) + "). Le nouveau le remplacera et l’ancien sera supprimé de Shopify Fichiers."), h("label", { class: "case" }, caseRemplacer, h("span", null, "Remplacer l’ancien MP3"))));
     elems.push(h("label", { class: "case" }, caseAucune, h("span", null, "J’ai relu bonjour@ : pas de réponse de ce client (ou je l’ai notée)")),
       progres, etatTexte, h("div", { class: "boutons" }, envoyerBtn));
-    vue.replaceChildren(...elems);
+    remplacer(...elems);
   }
 
   // Dépôts dont Shopify n’avait pas fini le traitement : repris à la prochaine ouverture (30 min au plus).
@@ -872,7 +877,7 @@ function atelierClient() {
   function vueNote(id) {
     vueCourante = "note";
     const c = commandeParId(id);
-    if (!c) { vue.replaceChildren(retour(), h("p", { class: "carte" }, "Commande introuvable.")); return; }
+    if (!c) { remplacer(retour(), h("p", { class: "carte" }, "Commande introuvable.")); return; }
     const brouillonCle = "brouillon:" + c.id;
     const zone = h("textarea", { id: "note", maxlength: "2000", placeholder: "Recopiez la réponse du client telle quelle, ou écrivez votre consigne." });
     zone.value = stock.lire(brouillonCle, "");
@@ -898,7 +903,7 @@ function atelierClient() {
       await charger();
       location.hash = "#/commande/" + c.id;
     });
-    vue.replaceChildren(retour("#/commande/" + c.id, c.nom), h("h1", null, "Note pour Claude"), h("p", null, titreCommande(c)),
+    remplacer(retour("#/commande/" + c.id, c.nom), h("h1", null, "Note pour Claude"), h("p", null, titreCommande(c)),
       h("label", { class: "champ" }, "C’est…"), choix,
       c.chansons.length > 1 ? [h("label", { class: "champ", for: "chanson" }, "Chanson concernée"), select] : null,
       h("label", { class: "champ", for: "note" }, "Texte"), zone, compteur, msg,
@@ -909,7 +914,7 @@ function atelierClient() {
   // ---------- réglages
   function vueReglages() {
     vueCourante = "reglages";
-    vue.replaceChildren(retour(), h("h1", null, "Réglages"),
+    remplacer(retour(), h("h1", null, "Réglages"),
       h("div", { class: "carte" },
         h("p", null, "Cet appareil reste connecté 60 jours. La clé n’est jamais gardée par la page."),
         h("div", { class: "boutons" }, boutonConfirme("Déconnecter cet appareil", "Confirmer la déconnexion", "danger", async () => {
@@ -924,7 +929,7 @@ function atelierClient() {
   // ---------- navigation
   function rendre() {
     if (!connectee) return;
-    if (!etat) { vue.replaceChildren(h("p", { class: "chargement" }, "Chargement…")); charger().then((ok) => { if (ok) rendre(); }); return; }
+    if (!etat) { remplacer(h("p", { class: "chargement" }, "Chargement…")); charger().then((ok) => { if (ok) rendre(); }); return; }
     const r = (location.hash || "#/").slice(1).split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (e) { return ""; } });
     if (r[0] === "commande") vueCommande(r[1]);
     else if (r[0] === "suno") vueSuno(r[1], r[2]);
@@ -977,7 +982,10 @@ function atelierClient() {
 
 const FONCTIONS_PAGE = [libelleEtape, libelleAFaire, libellePack, quand, simplifier, nomRessemble, enTeteMp3, aucuneReponseConfirmee, analyser, atelierClient];
 
-export const PAGE_JS = `"use strict";\n(function () {\n${FONCTIONS_PAGE.map(String).join("\n\n")}\n\nif (typeof document !== "undefined") atelierClient();\n})();\n`;
+// « __name » : l’outil de mise en ligne (esbuild de wrangler, option keep_names) ajoute des appels __name(f, "f")
+// DANS le texte des fonctions ; servis par .toString(), ils plantaient la page (« Chargement… » sans fin, 03/10/2026).
+// keep_names = false dans wrangler.atelier.toml les supprime ; cette définition reste en secours.
+export const PAGE_JS = `"use strict";\n(function () {\nvar __name = function (f) { return f; };\n${FONCTIONS_PAGE.map(String).join("\n\n")}\n\nif (typeof document !== "undefined") atelierClient();\n})();\n`;
 
 // Pour les tests (Node) : les fonctions pures de la page.
 export const pourTests = { libelleEtape, libelleAFaire, libellePack, quand, simplifier, nomRessemble, enTeteMp3, aucuneReponseConfirmee, analyser };

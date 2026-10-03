@@ -14,6 +14,8 @@ compatibility_date = "2026-09-01"
 # account_id = "…"   # à décommenter si votre connexion Cloudflare voit plusieurs comptes (README.md, étape 4)
 workers_dev = true
 preview_urls = false
+# Pas d’appels « __name(…) » ajoutés au code : le script de la page est servi par .toString() (src/atelier/page.js).
+keep_names = false
 # Garde les variables réglées depuis le tableau de bord Cloudflare (ex. ROUTINE_DECLENCHEUR_URL ajoutée depuis l’iPhone)
 # quand on redéploie depuis le Mac. Les variables écrites ci-dessous gardent toujours la valeur de ce fichier.
 keep_vars = true

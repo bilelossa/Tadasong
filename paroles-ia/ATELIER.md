@@ -229,3 +229,7 @@ Ajouts du 02/10/2026 (corrections après la vérification adverse) :
 - Le limiteur de Cloudflare sur l’offre gratuite.
 - La copie dans le presse-papiers et la lecture de la durée du MP3 par Safari iOS (`<audio>`).
 - `keep_vars` : qu’une variable ajoutée depuis le tableau de bord reste bien après un `deploy:atelier`.
+
+## Regarder l’Atelier en local (sans Shopify ni Cloudflare)
+
+`node paroles-ia/outils/atelier-local.mjs` puis ouvrir `http://localhost:8799/atelier` : le Worker tourne avec le faux Shopify des tests (commandes fictives Inès, Adam, Théo, Noé, Léa). Clé : `CLE_ATELIER` de `tests/faux-shopify-atelier.js`. À faire après chaque changement de `src/atelier/page.js` : les tests Node ne remplacent pas un vrai navigateur (bug « Chargement… » du 03/10/2026).
