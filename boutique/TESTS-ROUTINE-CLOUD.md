@@ -46,6 +46,8 @@ Les scripts sont en annexe A. Ils s'écrivent dans un dossier temporaire, jamais
 
 ## 2. L'environnement cloud (session cloud ordinaire, 15 min, 0 €)
 
+> **Fait le 03/10/2026 par Claude** avec une routine d'essai (`trig_01EJKqyQqQqCyzWaAP6gvzd8`, Sonnet, Shopify en lecture seule) sur l'environnement **« tadasong » `env_013P69R6omnAV587jdGHv4AW`**. 1er essai en échec : la routine pointait sur « Default » (vide) ; corrigé.
+
 1. **Vous** : claude.ai/code (Safari de l'iPhone ou du Mac) → nouvelle session → dépôt **Tadasong**, environnement **Tadasong**.
 2. **Vous** : collez ce message, tel quel :
 
@@ -73,18 +75,18 @@ git status --porcelain | head -5
 
 | ✓ | Test | Attendu |
 |---|---|---|
-| [ ] | 2.1 Fuseau | `CEST` (ou `CET` après le 25/10) ; `08:05 CET`, `09:05 CET`, `09:05 CEST`, `19:05 CEST` pour les 4 lignes de dates |
-| [ ] | 2.2 `dossier_shopify.py verifier` | code 0 : variables présentes (noms seulement), pont joignable **et clé acceptée** (la clé est ajoutée par le proxy), mode Resend « proxy », secret des liens présent (longueur seulement), outils présents, « police des paroles : Nunito-Black.ttf ». Un ✗ se lit par section (skill, étape 0.5) : « Variables » = la routine s'arrêterait ; « Pont » = mode limité ; « Outils » ou « Réseau » = la production attendrait le Mac |
-| [ ] | 2.3 Clé Resend par le proxy | `email_resend.py verifier --reseau` : « clé envoi seulement présente ✓ » (Resend répond 401 `restricted_api_key`). « Clé absente » = l'API credential « Resend envoi » ne marche pas : vérifiez son hôte (`api.resend.com`) et sa valeur |
-| [ ] | 2.4 Secret des liens | `lien_paroles.py verifier` : secret trouvé dans la variable (longueur seulement) |
-| [ ] | 2.5 Script d'installation | les journaux finissent sans erreur ; à la 2e session, démarrage rapide (cache). Notez la durée de la 1re installation (< 5 min) |
-| [ ] | 2.6 Outils | ffmpeg, pdftoppm, Python de production, modèle de transcription : OK |
-| [ ] | 2.7 Modèle de détourage | un fichier `isnet-anime*.onnx` dans `u2net/`. Absent = plan B (clips sans effet de profondeur) ou release du dépôt (`ROUTINE-CLOUD.md` §5) : notez-le |
-| [ ] | 2.8 Navigateur du PDF | un dossier `chromium-…` dans `navigateurs/` |
-| [ ] | 2.9 Réseau | des codes 200 / 301 / 302 / 401 / 403 **du site** ; un refus du proxy (`403` avec `host_not_allowed`) = domaine à ajouter à l'environnement |
-| [ ] | 2.10 Pont | `pont : 200` |
-| [ ] | 2.11 Git | aucune ligne (rien de modifié dans le clone) |
-| [ ] | 2.12 Police de la pochette (skill C3.5) | `Nunito-Black.ttf` et `OFL.txt` listés ; `cover_titled.png` fabriquée (avec le titre par défaut du script, peu importe ici) ; aucun crédit dépensé ; le dossier d'essai `commandes/9999` est effacé |
+| [x] | 2.1 Fuseau | `CEST` (ou `CET` après le 25/10) ; `08:05 CET`, `09:05 CET`, `09:05 CEST`, `19:05 CEST` pour les 4 lignes de dates — **OK 03/10 : 21:48 CEST ; 08:05 CET, 09:05 CET, 09:05 CEST, 19:05 CEST** |
+| [x] | 2.2 `dossier_shopify.py verifier` | code 0 : variables présentes (noms seulement), pont joignable **et clé acceptée** (la clé est ajoutée par le proxy), mode Resend « proxy », secret des liens présent (longueur seulement), outils présents, « police des paroles : Nunito-Black.ttf ». Un ✗ se lit par section (skill, étape 0.5) : « Variables » = la routine s'arrêterait ; « Pont » = mode limité ; « Outils » ou « Réseau » = la production attendrait le Mac — **OK 03/10 : « Tout va bien ✓ » code 0 (pont joignable, clé acceptée ; secret 64 caractères ; police trouvée)** |
+| [x] | 2.3 Clé Resend par le proxy | `email_resend.py verifier --reseau` : « clé envoi seulement présente ✓ » (Resend répond 401 `restricted_api_key`). « Clé absente » = l'API credential « Resend envoi » ne marche pas : vérifiez son hôte (`api.resend.com`) et sa valeur — **OK 03/10 : « clé envoi seulement présente ✓ (401 restricted_api_key) »** |
+| [x] | 2.4 Secret des liens | `lien_paroles.py verifier` : secret trouvé dans la variable (longueur seulement) — **OK 03/10 : secret trouvé (64 caractères)** |
+| [x] | 2.5 Script d'installation | les journaux finissent sans erreur ; à la 2e session, démarrage rapide (cache). Notez la durée de la 1re installation (< 5 min) — **OK 03/10 : 5 journaux sans erreur ; installation 1 min 44 s (< 5 min, mise en cache)** |
+| [x] | 2.6 Outils | ffmpeg, pdftoppm, Python de production, modèle de transcription : OK — **OK 03/10 : ffmpeg 6.1.1, pdftoppm 24.02.0, Python de production OK, modèle de transcription OK** |
+| [x] | 2.7 Modèle de détourage | un fichier `isnet-anime*.onnx` dans `u2net/`. Absent = plan B (clips sans effet de profondeur) ou release du dépôt (`ROUTINE-CLOUD.md` §5) : notez-le — **OK 03/10 : isnet-anime.onnx présent (pas besoin du plan B)** |
+| [x] | 2.8 Navigateur du PDF | un dossier `chromium-…` dans `navigateurs/` — **OK 03/10 : chromium-1223** |
+| [x] | 2.9 Réseau | des codes 200 / 301 / 302 / 401 / 403 **du site** ; un refus du proxy (`403` avec `host_not_allowed`) = domaine à ajouter à l'environnement — **OK 03/10 : cdn.shopify.com 200, tadasong.com 302, huggingface.co 200, higgsfield.ai 200, cdn.playwright.dev 400 (réponse du site) ; aucun refus du proxy** |
+| [x] | 2.10 Pont | `pont : 200` — **OK 03/10 : pont 200** |
+| [x] | 2.11 Git | aucune ligne (rien de modifié dans le clone) — **OK 03/10 : aucune ligne** |
+| [x] | 2.12 Police de la pochette (skill C3.5) | `Nunito-Black.ttf` et `OFL.txt` listés ; `cover_titled.png` fabriquée (avec le titre par défaut du script, peu importe ici) ; aucun crédit dépensé ; le dossier d'essai `commandes/9999` est effacé — **OK 03/10 (« tous les tests passent ») ; commandes/9999 effacé** |
 
 ---
 
