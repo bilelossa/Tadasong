@@ -51,7 +51,6 @@ from handle_cadeau import handle_depuis_code, handle_valide, nouveau_code, noms_
 from paroles_pdf import lire_sections, suspects, typo  # noqa: E402
 
 DOMAINE_DEFAUT = "https://tadasong.com"   # domaine principal (shop.primaryDomain, requête DefinitionsCadeau) lu le 01/10/2026 ; sinon --domaine
-THEME_SUR_MESURE = "210883576199"                     # thème non publié qui contient page.cadeau.json
 TITRE_SEO = "Un cadeau t’attend"                      # onglet + aperçu WhatsApp : jamais de prénom
 DESCRIPTION_SEO = "Une chanson créée rien que pour toi. Ouvre ton cadeau !"
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")  # = validation du métachamp
@@ -901,8 +900,7 @@ def cmd_verifier(a):
     url = etat["page"]["url"]
     dire("Vérification API : OK (modèle cadeau, publiée, masquée des moteurs, données et fichiers en place).")
     dire("À regarder à l’œil par le fondateur (connecté à l’admin) :")
-    dire(f"  aperçu tant que le thème sur mesure n’est pas publié : {url}?preview_theme_id={THEME_SUR_MESURE}")
-    dire(f"  adresse définitive (après publication du thème) : {url}")
+    dire(f"  adresse de la page (thème sur mesure publié le 03/10/2026) : {url}")
     dire("  1. le rideau s’ouvre, « Ta-da ! », prénom : " + t["destinataire"])
     duree = next((f.get("duree_s") for f in etat["fichiers"] if f["role"] == "video"), None)
     dire("  2. la vidéo (ou la chanson) se lit JUSQU’À LA FIN" + (f" (≈ {duree} s)" if duree else ""))

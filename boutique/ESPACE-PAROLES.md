@@ -255,7 +255,7 @@ mutation RattacherPageMesParoles($id: ID!) {
   }
 }
 ```
-Aperçu avant publication du thème : `https://tadasong.com/pages/mes-paroles?preview_theme_id=210883576199#c=…` (connectée à l’admin) [T].
+Le thème sur mesure est publié depuis le 03/10/2026 : l’adresse est directement `https://tadasong.com/pages/mes-paroles#c=…` [T].
 
 ### 7.4 Opérations de la routine (rappel)
 `ParolesCommande` (lecture), `EnregistrerParoles` (métachamps), `RetirerEtiquettes`, et `CommandesParEtape` enrichie du métachamp : textes exacts dans le SKILL `commandes` §2 et §7.4. Ce sont aussi celles du Worker (`paroles-ia/src/shopify.js`).

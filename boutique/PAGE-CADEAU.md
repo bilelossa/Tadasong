@@ -168,6 +168,8 @@ Remarques :
 
 ### 2.3 Conditions côté thème (à vérifier avant la 1re vraie page)
 
+> **Mis à jour le 03/10/2026** : le thème sur mesure est **publié** (copie « Tadasong – textes durées (03/10) », `gid://shopify/OnlineStoreTheme/210991481223`, rôle MAIN). Les points ci-dessous sur l’aperçu et Horizon ne s’appliquent plus : le lien de la page s’ouvre directement (la boutique reste sous mot de passe jusqu’au lancement).
+
 - Le thème sur mesure (`gid://shopify/OnlineStoreTheme/210883576199`) contient `templates/page.cadeau.json` et une section `gift-reveal` qui lit `page.metafields.tadasong.*`. **Le thème publié aujourd’hui (Horizon) ne les a pas** : une page `cadeau` y serait affichée avec le modèle de page par défaut.
 - Donc : **aucun vrai lien envoyé avant la publication du thème sur mesure** (la boutique est de toute façon protégée par mot de passe jusqu’au lancement). En attendant, la page se regarde en aperçu, connecté à l’admin : `https://tadasong.com/pages/<handle>?preview_theme_id=210883576199`.
 - Point inconnu : Shopify accepte-t-il `templateSuffix: "cadeau"` alors que le thème publié n’a pas ce modèle ? `page_cadeau.py lier` **enregistre d’abord la page** (pour ne jamais en créer une 2e), puis relit la réponse et **s’arrête** si le suffixe n’est pas `cadeau` (ou si `seo.hidden` manque) : il affiche alors les variables de `CompleterPageCadeau` (`{"id": …, "page": {"templateSuffix": "cadeau"}}`). Dans ce cas : publier d’abord le thème sur mesure, lancer `CompleterPageCadeau` avec ces variables, puis reprendre avec `page_cadeau.py lier commandes/1001 --page-id gid://shopify/Page/… --handle cadeau-…` (commande affichée par le script).
@@ -374,7 +376,7 @@ python3 pipeline/page_cadeau.py verifier commandes/1001 --verif commandes/1001/p
 
 ### Étape 9 — Contrôle à l'œil (fondateur, connecté à l’admin)
 
-Lien d’aperçu affiché par `verifier` (`…?preview_theme_id=210883576199` tant que le thème sur mesure n’est pas publié). Sur téléphone **et** ordinateur :
+Adresse de la page affichée par `verifier` (thème sur mesure publié depuis le 03/10/2026). Sur téléphone **et** ordinateur :
 1. Le rideau s’ouvre, « Ta-da ! », le bon prénom.
 2. **La vidéo (ou la chanson) se lit jusqu’à la fin** : durée affichée par le script.
 3. « Remercier » ouvre un email **adressé à l’acheteur**, objet et texte lisibles (espaces, accents, apostrophes). Pas d’accord, cadeau anonyme ou aucun nom qui offre : pas de bouton email.

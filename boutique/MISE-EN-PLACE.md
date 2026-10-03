@@ -115,6 +115,8 @@ query EtatFichiers($ids: [ID!]!) {
 
 ### 2.3 La vidéo de démo de la page cadeau (étape 6)
 
+> **Fait** (clip complet d’Adam en place). Depuis le 03/10/2026 le thème en ligne est `gid://shopify/OnlineStoreTheme/210991481223` : l’API refuse d’écrire sur le thème publié, donc toute nouvelle modification passe par une **copie** du thème (voir `theme/ENVOI-NOTES.md`).
+
 Aujourd’hui la démo (`/pages/…?view=cadeau`) lit l’extrait de 30 s `adam-30s.mp4`. Deux façons de mettre le clip complet :
 - **Vous, sans rien envoyer** (le plus simple) : éditeur du thème sur mesure → modèle de page « cadeau » → section Page cadeau → **« Vidéo de démo (Contenu > Fichiers) »** → choisir `tadasong-demo-adam` → Enregistrer.
 - **Claude, par l’API** (seulement sur le thème non publié) :
