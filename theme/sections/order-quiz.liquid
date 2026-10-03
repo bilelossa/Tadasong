@@ -383,7 +383,7 @@
         {%- comment -%} ============ 4B. J’ÉCRIS MES PAROLES ============ {%- endcomment -%}
         <section class="quiz-step" data-step="4b" data-name="Vos paroles" aria-labelledby="q4b-title" hidden>
           <h2 class="quiz-q" id="q4b-title" tabindex="-1"><span class="sr-only">Étape 4 sur {{ total_steps }} : </span>Vos paroles, <em>notre musique</em></h2>
-          <p class="quiz-intro">Écrivez simplement le texte, sans indication de musique ni passage entre parenthèses&nbsp;: on s’occupe de la mise en chant.</p>
+          <p class="quiz-intro">Écrivez simplement le texte, sans indication de musique ni passage entre parenthèses&nbsp;: on s’occupe de la mise en chant. Pour 2&nbsp;à&nbsp;3&nbsp;minutes&nbsp;: 4 à 8&nbsp;lignes par couplet, 4 au refrain.</p>
           {%- assign lyric_parts = 'couplet1:Couplet 1|refrain:Refrain|couplet2:Couplet 2|pont:Pont' | split: '|' -%}
           {%- for part in lyric_parts -%}
             {%- assign bits = part | split: ':' %}
@@ -565,7 +565,7 @@
                   </div>
                 </div>
                 {%- comment -%} Texte remplacé par quiz.js avec la date exacte (maintenant + 48 h, ou + 24 h avec Express, à l’heure pile suivante) {%- endcomment %}
-                <p class="q-help q-sub" id="help-gift-date" data-show-when="gift_when=date" data-gift-min-help hidden>La chanson est livrée en 48&nbsp;h&nbsp;: l’envoi peut être programmé au plus tôt 48&nbsp;h après la commande.</p>
+                <p class="q-help q-sub" id="help-gift-date" data-show-when="gift_when=date" data-gift-min-help hidden>La chanson est livrée en 48&nbsp;h&nbsp;: l’envoi peut être programmé au plus tôt 48&nbsp;h après le paiement.</p>
               </fieldset>
 
               <fieldset class="q-field q-group">
@@ -705,19 +705,19 @@
     { "type": "header", "content": "Pack Chanson" },
     { "type": "text", "id": "chanson_name", "label": "Nom", "default": "Chanson" },
     { "type": "text", "id": "chanson_pitch", "label": "Accroche", "default": "Sa chanson originale, à son prénom." },
-    { "type": "textarea", "id": "chanson_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Chanson originale de 2 à 3 min (MP3)\nPochette illustrée à son prénom\nPage cadeau et envoi programmé" },
+    { "type": "textarea", "id": "chanson_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Chanson d’environ 2 à 3 min (MP3)\nPochette illustrée à son prénom\nPage cadeau et envoi programmé" },
     { "type": "text", "id": "chanson_image", "label": "Image", "default": "theo-poster.jpg", "info": "Fichier du dossier assets du thème, ou adresse complète (Contenu > Fichiers). Format vertical 9:16 conseillé." },
 
     { "type": "header", "content": "Pack Clip illustré animé" },
     { "type": "text", "id": "clip_name", "label": "Nom", "default": "Clip illustré animé" },
     { "type": "text", "id": "clip_pitch", "label": "Accroche", "default": "Sa chanson, et son histoire en images." },
-    { "type": "textarea", "id": "clip_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Tout le pack Chanson\nClip vertical façon livre de contes\nParoles karaoké, au format WhatsApp et stories" },
+    { "type": "textarea", "id": "clip_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Tout le pack Chanson\nToute la chanson en clip illustré\nFaçon livre de contes, paroles karaoké" },
     { "type": "text", "id": "clip_image", "label": "Image", "default": "ines-poster.jpg" },
 
     { "type": "header", "content": "Pack Premium dessin animé 3D" },
     { "type": "text", "id": "premium_name", "label": "Nom", "default": "Premium dessin animé 3D" },
     { "type": "text", "id": "premium_pitch", "label": "Accroche", "default": "Votre enfant, héros de son propre film." },
-    { "type": "textarea", "id": "premium_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Tout le pack Chanson\nClip 100 % animé, façon film d’animation\nVotre enfant en avatar, d’après une photo" },
+    { "type": "textarea", "id": "premium_features", "label": "Ce qui est inclus (une ligne par point)", "default": "Tout le pack Chanson\nToute la chanson en dessin animé 3D\nVotre enfant en avatar, d’après une photo" },
     { "type": "text", "id": "premium_image", "label": "Image", "default": "adam-poster.jpg" },
     { "type": "text", "id": "premium_badge", "label": "Badge", "default": "Le plus magique" },
     { "type": "textarea", "id": "premium_photo_note", "label": "Note sur la photo", "default": "Photo facultative : envoyez-la en réponse à l’email de vos paroles. Elle est supprimée 30 jours après la livraison." },

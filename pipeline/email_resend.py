@@ -722,7 +722,7 @@ def telechargements(dossier, brief):
     if "audio" in roles:
         l.append("la chanson en MP3" + (" (et sa 2e version)" if "2e version" in options or "version2" in options else ""))
     if "video" in roles:
-        l.append("le dessin animé en MP4" if pack == "premium" else "le clip en MP4")
+        l.append("le dessin animé de toute la chanson en MP4" if pack == "premium" else "le clip en MP4")
     if "pdf_paroles" in roles:
         l.append("les paroles illustrées à imprimer (PDF)" if "illustr" in options else "les paroles en PDF")
     return l

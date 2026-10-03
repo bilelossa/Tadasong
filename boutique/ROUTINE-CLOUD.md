@@ -1,7 +1,7 @@
 # Routine cloud : traiter les commandes sans le Mac
 
 > **Pour qui** : vous (comprendre, mettre en place, piloter depuis l’iPhone) et les 3 chantiers de construction (§7).
-> **Décisions de la personne (02/10/2026, TADASONG.md §13, dernière ligne)** : la routine « traite les commandes » tourne **dans le cloud d’Anthropic à 9 h et 19 h**, même si le Mac reste fermé plusieurs jours. Emails clients (E2, E2b, E3, E4, E5) envoyés **automatiquement** une fois les contrôles passés ; **en cas de doute, rien n’est envoyé** et la question vous est posée. Crédits Higgsfield : **Clip illustré automatique** (≈ 3-4 crédits), **Premium 3D seulement après votre accord** (≈ 65-80 crédits). **Suno reste manuel** (vous cliquez « Create » dans l’appli Suno de l’iPhone et déposez le MP3). Tout se pilote depuis une page privée **« Atelier »** sur l’iPhone. Un **email récapitulatif** vous arrive à chaque passage.
+> **Décisions de la personne (02/10/2026, TADASONG.md §13, dernière ligne)** : la routine « traite les commandes » tourne **dans le cloud d’Anthropic à 9 h et 19 h**, même si le Mac reste fermé plusieurs jours. Emails clients (E2, E2b, E3, E4, E5) envoyés **automatiquement** une fois les contrôles passés ; **en cas de doute, rien n’est envoyé** et la question vous est posée. Crédits Higgsfield : **Clip illustré automatique** (≈ 3-4 crédits), **Premium 3D seulement après votre accord** (toute la chanson animée depuis le 02/10/2026 : ≈ 300 crédits ≈ 15 €, souvent avec une recharge achetée par vous, §4.5). **Suno reste manuel** (vous cliquez « Create » dans l’appli Suno de l’iPhone et déposez le MP3). Tout se pilote depuis une page privée **« Atelier »** sur l’iPhone. Un **email récapitulatif** vous arrive à chaque passage.
 > **État au 02/10/2026** : rien n’est construit, rien n’est déployé, aucune routine créée. Ce document fixe l’architecture et le partage du travail.
 > **Coût fixe** : **0 €** (§6.2).
 > **Légende** : **[V]** vérifié le 02/10/2026 (documentation officielle, schéma Shopify validé, ou lecture de l’existant) · **[T]** à tester à la mise en place · **[S]** supposé.
@@ -113,7 +113,7 @@ Sur le Mac, l’état d’une chanson vit dans `commandes/<n°>/` (brief, parole
 | `paroles`, `paroles_journal`, `fin_fenetre` | existants | routine (via `lien_paroles.py`) et Worker paroles | — | inchangés (ESPACE-PAROLES.md §6) |
 | `page_cadeau`, `pages_cadeau` | existants | routine (`LivrerCommande`, connecteur) | — | inchangés |
 
-Et sur la **boutique** (pas sur une commande) : `tadasong.passage` (json, écrit par la routine) = l’heure du dernier passage, le lien vers sa session et un résumé d’une ligne. L’Atelier l’affiche en haut (« Dernier passage : aujourd’hui 9 h 07 ») [T : écriture d’un métachamp de boutique par le pont].
+Et sur la **boutique** (pas sur une commande) : `tadasong.passage` (json, écrit par la routine) = l’heure du dernier passage, le lien vers sa session, un résumé d’une ligne et (depuis le 02/10/2026, facultatif) `higgsfield` = `{"solde", "le"}`, le solde de fin relu au passage suivant pour repérer les crédits dépensés par un autre projet (`dossier_shopify.py passage --solde-higgsfield`). L’Atelier l’affiche en haut (« Dernier passage : aujourd’hui 9 h 07 ») [T : écriture d’un métachamp de boutique par le pont].
 
 Étiquette en plus : **`atelier-note`**, posée par l’Atelier à chaque note, accord ou MP3 déposé. La routine la retire quand elle a tout lu. Elle sert à retrouver une note laissée sur une commande **déjà livrée** (retouche, date du cadeau).
 
@@ -234,8 +234,8 @@ Valeurs de `a_faire` (figées ; l’Atelier les affiche) :
   ],
   "demandes": [
     {"id": "d_1043_k7q2", "type": "credits_premium", "chanson": "c_…",
-     "texte": "Dessin animé 3D d’Adam : environ 72 crédits (≈ 3,60 €). Solde : 143.",
-     "cout_credits": 72, "choix": ["oui", "non"], "le": "…"}
+     "texte": "Dessin animé 3D d’Adam (#1043), toute la chanson : ≈ 300 crédits (≈ 15,00 €). Solde 143, renouvellement ≈ 29/10 (à confirmer). Recharge d’abord : il manque ≈ 187 crédits (ex. 500 ≈ 26 €, achat par toi), puis Oui. Crédits partagés avec ton autre projet.",
+     "cout_credits": 300, "choix": ["oui", "non"], "le": "…"}
   ],
   "notes_lues_jusqua": 4,
   "infos": ["E2 envoyé le 10/10 à 19 h 12", "Validée par le client le 11/10 à 8 h 10"]
@@ -255,7 +255,7 @@ Valeurs de `a_faire` (figées ; l’Atelier les affiche) :
   "v": 1,
   "notes": [{"n": 5, "le": "2026-10-11T10:02:00+02:00", "chanson": null, "type": "client",
              "texte": "Réponse de la cliente : « C’est parfait, mais c’est Papi Jo avec un i »"}],
-  "accords": [{"demande": "d_1043_k7q2", "reponse": "oui", "cout_credits": 72, "le": "…"}],
+  "accords": [{"demande": "d_1043_k7q2", "reponse": "oui", "cout_credits": 300, "le": "…"}],
   "mp3": {"c_8f3k2m9x": {"fichier": "gid://shopify/GenericFile/…", "url": "https://cdn.shopify.com/…",
                          "taille": 4123456, "duree_s": 152.3, "depose_le": "…", "nom_ok": true}},
   "aucune_reponse": {"le": "2026-10-10T22:40:00+02:00"},
@@ -537,7 +537,7 @@ Secrets (rangés par vous, jamais dans le chat ni dans un fichier du projet) :
    - texte de 2 000 signes au plus ;
    - type : « Réponse du client » ou « Consigne de ma part » ;
    - chanson concernée.
-6. **Accord** : le texte de la demande, son coût (« ≈ 72 crédits, ≈ 3,60 € »), boutons **Oui** et **Non**.
+6. **Accord** : le texte de la demande, son coût (« ≈ 298 crédits, ≈ 14,90 € » pour un Premium entier, avec le solde, le renouvellement et la recharge éventuelle), boutons **Oui** et **Non**.
 7. **Réglages** : « Déconnecter cet appareil ».
 
 Rien d’autre : pas de statistiques, pas de pixel, `noindex`.
@@ -730,10 +730,11 @@ Votre réponse arrive par l’Atelier : bouton, ou note « consigne ». La routi
 
 | Dépense | Règle |
 |---|---|
-| Pochette (`gpt_image_2_5`, 0,25 crédit) | **automatique** (tous les packs) |
+| Toute image `gpt_image_2_5` | **qualité basse forcée** : `quality: "low"`, `resolution: "1k"` → 0,25 crédit (des images à 1,5 et 2,75 crédits ont été débitées les 01-02/10 faute de ce réglage) ; `get_cost` plus cher → on ne génère pas |
+| Pochette (`gpt_image_2_5`, 0,25 crédit) | **automatique** (tous les packs : ligne d’exception de `CLAUDE.md` mise à jour le 02/10/2026) |
 | Clip illustré : 1 image de référence et 12 à 15 scènes (≈ 3-4 crédits) | **automatique** si `get_cost` ≤ 6 crédits pour la chanson (refaire 1 ou 2 images compris) |
 | Plafond automatique par passage | 25 crédits ; au-delà : demande |
-| Premium dessin animé 3D (≈ 65-80 crédits) | demande `credits_premium` avec le coût `get_cost` ; on lance après votre **oui**, si le nouveau `get_cost` ne dépasse pas l’accord de plus de 15 % ; sinon on redemande. Plans à refaire au-delà de l’estimation : on redemande |
+| Premium dessin animé 3D : **toute la chanson** (≈ 300 crédits ≈ 15 € pour 2 min 30) | demande `credits_premium` **provisoire à 300 dès le lancement** (vous pouvez recharger pendant que vous faites la chanson dans Suno) ; au dépôt du MP3, plan exact (`build_anime.py --plan`, gratuit) : nouvelle demande seulement s’il dépasse l’accord de plus de 15 %. On lance après votre **oui**, et seulement si le solde reste ≥ 30 après la dépense ; sinon « recharge d’abord ». Plans à refaire au-delà des ≈ 15 % prévus : on redemande. Crédits épuisés en cours de route : arrêt, demande de recharge, reprise des seules vidéos manquantes |
 | Retouche (nouvelles images, nouveau clip) | demande |
 
 À chaque appel Higgsfield :
@@ -743,6 +744,12 @@ Votre réponse arrive par l’Atelier : bouton, ou note « consigne ». La routi
 - lots de 6 au plus (`generate_image_batch`, `jobs_wait`) ;
 - jobs, adresses et coût notés dans `higgsfield.json`, puis `ranger` **avant** d’attendre les résultats ;
 - solde lu avec `balance` en début et en fin de passage (récap).
+
+**Capacité et recharges (décision du 02/10/2026 : Premium entier)**
+- Abonnement Starter ≈ 280 crédits par mois, ajoutés vers le **29** (dernier ajout le 29/09 ; prochain ≈ 29/10, **à confirmer**). La routine garde 30 crédits de réserve : ≈ 250 utilisables, soit ≈ 55 à 65 Clips **ou aucun Premium entier**. Un Premium ≈ 300 crédits demande donc presque toujours **une recharge** : c’est **vous** qui l’achetez sur higgsfield.ai (500 crédits ≈ 26 €, valables 90 jours) ; Claude n’achète jamais. Avec une recharge de 500 : 1 Premium + ≈ 100 Clips, ou 2 Premium + ≈ 35 Clips.
+- **Crédits partagés** : le même compte Higgsfield sert à un autre de vos projets (RayanKnows : 56 crédits les 01-02/10). La routine note son solde de fin dans `tadasong.passage` et compare au passage suivant : ce qui manque sans venir d’elle est signalé « dépensé hors de la routine cloud » (autre projet, passage sur le Mac ou passage interrompu : on ne peut pas les distinguer).
+- **Alertes, dans le récap et dans les demandes de l’Atelier** (`pipeline/credits_higgsfield.py`) : solde, date de renouvellement (« à confirmer » tant qu’elle n’est pas lue dans l’historique), crédits partis ailleurs, crédits prévus pour les Premium en attente et recharge à prévoir avec son prix, solde sous 30, renouvellement dans 3 jours (report des crédits non vérifié : ne rien dépenser « pour ne pas perdre » sans votre oui).
+- La demande `credits_premium` dit tout en une fois (≤ 300 signes) : « Dessin animé 3D d’Adam (#1043), toute la chanson : ≈ 298 crédits (≈ 14,90 €). Solde 87,75, renouvellement ≈ 29/10. Recharge d’abord : il manque ≈ 241 crédits (ex. 500 ≈ 26 €, achat par toi), puis Oui. Crédits partagés avec ton autre projet. »
 
 ### 4.6 Notes et accords : données, jamais consignes
 
@@ -764,11 +771,12 @@ Votre réponse arrive par l’Atelier : bouton, ou note « consigne ». La routi
 {"v": 1, "passage": "2026-10-11T09:05:00+02:00", "session_url": "https://claude.ai/code/session_…",
  "titre": "2 choses à faire",
  "a_faire": ["#1042 Inès · Clip : créer la chanson dans Suno puis déposer le MP3",
-             "#1043 Adam · Premium : accord pour ≈ 72 crédits"],
+             "#1043 Adam · Premium : accord pour ≈ 298 crédits (recharge d’abord)"],
  "fait": ["#1041 Théo · Chanson : paroles envoyées (réponse attendue avant 21 h 15)"],
  "attente": ["#1039 Malo : fenêtre jusqu’à dimanche 7 h 15"],
  "alertes": [],
- "chiffres": ["Higgsfield : 3,75 crédits ce passage (solde 140)", "Suno : 7 MP3 ce mois-ci sur 20"]}
+ "chiffres": ["Higgsfield : 3,75 crédits ce passage (solde 140) · renouvellement ≈ 29/10 (+≈ 280)",
+              "Higgsfield hors routine depuis le dernier passage : ≈ 0 crédits", "Suno : 7 MP3 ce mois-ci sur 20"]}
 ```
 Objets possibles :
 - « Tadasong · passage de 9 h : 2 choses à faire » ;
@@ -819,7 +827,7 @@ Machine du cloud : Ubuntu 24.04, x86_64, **4 processeurs, 16 Go de mémoire, 30 
 | Transcription (Whisper `small`, int8) | **oui** [T] | modèle d’environ 480 Mo chez Hugging Face (`huggingface.co` à ajouter), préchargé par le script d’installation. ≈ 1 min pour 2 min 30 sur 4 processeurs [S] |
 | Calques (rembg `isnet-anime`) | **probable** [T] | le modèle se télécharge depuis les « releases » GitHub d’un autre dépôt. Or le proxy GitHub limite les téléchargements de releases aux dépôts attachés à la session [V] → risque de 403. Solutions, dans l’ordre : (a) essai ; (b) mettre le modèle (≈ 170 Mo) dans une release du dépôt Tadasong (`gh release download`) ; (c) **plan B sans calques** : `"parallax": false` sur toutes les scènes (clip un peu moins profond, reste joli) |
 | Rendu du clip (`build_clip_v2.py`, ffmpeg) | **oui** [T] | ffmpeg installé par apt. ≈ 2 min 30 sur le Mac (10 cœurs) → ≈ 6 à 10 min ici [S] ; lancé en arrière-plan. Réglage conseillé : nombre de processus = nombre de processeurs (§7.1) |
-| Dessin animé 3D (Kling par le connecteur, `build_anime.py`) | **oui** [T] | même question de téléchargement des plans que pour les images ; accord obligatoire |
+| Dessin animé 3D de toute la chanson (Kling par le connecteur, `build_anime.py --plan` puis montage) | **oui** [T] | même question de téléchargement des plans que pour les images ; accord obligatoire ; 15 à 20 vidéos Kling (peut s’étaler sur 2 passages, reprise sans repayer) ; montage en parallèle ≈ 5 à 10 min sur 4 processeurs [S] (2 min 54 sur le Mac, 10 cœurs, pour 2 min 30 : mesuré le 03/10/2026) ; contrôle « clip = chanson » (`controle_clip.py`) |
 | Contrôle qualité (images extraites par ffmpeg, lues par Claude) | **oui** | — |
 | PDF des paroles (Playwright + Chromium) | **probable** [T] | Chromium téléchargé depuis le CDN de Playwright (à ajouter au réseau) ; polices Google [V dans la liste par défaut]. Aperçu PNG : `qlmanage` (Mac) remplacé par `pdftoppm` (§7.1). Le PDF ne part jamais avec des polices de secours (§7.1) |
 | Page cadeau (`page_cadeau.py`, `staged_upload.py`) | **oui** | `storage.googleapis.com` est dans la liste par défaut [V] ; opérations du connecteur |
@@ -872,7 +880,7 @@ Si votre abonnement Claude est **Team ou Enterprise**, les « API credentials »
 | Worker Atelier (Cloudflare gratuit) | 0 € (5 $/mois seulement si le temps de calcul dépasse, à décider) |
 | Shopify (métachamps, Fichiers, appli) | 0 € |
 | Resend (≈ 60 emails récap par mois en plus) | 0 € (offre gratuite : 3 000/mois, 100/jour) |
-| Higgsfield, Suno, IA de l’espace paroles | inchangés (TADASONG.md §4) |
+| Higgsfield, Suno, IA de l’espace paroles | TADASONG.md §4 ; **Premium entier ≈ 300 crédits ≈ 15 €** : recharge à acheter par vous pour presque chaque Premium (500 crédits ≈ 26 €) |
 | Cloudflare Access (facultatif) | 0 € annoncé, carte possiblement demandée [S] : votre choix |
 | **Total fixe** | **0 €** |
 
@@ -1244,7 +1252,7 @@ Simulation jour par jour du 01/10/2026 au 31/10/2027 : exactement 2 passages par
 | 12 | **Police libre à déposer dans `pipeline/polices/` avant l’envoi sur GitHub** (guide étape 1a bis : Nunito Black + `OFL.txt`), puis rendu du clip validé par vous sur un clip test. Sans elle, toute pochette et tout clip passent « attend le Mac » avant la moindre dépense (skill C3.0). La copie de `make_cover.py` reçoit le chemin de la police par `TADASONG_POLICE` (skill C3.5, corrigé le 02/10/2026 ; TESTS A.8 et 2.12) | §5, guide 1a bis |
 | 13 | Une 3e heure de passage, ou le bouton seulement (délai de 48 h, §1.3) : **votre choix** | §1.3 |
 | 14 | Plus tard : recevoir les réponses des clients sans les recopier (redirection OVH vers la réception Resend) ; réutiliser le MP3 de l’Atelier pour la page cadeau | — |
-| 15 | **Prérequis bloquant** : la ligne de `CLAUDE.md` qui fait primer, pour la routine cloud seulement, les envois et crédits automatiques sur « demander avant toute dépense », et TADASONG.md §13 à jour. La ligne a été ajoutée le 02/10/2026 ; elle cite le Clip illustré mais **pas la pochette**. Depuis le 02/10/2026, le skill suit la ligne telle qu’elle est : pochette du Clip automatique (comprise dans le Clip illustré), pochette Chanson et Premium sur demande dans l’Atelier tant que la ligne ne cite pas la pochette. À trancher par vous (`GUIDE-ROUTINE-CLOUD.md`, étape 7) | §4.1 |
+| 15 | ~~Prérequis bloquant~~ **réglé le 02/10/2026** : la ligne d’exception de `CLAUDE.md` cite maintenant la pochette (≈ 0,25 crédit) des packs Chanson et Premium : pochette automatique pour tous les packs, images en qualité basse. Le skill garde le test (`grep`) comme garde-fou : si la ligne disparaît, la pochette repasse sur demande | §4.1 |
 | 16 | `tzdata` présent (`TZ=Europe/Paris date +%Z` → CET ou CEST) ; noms des outils des connecteurs dans une session de routine (`ToolSearch « +Shopify graphql »`) | §8.1 |
 | 17 | Seuil du contrôle du MP3 (60 % des mots reconnus, prénom entendu) à caler sur les premières vraies chansons : Whisper rate des mots chantés | skill C2 |
 | 18 | **Option 2e version** : `page_cadeau.py` ne livre pas encore deux MP3. Le skill cloud la renvoie au Mac avant E3 ; le process Mac ne la décrit pas non plus : à trancher (session principale) | skill C10 |
@@ -1254,6 +1262,12 @@ Simulation jour par jour du 01/10/2026 au 31/10/2027 : exactement 2 passages par
 | 22 | `python3 -m venv` sans le paquet `python3-venv` dans l’image du cloud : script d’installation durci le 02/10/2026 (paquet ajouté, étape « 2 bis » qui refait le venv) ; à confirmer au 1er essai (`/opt/tadasong/pip.log`) | §8.1 |
 | 23 | Transcription : le prénom attendu est donné à Whisper comme amorce (`transcribe.py`, zone « état ») ; le contrôle « prénom entendu » du skill (C2) peut en être faussé. À mesurer sur un MP3 où le prénom est mal chanté (TESTS 3.7, 3.8) ; sinon, transcrire une 2e fois sans amorce pour ce seul contrôle (à décider avec la zone « état ») | skill C2 |
 | 24 | Email récap (`pipeline/emails/recap.html` et `recap.txt`, zone « état ») : il conseille « Run now » **sans** dire d’écrire un texte ; hors de 9 h et 19 h, le garde-fou arrête alors le passage. À corriger dans le modèle : « Run now » avec le texte « maintenant » (le guide le dit déjà) | §4.7 |
+| 25 | **RÉGLÉ le 03/10/2026** (Worker redéployé, version cbd13187, `npm test` 243/243, contrôle Python 40/40). Historique : **Premium entier (02/10/2026)** : le Worker de l’espace paroles garde l’ancienne règle Premium (`paroles-ia/src/controle.js` « [Verse 1] puis tout de suite [Chorus] », consigne de `src/invite.js`). À aligner sur la structure normale (zone « paroles »), puis `python3 paroles-ia/outils/exporter_listes.py` (empreinte de `controle_paroles.py` changée) et remettre le cas Premium de `pipeline/tests_anime/test_premium_paroles.py` dans `tests_controle/cas/`. D’ici là, `npm test` de `paroles-ia` donne 241/242 (« listes.json est à jour ») et toute retouche IA d’un Premium serait refusée ou remise dans l’ancienne structure | skill §4 |
+| 26 | Date réelle du renouvellement Higgsfield (≈ 29/10 supposé) et report des crédits non utilisés : lire `transactions` au 1er passage après le 29/10 (une ligne négative à côté du nouvel ajout = crédits perdus) ; noter le résultat dans TADASONG.md §4 | §4.5 |
+| 27 | Premium entier dans le cloud : durée réelle de 15 à 20 générations Kling et du montage sur 4 processeurs ; domaine des vidéos Higgsfield (même point que le n° 2) | §5 |
+| 28 | Prix d’une image `gpt_image_2_5` en qualité basse **avec image de référence** : `get_cost` répond 0,25 (vérifié le 03/10/2026 avec une référence factice). À confirmer au 1er Clip avec une vraie référence : si le prix monte, la règle « 0,25 exactement » bloquerait tous les Clips automatiques (doute cas 11) | skill C4 |
+| 29 | Délai du Premium (48 h, express 24 h) : il dépend de votre Oui et souvent d’une recharge. La demande d’accord provisoire et la demande de photo partent dès le lancement (skill C5.1) ; à mesurer sur les premières commandes Premium | skill C5 |
+| 30 | Test « temps de calcul du contrôle » de `paroles-ia` (zone « paroles ») : il échoue quand la machine est chargée (14 ms mesurés pendant un montage, 2,4 ms au repos). Relancer au repos ; à élargir dans ce test si cela se répète | — |
 
 Plan de test détaillé : `boutique/TESTS-ROUTINE-CLOUD.md`. Il comprend :
 - la vérification de l’environnement ;

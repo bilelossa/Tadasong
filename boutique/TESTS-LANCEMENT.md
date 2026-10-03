@@ -53,7 +53,7 @@ Contrôlé par Claude le 01/10/2026 vers 21 h 30 : les 4 adresses renvoient bien
 | ✓ | Test | Ce que vous faites | Résultat attendu |
 |---|---|---|---|
 | [ ] | 3.1 | Descendez l’accueil jusqu’en bas | Même rendu que la maquette : rideau, démos (les 3 vidéos se lancent), Comment ça marche, Offres, Offrir, Avis, FAQ, finale, pied de page. Rien ne dépasse sur le côté |
-| [ ] | 3.2 | Lisez les textes du process | « Vous relisez les paroles avant la création » (haut de page) ; « Relisez les paroles » (acte II) ; FAQ 1 ouverte : « 12 h pour demander un changement », « Livraison en 48 h », « Express 24 h à +9,90 €, sans attente » ; Offrir : « Mamie Jo t’a préparé une surprise ». Plus aucun « validez » ou « validées », sauf la FAQ 7 si elle n’est pas encore tranchée |
+| [ ] | 3.2 | Lisez les textes du process | « Vous relisez les paroles avant la création » (haut de page) ; « Relisez les paroles » (acte II) ; FAQ 1 ouverte : « 12 h pour demander un changement », « Livraison en 48 h », « Express 24 h à +9,90 €, sans attente » ; Offrir : « Mamie Jo t’a offert une chanson ». Plus aucun « validez » ou « validées », sauf la FAQ 7 si elle n’est pas encore tranchée |
 | [ ] | 3.3 | Regardez les prix (France) | Offres : 34,90 € / 54,90 € / 99 € ; options +9,90 € et +4,90 € ; finale « à partir de 34,90 € ». Jamais « €34,90 » ni « 99,00 € » |
 | [ ] | 3.4 | Pied de page → choisissez **Suisse** | Vous restez sur la même page, et tous les prix passent en « 34,90 CHF », etc. Revenez ensuite sur **France** |
 | [ ] | 3.5 | Cliquez chaque lien du menu et du pied de page | Chaque lien mène à la bonne section ou à une vraie page, jamais à une page « introuvable ». Connu le 01/10 : « Conditions générales de vente » et « Mentions légales » introuvables, « Contact » vide, « Cookies » provisoire, Instagram / TikTok / Facebook en `#` (`MISE-EN-PLACE.md`, ajouts A et B) |
@@ -152,7 +152,7 @@ Dites à Claude : « #1002 est un test, ne la traite pas ». Revenez sur **Franc
 | ✓ | Test | Ce que vous faites | Résultat attendu |
 |---|---|---|---|
 | [ ] | 11.1 | resend.com → **Emails** | L’email cadeau est « Scheduled » à la date notée en 8.1 |
-| [ ] | 11.2 | À la date et à l’heure prévues, regardez la boîte B | « Mamie Jo t’a préparé une surprise » arrive dans la boîte de réception ; son bouton mène à la page. Tant que la boutique a son mot de passe, il faut l’entrer. Tant que le thème sur mesure n’est pas publié, ouvrez le lien dans le navigateur où l’aperçu est actif (ailleurs, vous verriez une page simple : c’est normal) |
+| [ ] | 11.2 | À la date et à l’heure prévues, regardez la boîte B | « Mamie Jo t’a offert une chanson · Tadasong » arrive dans la boîte de réception (pas dans les indésirables) ; son bouton mène à la page. Tant que la boutique a son mot de passe, il faut l’entrer. Tant que le thème sur mesure n’est pas publié, ouvrez le lien dans le navigateur où l’aperçu est actif (ailleurs, vous verriez une page simple : c’est normal) |
 | [ ] | 11.3 | Boîte A, quelques minutes après | Email « le cadeau est parti » |
 | [ ] | 11.4 | Sur la page, cliquez « Remercier » et envoyez un mot depuis B | Le mot arrive dans la boîte A |
 | [ ] | 11.5 | (Facultatif, pour ne pas attendre 48 h) Demandez à Claude d’avancer l’envoi à « dans 1 h » | Claude vous donne les étapes dans resend.com (la clé du Mac ne peut pas changer une date). L’email part à la nouvelle heure : cela teste aussi le changement de date |

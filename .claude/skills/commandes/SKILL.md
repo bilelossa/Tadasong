@@ -63,6 +63,7 @@ Dès que la routine cloud tourne (`boutique/ROUTINE-CLOUD.md`, skill `commandes-
 - **Après chaque étape irréversible** (email envoyé ou programmé, `EnregistrerParoles`, génération Higgsfield lancée, réponse de `CreerPageCadeau`, `LivrerCommande`, étiquettes) : `python3 pipeline/dossier_shopify.py ranger commandes/<n°>`. Code 5 : relis et recommence ; jamais d’écrasement.
 - **À la fin**, pour chaque commande traitée : `python3 pipeline/dossier_shopify.py suivi commandes/<n°> --a-faire <valeur>` (valeurs : `boutique/ROUTINE-CLOUD.md` §2.4), `demande <n°> retirer --id …` pour les demandes réglées, `notes <n°> --marquer-lues <n>`, `vitrine <n°> --ecrire`, `liberer <n°>`, puis retire l’étiquette `atelier-note` (`RetirerEtiquettes`) si toutes les notes sont lues.
 - Une chanson marquée « attend le Mac » (`a_faire` = `mac`) : sa raison est dans `suivi.json` → `mac` ; reprends à cette étape, puis mets `a_faire` à jour.
+- **Crédits déjà payés par le cloud** : en mode routine, le journal des générations Higgsfield est `commandes/<n°>/higgsfield.json` (format du skill cloud, C3), **pas** `clip/credits_log.json`. Avant toute génération (pochette, Clip, et surtout un Premium commencé dans le cloud) : lis-le ; chaque élément qui y a un `job_id` est **payé** : retélécharge-le (`jobs_wait` sur ses `job_id` redonne les adresses), ne le regénère jamais ; ne génère que ce qui n’y figure pas. Note chaque nouveau job **dans ce même fichier** avant d’attendre, puis `python3 pipeline/dossier_shopify.py suivi commandes/<n°> --credits <coût> --quoi <pochette|clip|premium> --jobs <ids>` et `ranger` : le cloud reprendra sans repayer.
 - Un email resté « en_cours » dans `emails/journal.json` (Resend injoignable pendant un passage cloud) : fais comme le skill cloud, étape 3.7 (même commande, même `--version` ; heure limite des paroles à moins de 6 h ou envoi de plus de 23 h : demande d'abord à la personne de regarder dans resend.com).
 
 ---
@@ -313,7 +314,7 @@ Champs écrits par les scripts (ne pas les remplir à la main) : `paroles_limite
 |---|---|---|
 | Chanson | 2 min à 2 min 30 | `[Verse 1]` 4 · `[Pre-Chorus]` 2 · `[Chorus]` 4 · `[Verse 2]` 4 · `[Pre-Chorus]` 2 · `[Chorus]` 4 · `[Bridge]` 2–4 · `[Final Chorus]` 4 · `[Outro]` 1–2 (≈ 28–32 vers) |
 | Clip illustré | idem | idem, mais **chaque vers doit faire une image** (12 à 15 scènes au total : lieux, actions, personnages) |
-| Premium 3D | chanson complète idem | **`[Verse 1]` 4 puis tout de suite `[Chorus]` 4** (pas de pré-refrain avant le 1er refrain), puis `[Verse 2]` `[Pre-Chorus]` `[Chorus]` `[Bridge]` `[Final Chorus]` `[Outro]`. Le clip 3D = du début jusqu’à la fin du 1er refrain (≈ 40–50 s, budget §4). Clip plus long = plus de crédits : demander |
+| Premium 3D | idem (chanson complète) | **structure normale, comme les autres packs** (décision du 02/10/2026 : le dessin animé couvre **toute** la chanson). Chaque paire de vers doit pouvoir devenir un plan animé (≈ 15 à 20 plans : lieux, actions, l’enfant en héros). Pas de couplet trop long ni d’Outro interminable : chaque seconde animée coûte ≈ 2 crédits (§8) |
 
 **Mode B (« J’écris mes paroles »)**
 - « Tel quel » : garde les mots du client. Tu ajoutes seulement les balises (`Couplet 1` → `[Verse 1]`, `Refrain` → `[Chorus]` répété 3 fois, `Couplet 2` → `[Verse 2]`, `Pont` → `[Bridge]`), retires les parenthèses, mets le tiret au prénom et les nombres en lettres. **La fenêtre de 12 h s’applique quand même** (E2 standard) : le client voit ainsi la mise en forme et la ligne de prononciation. Le contrôle indique « pas de fenêtre » pour le « tel quel » : ce n’est qu’un avertissement, on garde la fenêtre.
@@ -339,7 +340,7 @@ Une seule ligne en anglais (≤ 200 signes), **toujours** avec `native French pr
 | Reggae doux | `gentle family reggae, sunny and laid-back, offbeat guitar, warm bass, melodica, 80 bpm` |
 | Électro joyeuse | `French kids electro pop, joyful dance groove, bouncy synth bass, sparkly arpeggios, 120 bpm` |
 
-Ajoute : **Voix** Féminine → `sweet bright female vocal` · Masculine → `warm bright male vocal`. **Ton** Tendre → `tender, heartfelt` · Rigolo → `funny, playful` · Épique → `epic, triumphant, cinematic`. **Premium** → `no intro, vocals start immediately`. Adulte → enlève `children's`/`kids`. Au-delà de 200 signes, retire d’abord un instrument ou `cinematic`.
+Ajoute : **Voix** Féminine → `sweet bright female vocal` · Masculine → `warm bright male vocal`. **Ton** Tendre → `tender, heartfelt` · Rigolo → `funny, playful` · Épique → `epic, triumphant, cinematic`. **Premium** : plus rien d’obligatoire (`no intro, vocals start immediately` n’est plus exigé depuis le 02/10/2026 ; il reste permis, une intro courte coûte moins de secondes animées). Adulte → enlève `children's`/`kids`. Au-delà de 200 signes, retire d’abord un instrument ou `cinematic`.
 Exemples réels qui ont marché : `assets/demos/demos.json` (champ `style`).
 
 ---
@@ -529,26 +530,32 @@ Je peux copier les textes dans le presse-papiers (`pbcopy < commandes/1001/parol
 3. Create → écouter les **2** versions → vérifier la **prononciation du prénom** → télécharger la meilleure en MP3 → l’enregistrer sous `commandes/1001/song.mp3`.
 Quota **Suno Pro : 20 téléchargements/mois**, chaque téléchargement compte (§4). Option **2e version** = une 2e génération avec l’autre style/voix demandé (1 téléchargement de plus).
 
+**Images Higgsfield : QUALITÉ BASSE FORCÉE (partout)** — chaque appel `gpt_image_2_5` (pochette, référence, scènes, avatar, images clés) porte **`"quality": "low", "resolution": "1k"`** dans `params`, et `use_unlim: false`. Le `get_cost: true` doit répondre **0,25 crédit par image** : s’il répond plus (1,5 ou 2,75 = qualité plus haute, déjà vu les 01-02/10), on ne génère pas, on corrige les réglages.
+
 **Tous les packs : la pochette**
-1 image Higgsfield `gpt_image_2_5` carrée, « no text », style du clip (**0,25 crédit**, demander avant) → `commandes/1001/cover.png`.
+1 image Higgsfield `gpt_image_2_5` carrée, « no text », style du clip, qualité basse (**0,25 crédit**, demander avant) → `commandes/1001/cover.png`.
 Puis copier `pipeline/make_cover.py` dans le dossier, y remplacer `TITLE` et `SUB` (« Chanson personnalisée pour Adam »), lancer `python3 make_cover.py` → `cover_titled.png`.
 
 **Pack Clip illustré (§8.4)** — dossier `commandes/1001/clip/`
 1. Copier `song.mp3` et `paroles.txt` (renommé `lyrics.txt`) dans `clip/`.
 2. `.venv/bin/python pipeline/transcribe.py commandes/1001/clip "Adam, Pixel"` → `transcript.json`.
-3. Images Higgsfield `gpt_image_2_5` 9:16 : 1 image de référence du personnage puis 12–15 scènes avec `image_references`, « soft 2D storybook watercolor, no text », tiers bas calme ; 6 en parallèle maximum. **≈ 3–4 crédits ≈ 0,20 €** — annoncer et demander.
+3. Images Higgsfield `gpt_image_2_5` 9:16, `quality: "low"`, `resolution: "1k"` : 1 image de référence du personnage puis 12–15 scènes avec `image_references`, « soft 2D storybook watercolor, no text », tiers bas calme ; 6 en parallèle maximum. **≈ 3–4 crédits ≈ 0,20 €** (0,25 par image) — annoncer et demander.
 4. Copier `pipeline/make_layers.py` dans `clip/`, lancer avec `.venv/bin/python` → `layers/`.
 5. `scenes.json` + `config.json` (`{"title": "…"}`), puis depuis `clip/` : `../../../.venv/bin/python ../../../pipeline/build_clip_v2.py` → `clip_v2.mp4` (~2 min 30 de calcul).
 
-**Pack Premium dessin animé 3D (§8.5)** — dossier `commandes/1001/clip/`
+**Pack Premium dessin animé 3D (§8.5) : TOUTE la chanson animée** (décision du 02/10/2026) — dossier `commandes/1001/clip/`
 1. Photo (facultative) : la façon dont le client l’envoie après l’achat n’est pas encore tranchée (point ouvert, `recherche/process-apres-achat.md` §5). Une fois reçue, avec les deux cases cochées, elle va dans `clip/photo/` et sera **supprimée 30 jours après la livraison** (noter la date dans `brief.json`). Jamais dans Shopify Fichiers.
-2. Avatar `gpt_image_2_5` (photo en `image_references`), style « high-end 3D animated feature film… original character design, not resembling any existing studio character » + 6–8 images clés : **≈ 2–2,5 crédits**.
-3. Animation **`kling3_0`, `mode: "std"`, `sound: "off"`, 9:16**, durée = segment : **1,5 crédit/s** → clip ≈ 40–50 s, plans ratés compris **≈ 65–80 crédits ≈ 3–4 €**. Toujours `get_cost: true`, annoncer, demander.
-4. `song.mp3`, `lyrics.txt`, `transcript.json` dans `clip/`, `shots.json` (`end` = fin du 1er refrain), puis `.venv/bin/python pipeline/build_anime.py commandes/1001/clip` → `clip_anime.mp4`.
+2. **Plan de plans + estimation (gratuit, AVANT toute demande)** : `song.mp3`, `lyrics.txt` (= `paroles.txt`, balises comprises), `transcript.json` dans `clip/`, puis
+   `.venv/bin/python pipeline/build_anime.py --plan commandes/1001/clip` → `clip/shots.json` (v2) : un plan Kling par segment, **de 0 s jusqu’à la fin du MP3** (intro, ponts et fin instrumentale compris), segments de 8 à 12 s (≈ 15 à 20 plans pour 2 min 30), avec pour chacun `duree_kling` (3 à 15 s, fondu et marge compris), les vers couverts et le texte. Il affiche l’estimation : secondes Kling × 1,5 + ≈ 15 % de plans refaits + images en qualité basse (avatar + 1 image clé par plan + 2 de secours, 0,25 chacune). **Repère : ≈ 300 crédits ≈ 15 € pour 2 min 30.** `autre_option` donne le coût avec `--refrains-reutilises` (les refrains identiques reprennent les plans du 1er refrain, en miroir : ≈ 20-25 % de moins) : seulement si la personne le choisit (ou pour finir un Premium quand les crédits manquent, avec son accord). `--force` seulement pour refaire un plan **avant** d’avoir payé des plans.
+3. **Solde et accord** : `balance`, puis annonce : « Dessin animé de toute la chanson d’Adam : ≈ X crédits (≈ X × 0,05 €). Solde : S ; renouvellement ≈ 29/10 (à confirmer) ; les crédits sont partagés avec ton autre projet. » (texte prêt : `python3 pipeline/credits_higgsfield.py demande-premium …`, §10). **S − X < 30 → recharge d’abord** : l’abonnement Starter (≈ 280/mois) ne suffit pas pour un Premium ; c’est la personne qui achète la recharge sur higgsfield.ai (500 crédits ≈ 26 €), **Claude n’achète jamais** ; on attend son « c’est rechargé », on relit le solde, puis son « oui ».
+4. **Images** (qualité basse forcée, ci-dessus) : avatar `gpt_image_2_5` (photo en `image_references`), style « high-end 3D animated feature film… original character design, not resembling any existing studio character », puis **1 image clé par vidéo** de `shots.json` (le texte du plan guide la scène), avatar en référence. Lots de 6 au plus.
+5. **Animation** : pour chaque vidéo de `shots.json`, **`kling3_0`, `mode: "std"`, `sound: "off"`, 9:16, `duration` = `duree_kling` du plan**, image clé en `start_image` → `clip/shots/sNN.mp4` (le nom donné par `shots.json` ; une vidéo réutilisée n’est générée qu’une fois). **1,5 crédit/s**. `get_cost: true` avant chaque lot ; note chaque vidéo payée (job, coût) dans `clip/credits_log.json` **avant** d’attendre — **routine cloud active : dans `higgsfield.json` à la place, et lis-le d’abord (§0 bis : un Premium commencé dans le cloud y a déjà ses vidéos payées)** : après une coupure on retélécharge, on ne repaie pas. Plan raté (grimace, déformation, texte) : refait **une fois**, dans l’estimation ; au-delà, nouvelle annonce.
+6. **Crédits insuffisants en cours de route** (génération refusée, solde trop bas) : arrête-toi, garde tout ce qui est fait (`credits_log.json` ou `higgsfield.json`, `shots/`), annonce « il manque ≈ X crédits pour les plans s12 à s17 », attends la recharge et le « oui » ; la reprise ne génère **que les vidéos manquantes** (jamais `--plan --force` après le début des générations).
+7. **Montage** : `.venv/bin/python pipeline/build_anime.py commandes/1001/clip` → `clip_anime.mp4` (fondus, karaoké, paillettes aux débuts de section, fondu final ; ≈ 3 min de calcul sur le Mac pour 2 min 30, mesuré le 03/10/2026). Il **refuse** un plan trop court (ralenti de plus de 15 % : il dit à quelle durée le refaire) et un `end` plus court que la chanson (`--extrait` : démos seulement) ; il finit par le contrôle de durée.
 
-Crédit Higgsfield ≈ 0,05 € ; plan Starter = 280 crédits/mois : vérifie le solde avant un Premium. Un Premium en express (24 h) reste à surveiller : s’il ne tient pas dans le passage, préviens la personne tout de suite.
+Crédit Higgsfield ≈ 0,05 € ; plan Starter = 280 crédits/mois, **partagés avec un autre projet** de la personne : lis le solde juste avant de lancer. Un Premium en express (24 h) dépend de l’accord **et** d’une éventuelle recharge : préviens la personne dès l’envoi des paroles.
 
-**Contrôle qualité (§8.6)** : extraire ~10 images (`ffmpeg -i clip_v2.mp4 -vf fps=1/15 qc_%02d.jpg`), les regarder avec Read : même visage partout, aucun texte parasite, pas de bande noire, paroles au bon moment, son présent, durée correcte, rien qui ressemble à un personnage de studio.
+**Contrôle qualité (§8.6)** : extraire ~10 images (`ffmpeg -i clip_v2.mp4 -vf fps=1/15 qc_%02d.jpg`, ou `clip_anime.mp4`), les regarder avec Read : même visage partout, aucun texte parasite, pas de bande noire, paroles au bon moment, rien qui ressemble à un personnage de studio. **Règle de durée, Clip ET Premium : le clip dure autant que la chanson** (à 1 s près), son présent, 1080 × 1920 : `python3 pipeline/controle_clip.py commandes/1001/clip/clip_anime.mp4 commandes/1001/song.mp3` (ou `clip_v2.mp4`) doit répondre « ok » (code 0).
 
 Puis le PDF des paroles (§6).
 
@@ -659,13 +666,16 @@ Termine toujours par un récapitulatif court, une ligne par commande, par exempl
 Passage du mardi 13 octobre, 9 h
 • #1001 Nino · Chanson → fenêtre finie lundi 21 h 15, aucune réponse : livré (E3 parti, commande exécutée)
 • #1002 Zélie · Clip → livré ; cadeau programmé jeudi 22 octobre à 8 h vers p***@example.com (E4 + E5)
-• #1003 Malo · Premium · express → paroles envoyées 9 h 12, livré 10 h 34 (commande de lundi 20 h 30)
+• #1003 Malo · Premium · express → paroles validées 9 h 12, chanson à créer dans Suno ; dessin animé en attente de ta recharge et de ton « oui » (livraison promise mardi 20 h 30)
 • #1004 Lilou · Chanson → changement demandé (Papi Jo, lapin Pompon) : version 2 envoyée, réponse attendue avant mardi 23 h
 • #1005 Inès · Clip → validée sur la page à 10 h 32 (version 3, 2 retouches IA ≈ 0,03 $) : en production
 • #1006 Soren · Chanson → À REPRENDRE : « ajoute son chat Pompon » après 3 retouches IA ; version 5 envoyée (E2b)
   À faire : rien ; production au passage de mercredi 9 h si aucune réponse
 • Nouvelles réponses à me transmettre au prochain passage : regarde bonjour@tadasong.com
-Crédits Higgsfield utilisés : ~4 crédits (≈ 0,20 €), annoncés et acceptés.
+Crédits Higgsfield utilisés : ~4 crédits (≈ 0,20 €), annoncés et acceptés. Solde 136,25 · renouvellement ≈ 29/10 (+≈ 280, à confirmer).
+⚠️ Higgsfield : ≈ 15 crédits dépensés hors de la routine cloud depuis le passage du 12/10 à 19 h 40 (Mac, autre projet ou passage interrompu : les crédits sont partagés).
+⚠️ Premium de #1003 : ≈ 298 crédits, il en manque ≈ 192 → recharge à acheter par toi (500 crédits ≈ 26 €), puis « oui ».
 Espace paroles : 3 retouches IA ce passage (≈ 0,05 $, lu dans « Paroles – historique »).
 Suno : 3 téléchargements utilisés ce mois-ci sur 20.
 ```
+**Crédits dans le récapitulatif (toujours)** : solde (`balance`), date de renouvellement (dernier « Subscription Credits » de `transactions` + 1 mois ; à défaut ≈ le 29, « à confirmer »), crédits dépensés **ailleurs** (baisse du solde que le passage n’a pas faite : autre projet sur le même compte, passage sur le Mac ou passage interrompu ; on ne peut pas les distinguer) et crédits prévus pour les commandes en cours (Premium en attente, Clips) avec la recharge à prévoir. Calcul tout prêt : `python3 pipeline/credits_higgsfield.py bilan <credits.json>` (format en tête du script ; mêmes lignes que le récap cloud). Jamais d’achat par Claude.

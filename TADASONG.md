@@ -81,9 +81,11 @@ Claude Code charge automatiquement `CLAUDE.md` (résumé des règles), qui renvo
 
 | Pack | Contenu | Prix normal | Prix Black Friday |
 |---|---|---|---|
-| **Chanson** | Chanson personnalisée 2–3 min (MP3) + pochette | **34,90 €** | 29,90 € |
-| **Clip illustré animé** | Chanson + clip vertical style livre de contes (profondeur, paillettes, paroles karaoké) | **54,90 €** | 49,90 € |
-| **Premium dessin animé 3D** | Chanson + clip 100 % animé style film d'animation, l'enfant en avatar (à partir d'une photo, optionnel) | **99 €** | 89 € |
+| **Chanson** | Chanson personnalisée d’environ 2 à 3 min (MP3) + pochette | **34,90 €** | 29,90 € |
+| **Clip illustré animé** | Chanson + clip vertical de **toute la chanson** (2 à 3 min) style livre de contes (profondeur, paillettes, paroles karaoké) | **54,90 €** | 49,90 € |
+| **Premium dessin animé 3D** | Chanson + **dessin animé 3D de toute la chanson** (2 à 3 min, décision du 02/10/2026), style film d'animation, l'enfant en avatar (à partir d'une photo, optionnel) | **99 €** | 89 € |
+
+**Durées (les mêmes pour tout le monde, le client ne choisit rien)** : chanson ≈ 2 à 3 min dans les 3 packs ; le clip illustré et le dessin animé 3D durent **autant que la chanson** (contrôle `pipeline/controle_clip.py`, à 1 s près). En mode « J’écris mes paroles », la durée dépend de la longueur du texte. Délais inchangés : « Livraison en 48 h » (standard), Express « 24 h après paiement ».
 
 **Options** : express 24 h **+9,90 €** · 2e version (autre style/voix) **+9,90 €** · paroles illustrées à imprimer **+4,90 €** · retouche au-delà de la 1re offerte **9,90 €**.
 Ne pas descendre sous ~20 € (les chansons enfant IA bas de gamme sont à 2,99–19,99 €). Pas de faux prix barrés « ×2 » comme certains concurrents.
@@ -94,11 +96,19 @@ Ne pas descendre sous ~20 € (les chansons enfant IA bas de gamme sont à 2,99�
 |---|---|
 | Paroles | 0 € (écrites par Claude) |
 | Musique Suno | ~0,45 € (Suno Pro 10 $/mois ÷ 20 téléchargements) |
-| Images clip illustré (12–15 images Higgsfield à 0,25 crédit) | ~3–4 crédits ≈ 0,20 € |
-| Dessin animé 3D (Kling, 1,5 crédit/s, ~40 s + plans ratés) | ~65–80 crédits ≈ 3–4 € |
+| Pochette (1 image `gpt_image_2_5` en qualité basse, automatique pour les 3 packs) | 0,25 crédit ≈ 0,01 € |
+| Images clip illustré (12–15 images Higgsfield à 0,25 crédit, **qualité basse forcée**) | ~3–4 crédits ≈ 0,20 € |
+| Dessin animé 3D de **toute la chanson** (Kling 3.0 std sans son, 1,5 crédit/s sur ≈ 150 s, ≈ 15 % de plans refaits, avatar + 1 image clé par plan) | **≈ 300 crédits ≈ 15 €** (estimation exacte avant accord : `build_anime.py --plan` ; ≈ 225 avec les refrains réutilisés) |
 | Paiement Stripe (carte UE, conversion) | ~5,4 % + 0,30 $ → 2,14 € / 3,22 € / 5,61 € selon le pack |
 
-Crédit Higgsfield ≈ 0,05 € (pack 1 000 crédits = 49 €). Solde au 30/09 : **143,75 crédits** (plan Starter, 280/mois).
+Crédit Higgsfield ≈ 0,05 € (recharges : 500 = 26 €, 1 000 = 49 €, 2 000 = 95 €, valables 90 jours). Plan Starter ≈ **280 crédits/mois**, ajoutés vers le **29** (dernier ajout vu le 29/09 : prochain ≈ 29/10, **à confirmer** ; report des crédits non utilisés non vérifié). Solde au 02/10 : **87,75 crédits**. ⚠️ Les crédits sont **partagés avec un autre projet** de la personne (RayanKnows : 56 crédits les 01-02/10) : la routine signale ces dépenses dans le récap (`pipeline/credits_higgsfield.py`).
+**Images : qualité basse forcée** (`quality: "low"`, `resolution: "1k"` → 0,25 crédit) : des images faites en qualité plus haute ont coûté 1,5 et 2,75 crédits les 01-02/10.
+
+### Premium entier : capacité et recharges (décision du 02/10/2026)
+- Un Premium ≈ **300 crédits ≈ 15 €**, toujours soumis à l’accord de la personne (Atelier dans le cloud, « oui » sur le Mac) avec le coût et le solde affichés. **L’abonnement Starter ne suffit pas** (≈ 250 crédits utilisables par mois, la routine gardant 30 en réserve) : il faut **une recharge** pour presque chaque Premium. C’est **la personne** qui l’achète sur higgsfield.ai (le plus simple : 500 crédits ≈ 26 €) ; Claude n’achète jamais.
+- Avec le Starter seul : ≈ 55 à 65 Clips **ou** 0 Premium par mois. Avec une recharge de 500 : 1 Premium + ≈ 100 Clips, ou 2 Premium + ≈ 35 Clips. **Réserve** : ces capacités supposent que tout le compte sert à Tadasong ; or l’autre projet de la personne consomme les mêmes crédits (56 crédits les 01-02/10) : la routine le signale dans le récap, mais la capacité réelle est plus basse.
+- Marge du Premium (99 €) : 99 − frais de paiement 5,61 à 6,86 − Suno 0,45 à 0,90 − crédits ≈ 15 à 16,50 − IA ≤ 0,30 ≈ **77,90 € (78,7 %) à 74,44 € (75,2 %)** ; au Black Friday (89 €) ≈ 68,44 € (76,9 %) à 65,09 € (73,1 %). Chanson longue de 3 min : ≈ 360 crédits ≈ 18 € → marge ≈ 72,94 € (73,7 %), au Black Friday ≈ 63,59 € (71,4 %) ; au-delà de 3 min 30 ou de 400 crédits, la routine demande avant tout (skill cloud C5.2).
+- La demande d’accord part dès le lancement de la production (300 provisoires), pour pouvoir recharger pendant la création Suno ; le coût exact suit au dépôt du MP3 (nouvelle demande seulement s’il dépasse l’accord de plus de 15 %).
 
 ### ⚠️ Goulot : quota Suno
 
@@ -216,7 +226,7 @@ Les vidéos sont lourdes (19–56 Mo) : les réencoder en versions web légères
 - **Prénoms : les écrire avec un tiret** pour la prononciation française : `Li-lia`, `Té-o`, `I-nès`, `A-dam`. « Nathan » était prononcé à l’anglaise → prénom changé ; en cas de souci, tester sans tiret ou passer à une voix féminine.
 - Ajouter au style : **`native French pronunciation`** (règle, comme le skill `commandes` §5). `clear French pronunciation` n’est que toléré : le contrôle l’accepte avec un avertissement « à vérifier », et on le remplace.
 - **Contrôle automatique avant l’email des paroles** : `python3 pipeline/controle_paroles.py commandes/<n°>` doit finir au **code 0** (prénom, entourage, « À éviter », marques, nombres en lettres, parenthèses, accords, âge, occasion, message de fin, longueur, style). Ses questions et informations (`email_e2`) vont en tête de l’email E2. Tests : `python3 pipeline/tests_controle/lancer_tests.py`.
-- Chanson complète ≈ 2–2 min 30 ; version courte pour dessin animé ≈ 20–40 s (mettre le refrain en premier + `no intro, vocals start immediately`).
+- Chanson complète ≈ 2–2 min 30, **même structure pour les 3 packs** (Premium compris depuis le 02/10/2026 : le dessin animé couvre toute la chanson ; plus de version courte, plus de « couplet 1 puis refrain tout de suite », `no intro, vocals start immediately` n’est plus exigé). Pour un Premium, éviter les couplets à rallonge et les Outros interminables : chaque seconde animée coûte ≈ 2 crédits.
 - Exemples de styles utilisés (voir `demos.json`) : `French children's pop, magical fairytale, bright and bubbly, cute sweet young female vocal, glockenspiel, sparkly synths…`
 
 ### 8.2 Musique (Suno — manuel)
@@ -227,26 +237,28 @@ Les vidéos sont lourdes (19–56 Mo) : les réencoder en versions web légères
 `pipeline/transcribe.py <dossier> "<prénoms, mots clés>"` → `transcript.json` (faster-whisper small, mots horodatés). Le prompt initial avec les prénoms aide la reconnaissance.
 
 ### 8.4 Clip illustré animé (pack 2)
-1. Images Higgsfield : modèle **`gpt_image_2_5`**, 9:16, **0,25 crédit/image**. Générer d’abord **1 image de référence du personnage**, puis chaque scène avec cette référence (`image_references`) pour garder le même visage. Style « soft 2D storybook watercolor ». Demander « no text » et **garder le tiers bas calme** (paroles). Max ~6 générations en parallèle (sinon erreur 429).
+1. Images Higgsfield : modèle **`gpt_image_2_5`**, 9:16, **`quality: "low"`, `resolution: "1k"` (qualité basse forcée) → 0,25 crédit/image** (`get_cost` le vérifie avant chaque génération). Générer d’abord **1 image de référence du personnage**, puis chaque scène avec cette référence (`image_references`) pour garder le même visage. Style « soft 2D storybook watercolor ». Demander « no text » et **garder le tiers bas calme** (paroles). Max ~6 générations en parallèle (sinon erreur 429).
 2. Détourage : `rembg` modèle **`isnet-anime`** (+ `post_process_mask=True`) → `layers/<nom>_fg.png` ; décor : `cv2.inpaint` (masque dilaté 31 px, Telea 12) + flou 1,2 → `layers/<nom>_bg.png` (voir `assets/demos/2-clip-ines/make_layers.py`). Mettre `"parallax": false` pour les scènes au détourage raté.
 3. `scenes.json` = `[{ "image": "images/x.png", "from_line": <index ligne>, "parallax": true }]` ; `config.json` = `{ "title": "…" }` (+ options `title_window`, `line_spans`, `line_words` pour corriger un timing).
 4. Rendu : depuis le dossier du clip, `python ../pipeline/build_clip_v2.py` (effet de profondeur, paillettes, transitions « poussière d’étoiles », karaoké doré mot à mot) → `clip_v2.mp4`, ~2 min 30 de calcul.
 
-### 8.5 Dessin animé 3D (pack Premium)
-1. Avatar : `gpt_image_2_5` avec la/les photo(s) en `image_references` (upload via `media_upload` + PUT + `media_confirm`), style « high-end 3D animated feature film, stylized CGI… Original character design, not resembling any existing studio character ».
-2. 6–8 images clés (une par ligne de paroles) avec l’avatar en référence.
-3. Animation : **`kling3_0`**, **`mode: "std"`** (le mode `pro` est refusé sur le plan Starter), **`sound: "off"`** (divise le coût par 2), 9:16, durée 3–15 s = durée du segment. **1,5 crédit/seconde**. Refaire ~1 plan sur 4–8 (grimace, déformation).
-4. `shots.json` = `{ "end": <s>, "shots": [{ "video": "shots/s1.mp4", "from_line": 0 }, …] }` puis `python pipeline/build_anime.py <dossier_du_clip>` (fondus, karaoké, paillettes, fondu final).
-5. **Pas de synchronisation des lèvres** (choix fait : on s’en passe). Si besoin un jour : Sync Lipsync 3 dans Higgsfield (3,6 crédits/s) sur les plans chantés face caméra, ou Kling Lip Sync via fal.ai (~0,30 $ pour 3 plans).
-6. Refusé / bloqué sur Starter : Kling `pro`, Seedance 2.5.
+### 8.5 Dessin animé 3D (pack Premium) : TOUTE la chanson (décision du 02/10/2026)
+1. **Plan de plans + estimation (gratuit, avant l’accord)** : `python pipeline/build_anime.py --plan <dossier_du_clip>` (lit `song.mp3`, `lyrics.txt` avec ses balises, `transcript.json`) → `shots.json` v2 : un plan par segment de 8 à 12 s, **de 0 s jusqu’à la fin du MP3** (intro, ponts et fin instrumentale compris ; ≈ 15 à 20 plans pour 2 min 30), la durée Kling de chaque vidéo (`duree_kling`, 3 à 15 s), et l’estimation des crédits (≈ 300 pour 2 min 30 ; `--refrains-reutilises` : les refrains identiques reprennent les plans du 1er refrain en miroir, ≈ 225). Mesuré sur la chanson de la démo Inès (150 s) : 17 plans, 298 crédits.
+2. **Accord** de la personne avec coût, solde, date de renouvellement et recharge éventuelle (`pipeline/credits_higgsfield.py demande-premium`). Solde − coût < 30 → recharge d’abord (achetée par la personne).
+3. Avatar : `gpt_image_2_5` (qualité basse) avec la/les photo(s) en `image_references` (upload via `media_upload` + PUT + `media_confirm`), style « high-end 3D animated feature film, stylized CGI… Original character design, not resembling any existing studio character ».
+4. **1 image clé par vidéo** de `shots.json` (qualité basse), avatar en référence.
+5. Animation : **`kling3_0`**, **`mode: "std"`** (le mode `pro` est refusé sur le plan Starter), **`sound: "off"`** (divise le coût par 2), 9:16, **`duration` = `duree_kling` du plan**, image clé en `start_image`. **1,5 crédit/s**. Refaire ~1 plan sur 6-8 (grimace, déformation) : compté dans l’estimation (≈ 15 %). Jobs notés avant d’attendre : après une coupure ou un manque de crédits, on reprend seulement les vidéos manquantes.
+6. Montage : `python pipeline/build_anime.py <dossier_du_clip>` → `clip_anime.mp4` (fondus, karaoké, paillettes aux débuts de section, fondu final ; rendu en parallèle, `TADASONG_PROCESSUS`). Il refuse un plan trop court (ralenti > 15 %) et un clip plus court que la chanson (`--extrait` : démos seulement). Démo d’Adam : chanson courte de 40,8 s entièrement animée, 80,5 crédits.
+7. **Pas de synchronisation des lèvres** (choix fait : on s’en passe). Si besoin un jour : Sync Lipsync 3 dans Higgsfield (3,6 crédits/s) sur les plans chantés face caméra, ou Kling Lip Sync via fal.ai (~0,30 $ pour 3 plans).
+8. Refusé / bloqué sur Starter : Kling `pro`, Seedance 2.5.
 
 ### 8.6 Contrôle qualité avant livraison
-Extraire ~10 images (ffmpeg) et vérifier : même visage d’un plan à l’autre, aucun texte parasite dans les images, pas de bande noire, paroles au bon moment, audio présent, durée = chanson, rien qui ressemble à un personnage de studio.
+Extraire ~10 images (ffmpeg) et vérifier : même visage d’un plan à l’autre, aucun texte parasite dans les images, pas de bande noire, paroles au bon moment, rien qui ressemble à un personnage de studio. **Règle pour le Clip ET le Premium : durée du clip = durée de la chanson** (à 1 s près), son présent, 1080 × 1920 : `python3 pipeline/controle_clip.py <clip.mp4> <song.mp3>` → « ok » (code 0). Tests : `python3 -m unittest discover -s pipeline/tests_anime`.
 
 ### 8.7 Références Higgsfield
 - Workspace : `952690e2-67cd-4cf1-9822-e096b1b8b3e5` · dossier projet : `050f0ab4-c4e0-4a4e-9c61-6165781c6546`.
 - Connexion MCP dans Claude Code : `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` puis `/mcp` pour se connecter.
-- Toujours faire un `get_cost: true` avant une génération coûteuse et annoncer le coût avant de lancer.
+- Toujours faire un `get_cost: true` avant une génération coûteuse et annoncer le coût avant de lancer. Images `gpt_image_2_5` : toujours `quality: "low"` (0,25 crédit).
 
 ---
 
@@ -364,3 +376,6 @@ Les scripts dans `assets/demos/*/` sont des copies historiques (chemins de l'anc
 - **Espace paroles EN LIGNE (02/10/2026)** : Worker `https://tadasong-paroles.serveur-traduction.workers.dev` (compte Cloudflare de la personne, sous-domaine `serveur-traduction`), 4 secrets rangés par la personne (Shopify client credentials de l'appli Dev Dashboard « Tadasong – Espace paroles » installée, clé Anthropic du workspace « Tadasong », secret des liens). Testé : santé OK, 401 sans jeton, CORS limité à tadasong.com, accès Shopify OK (commande inventée → `commande_introuvable`). `page.paroles.json` pointe sur le Worker (md5 4989dfac…, envoyé). `pipeline/emails/config.json` → `espace_paroles` reste à `false` jusqu'à la commande test complète. Scripts : `paroles-ia/outils/mise-en-ligne.sh` et `mise-en-ligne-suite.sh`. `src/shopify.js` journalise maintenant la raison d'un refus de jeton (ex. app_not_installed).
 - **Test espace paroles réussi (02/10/2026, commande test #1001)** : E2 envoyé, client (la personne) a posé une question vague → l'IA a demandé des précisions → « refrain plus rigolo » → version 2 → validée ; étiquettes `paroles-validees` + `alerte-paroles` posées par le Worker ; coût IA ≈ 0,04 $. Test arrêté avant production (choix de la personne). Thème sur mesure PUBLIÉ par la personne (boutique toujours sous mot de passe). `pipeline/emails/config.json` → `espace_paroles` = true.
 - **Décision (02/10/2026)** : la routine doit tourner SANS le Mac → routine cloud Anthropic 9 h / 19 h (chantier en cours, `boutique/ROUTINE-CLOUD.md`). Emails clients envoyés automatiquement après contrôles (doute = demander) ; crédits Higgsfield : Clip automatique, Premium sur accord ; Suno sur iPhone + dépôt du MP3 via une page « Atelier » privée ; notes pour Claude (réponses clients) dans l'Atelier.
+- **Routine cloud créée (02/10/2026)** : `trig_01VtuswsUzQBYus5kXCHNiCS` « Tadasong – traite les commandes (9 h / 19 h) », **désactivée** (essais à faire, `boutique/TESTS-ROUTINE-CLOUD.md`), cron UTC `5 7,8,17,18 * * *` (2 passages réels 9 h 05 / 19 h 05 Paris, garde-fou), Opus 5.5, dépôt privé `bilelossa/Tadasong`, connecteurs Shopify + Higgsfield seulement, environnement `env_01U7JcbCVefdGnJPotoKANWR` (renommé « tadasong » par la personne ; c'était l'environnement de la routine Daba, aujourd'hui désactivée : si Daba est réactivée, lui créer son propre environnement). Atelier en ligne : `https://tadasong-atelier.serveur-traduction.workers.dev/atelier` (4 secrets rangés), métachamps `tadasong.dossier/routine/atelier` créés, #1001 rangée dans Shopify.
+- **Décisions du 02/10/2026 (fin d'après-midi)** : (1) **Premium = TOUTE la chanson animée en 3D** (≈ 300 crédits Higgsfield ≈ 15 € par Premium, toujours sur accord de la personne ; l'abonnement Starter ne suffit pas : une recharge par Premium) ; (2) **Suno reste manuel** (pas d'API officielle ; ElevenLabs écarté pour l'instant) ; (3) corrections : textes de durée, objet de l'email cadeau + FAQ « indésirables », images en qualité basse forcée + alertes de crédits et de renouvellement, pochette automatique (0,25 crédit). Constat : les crédits Higgsfield sont PARTAGÉS avec le projet RayanKnows (56 crédits dépensés par RayanKnows les 01-02/10) ; solde 87,75 au 02/10, renouvellement ≈ 29/10.
+- **03/10/2026** : délai du Premium **maintenu à 48 h** (choix de la personne : répondre vite aux demandes d'accord, garder des crédits d'avance) ; descriptions des fiches produits Chanson, Clip, Premium et option Express alignées (`productUpdate`, « Livraison en 48 h après paiement », Express « 24 h après paiement », « toute la chanson » pour Clip et Premium). Le thème en ligne étant publié, les nouveaux textes vont sur une **copie** `gid://shopify/OnlineStoreTheme/210991481223` « Tadasong – textes durées (03/10) », à publier par la personne après aperçu.

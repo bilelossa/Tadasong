@@ -13,8 +13,8 @@
     "apercu": "Sa page privée vous attend : écouter, lire les paroles, télécharger."
   },
   "cadeau": {
-    "objet": "{% if signature %}{{ signature }} t’{{ a_ont }} préparé une surprise{% else %}Une surprise t’attend{% endif %}",
-    "apercu": "Une chanson créée rien que pour toi. Ouvre ton cadeau quand tu veux."
+    "objet": "{% if signature %}{{ signature }} t’{{ a_ont }} offert une chanson · Tadasong{% else %}Une chanson a été écrite pour toi · Tadasong{% endif %}",
+    "apercu": "{% if destinataire %}{{ destinataire }}, ta{% else %}Ta{% endif %} chanson personnalisée t’attend sur sa page privée tadasong.com. Un clic pour l’écouter."
   },
   "cadeau-parti": {
     "objet": "Ça y est : le cadeau {{ de_destinataire }} vient de partir",

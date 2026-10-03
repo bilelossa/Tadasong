@@ -54,7 +54,9 @@ Commandes (<dossier> = commandes/1042 ou commandes/1042-2 ; <commande> = 1042, #
                                      réservée il y a moins de 3 h)
   mp3 <dossier> [--version 2]        télécharge le MP3 déposé dans l’Atelier → song.mp3 (song_v2.mp3) ; contrôle taille,
                                      en-tête, durée (60 à 360 s) ; résultat noté dans suivi.json
-  passage --resume "…" [--ecrire]    tadasong.passage sur la boutique (heure du passage, lien de la session, résumé)
+  passage --resume "…" [--solde-higgsfield S] [--ecrire]
+                                     tadasong.passage sur la boutique (heure du passage, lien de la session, résumé ;
+                                     solde Higgsfield de fin, relu au passage suivant : crédits partagés)
 
 Codes de sortie : 0 fait · 1 données incorrectes (format, empreinte, version inconnue) · 2 clé ou secret absent ·
 3 rien à faire · 4 trop grand · 5 conflit (STALE_OBJECT, réservation, fichier local modifié) · 6 pont, Shopify ou réseau
@@ -2017,6 +2019,11 @@ def cmd_passage(a):
     if not resume:
         raise Arret(E_DONNEES, "--resume obligatoire (une ligne)")
     valeur = {"v": FORMAT, "le": iso(now), "session": session_url(), "resume": resume}
+    if a.solde_higgsfield is not None:
+        if not 0 <= a.solde_higgsfield < 1_000_000:
+            raise Arret(E_DONNEES, "--solde-higgsfield : nombre de crédits attendu")
+        # relu au passage suivant pour repérer les crédits dépensés par un autre projet (pipeline/credits_higgsfield.py)
+        valeur["higgsfield"] = {"solde": round(a.solde_higgsfield, 2), "le": iso(now)}
     if not a.ecrire:
         sortie(json.dumps(valeur, ensure_ascii=False))
         sortie("(rien d’écrit : --ecrire pour l’envoyer)")
@@ -2104,6 +2111,7 @@ def analyseur():
     s.add_argument("--version", type=int, choices=(1, 2))
     s = sp.add_parser("passage", help="tadasong.passage sur la boutique")
     s.add_argument("--resume", required=True)
+    s.add_argument("--solde-higgsfield", type=float, help="solde Higgsfield de fin de passage (lu au passage suivant)")
     s.add_argument("--ecrire", action="store_true")
     s.add_argument("--boutique", help=argparse.SUPPRESS)
     return p

@@ -4,7 +4,7 @@
 Usage :
   python3 pipeline/controle_paroles.py commandes/1001            rapport lisible + commandes/1001/controle_paroles.json
   python3 pipeline/controle_paroles.py commandes/1001 --json     JSON seul sur la sortie standard (aucun fichier écrit)
-  python3 pipeline/controle_paroles.py commandes/1001 --version-courte   (paroles courtes voulues, ex. extrait 3D)
+  python3 pipeline/controle_paroles.py commandes/1001 --version-courte   (paroles courtes voulues, ex. démo ; jamais pour un Premium : toute la chanson est animée)
   python3 pipeline/controle_paroles.py --brief b.json --paroles p.txt [--style s.txt] [--proprietes props.json]
 
 Entrées (dans le dossier de la commande) :
@@ -915,10 +915,12 @@ def extrait(t, n=60):
 # Contrôles qu’une exception notée dans brief.json → "controle_ignorer" peut neutraliser : codes EXACTS uniquement.
 # Jamais : À éviter, marques, parenthèses, nombres, balises en français, orthographe ou forme du prénom, entourage
 # absent, accords, mode « tel quel »… (consignes du client ou règles qui font échouer Suno).
+# « structure.premium » et « style.premium » n’existent plus depuis le 02/10/2026 (Premium = chanson complète, même
+# structure que les autres packs, ici comme dans le Worker paroles-ia/src/controle.js).
 IGNORABLES = {
     "prenom.tiret", "prenom.anglais", "prenom.frequence", "prenom.refrain", "prenom.prononciation",
     "prenom.minuscule", "prenom.ressemblance", "prenom.suno_absent",
-    "longueur.section", "longueur.vers", "longueur.total", "structure.refrain", "structure.premium",
+    "longueur.section", "longueur.vers", "longueur.total", "structure.refrain",
     "balises.inconnue", "balises.debut", "balises.section_vide",
     "style.genre", "style.ton", "style.prononciation",
     "age", "occasion", "message_fin", "contenu.passion", "contenu.qualite", "contenu.anecdote",
@@ -2208,15 +2210,8 @@ class Controle:
             if diff:
                 self.add(VERIFIER, "structure.refrain", "Refrain différent d’un passage à l’autre (SKILL §4 : "
                          "refrain identique à chaque passage).", [s.num for s in diff])
-        if self.pack == "premium" and not self.mode_b:
-            types = [s.type for s in self.sections if s.lignes]
-            if types[:2] != ["verse", "chorus"]:
-                self.add(CORRIGER, "structure.premium", "Pack Premium : [Verse 1] de 4 vers puis tout de suite "
-                         "[Chorus] (le clip 3D s’arrête à la fin du 1er refrain, SKILL §4).",
-                         [self.sections[1].num] if len(self.sections) > 1 else None)
-            elif len(self.sections[0].lignes) != 4:
-                self.add(VERIFIER, "structure.premium", f"Pack Premium : le [Verse 1] fait {len(self.sections[0].lignes)} "
-                         f"vers (4 conseillés, budget du clip 3D).")
+        # Pack Premium : structure normale d’une chanson complète (décision du 02/10/2026 : le dessin animé 3D couvre
+        # TOUTE la chanson) ; plus de règle « couplet 1 puis refrain tout de suite » ni de « no intro » imposé.
 
     # ------------------------------------------------------------------ 14. mode « J’écris mes paroles »
     def c_mode_b(self):
@@ -2422,9 +2417,6 @@ class Controle:
             fautes += 1
             self.add(CORRIGER, "style.voix", "Voix « Masculine » demandée : le style doit dire « male vocal » "
                      "(et pas « female »).")
-        if self.pack == "premium" and not ("no intro" in f and "vocals start immediately" in f):
-            fautes += 1
-            self.add(CORRIGER, "style.premium", "Pack Premium : ajouter « no intro, vocals start immediately ».")
         if self.adulte and re.search(r"\b(children'?s?|kids?|nursery)\b", f):
             fautes += 1
             self.add(CORRIGER, "style.adulte", "Chanson pour un·e adulte : enlever « children’s » / « kids » du style.")

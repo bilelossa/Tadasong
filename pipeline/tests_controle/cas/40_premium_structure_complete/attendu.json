@@ -1,0 +1,15 @@
+{
+  "description": "Premium à structure NORMALE (décision du 02/10/2026 : le dessin animé 3D couvre toute la chanson) : [Pre-Chorus] avant le 1er [Chorus] comme pour les autres packs, style sans « no intro, vocals start immediately ». Rien à corriger, aucun avertissement de structure ni de style Premium. Repris de pipeline/tests_anime/test_premium_paroles.py ; sert aussi au test de parité du Worker (paroles-ia/tests/parite.test.js).",
+  "code": 0,
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ],
+    "a_verifier": [
+      "structure",
+      "style",
+      "longueur"
+    ]
+  },
+  "ligne_prononciation": "A-dam"
+}

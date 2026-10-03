@@ -220,7 +220,7 @@ Le fichier `CLAUDE.md` du dépôt dit « demander avant toute dépense ». Pour 
 
 **État au 02/10/2026** : la ligne a déjà été ajoutée à `CLAUDE.md` (« Exception décidée par la personne le 02/10/2026 pour la routine cloud… »). À faire par vous :
 - [ ] la relire et la valider ;
-- [ ] décider pour la **pochette** des packs **Chanson** et **Premium** (≈ 0,25 crédit, ≈ 0,01 €). Celle du pack Clip fait partie du Clip illustré : automatique. Le skill cloud suit la ligne telle qu'elle est : **sans** le mot « pochette », il vous demande un « Oui » dans l'Atelier pour chaque pochette Chanson ou Premium ; **avec**, il la crée seul. Pour l'automatique, demandez à Claude d'ajouter « et la pochette (≈ 0,25 crédit) » à cette ligne ;
+- [x] **pochette** des packs **Chanson** et **Premium** (≈ 0,25 crédit, ≈ 0,01 €) : **automatique**, décidé le 02/10/2026 (la ligne de `CLAUDE.md` cite maintenant la pochette, images en qualité basse). Celle du pack Clip fait partie du Clip illustré ;
 - [ ] `TADASONG.md` §13 : Claude y note « routine cloud en place » à la fin des essais, avec votre accord ;
 - [ ] puis « envoie les changements sur GitHub » (étape 1, fin).
 

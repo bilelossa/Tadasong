@@ -1,8 +1,8 @@
-{# E4, version texte brut. #}{% if signature %}{{ signature }} t’{{ a_ont }} préparé une surprise{% else %}Une surprise t’attend{% endif %}
+{# E4, version texte brut. #}{% if signature %}{{ signature }} t’{{ a_ont }} offert une chanson{% else %}Une chanson a été écrite pour toi{% endif %}
 
 Bonjour{% if destinataire %} {{ destinataire }}{% endif %},
 
-Une chanson a été créée rien que pour toi. Elle t’attend derrière le rideau : un clic, et le spectacle commence.
+{% if signature %}Une chanson a été créée rien que pour toi. Elle t’attend{% else %}Elle a été créée rien que pour toi et t’attend{% endif %} derrière le rideau : un clic, et le spectacle commence.
 {% if message %}
 « {{ message }} »{% if signature %}
 — {{ signature }}{% endif %}

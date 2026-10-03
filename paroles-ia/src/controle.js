@@ -620,10 +620,8 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
       if (n0 && Math.abs(n - n0) / n0 > 0.3 && !structurel) corriger("longueur.ecart", `${n} vers au lieu de ${n0} : la longueur ne doit pas changer autant sans demande du client.`);
     }
     for (const Lg of chant) if (syllabesLigne(Lg.texte) > 20 || Lg.texte.length > 110) verifier("longueur.vers", "Vers très long.", { lignes: [Lg.num] });
-    if (R.pack === "premium" && !modeB) {
-      const types = sections.filter((s) => s.lignes.length).map((s) => s.type);
-      if (types[0] !== "verse" || types[1] !== "chorus") corriger("structure.premium", "Pack Premium : [Verse 1] de 4 vers puis tout de suite [Chorus].");
-    }
+    // Pack Premium : même structure que les autres packs (décision du 02/10/2026 : le dessin animé 3D couvre TOUTE la
+    // chanson). Plus de règle « [Verse 1] puis tout de suite [Chorus] », comme dans pipeline/controle_paroles.py.
   }
 
   // 12. Titre

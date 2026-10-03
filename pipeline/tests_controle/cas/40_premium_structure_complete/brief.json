@@ -1,0 +1,48 @@
+{
+  "_note": "CAS DE TEST FICTIF : Adam en Premium, chanson complète à structure normale (décision du 02/10/2026).",
+  "commande": "#TEST",
+  "commande_gid": "",
+  "date": "2026-10-01",
+  "etape": "a-ecrire",
+  "pack": "premium",
+  "options": [],
+  "express": false,
+  "commande_id_quiz": "exemple-adam",
+  "client": {
+    "nom": "",
+    "email": ""
+  },
+  "prenom": "Adam",
+  "prenom_suno": "A-dam",
+  "prononciation": "",
+  "age": "7 ans",
+  "pour": "Il",
+  "lien": "Mon enfant",
+  "occasion": "Anniversaire",
+  "de_la_part_de": "",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "L'espace",
+    "Les astronautes"
+  ],
+  "qualites": [
+    "Courageux"
+  ],
+  "entourage": "Son chien Pixel",
+  "anecdotes": "Rêve d'être astronaute avec son chien Pixel.",
+  "message_fin": "",
+  "a_eviter": "",
+  "paroles_client": {},
+  "chanter": "",
+  "style_client": "Pop",
+  "voix": "Masculine",
+  "ton": "Épique",
+  "photo": "Facultative, à envoyer après l'achat via un lien sécurisé",
+  "version2_souhait": "",
+  "cadeau": {},
+  "titre": "Adam, capitaine de l'espace",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "allers_retours": 0,
+  "proprietes_brutes": {}
+}

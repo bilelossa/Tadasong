@@ -8,7 +8,7 @@
         "title_line1": "La star,",
         "title_line2": "c’est",
         "title_accent": "votre enfant.",
-        "subtitle": "Une chanson originale à son prénom, et même un clip où votre enfant devient le héros. Vous validez les paroles avant la création, puis tout est livré en 48 h.",
+        "subtitle": "Une chanson originale à son prénom, et même un clip où votre enfant devient le héros. Vous validez les paroles, puis tout est livré en 48 h après paiement.",
         "cta_primary_label": "Créer sa chanson",
         "cta_primary_url": "#offres",
         "cta_secondary_label": "Écouter une démo",
@@ -147,7 +147,7 @@
         "eyebrow": "À l’affiche",
         "heading": "Trois démos, <em>trois façons de dire Ta-da.</em>",
         "lead": "Quelques lignes d’un parent suffisent. Voici ce que nous en faisons, pack par pack : montez le son.",
-        "note": "Théo, Inès et Adam sont des enfants imaginaires, créés pour ces démos. Extraits de 30 secondes ; les chansons complètes durent 2 à 3 minutes."
+        "note": "Théo, Inès et Adam sont des enfants imaginaires, créés pour ces démos. Extraits de 30 secondes ; chaque chanson livrée dure environ 2 à 3 min."
       },
       "blocks": {
         "demo_1": {
@@ -199,7 +199,7 @@
             "pack": "Premium dessin animé 3D",
             "number": "N° 3",
             "title": "Adam, capitaine de l’espace",
-            "format": "Chanson + clip 100 % animé, l’enfant en avatar",
+            "format": "Chanson en dessin animé 3D, l’enfant en avatar",
             "brief": "« Adam, 7 ans, rêve d’être astronaute avec son chien Pixel. »",
             "foot_left": "Anniversaire · pop orchestrale",
             "foot_pack": "Pack Premium",
@@ -310,7 +310,7 @@
             "price_currency": "€",
             "button_label": "Choisir Chanson",
             "button_url": "/pages/creer?pack=chanson",
-            "features": "Chanson originale de 2 à 3 min (MP3)\nPochette illustrée à son prénom\nÉcrite pour vous, ou avec vos paroles\nParoles à valider avant la création\nPage cadeau et envoi programmé",
+            "features": "Chanson d’environ 2 à 3 min (MP3)\nPochette illustrée à son prénom\nÉcrite pour vous, ou avec vos paroles\nParoles à valider avant la création\nPage cadeau et envoi programmé",
             "image_1": "theo-cover.png",
             "image_width": 800,
             "image_height": 800,
@@ -328,7 +328,7 @@
             "price_currency": "€",
             "button_label": "Choisir le Clip",
             "button_url": "/pages/creer?pack=clip",
-            "features": "Tout le pack Chanson\nClip vertical façon livre de contes\nProfondeur, paillettes et paroles karaoké\nAu bon format pour WhatsApp et les stories",
+            "features": "Tout le pack Chanson\nToute la chanson en clip illustré animé\nFaçon livre de contes, avec paillettes\nParoles karaoké, en format vertical",
             "image_1": "ines-scene-01.jpg",
             "image_width": 391,
             "image_height": 700,
@@ -347,7 +347,7 @@
             "price_currency": "€",
             "button_label": "Choisir le Premium",
             "button_url": "/pages/creer?pack=premium",
-            "features": "Tout le pack Chanson\nClip 100 % animé, façon film d’animation\nVotre enfant en avatar, d’après une photo (facultative)\nPhoto supprimée 30 jours après la livraison",
+            "features": "Tout le pack Chanson\nToute la chanson en dessin animé 3D\nVotre enfant en avatar, d’après une photo (facultative)\nPhoto supprimée 30 jours après la livraison",
             "image_1": "adam-poster.jpg",
             "image_width": 540,
             "image_height": 960,
@@ -400,12 +400,12 @@
       "settings": {
         "eyebrow": "Offrir",
         "heading": "Le cadeau arrive tout seul, <em>le jour que vous choisissez.</em>",
-        "lead": "Donnez-nous l’email du destinataire, votre message et la date d’envoi. Le jour J, il reçoit « Mamie Jo t’a préparé une surprise », puis une page qui s’ouvre sur un lever de rideau.",
+        "lead": "Donnez-nous l’email du destinataire, votre message et la date d’envoi. Le jour J, il reçoit « Mamie Jo t’a offert une chanson », puis une page qui s’ouvre sur un lever de rideau.",
         "privacy": "Rien ne part avant que la chanson soit prête et vérifiée par nous. Aucune publicité ni pistage dans l’email cadeau.",
-        "mail_subject": "Mamie Jo t’a préparé une surprise",
+        "mail_subject": "Mamie Jo t’a offert une chanson",
         "mail_from": "Tadasong",
         "mail_to": "Les parents d’Adam",
-        "mail_title": "Mamie Jo t’a préparé une surprise",
+        "mail_title": "Mamie Jo t’a offert une chanson",
         "mail_message": "« Joyeux Noël, mon petit capitaine. Je t’aime jusqu’à la lune, et retour. »",
         "mail_button": "Ouvrir mon cadeau",
         "mail_legal": "Mamie Jo nous a donné votre adresse pour ce cadeau. · Confidentialité",
@@ -524,7 +524,7 @@
           "type": "question",
           "settings": {
             "question": "En combien de temps vais-je recevoir la chanson ?",
-            "answer": "<p>Livraison en <strong>48 h</strong>. Paroles par email : validez-les en un clic ou demandez une retouche (48 h depuis la version validée). Sans nouvelles sous 12 h, nous lançons la création. Express <strong>24 h</strong> sans attente : +[prix_express].</p>",
+            "answer": "<p>Livraison en <strong>48 h</strong> après paiement. Paroles par email : validez-les en un clic ou demandez une retouche (48 h depuis la version validée). Sans nouvelles sous 12 h, nous lançons la création. Express <strong>24 h</strong> après paiement, sans attente : +[prix_express].</p>",
             "open": true
           }
         },
@@ -575,10 +575,28 @@
             "answer": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, rien n’est composé avant que vous ayez validé les paroles, deux allers-retours sont inclus et une retouche après livraison est offerte.</p>",
             "open": false
           }
+        },
+        "question_duree": {
+          "type": "question",
+          "settings": {
+            "question": "Combien de temps durent la chanson et le clip ?",
+            "answer": "<p>Vous n’avez rien à choisir : la chanson dure environ <strong>2 à 3 minutes</strong>, quel que soit le pack. Le clip illustré et le dessin animé 3D du Premium l’accompagnent du début à la fin. Seule exception : si vous écrivez vos paroles, la durée dépend de leur longueur.</p>",
+            "open": false
+          }
+        },
+        "question_recu": {
+          "type": "question",
+          "settings": {
+            "question": "Je n’ai reçu aucun email : que faire ?",
+            "answer": "<p>Rien reçu sous 24 h ? Regardez vos indésirables (ou écrivez-nous à <a href=\"mailto:bonjour@tadasong.com\">bonjour@tadasong.com</a>). Ajoutez aussi cette adresse à vos contacts : nos emails arriveront plus sûrement.</p>",
+            "open": false
+          }
         }
       },
       "block_order": [
         "question_1",
+        "question_duree",
+        "question_recu",
         "question_2",
         "question_3",
         "question_4",

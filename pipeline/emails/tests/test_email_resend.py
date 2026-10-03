@@ -332,12 +332,28 @@ class TestProgrammation(Base):
         self.cle_fichier(f"RESEND_API_KEY={CLE}\nRESEND_API_KEY_GESTION={CLE_GESTION}\n")
 
     def test_cadeau_auto_dst_et_lien(self):
+        # Objet rassurant (02/10/2026) : qui offre + « chanson » + Tadasong, jamais « une surprise » seule.
+        b = brief_fictif()
+        self.changer_brief(cadeau=dict(b["cadeau"], signature="Anonyme", destinataire=""))
+        self.assertEqual(self.lancer("schedule", str(self.dossier), "cadeau", "--le", "auto", "--dry-run").returncode, 0)
+        anonyme = json.loads((self.dossier / "emails/apercu/cadeau-v1.requete.json").read_text(encoding="utf-8"))["corps"]
+        self.assertEqual(anonyme["subject"], "Une chanson a été écrite pour toi · Tadasong")
+        self.assertIn("Ta chanson personnalisée t’attend sur sa page privée tadasong.com", anonyme["html"])
+        # Sans signature : pas deux fois « Une chanson a été … pour toi » d'affilée (titre puis 1re phrase).
+        for corps in (anonyme["html"], anonyme["text"]):
+            self.assertIn("Elle a été créée rien que pour toi et t’attend derrière le rideau", corps)
+            self.assertNotIn("Une chanson a été créée rien que pour toi", corps)
+        self.changer_brief(cadeau=b["cadeau"])
         r = self.lancer("schedule", str(self.dossier), "cadeau", "--le", "auto")
         self.assertEqual(r.returncode, 0, r.stderr)
         c = self.posts()[0]["json"]
         self.assertEqual(c["scheduled_at"], "2026-10-31T08:00:00.000Z")       # 9 h heure d'hiver = 8 h UTC
         self.assertEqual(c["to"], ["parents.zoe@example.com"])
-        self.assertEqual(c["subject"], "Mamie & Papi t’ont préparé une surprise")
+        self.assertEqual(c["subject"], "Mamie & Papi t’ont offert une chanson · Tadasong")
+        self.assertIn("Zoé-Lou, ta chanson personnalisée t’attend sur sa page privée tadasong.com", c["html"])
+        self.assertIn("Mamie & Papi t’ont offert une chanson\n", c["text"])
+        self.assertIn("Une chanson a été créée rien que pour toi. Elle t’attend derrière le rideau", c["text"])
+        self.assertNotIn("surprise", c["subject"] + c["text"])
         self.assertIn('href="https://tadasong.com/pages/cadeau-ab12cd34ef56"', c["html"])   # myshopify -> domaine
         self.assertNotIn("myshopify", c["html"] + c["text"])
         self.assertIn("&lt;script&gt;", c["html"])
@@ -703,7 +719,7 @@ class TestCorrectionsTextes(Base):
 
     def test_signature_nous(self):
         c = self.apercu_cadeau("De la part de : Nous deux")
-        self.assertEqual(c["subject"], "Nous deux t’avons préparé une surprise")
+        self.assertEqual(c["subject"], "Nous deux t’avons offert une chanson · Tadasong")
         self.assertIn("Nous deux avons choisi de t’en offrir une.", c["text"])
         self.assertNotIn("t’ont", c["text"])
         self.assertNotIn("nous avons donné", c["text"].lower())

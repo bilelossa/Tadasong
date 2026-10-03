@@ -55,7 +55,14 @@
 
       <ul class="reassure">
         {%- if section.settings.point_1 != blank %}<li>{{ section.settings.point_1 }}</li>{% endif %}
-        {%- if section.settings.point_2 != blank %}<li>{{ section.settings.point_2 }}</li>{% endif %}
+        {%- liquid
+          # L'option express (adresse « option-express-24-h ») promet 24 h, pas 48 h.
+          assign point_2 = section.settings.point_2
+          if product.handle contains 'express' and section.settings.point_2_express != blank
+            assign point_2 = section.settings.point_2_express
+          endif
+        -%}
+        {%- if point_2 != blank %}<li>{{ point_2 }}</li>{% endif %}
         {%- if section.settings.point_3 != blank %}<li>{{ section.settings.point_3 }}</li>{% endif %}
       </ul>
 
@@ -87,7 +94,8 @@
     { "type": "text", "id": "fallback_image", "label": "Image de secours", "info": "Si le produit n'a pas d'image : fichier du thème ou adresse complète.", "default": "adam-poster.jpg" },
     { "type": "header", "content": "Garanties" },
     { "type": "text", "id": "point_1", "label": "Point 1", "default": "Paroles à valider avant la création" },
-    { "type": "text", "id": "point_2", "label": "Point 2", "default": "Livrée en 48 h après la commande" },
+    { "type": "text", "id": "point_2", "label": "Point 2", "default": "Livrée en 48 h après paiement" },
+    { "type": "text", "id": "point_2_express", "label": "Point 2 sur l'option express", "default": "Livrée en 24 h après paiement" },
     { "type": "text", "id": "point_3", "label": "Point 3", "default": "Page cadeau et envoi programmé" }
   ]
 }

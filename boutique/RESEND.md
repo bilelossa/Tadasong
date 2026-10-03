@@ -25,7 +25,7 @@
 | E2 | « Les paroles de la chanson de Théo sont prêtes » (paroles dans l’email, question de prononciation, heure limite) | acheteur | 1er passage après la commande | `send <dossier> paroles` |
 | E2b | « Paroles modifiées » (version 2, 3…) | acheteur | après une demande de changement | `send <dossier> paroles-modifiees --changements "…"` |
 | E3 | « Ta-da ! La chanson de Théo est prête » (lien de la page, téléchargements, date du cadeau) | acheteur | livraison | `send <dossier> tada` |
-| E4 | Email cadeau « Mamie Jo t’a préparé une surprise » | destinataire | date choisie (programmé) | `schedule <dossier> cadeau --le auto` |
+| E4 | Email cadeau « Mamie Jo t’a offert une chanson · Tadasong » | destinataire | date choisie (programmé) | `schedule <dossier> cadeau --le auto` |
 | E5 | « Ça y est, le cadeau est parti » (facultatif) | acheteur | même heure qu’E4 | `schedule <dossier> cadeau-parti --le auto` |
 
 Numérotation : celle de la mission « emails ». Elle diffère de `recherche/process-apres-achat.md` §2.4 :

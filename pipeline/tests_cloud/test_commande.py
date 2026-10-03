@@ -214,6 +214,16 @@ class TestPassage(BaseCloud):
                 env={"TADASONG_SESSION_URL": "https://claude.ai/code/session_FICTIVE"})
         v = self.pont.valeur(BOUTIQUE, "passage")
         self.assertEqual((v["v"], v["resume"], v["session"]), (1, "2 choses à faire", "https://claude.ai/code/session_FICTIVE"))
+        self.assertNotIn("higgsfield", v)
+
+    def test_passage_note_le_solde_higgsfield(self):
+        """Solde de fin noté pour le passage suivant (crédits partagés avec un autre projet, credits_higgsfield.py)."""
+        self.lire_ouvrir()
+        self.ds("passage", "--resume", "rien à faire", "--solde-higgsfield", "84.5", "--ecrire", attendu=0)
+        v = self.pont.valeur(BOUTIQUE, "passage")
+        self.assertEqual(v["higgsfield"]["solde"], 84.5)
+        self.assertEqual(v["higgsfield"]["le"], v["le"])
+        self.ds("passage", "--resume", "x", "--solde-higgsfield", "-3", attendu=1)
 
 
 class TestLectureEtVerifier(BaseCloud):

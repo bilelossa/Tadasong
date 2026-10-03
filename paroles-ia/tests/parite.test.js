@@ -1,5 +1,5 @@
 // Port fidèle : le contrôle JavaScript du Worker doit trouver EXACTEMENT les mêmes problèmes bloquants que
-// pipeline/controle_paroles.py sur les 39 cas fictifs de pipeline/tests_controle/cas/ (règles portées).
+// pipeline/controle_paroles.py sur les 40 cas fictifs de pipeline/tests_controle/cas/ (règles portées).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -16,7 +16,9 @@ const PORTEES = new Set(["paroles.vides", "unicode.invisible", "unicode.tiret", 
   "prenom.orthographe", "prenom.forme", "prenom.accent", "prenom.tiret", "prenom.absent", "prenom.prononciation",
   "entourage.orthographe", "entourage.absent", "appellation.orthographe", "a_eviter", "marques", "marques.titre",
   "accords", "accords.pronom", "accords.point_median", "age", "occasion", "message_fin", "longueur.total",
-  "structure.premium", "titre.longueur", "titre.tiret", "titre.prenom"]);
+  "titre.longueur", "titre.tiret", "titre.prenom"]);
+// « structure.premium » n’existe plus (02/10/2026) : le Premium a la même structure que les autres packs. Si l’un des
+// deux contrôles l’émettait encore, le cas 40 (Premium à structure complète) ferait échouer la comparaison.
 // Règles propres au Worker (plus strictes, voulues) : un titre est obligatoire pour une version IA ; marques
 // découpées ou épelées, autre alphabet, gros mots, adresse épelée, proche inventé, autre prénom (src/securite.json,
 // à reprendre dans le script Python).
@@ -25,8 +27,9 @@ const PROPRES_AU_WORKER = new Set(["titre.absent", "marques.decoupee", "unicode.
 
 const cas = JSON.parse(execFileSync("python3", ["tests/parite_python.py"], { cwd: RACINE, encoding: "utf8", maxBuffer: 1 << 26 }));
 
-test("les 39 cas fictifs du contrôle Python sont lus", () => {
-  assert.ok(cas.length >= 39);
+test("les 40 cas fictifs du contrôle Python sont lus", () => {
+  assert.ok(cas.length >= 40);
+  assert.ok(cas.some((c) => c.cas.startsWith("40_") && c.brief_ia.regles.pack === "premium"), "cas 40 Premium absent");
   assert.deepEqual(cas.filter((c) => c.erreur), []);
 });
 
