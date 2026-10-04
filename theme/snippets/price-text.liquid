@@ -6,7 +6,8 @@
   Repères : [prix_chanson] [prix_clip] [prix_premium] [prix_express] [prix_version] [prix_paroles] [prix_retouche]
   - les six premiers : prix actuel du produit (catalogue du marché, donc 29,90 € pendant le Black Friday),
     sans prix barré ; produit introuvable ou pas encore publié → prix de base de TADASONG.md §4 ;
-  - [prix_retouche] : retouche au-delà de la première offerte, ce n'est pas un produit → 9,90 (€ ou CHF).
+  - [prix_retouche] : retouche au-delà de la première offerte, ce n'est pas un produit : prix de boutique/PRIX-INTERNATIONAUX.md
+    selon la devise (EUR et CHF 9,90 ; Europe Sud et Est 8,90 € ; USD 12 ; GBP 9 ; CAD et AUD 15).
 
   Paramètre : text (obligatoire).
   Exemple : {% render 'price-text', text: section.settings.lead %}
@@ -16,7 +17,20 @@
   if out contains '[prix_'
     assign price_keys = 'chanson,clip,premium,express,version,paroles,retouche' | split: ','
     assign price_handles = 'chanson-personnalisee,clip-illustre-anime,premium-dessin-anime-3d,option-express-24-h,option-2e-version,option-paroles-illustrees,-' | split: ','
-    assign price_fallbacks = '3490,5490,9900,990,990,490,990' | split: ','
+    assign retouche = '990'
+    case cart.currency.iso_code
+      when 'USD'
+        assign retouche = '1200'
+      when 'GBP'
+        assign retouche = '900'
+      when 'CAD', 'AUD'
+        assign retouche = '1500'
+      when 'EUR'
+        if localization.market.handle == 'europe-sud-est'
+          assign retouche = '890'
+        endif
+    endcase
+    assign price_fallbacks = '2990,4490,7900,990,990,490,' | append: retouche | split: ','
     for key in price_keys
       assign token = '[prix_' | append: key | append: ']'
       if out contains token

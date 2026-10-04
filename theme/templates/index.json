@@ -166,7 +166,7 @@
             "foot_left": "Anniversaire · pop-rock enfant",
             "foot_pack": "Pack Chanson",
             "product": "chanson-personnalisee",
-            "foot_price": "34,90 €"
+            "foot_price": "29,90 €"
           }
         },
         "demo_2": {
@@ -185,7 +185,7 @@
             "foot_left": "Histoire du soir · pop douce",
             "foot_pack": "Pack Clip",
             "product": "clip-illustre-anime",
-            "foot_price": "54,90 €"
+            "foot_price": "44,90 €"
           }
         },
         "demo_3": {
@@ -204,7 +204,7 @@
             "foot_left": "Anniversaire · pop orchestrale",
             "foot_pack": "Pack Premium",
             "product": "premium-dessin-anime-3d",
-            "foot_price": "99 €"
+            "foot_price": "79 €"
           }
         }
       },
@@ -306,7 +306,7 @@
             "name": "Chanson",
             "pitch": "Sa chanson originale, à son prénom.",
             "product": "chanson-personnalisee",
-            "price_amount": "34,90",
+            "price_amount": "29,90",
             "price_currency": "€",
             "button_label": "Choisir Chanson",
             "button_url": "/pages/creer?pack=chanson",
@@ -324,7 +324,7 @@
             "name": "Clip illustré animé",
             "pitch": "Sa chanson, et son histoire en images.",
             "product": "clip-illustre-anime",
-            "price_amount": "54,90",
+            "price_amount": "44,90",
             "price_currency": "€",
             "button_label": "Choisir le Clip",
             "button_url": "/pages/creer?pack=clip",
@@ -343,7 +343,7 @@
             "name": "Premium dessin animé 3D",
             "pitch": "Votre enfant, héros de son propre film.",
             "product": "premium-dessin-anime-3d",
-            "price_amount": "99",
+            "price_amount": "79",
             "price_currency": "€",
             "button_label": "Choisir le Premium",
             "button_url": "/pages/creer?pack=premium",
