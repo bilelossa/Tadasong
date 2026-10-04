@@ -19,12 +19,25 @@
   assign product_keys = 'pack_chanson,pack_clip,pack_premium,opt_express,opt_version2,opt_paroles' | split: ','
   assign fallback_ids = '67609403163015,67609403621767,67609403654535,67609403687303,67609403720071,67609403752839' | split: ','
   assign fallback_handles = 'chanson-personnalisee,clip-illustre-anime,premium-dessin-anime-3d,option-express-24-h,option-2e-version,option-paroles-illustrees' | split: ','
-  # prix de secours dans la devise affichée : prix fixes en euros et en francs suisses (mêmes montants), sinon prix boutique en dollars (§12)
-  if cart.currency.iso_code == 'EUR' or cart.currency.iso_code == 'CHF'
-    assign fallback_cents = '3490,5490,9900,990,990,490' | split: ','
-  else
-    assign fallback_cents = '4090,6390,11490,1190,1190,590' | split: ','
-  endif
+  # prix de secours dans la devise affichée (grille de boutique/PRIX-INTERNATIONAUX.md, 04/10/2026) ; servent seulement si un produit est introuvable
+  case cart.currency.iso_code
+    when 'EUR'
+      if localization.market.handle == 'europe-sud-est'
+        assign fallback_cents = '2590,3890,6900,890,890,390' | split: ','
+      elsif localization.market.handle == 'europe-nord'
+        assign fallback_cents = '3190,4690,8300,990,990,490' | split: ','
+      else
+        assign fallback_cents = '2990,4490,7900,990,990,490' | split: ','
+      endif
+    when 'CHF'
+      assign fallback_cents = '2990,4490,7900,990,990,490' | split: ','
+    when 'GBP'
+      assign fallback_cents = '2600,3900,6900,900,900,400' | split: ','
+    when 'CAD', 'AUD'
+      assign fallback_cents = '4700,6900,11900,1500,1500,700' | split: ','
+    else
+      assign fallback_cents = '3500,5200,9000,1500,1200,600' | split: ','
+  endcase
   assign product_labels = 'Pack Chanson,Pack Clip illustré animé,Pack Premium dessin animé 3D,Option Express 24 h,Option 2e version,Option Paroles illustrées' | split: ','
   assign missing_products = ''
   assign open_packs = 0
