@@ -209,7 +209,7 @@ python3 pipeline/email_resend.py send commandes/_exemple paroles --a votre.adres
 ```
 
    Vérifiez : l’email arrive **dans la boîte de réception** (pas dans les indésirables), l’objet commence par `[TEST]`, l’expéditeur est « Tadasong ». Dans Gmail : menu « ⋮ » → **Afficher l’original** → SPF, DKIM et DMARC doivent indiquer **PASS** [T]. Refaites le test avec une adresse Outlook/Hotmail et, si possible, Orange ou Free [T].
-3. **Envoi programmé** (vérifie que la programmation marche sur l’offre gratuite [T]) : remplacez l’heure par « dans 10 minutes » :
+3. **Envoi programmé** (vérifie que la programmation marche sur l’offre gratuite — **[V] le 04/10/2026** : programmé pour 16 h 35, reçu en boîte de réception sur bonjour@) : remplacez l’heure par « dans 10 minutes » :
 
 ```bash
 python3 pipeline/email_resend.py schedule commandes/_exemple paroles --a votre.adresse@gmail.com --le 2026-10-05T18:30
