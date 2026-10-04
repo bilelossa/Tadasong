@@ -32,7 +32,7 @@
           "type": "column",
           "settings": {
             "heading": "Légal",
-            "links": "Conditions générales de vente | /policies/terms-of-service\nMentions légales | /policies/legal-notice\nConfidentialité | /policies/privacy-policy\nCookies | /pages/cookies"
+            "links": "Confidentialité | /policies/privacy-policy\nCookies | /pages/cookies"
           }
         }
       },

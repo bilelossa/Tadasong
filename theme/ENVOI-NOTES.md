@@ -16,4 +16,4 @@
 ## Copie du 04/10/2026
 
 - « Tadasong – corrections 04/10 », `gid://shopify/OnlineStoreTheme/211053478279` (non publiée tant que la personne ne l'a pas publiée) : MAIN 210991481223 + 4 fichiers (FAQ 7 alignée sur le process ; question « Il / Elle / Neutre » obligatoire : `assets/quiz.js`, `sections/order-quiz.liquid`, `sections/faq.liquid`, `templates/index.json`). md5 égaux au local, relecture adverse OK. Aperçu : `https://tadasong.com/?preview_theme_id=211053478279`.
-
+- 04/10/2026 (suite) : sur la même copie, `sections/footer-group.json` → colonne « Légal » réduite à « Confidentialité » et « Cookies » (liens CGV et Mentions légales masqués tant que ces textes n'existent pas ; choix « 1b » de la personne). À remettre quand les textes seront créés dans Shopify.
