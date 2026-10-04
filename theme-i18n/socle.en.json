@@ -1,0 +1,15 @@
+{
+  "products": {
+    "product": {
+      "eyebrow": "Made to measure",
+      "add_to_cart": "Add to cart",
+      "unavailable": "Unavailable",
+      "price": "Price",
+      "reassurance": {
+        "lyrics": "Lyrics to approve before we create",
+        "delivery": "Delivered within 48 hours of payment",
+        "gift": "Gift page and scheduled sending"
+      }
+    }
+  }
+}

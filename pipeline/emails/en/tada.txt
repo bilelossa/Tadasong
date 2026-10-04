@@ -1,0 +1,28 @@
+{# E3, version texte brut. #}Ta-da! {{ de_prenom }} song is ready
+
+Hello{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+“{{ titre }}” is waiting for you on its private page: you can listen to it, read the lyrics and download your files.
+
+Open the song’s page:
+{{ lien }}
+{% if telechargements_texte %}
+To download from the page:
+{{ telechargements_texte }}
+{% endif %}
+Download your files now so you always have a copy.
+
+{% if cadeau_programme %}{{ destinataire }} will get it on {{ cadeau_date }}, by email{% if avec_message %}, with your message{% endif %}.
+
+It’s the same page as theirs: to keep the surprise, don’t share this link before then. To change the date or cancel the sending, reply to this email before the big day.
+
+{% endif %}{% if cadeau_immediat %}{{ destinataire }} just got it by email{% if avec_message %}, with your message{% endif %}.
+
+{% endif %}{% if not cadeau_programme %}{% if not cadeau_immediat %}To give it, just share the page link (WhatsApp, text message, email)… or play it for them in person!
+
+{% endif %}{% endif %}A name mispronounced? Reply to this email: we’ll fix it for free.
+
+And if you film their reaction, we’d love to see it!
+
+With all our joy,
+The Tadasong team

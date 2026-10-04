@@ -1,0 +1,263 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "back_home": "Back to home",
+    "continue": "Continue",
+    "see_offers": "See the packages",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from_price": "from"
+    }
+  },
+  "collections": {
+    "eyebrow": "Our creations",
+    "empty": "No creations in this collection yet.",
+    "view": "Discover",
+    "all_title": "All collections"
+  },
+  "search": {
+    "eyebrow": "Search",
+    "title": "What are you looking for?",
+    "placeholder": "A song, a package, an occasion…",
+    "submit": "Search",
+    "results": "Results for “{{ terms }}”",
+    "no_results": "No results for “{{ terms }}”. Try another word."
+  },
+  "not_found": {
+    "eyebrow": "Error 404",
+    "title": "The curtain has fallen on this page.",
+    "text": "It doesn’t exist or has moved. The main stage is waiting for you.",
+    "cta": "Back to home"
+  },
+  "password": {
+    "eyebrow": "Coming soon",
+    "title": "The curtain rises soon.",
+    "text": "Tadasong is getting ready for its opening night: songs and music videos where your child is the star.",
+    "label": "Store password",
+    "submit": "Enter",
+    "admin": "Are you the store owner?",
+    "admin_link": "Log in here"
+  },
+  "blogs": {
+    "eyebrow": "The journal",
+    "read_more": "Read more",
+    "back": "Back to the journal",
+    "empty": "No articles yet."
+  },
+  "customer": {
+    "eyebrow": "Your account",
+    "login": {
+      "title": "Log in",
+      "text": "Find your orders and follow their delivery.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "create": "Create an account",
+      "guest": "Continue without an account",
+      "no_account": "Don’t have an account yet?"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "text": "We’ll send you an email so you can choose a new password.",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "success": "We’ve just sent you an email."
+    },
+    "register": {
+      "title": "Create an account",
+      "text": "To find your orders and follow their delivery.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Create my account",
+      "have_account": "Already have an account?"
+    },
+    "account": {
+      "title": "My account",
+      "hello": "Hello {{ name }}",
+      "orders": "My orders",
+      "no_orders": "You haven’t placed any orders yet.",
+      "order": "Order",
+      "date": "Date",
+      "payment": "Payment",
+      "status": "Status",
+      "total": "Total",
+      "details": "My details",
+      "addresses": "My addresses ({{ number }})",
+      "logout": "Log out"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "cancelled": "Order canceled on {{ date }}",
+      "product": "Creation",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Delivery",
+      "tax": "Taxes",
+      "discount": "Discount",
+      "billing": "Billing address",
+      "shipping_address": "Delivery address",
+      "payment_status": "Payment: {{ status }}",
+      "fulfillment_status": "Delivery: {{ status }}",
+      "back": "Back to my account"
+    },
+    "addresses": {
+      "title": "My addresses",
+      "add": "Add an address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Delete this address?",
+      "default": "Default address",
+      "set_default": "Use as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "State / Region",
+      "zip": "ZIP / Postal code",
+      "phone": "Phone",
+      "save": "Save",
+      "cancel": "Cancel",
+      "back": "Back to my account"
+    },
+    "reset_password": {
+      "title": "New password",
+      "text": "Choose a new password for your account.",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "submit": "Save"
+    },
+    "activate_account": {
+      "title": "Activate my account",
+      "text": "Choose a password to activate your account.",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "submit": "Activate my account",
+      "decline": "Decline the invitation"
+    }
+  },
+  "date_formats": {
+    "short_date": "%B %-d, %Y"
+  },
+  "boutique": {
+    "seo": {
+      "page": "page {{ number }}",
+      "og_locale": "en_US"
+    },
+    "punct": {
+      "colon_html": ":"
+    },
+    "a11y": {
+      "main_nav": "Main navigation",
+      "menu_open": "Open menu",
+      "menu_close": "Close menu",
+      "footer_nav": "Footer",
+      "pagination": "Pagination",
+      "anim_pause": "Pause the animation",
+      "anim_play": "Play the animation",
+      "video_pause": "Pause",
+      "stars_5": "5 out of 5 stars"
+    },
+    "js": {
+      "demo_pause": "Pause",
+      "demo_resume": "Resume"
+    },
+    "footer": {
+      "country_label": "Country and currency",
+      "country_hint": "Prices and payment follow the currency of the country you choose.",
+      "country_hint_auto": "The page updates as soon as you choose a country.",
+      "country_button": "Confirm",
+      "language_label": "Language",
+      "language_hint_auto": "The page updates as soon as you choose a language.",
+      "both_hint_auto": "The page updates as soon as you choose a language or a country."
+    },
+    "illustrations": {
+      "form": {
+        "start_aria": "Start the questionnaire",
+        "question_html": "Who’s the star of the song?",
+        "mode_a": "We write it for you",
+        "mode_b": "I write my lyrics",
+        "mode_b_aria": "I write my lyrics: start the questionnaire",
+        "first_name": "First name",
+        "pronounce_html": "How do you say it? <small>optional</small>",
+        "pronounce_value": "AD-um",
+        "pronounce_hint": "“ad” as in “add”",
+        "passions_html": "Favorite things <small>3 max.</small>",
+        "chip_1": "Outer space",
+        "chip_2": "His dog Pixel",
+        "chip_3": "Rockets",
+        "tone": "The mood",
+        "tone_1": "Sweet",
+        "tone_2": "Funny",
+        "tone_3": "Epic"
+      },
+      "lyrics": {
+        "head_html": "Lyrics for Adam · version&nbsp;2",
+        "badge": "To approve",
+        "tag": "[Chorus]",
+        "lines_html": "Adam, Adam, captain of outer space<br>Nothing can stop you, you’re brave in every place<br><mark>With Pixel by your side, you’re flying way up high</mark><br>Adam, Adam, our hero in the sky!",
+        "note_html": "<strong>Your request</strong>“Can you add Pixel to the chorus?” <em>Done.</em>",
+        "ask_change": "Request a change",
+        "approve": "Approve the lyrics"
+      },
+      "fan": {
+        "character_sheet": "Character sheet",
+        "status": "In the making · music, vocals, animation"
+      },
+      "deliver": {
+        "notif_title_html": "Adam’s song is ready!",
+        "notif_meta": "Tadasong · just now",
+        "private_page": "Private gift page",
+        "song_title": "Adam, Captain of Outer Space",
+        "send_day_html": "Sent on the big day"
+      }
+    },
+    "gift": {
+      "mail_from_label": "From",
+      "mail_to_label": "To"
+    },
+    "offers": {
+      "lead_sale": "A clear price, paid once: no subscription. The crossed-out price is our regular price. Every package includes lyrics to approve before we create, delivery within 48 hours and a gift page."
+    },
+    "contact": {
+      "eyebrow": "Got a question?",
+      "lead": "An idea, a question, a problem with an order? Write to us.",
+      "name_label": "Your first and last name",
+      "email_label": "Your email address",
+      "order_label": "Order number",
+      "order_help": "For example #1001: you’ll find it in your confirmation email.",
+      "message_label": "Your message",
+      "required_note": "Required fields. We only use your email address to reply to you.",
+      "submit_label": "Send message",
+      "success_text": "Thank you, your message is on its way. We’ll reply by email within 24 hours.",
+      "error_title": "Your message wasn’t sent. Please check these fields:",
+      "email_intro": "Prefer email? Write to us at",
+      "delay_text": "A real person replies within 24 hours.",
+      "lyrics_text": "A question about your lyrics? Just reply to the email they came in.",
+      "optional": "(optional)"
+    },
+    "collections": {
+      "count_one": "{{ number }} creation",
+      "count_other": "{{ number }} creations"
+    },
+    "page": {
+      "eyebrow": "Tadasong"
+    }
+  }
+}

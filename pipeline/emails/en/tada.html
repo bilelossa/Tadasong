@@ -1,0 +1,32 @@
+{# E3 « Ta-da ! La chanson de {prénom} est prête » — à l'acheteur, à la livraison.
+   La date d'envoi du cadeau reste dans cet email, jamais sur la page (le destinataire ouvre la même page). #}
+        <tr>
+          <td class="tds-pad" style="padding:32px 32px 6px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+            <h1 class="tds-h1" style="margin:0 0 18px;font-family:'Bodoni Moda',Georgia,'Times New Roman',Times,serif;font-size:30px;line-height:1.2;font-weight:700;color:#45185A;">Ta-da! {{ de_prenom }} song is ready</h1>
+            <p style="margin:0 0 14px;">Hello{% if client_prenom %} {{ client_prenom }}{% endif %},</p>
+            <p style="margin:0 0 6px;">“{{ titre }}” is waiting for you on its private page: you can listen to it, read the lyrics and download your files.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="tds-pad" align="center" style="padding:14px 32px 6px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+              <tr>
+                <td align="center" bgcolor="#45185A" style="background:#45185A;border-radius:999px;">
+                  <a href="{{ lien }}" style="display:inline-block;padding:15px 30px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:17px;line-height:1.2;font-weight:700;color:#FFFCF7;text-decoration:none;border-radius:999px;">Open the song’s page</a>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:12px 0 0;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#6B5A78;">Button not working? Copy this link into your browser:<br><a href="{{ lien }}" style="color:#45185A;word-break:break-all;">{{ lien_affiche }}</a></p>
+          </td>
+        </tr>
+{{{ html_telechargements }}}
+        <tr>
+          <td class="tds-pad" style="padding:8px 32px 26px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+            <p style="margin:0 0 14px;">Download your files now so you always have a copy.</p>
+            {% if cadeau_programme %}<p style="margin:0 0 14px;"><strong style="color:#45185A;">{{ destinataire }} will get it on {{ cadeau_date }}</strong>, by email{% if avec_message %}, with your message{% endif %}.</p>
+            <p style="margin:0 0 14px;">It’s the same page as theirs: to keep the surprise, don’t share this link before then. To change the date or cancel the sending, reply to this email before the big day.</p>{% endif %}{% if cadeau_immediat %}<p style="margin:0 0 14px;"><strong style="color:#45185A;">{{ destinataire }} just got it by email</strong>{% if avec_message %}, with your message{% endif %}.</p>{% endif %}{% if not cadeau_programme %}{% if not cadeau_immediat %}<p style="margin:0 0 14px;">To give it, just share the page link (WhatsApp, text message, email)… or play it for them in person!</p>{% endif %}{% endif %}
+            <p style="margin:0 0 14px;">A name mispronounced? Reply to this email: we’ll fix it for free.</p>
+            <p style="margin:0 0 14px;">And if you film their reaction, we’d love to see it!</p>
+            <p style="margin:0;">With all our joy,<br>The Tadasong team</p>
+          </td>
+        </tr>

@@ -1,0 +1,230 @@
+[
+  {
+    "key": "Prénom",
+    "value": "Elio"
+  },
+  {
+    "key": "Âge",
+    "value": "3 ans"
+  },
+  {
+    "key": "Pour",
+    "value": "Il"
+  },
+  {
+    "key": "Lien",
+    "value": "Mon petit-enfant"
+  },
+  {
+    "key": "Occasion",
+    "value": "Noël"
+  },
+  {
+    "key": "De la part de",
+    "value": "Mamie Jo"
+  },
+  {
+    "key": "Mode",
+    "value": "J’écris mes paroles"
+  },
+  {
+    "key": "Paroles – Couplet 1",
+    "value": "Elio regarde la neige tomber\nSur la maison (la maison) toute illuminée\nIl compte 3 flocons sur son nez\nEt rit de tout son cœur emmitouflé"
+  },
+  {
+    "key": "Paroles – Refrain",
+    "value": "Petit Elio, petit lutin\nTu fais briller nos matins"
+  },
+  {
+    "key": "Paroles – Couplet 2",
+    "value": "Sous le sapin il attend sans bruit\nLe traîneau qui passera cette nuit"
+  },
+  {
+    "key": "Chanter",
+    "value": "Tel quel"
+  },
+  {
+    "key": "Auteur des paroles",
+    "value": "Oui (déclaré par le client)"
+  },
+  {
+    "key": "Style",
+    "value": "Berceuse"
+  },
+  {
+    "key": "Voix",
+    "value": "Féminine"
+  },
+  {
+    "key": "Ton",
+    "value": "Tendre"
+  },
+  {
+    "key": "_prononciation",
+    "value": ""
+  },
+  {
+    "key": "_occasion_autre",
+    "value": ""
+  },
+  {
+    "key": "_de_la_part",
+    "value": "Mamie Jo"
+  },
+  {
+    "key": "_passions",
+    "value": ""
+  },
+  {
+    "key": "_qualites",
+    "value": ""
+  },
+  {
+    "key": "_entourage",
+    "value": ""
+  },
+  {
+    "key": "_anecdotes",
+    "value": ""
+  },
+  {
+    "key": "_message_fin",
+    "value": ""
+  },
+  {
+    "key": "_a_eviter",
+    "value": ""
+  },
+  {
+    "key": "_p_couplet1",
+    "value": "Elio regarde la neige tomber\nSur la maison (la maison) toute illuminée\nIl compte 3 flocons sur son nez\nEt rit de tout son cœur emmitouflé"
+  },
+  {
+    "key": "_p_refrain",
+    "value": "Petit Elio, petit lutin\nTu fais briller nos matins"
+  },
+  {
+    "key": "_p_couplet2",
+    "value": "Sous le sapin il attend sans bruit\nLe traîneau qui passera cette nuit"
+  },
+  {
+    "key": "_p_pont",
+    "value": ""
+  },
+  {
+    "key": "_chanter",
+    "value": "tel"
+  },
+  {
+    "key": "_auteur",
+    "value": "oui"
+  },
+  {
+    "key": "_photo",
+    "value": ""
+  },
+  {
+    "key": "_v2_souhait",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_prenom",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_email",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_message",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_quand",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_fuseau",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_signe",
+    "value": ""
+  },
+  {
+    "key": "_cadeau_de",
+    "value": ""
+  },
+  {
+    "key": "_v",
+    "value": "2"
+  },
+  {
+    "key": "_langue",
+    "value": "fr"
+  },
+  {
+    "key": "_langue_chant",
+    "value": "fr"
+  },
+  {
+    "key": "_racine",
+    "value": "/"
+  },
+  {
+    "key": "_fuseau",
+    "value": "Europe/Paris"
+  },
+  {
+    "key": "_cadeau",
+    "value": "non"
+  },
+  {
+    "key": "_cadeau_merci",
+    "value": "non"
+  },
+  {
+    "key": "_prenom",
+    "value": "Elio"
+  },
+  {
+    "key": "_age",
+    "value": "3"
+  },
+  {
+    "key": "_genre",
+    "value": "il"
+  },
+  {
+    "key": "_lien",
+    "value": "mon-petit-enfant"
+  },
+  {
+    "key": "_occasion",
+    "value": "noel"
+  },
+  {
+    "key": "_mode",
+    "value": "b"
+  },
+  {
+    "key": "_style",
+    "value": "berceuse"
+  },
+  {
+    "key": "_voix",
+    "value": "feminine"
+  },
+  {
+    "key": "_ton",
+    "value": "tendre"
+  },
+  {
+    "key": "_commande_id",
+    "value": "test13"
+  },
+  {
+    "key": "_pack",
+    "value": "chanson"
+  }
+]

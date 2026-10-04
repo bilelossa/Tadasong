@@ -20,7 +20,12 @@ Usage (depuis ~/Documents/Tadasong) :
         sécurité *.avant-espace), et liste les écarts au questionnaire à reporter dans proprietes.json.
 
 Le brief envoyé à l’IA est réduit au strict utile : jamais d’email, d’adresse, de numéro de commande, de nom de
-l’acheteur ni de destinataire du cadeau. Les « règles » (proches à citer, termes « À éviter », noms exemptés) sont
+l’acheteur ni de destinataire du cadeau.
+
+Langues (questionnaire v2, anglais / espagnol) : brief_ia.langue et regles.langue = langue des PAROLES, chanson.langue_client
+(et regles.langue_client) = langue des messages au client, brief_ia.pays = pays probable de l’enfant (déduit de _racine,
+sinon du fuseau du navigateur ; sert seulement aux variantes régionales des paroles). Écrits seulement pour une ligne v2
+ou une chanson non française : une commande d’avant garde EXACTEMENT la même valeur (le Worker prend « fr » par défaut). Les « règles » (proches à citer, termes « À éviter », noms exemptés) sont
 calculées ici par pipeline/controle_paroles.py : le Worker les applique telles quelles.
 """
 from __future__ import annotations
@@ -51,6 +56,51 @@ PARIS = ZoneInfo("Europe/Paris")
 
 class Erreur(Exception):
     pass
+
+
+# Pays probable de l’enfant (variantes régionales des paroles : Mom / Mum, coche / carro), d’après le fuseau IANA du
+# navigateur de l’acheteur. Inconnu → None (paroles en version neutre).
+PAYS_FUSEAU = {
+    "Europe/London": "GB", "Europe/Belfast": "GB", "Europe/Dublin": "IE", "Pacific/Auckland": "NZ",
+    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US",
+    "America/Phoenix": "US", "America/Anchorage": "US", "Pacific/Honolulu": "US", "America/Detroit": "US",
+    "America/Boise": "US", "America/Puerto_Rico": "PR",
+    "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA",
+    "America/Halifax": "CA", "America/St_Johns": "CA", "America/Regina": "CA", "America/Montreal": "CA",
+    "Europe/Madrid": "ES", "Atlantic/Canary": "ES", "Africa/Ceuta": "ES",
+    "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Cancun": "MX", "America/Tijuana": "MX",
+    "America/Merida": "MX", "America/Bogota": "CO", "America/Lima": "PE", "America/Santiago": "CL",
+    "America/Buenos_Aires": "AR", "America/Caracas": "VE", "America/Montevideo": "UY", "America/Guayaquil": "EC",
+    "America/La_Paz": "BO", "America/Asuncion": "PY", "America/Panama": "PA", "America/Costa_Rica": "CR",
+    "America/Guatemala": "GT", "America/El_Salvador": "SV", "America/Tegucigalpa": "HN", "America/Managua": "NI",
+    "America/Santo_Domingo": "DO", "America/Havana": "CU",
+    "Europe/Paris": "FR", "Europe/Brussels": "BE", "Europe/Zurich": "CH", "Europe/Luxembourg": "LU",
+    "Europe/Monaco": "MC",
+}
+PREFIXES_FUSEAU = (("Australia/", "AU"), ("America/Argentina/", "AR"), ("America/Indiana/", "US"),
+                   ("America/Kentucky/", "US"), ("America/North_Dakota/", "US"))
+
+
+def pays_probable(racine, fuseau):
+    """« /en-gb » → GB ; sinon le fuseau (« America/New_York » → US) ; sinon None."""
+    m = cp.re.match(r"^/[a-z]{2}-([a-z]{2})(?:/|$)", str(racine or "").strip().lower())
+    if m:
+        return m.group(1).upper()
+    z = str(fuseau or "").strip()
+    if z in PAYS_FUSEAU:
+        return PAYS_FUSEAU[z]
+    return next((p for pre, p in PREFIXES_FUSEAU if z.startswith(pre)), None)
+
+
+def langues_de(ctrl):
+    """(langue des paroles, langue du client, pays) pour une ligne v2 ou une chanson non française ; None sinon
+    (commande d’avant, en français : la valeur du métachamp ne change pas)."""
+    b = ctrl.b
+    v2 = any(cp.texte_champ(b.get(k)).strip() for k in ("langue", "langue_chant"))
+    lp, lc = getattr(ctrl, "langue", "fr") or "fr", getattr(ctrl, "lc", None) or getattr(ctrl, "langue", "fr") or "fr"
+    if not v2 and (lp, lc) == ("fr", "fr"):
+        return None
+    return lp, lc, pays_probable(cp.texte_champ(b.get("racine")), cp.texte_champ(b.get("fuseau")))
 
 
 def maintenant_paris():
@@ -198,11 +248,19 @@ def construire_brief_ia(brief, props, paroles, version_courte=False):
             "remplacements": remplacements,
         },
     }
+    lg = langues_de(ctrl)
+    if lg:
+        lp, lc, pays = lg
+        brief_ia["langue"] = lp
+        if pays:
+            brief_ia["pays"] = pays
+        brief_ia["regles"]["langue"] = lp
+        brief_ia["regles"]["langue_client"] = lc
     return brief_ia, ctrl
 
 
 def chanson_initiale(dossier: Path, brief, brief_ia, paroles):
-    return {
+    ch = {
         "dossier": dossier.name,
         "prenom": brief_ia["prenom"],
         "statut": "en_attente",
@@ -223,6 +281,10 @@ def chanson_initiale(dossier: Path, brief, brief_ia, paroles):
         "valide_version": None,
         "brief_ia": brief_ia,
     }
+    lc = (brief_ia.get("regles") or {}).get("langue_client")
+    if lc:   # commande v2 ou non française : langue des messages de l’espace paroles (src/i18n.js)
+        ch["langue_client"] = lc
+    return ch
 
 
 def valeur_metachamp(dossiers, actuel=None, rouvrir=False):
@@ -250,6 +312,8 @@ def valeur_metachamp(dossiers, actuel=None, rouvrir=False):
         cour = next((v for v in ch["versions"] if v["n"] == ch["version_courante"]), ch["versions"][-1])
         titre = cp.texte_champ((brief or {}).get("titre"))
         ch["brief_ia"] = brief_ia
+        if (brief_ia.get("regles") or {}).get("langue_client"):
+            ch["langue_client"] = brief_ia["regles"]["langue_client"]
         if cour.get("paroles") == paroles and cour.get("titre") == titre:
             if rouvrir and ch.get("statut") == "a_revoir":  # demande traitée sans changer les paroles (ex. musique)
                 ch["statut"] = "en_attente"

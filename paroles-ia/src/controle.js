@@ -5,12 +5,21 @@
 // rangées dans brief_ia.regles : le Worker ne les recalcule pas.
 // Non portés (le contrôle Python complet reste le juge final au passage de 9 h / 19 h, avant Suno) : accords
 // il/elle, questions de prononciation, passions/qualités (simples avertissements), mode B « tel quel » détaillé, style.
+//
+// Langues (paroles en anglais ou en espagnol, client d’une autre langue) : même logique que le « Profil » de
+// pipeline/controle_paroles.py. Règles neutres (format Suno, chiffres, symboles, balises, prénom, entourage, marques,
+// sécurité) : bloquantes partout. Règles de langue : bloquantes quand une liste existe pour la langue (listes.json →
+// langues.en / langues.es : âge, occasion, message de fin, « À éviter », abréviations, balises traduites, marques
+// internationales) ; sans liste (accords, surnoms familiaux, tiret du prénom), simple avertissement « …non_controle ».
+// Sécurité (src/securite.json) : listes PAR LANGUE, jamais fusionnées (paroles → langue des paroles ; résumé et
+// question de l’IA → langue du client). Une commande française (sans langue, ou fr / fr) est contrôlée comme avant.
 import {
   L, canon, fold, cle, pfold, mots, dehyph, lignePliee, estMajuscule, estMinuscule, toutMajuscules, levenshtein,
   racine, motsContenu, enLettres, ordinal, romain, NOMBRE_RE, suggestionNombre, syllabesMot, syllabesLigne,
   FAMILLE_DE, groupeAppel, correspond, extrait, PARENTHESES_SPECIALES, CROCHETS_SPECIAUX, WORD_RE, LETTRES_RE, STOP,
 } from "./texte.js";
 import SECURITE from "./securite.json" with { type: "json" };
+import { langueOuNull } from "./i18n.js";
 
 const IGNORABLES = new Set(L.ignorables);
 const MARQUES_MOTS_COURANTS = new Set(L.marques_mots_courants);
@@ -19,20 +28,86 @@ const ARTISTES = new Set(L.artistes);
 const FIGEES = new Set(L.figees_eviter.map(([a, b]) => a + " " + b));
 
 // Variantes des marques découpées une fois pour toutes (économie de temps de calcul dans le Worker).
-const MARQUES = L.marques.map(([nom, variantes, pp]) => ({
-  nom, pp, variantes: [nom, ...variantes].map((v) => {
-    const parts = (canon(v).match(LETTRES_RE) || []).map(cle).filter(Boolean);
-    return { v, parts, kv: parts.join(""), canonV: canon(v) };
-  }).filter((x) => x.kv.length >= 3),
-}));
-// Index par première lettre : seules les variantes qui peuvent commencer sur un mot du vers sont essayées
-// (au lieu des 181 variantes à chaque vers : c’était la plus grosse dépense de calcul du contrôle).
-const MARQUES_PAR_INITIALE = new Map();
-MARQUES.forEach((m, mi) => m.variantes.forEach((x, vi) => {
-  const l = MARQUES_PAR_INITIALE.get(x.kv[0]) || [];
-  l.push([mi, vi, x.kv]);
-  MARQUES_PAR_INITIALE.set(x.kv[0], l);
-}));
+function preparerMarques(liste) {
+  const marques = liste.map(([nom, variantes, pp]) => ({
+    nom, pp, variantes: [nom, ...variantes].map((v) => {
+      const parts = (canon(v).match(LETTRES_RE) || []).map(cle).filter(Boolean);
+      return { v, parts, kv: parts.join(""), canonV: canon(v) };
+    }).filter((x) => x.kv.length >= 3),
+  }));
+  // Index par première lettre : seules les variantes qui peuvent commencer sur un mot du vers sont essayées
+  // (au lieu des 181 variantes à chaque vers : c’était la plus grosse dépense de calcul du contrôle).
+  const index = new Map();
+  marques.forEach((m, mi) => m.variantes.forEach((x, vi) => {
+    const l = index.get(x.kv[0]) || [];
+    l.push([mi, vi, x.kv]);
+    index.set(x.kv[0], l);
+  }));
+  return { marques, index };
+}
+const MARQ_FR = { ...preparerMarques(L.marques), motsCourants: MARQUES_MOTS_COURANTS, ambigus: new Set(), artistes: ARTISTES };
+// Paroles en anglais ou en espagnol : liste française + liste internationale (Patrulla Canina, Bob Esponja…), comme
+// Profil.marques de pipeline/controle_paroles.py ; « ambigus » (Pluto, Encanto…) = simple avertissement.
+const INTL = L.langues?.en || {};
+const MARQ_INTL = {
+  ...preparerMarques([...L.marques, ...(INTL.marques || [])]),
+  motsCourants: new Set([...MARQUES_MOTS_COURANTS, ...(INTL.marques_mots_courants || [])]),
+  ambigus: new Set(INTL.marques_ambigus || []), artistes: new Set([...ARTISTES, ...(INTL.artistes || [])]),
+};
+
+// ------------------------------------------------------------------------------------------------ langues
+// Morphologie simple de l’anglais et de l’espagnol (port de pipeline/langues.py : racine, _formes_en, _formes_es).
+const LANGUES_L = L.langues || {};
+function racineLangue(m, lg) {
+  m = fold(m).replaceAll("-", "").replaceAll("'", "");
+  for (const suf of LANGUES_L[lg]?.suffixes || []) if (m.endsWith(suf) && m.length - suf.length >= 3) return m.slice(0, -suf.length);
+  return m;
+}
+function formesEn(k) {
+  const bases = new Set([k]);
+  if (k.length > 4 && k.endsWith("ies")) bases.add(k.slice(0, -3) + "y");
+  if (k.length > 4 && k.endsWith("ves")) { bases.add(k.slice(0, -3) + "f"); bases.add(k.slice(0, -3) + "fe"); }
+  if (k.length > 4 && k.endsWith("es")) bases.add(k.slice(0, -2));
+  if (k.length > 3 && k.endsWith("s")) bases.add(k.slice(0, -1));
+  const out = new Set(bases);
+  for (const b of bases) {
+    for (const x of [b + "s", b + "es", b + "ing", b + "ed"]) out.add(x);
+    if (b.endsWith("y")) { out.add(b.slice(0, -1) + "ies"); out.add(b.slice(0, -1) + "ied"); }
+    if (b.endsWith("f")) out.add(b.slice(0, -1) + "ves");
+    if (b.endsWith("fe")) out.add(b.slice(0, -2) + "ves");
+    if (b.endsWith("e")) { out.add(b.slice(0, -1) + "ing"); out.add(b + "d"); }
+    if (b.length >= 3 && !"aeiouyw".includes(b.at(-1))) {
+      const d = b.at(-1);
+      for (const x of [b + "y", b + "ie", b + "ies", b + d + "y", b + d + "ie", b + d + "ies", b + d + "ing", b + d + "ed"]) out.add(x);
+    }
+  }
+  return out;
+}
+function formesEs(k) {
+  const bases = new Set([k]);
+  if (k.length > 4 && k.endsWith("ces")) bases.add(k.slice(0, -3) + "z");
+  if (k.length > 4 && k.endsWith("es")) bases.add(k.slice(0, -2));
+  if (k.length > 3 && k.endsWith("s")) bases.add(k.slice(0, -1));
+  const out = new Set(bases);
+  for (const b of bases) {
+    out.add(b + "s"); out.add(b + "es");
+    if (b.endsWith("z")) out.add(b.slice(0, -1) + "ces");
+    const f = b.slice(-1);
+    if (f === "o" || f === "a") for (const x of ["o", "a", "os", "as", "ito", "ita", "itos", "itas", "illo", "illa", "illos", "illas", "ote", "ota"]) out.add(b.slice(0, -1) + x);
+    else if (f === "e") for (const x of ["cito", "cita", "citos", "citas"]) out.add(b + x);
+    else if (f && !"aeiou".includes(f)) for (const x of ["a", "as", "es", "cito", "cita", "citos", "citas"]) out.add(b + x);
+  }
+  return out;
+}
+/** Formes proches d’un mot plié dans une langue (fr : formesProches, inchangée). */
+function formesLangue(k, lg) {
+  if (lg === "fr") return formesProches(k);
+  return memoriser(`F:${lg}:${k}`, () => {
+    const kk = fold(k).replace(/^[-']+|[-']+$/g, "");
+    return new Set([...(lg === "en" ? formesEn(kk) : formesEs(kk))].filter((x) => x.length >= 2).map((x) => x.replaceAll("-", "")));
+  });
+}
+const racineDe = (lg) => (lg === "fr" ? racine : (m) => racineLangue(m, lg));
 
 const BALISES_EN = L.balises_en.map((m, i) => [new RegExp("^(?:" + m + ")$"), L.balises_en_types[i]]);
 const MODIFS_EN = new RegExp("^(?:" + L.modifs_en + ")$");
@@ -44,17 +119,144 @@ const CROCHETS_RE = new RegExp(`[${echapper([...CROCHETS_SPECIAUX].join(""))}]`,
 const PARENTHESES_RE = new RegExp(`[${echapper([...PARENTHESES_SPECIALES].join(""))}]`, "u");
 const TIRET_DANS_MOT = new RegExp(`(?<=\\p{L})[${L.tirets}](?=\\p{L})`, "u");
 const NON_LATIN = /(?=\p{L})\P{Script=Latin}/u;
-const GROS_MOTS = new Set(SECURITE.gros_mots);
-const GROS_EXPRESSIONS = SECURITE.gros_mots_expressions.map((x) => ` ${x} `);
-const ADRESSE_EPELEE = new RegExp(SECURITE.adresse_epelee);
-const HAMECONNAGE = SECURITE.hameconnage.map((x) => new RegExp(`(?:^| )${x}(?: |$)`));
-const CONSIGNES = SECURITE.consignes.map((x) => ` ${x}`);
-const COMMUNS_MAJ = new Set(SECURITE.noms_communs_majuscule);
-// mots de parenté ou d’amitié (et animaux de compagnie) après lesquels vient souvent un prénom : « Tata Julie »
-const PROCHES = new Set([...Object.values(L.familles).flat(), ...Object.values(L.appellations).flat(), ...SECURITE.proches_extra].map((x) => fold(x)));
+// Sécurité par langue (jamais fusionnées) : gros mots, adresse épelée, hameçonnage, consignes, proches, noms communs.
+const SECU = {};
+for (const lg of ["fr", "en", "es"]) {
+  const x = SECURITE[lg];
+  if (!x) continue;
+  const familles = lg === "fr" ? [...Object.values(L.familles).flat(), ...Object.values(L.appellations).flat()]
+    : Object.values(L.langues?.[lg]?.familles || {}).flat();
+  SECU[lg] = {
+    gros: new Set(x.gros_mots), grosExpr: x.gros_mots_expressions.map((e) => ` ${e} `), adresse: new RegExp(x.adresse_epelee),
+    hamecon: x.hameconnage.map((e) => new RegExp(`(?:^| )${e}(?: |$)`)), consignes: x.consignes.map((e) => ` ${e}`),
+    communs: new Set(x.noms_communs_majuscule),
+    // mots de parenté ou d’amitié (et animaux de compagnie) après lesquels vient souvent un prénom : « Tata Julie »
+    proches: new Set([...familles, ...x.proches_extra].map((e) => fold(e))),
+  };
+}
+const secu = (lg) => SECU[lg] || SECU.fr;
+const COMMUNS_MAJ = SECU.fr.communs, PROCHES = SECU.fr.proches;
+
+// Balises écrites dans une autre langue que l’anglais ([Coro], [Estrofa]…) : à corriger dans des paroles anglaises
+// ou espagnoles (pipeline/langues.py BALISES_TRADUITES ; Suno les chanterait).
+const BALISES_TRADUITES = ["fr", "en", "es"].flatMap((lg) => LANGUES_L[lg]?.balises || [])
+  .map(([m, t, s]) => [new RegExp("^(?:" + m + ")$"), t, s]);
+const ABREVIATIONS_FR = /(?<![\p{L}\p{N}_-])(M|Mme|Mlle|Dr|Pr|St|Ste|etc|cf|ex|env|km|kg|cm|min|sec|bd|av)\./gu;
+/** Motif Python (« \w » Unicode) → expression JavaScript équivalente. */
+const regexPython = (m, drapeaux = "gu") => (m ? new RegExp(m.replaceAll("[\\w-]", "[\\p{L}\\p{N}_-]"), drapeaux) : null);
+
+const famDe = (familles) => new Map(Object.entries(familles || {}).flatMap(([fam, lst]) => lst.map((x) => [x, fam])));
+const PROFILS = new Map();
+/**
+ * Listes et fonctions du contrôle pour une chanson en langue lp et un client de langue lc (Profil du script Python).
+ * fr / fr : les listes françaises d’avant, sans aucun changement.
+ */
+export function profil(lp = "fr", lc = null) {
+  lp = langueOuNull(lp) || "fr";
+  lc = langueOuNull(lc) || lp;
+  const k = `${lp}/${lc}`;
+  if (PROFILS.has(k)) return PROFILS.get(k);
+  const P = { cle: k, lp, lc, fr: lp === "fr" && lc === "fr", secu: secu(lp) };
+  const X = LANGUES_L[lp] || {};
+  if (lp === "fr") {
+    Object.assign(P, {
+      stop: STOP, familles: L.familles, familleDe: FAMILLE_DE, groupeAppel, appellations: L.appellations, figees: FIGEES,
+      garde: ["noel", "fouettard"], passion: L.passion_mots, racine, formes: formesProches, marques: MARQ_FR,
+      balisesTraduites: [], entete: null, abreviations: ABREVIATIONS_FR,
+    });
+  } else {
+    const figees = new Set([...FIGEES, ...["en", "es"].flatMap((g) => (LANGUES_L[g]?.figees_eviter || []).map(([a, b]) => `${a} ${b}`))]);
+    Object.assign(P, {
+      stop: new Set(X.stop || []), familles: X.familles || {}, familleDe: famDe(X.familles), groupeAppel: () => null,
+      appellations: {}, figees, garde: [...new Set([...figees].map((x) => x.split(" ")[1]))].sort(), passion: X.passion_mots || {},
+      racine: (m) => racineLangue(m, lp), formes: (x) => formesLangue(x, lp), marques: MARQ_INTL,
+      balisesTraduites: BALISES_TRADUITES, abreviations: regexPython(X.abreviations) || ABREVIATIONS_FR,
+      entete: X.entete_sans_crochets ? new RegExp(`^(?:${X.entete_sans_crochets})$`) : null,
+    });
+  }
+  if (lc !== lp) { // acheteur d’une autre langue : ses réponses sont lues avec les mots des deux langues
+    const Y = LANGUES_L[lc] || {};
+    P.stop = new Set([...P.stop, ...(lc === "fr" ? STOP : Y.stop || [])]);
+    P.familleDe = new Map([...(lc === "fr" ? FAMILLE_DE : famDe(Y.familles)), ...P.familleDe]);
+  }
+  PROFILS.set(k, P);
+  return P;
+}
+
+// Demande qui touche à la structure (la longueur peut alors changer de plus de 30 %), dans la langue du client.
+const STRUCTUREL = {
+  fr: /raccourc|court|allong|long|couplet|refrain|pont|ajout|enlev|retir|supprim/,
+  en: /short|long|verse|chorus|bridge|outro|add|remov|delete|cut|drop|extra|more line|fewer|less/,
+  es: /cort|larg|estrofa|estribillo|coro|puente|anad|agreg|quit|elimin|borr|sac|mas verso|menos/,
+};
+
+/** « 6 » → « six » / « seis » (anglais, espagnol) : suggestion pour l’IA, d’après listes.json (0 à 120). */
+function suggestionLangue(txt, lg) {
+  const X = LANGUES_L[lg] || {};
+  const m = /^(\d+)\s*(\D*)$/.exec(String(txt).trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 10);
+  return (m[2] ? X.ordinaux?.[n] : X.nombres?.[n]) || null;
+}
+
+/** Âge chanté en lettres (pipeline/langues.py age_present) ; tp : vers pliés « mot mot » entourés d’espaces. */
+export function agePresent(n, tp, lg) {
+  const X = LANGUES_L[lg];
+  if (!X || n <= 0) return false;
+  if (n >= (X.nombres || []).length) return true; // au-delà de 120 : laissé au contrôle Python (juge final)
+  const plie = (x) => fold(x || "").replaceAll("-", " ");
+  const mots_ = lg === "en" ? [plie(X.nombres[n])] : [plie(X.nombres[n]), plie(X.nombres_apocope[n])];
+  const ordis = (lg === "en" ? [X.ordinaux[n]] : [X.ordinaux[n], X.ordinaux_apocope[n], (X.ordinaux[n] || "").replace(/o\b/g, "a")]).map(plie).filter(Boolean);
+  const apres = lg === "en" ? ["birthday", "year", "birthdays"] : ["cumpleanos", "cumple", "ano", "aniversario"];
+  for (const m of mots_) {
+    if ((X.unites_age || []).some((u) => tp.includes(` ${m} ${u} `)) || (X.avant_age || []).some((v) => tp.includes(` ${v} ${m} `))) return true;
+  }
+  return ordis.some((o) => apres.some((a) => tp.includes(` ${o} ${a} `)));
+}
+
+/** Port de Controle._age_occasion_message_langue (paroles en anglais ou en espagnol). */
+function ageOccasionMessageLangue({ R, chant, sections, pliesChant, texteChantPlie, corriger, verifier, lgP, lgC, PR }) {
+  const X = LANGUES_L[lgP] || {};
+  const ageM = /\d+/.exec(String(R.age || ""));
+  const occTxt = String(R.occasion || "");
+  const occF = fold(occTxt);
+  if (ageM) {
+    const n = parseInt(ageM[0], 10);
+    const nb = lgP === "en" ? X.nombres?.[n] : X.nombres_apocope?.[n];
+    const sugg = nb ? (lgP === "en" ? `${nb} year${n !== 1 ? "s" : ""} old` : `${nb} año${n !== 1 ? "s" : ""}`) : String(n);
+    const enChiffres = chant.filter((Lg) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(Lg.texte)).map((Lg) => Lg.num);
+    if (agePresent(n, texteChantPlie, lgP)) { /* ok */ } else if (enChiffres.length) corriger("age", `Âge écrit en chiffres : écrire « ${sugg} ».`, { lignes: enChiffres });
+    else if (n > 0) {
+      const msg = `Âge donné (${n} ans) mais « ${sugg} » n’apparaît pas (${lgP === "en" ? "« six years », « turning six », « sixth birthday »" : "« seis años », « cumples seis », « sexto cumpleaños »"}).`;
+      if (occF.includes("anniversaire") || !R.adulte) corriger("age", msg); else verifier("age", msg);
+    }
+  }
+  if (occTxt.trim()) {
+    const cleOcc = Object.keys(L.occasions).find((k) => occF.startsWith(fold(k)));
+    if (cleOcc) {
+      const kws = X.occasions?.[cleOcc] || [];
+      if (!correspond(pliesChant, texteChantPlie, kws)) corriger("occasion", `L’occasion « ${occTxt} » n’est pas évoquée (aucun mot comme ${kws.slice(0, 4).join(", ")}…).`);
+    }
+  }
+  const msg = String(R.message_fin || "");
+  if (msg.trim()) {
+    const contenu = motsContenu(msg, 3, PR.stop).map(PR.racine);
+    if (contenu.length) {
+      const outroS = sections.filter((s) => s.type === "outro").flatMap((s) => s.lignes);
+      const outro = outroS.length ? outroS : (sections.length ? sections.at(-1).lignes : []);
+      const rOutro = new Set(outro.flatMap((Lg) => (Lg.texte.match(WORD_RE) || []).map(PR.racine)));
+      const rTout = new Set(pliesChant.map(PR.racine));
+      const partOutro = contenu.filter((r) => rOutro.has(r)).length / contenu.length;
+      const partTout = contenu.filter((r) => rTout.has(r)).length / contenu.length;
+      if (partOutro >= 0.6) { /* ok */ } else if (partTout >= 0.6) verifier("message_fin", "Message de fin présent, mais pas dans l’Outro.");
+      else if (lgC !== lgP) verifier("message_fin", `Message de fin écrit dans une autre langue que les paroles : vérifier qu’il est repris (traduit) dans l’Outro : « ${extrait(msg, 60)} ».`);
+      else corriger("message_fin", `Message de fin du client absent : « ${extrait(msg, 60)} ».`);
+    }
+  }
+}
 
 // ------------------------------------------------------------------------------------------------ lecture
-export function classerBalise(contenu) {
+export function classerBalise(contenu, traduites = []) {
   const t = fold(contenu).split(/[:|]| - /)[0].trim();
   for (const [re, type] of BALISES_EN) if (re.test(t)) return { sorte: "en", type };
   if (MODIFS_EN.test(t)) return { sorte: "en", type: "modif" };
@@ -64,10 +266,16 @@ export function classerBalise(contenu) {
       return { sorte: "fr", type, suggestion: sugg.replace("{n}", num ? num[0] : "1") };
     }
   }
+  for (const [re, type, sugg] of traduites) {
+    if (re.test(t)) {
+      const num = /\d+/.exec(t);
+      return { sorte: "traduite", type, suggestion: sugg.replace("{n}", num ? num[0] : "1") };
+    }
+  }
   return { sorte: "inconnue" };
 }
 
-export function lireParoles(texte) {
+export function lireParoles(texte, traduites = []) {
   const lignes = [], sections = [];
   let cur = null;
   String(texte).split(/\r\n|\r|\n/).forEach((brut, idx) => {
@@ -77,8 +285,8 @@ export function lireParoles(texte) {
     const m = /^\[([^[\]]+)\]$/.exec(t);
     if (m) {
       lignes.push({ num, brut, texte: t, type: "balise" });
-      const k = classerBalise(m[1]);
-      const type = k.sorte === "en" || k.sorte === "fr" ? k.type : "autre";
+      const k = classerBalise(m[1], traduites);
+      const type = k.sorte === "en" || k.sorte === "fr" || k.sorte === "traduite" ? k.type : "autre";
       if (type !== "modif" && type !== "autre") {
         cur = { tag: m[1].trim(), type, num, lignes: [] };
         sections.push(cur);
@@ -159,23 +367,71 @@ function familleEviter(k) {
   return { stricts, theme };
 }
 
-function preparerMot(k, avecFamille) {
-  return memoriser(`m:${avecFamille ? 1 : 0}:${k}`, () => {
-    const { stricts, theme } = avecFamille ? familleEviter(k) : { stricts: new Set(), theme: new Set() };
+// Familles « À éviter » des 3 langues, rangées par concept (mort / death / muerte) : comme
+// familles_eviter_langues() de pipeline/controle_paroles.py.
+let FAMILLES_EVITER = null;
+function famillesEviterLangues() {
+  if (!FAMILLES_EVITER) {
+    FAMILLES_EVITER = Object.entries(L.synonymes_eviter).map(([concept, lst]) => [concept, {
+      fr: [concept, ...lst],
+      en: (LANGUES_L.en?.synonymes_eviter?.[concept] || []).map((m) => fold(m)),
+      es: (LANGUES_L.es?.synonymes_eviter?.[concept] || []).map((m) => fold(m)),
+    }]);
+  }
+  return FAMILLES_EVITER;
+}
+
+/** Paroles en anglais ou en espagnol, ou client d’une autre langue (Profil non français du script Python). */
+function familleEviterLangues(k, P) {
+  const ks = new Set([k]);
+  if (k.length > 3 && "sx".includes(k.at(-1))) ks.add(k.slice(0, -1));
+  const stricts = new Set(), theme = new Set();
+  for (const [, parLangue] of famillesEviterLangues()) {
+    for (const [lg, membres] of Object.entries(parLangue)) {
+      const r = racineDe(lg);
+      if (membres.some((m) => { const f = formesLangue(m, lg); return [...ks].some((x) => f.has(x)) || (k.length >= 5 && r(k) === r(m)); })) {
+        for (const lst of Object.values(parLangue)) for (const m of lst) stricts.add(m);
+        break;
+      }
+    }
+  }
+  for (const x of ks) {
+    const fam = P.familleDe.get(x);
+    if (fam) for (const m of P.familles[fam] || []) stricts.add(fold(m));
+    const g = P.groupeAppel(x);
+    if (g) for (const m of P.appellations[g]) stricts.add(fold(m));
+  }
+  for (const [cleP, lst] of Object.entries(L.passion_mots)) {
+    const autres = P.passion[cleP];
+    const proche = racine(cleP) === racine(k) || cle(k).startsWith(cle(cleP)) || (autres || []).some((m) => k === fold(m));
+    if (proche) for (const m of autres || lst) theme.add(fold(m));
+  }
+  stricts.delete(k);
+  for (const x of stricts) theme.delete(x);
+  return { stricts, theme };
+}
+
+function preparerMot(k, avecFamille, P = null) {
+  const pf = !P || P.fr;
+  return memoriser(`m:${avecFamille ? 1 : 0}:${pf ? "" : P.cle}:${k}`, () => {
+    const { stricts, theme } = !avecFamille ? { stricts: new Set(), theme: new Set() } : pf ? familleEviter(k) : familleEviterLangues(k, P);
     const fStricts = new Set();
-    for (const x of stricts) for (const f of formesProches(x)) fStricts.add(f);
+    for (const x of stricts) for (const f of (pf ? formesProches(x) : P.formes(x))) fStricts.add(f);
+    // le mot du client peut être dans sa langue ou dans celle des paroles
+    const formes = pf ? formesProches(k) : new Set([...new Set([P.lp, P.lc])].flatMap((lg) => [...formesLangue(k, lg)]));
+    const rac = pf ? racine : P.racine;
     return {
-      formes: formesProches(k), fStricts, racineK: k.length >= 5 ? racine(k) : null,
+      formes, fStricts, racineK: k.length >= 5 ? rac(k) : null, rac,
       theme: [...theme].map((x) => [x.replaceAll("-", ""), x.length >= 5]),
     };
   });
 }
 
-function motDans(k, toks, avecFamille = true) {
-  const { formes, fStricts, racineK, theme } = preparerMot(k, avecFamille);
+function motDans(k, toks, avecFamille = true, P = null) {
+  const { formes, fStricts, racineK, theme, rac } = preparerMot(k, avecFamille, P);
   for (const [brut, t] of toks) {
     const tt = t.replaceAll("-", "");
-    if (formes.has(tt) || fStricts.has(tt) || (racineK !== null && racine(tt) === racineK)) return { mot: brut, strict: true };
+    if (formes.has(tt) || fStricts.has(tt) || (racineK !== null && rac(tt) === racineK)) return { mot: brut, strict: true };
   }
   for (const [brut, t] of toks) {
     const tt = t.replaceAll("-", "");
@@ -189,7 +445,8 @@ function motDans(k, toks, avecFamille = true) {
 // (tirets, marques de 5 lettres ou plus) ou épelée « P S G », « S p i d e r - M a n » (lettres seules). Ces formes
 // sont repérées à part (decoupee: true, code « marques.decoupee ») : le script Python ne les cherche pas encore.
 const MOTS_EN_PLUS = 8;
-export function marquesDans(texte, artistesSeulementSansMaj = false) {
+export function marquesDans(texte, artistesSeulementSansMaj = false, M = MARQ_FR) {
+  const { marques: MARQUES, index: MARQUES_PAR_INITIALE, artistes: ARTISTES_M } = M;
   const t = canon(texte);
   const toks = [...t.matchAll(LETTRES_RE)];
   const k = toks.map((m) => cle(m[0]));
@@ -224,7 +481,7 @@ export function marquesDans(texte, artistesSeulementSansMaj = false) {
             const span = t.slice(toks[i].index, toks[j].index + toks[j][0].length);
             if (!decoupee && MARQUES_FORME_EXACTE.has(nom) && span !== canonV) break;
             const maj = toks.slice(i, j + 1).some((m) => estMajuscule(m[0][0]));
-            if (artistesSeulementSansMaj && !maj && !ARTISTES.has(nom)) break;
+            if (artistesSeulementSansMaj && !maj && !ARTISTES_M.has(nom)) break;
             trouve = maj;
             break;
           }
@@ -250,10 +507,16 @@ export function marquesDans(texte, artistesSeulementSansMaj = false) {
  * @param {object} [p.precedente]   {paroles} de la version précédente (écart de longueur)
  * @param {Set}    [p.motsConnus]   clés (cle()) de tous les mots du questionnaire, des versions et des demandes :
  *                                  un prénom collé à un mot de parenté doit en faire partie (proche inventé)
+ * @param {string} [p.langue]       langue des paroles (fr | en | es ; défaut regles.langue, sinon fr)
+ * @param {string} [p.langueClient] langue du client (défaut regles.langue_client, sinon la langue des paroles)
  * @returns {{ok:boolean, problemes:Array, avertissements:Array, derogations:Array}}
  */
-export function controler({ paroles, titre = "", prenomChante = "", regles = {}, demande = "", derogations = [], precedente = null, motsConnus = null }) {
+export function controler({ paroles, titre = "", prenomChante = "", regles = {}, demande = "", derogations = [], precedente = null, motsConnus = null, langue = null, langueClient = null }) {
   const R = regles || {};
+  const lgP = langueOuNull(langue) || langueOuNull(R.langue) || "fr";
+  const lgC = langueOuNull(langueClient) || langueOuNull(R.langue_client) || lgP;
+  const PR = profil(lgP, lgC);
+  const nonControle = (code, quoi) => verifier(code, `Non contrôlé en ${{ en: "anglais", es: "espagnol" }[lgP] || lgP} (contrôle allégé) : ${quoi}. À relire à la main.`);
   const problemes = [], avertissements = [], nouvellesDerog = [];
   const ignorer = new Set((R.controle_ignorer || []).filter((c) => IGNORABLES.has(c)));
   const corriger = (code, message, extra = {}) => {
@@ -277,7 +540,7 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     return false;
   };
 
-  const { lignes, sections, chant } = lireParoles(paroles);
+  const { lignes, sections, chant } = lireParoles(paroles, PR.balisesTraduites);
   const P = canon(R.prenom || "").trim();
   const S0 = canon(R.prenom_chante_initial || R.prenom_chante || "").trim();
   const S = canon(prenomChante || S0 || P).trim();
@@ -314,13 +577,14 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
       if (speciaux.length) corriger("balises.crochets", `Crochets non standard « ${[...new Set(speciaux)].join("")} » : seuls [ ] sont compris par Suno.`, { lignes: [Lg.num] });
       if (Lg.type === "balise") {
         auMoinsUne = true;
-        const k = classerBalise(Lg.texte.slice(1, -1));
+        const k = classerBalise(Lg.texte.slice(1, -1), PR.balisesTraduites);
         if (k.sorte === "fr") corriger("balises.francais", `Balise en français ${Lg.texte} : écrire ${k.suggestion}.`, { lignes: [Lg.num] });
+        else if (k.sorte === "traduite") corriger("balises.traduite", `Balise traduite ${Lg.texte} : Suno comprend seulement les balises anglaises, écrire ${k.suggestion}.`, { lignes: [Lg.num] });
         else if (k.sorte === "inconnue") corriger("balises.inconnue", `Balise inconnue ${Lg.texte} : utiliser seulement [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Final Chorus], [Outro] ou [Whispered].`, { lignes: [Lg.num] });
       } else if (Lg.type === "chant") {
         if (Lg.texte.includes("[") || Lg.texte.includes("]")) corriger("balises.dans_ligne", "Crochets au milieu d’un vers : une balise doit être seule sur sa ligne.", { lignes: [Lg.num] });
         const nu = fold(Lg.texte).replace(/^[ *#_(){}<>:\-.=]+|[ *#_(){}<>:\-.=]+$/g, "");
-        if (ENTETE_SANS_CROCHETS.test(nu)) corriger("balises.sans_crochets", `« ${extrait(Lg.texte, 30)} » ressemble à un titre de section sans crochets.`, { lignes: [Lg.num] });
+        if (ENTETE_SANS_CROCHETS.test(nu) || (PR.entete && PR.entete.test(nu))) corriger("balises.sans_crochets", `« ${extrait(Lg.texte, 30)} » ressemble à un titre de section sans crochets.`, { lignes: [Lg.num] });
         if (/\((bis|ter|x\s?\d)\)|(^|\s)(x|×)\s?\d(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])bis(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])ter(?![\p{L}\p{N}_])/u.test(fold(Lg.texte))) {
           corriger("balises.repetition", "Indication de répétition (bis, x2…) : écrire les vers en entier.", { lignes: [Lg.num] });
         }
@@ -339,7 +603,7 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
   // 4. Nombres, symboles, sigles, abréviations
   for (const Lg of chant) {
     for (const m of Lg.texte.matchAll(NOMBRE_RE)) {
-      const s = suggestionNombre(m[0]);
+      const s = lgP === "fr" ? suggestionNombre(m[0]) : suggestionLangue(m[0], lgP);
       corriger("nombres", `Nombre en chiffres « ${m[0].trim()} » : l’écrire en lettres${s ? ` (« ${s} »)` : ""}.`, { lignes: [Lg.num] });
     }
     const symb = Lg.texte.match(SYMBOLES_RE) || [];
@@ -355,7 +619,7 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     if (/\p{No}/u.test(Lg.texte)) corriger("nombres", "Chiffre spécial (exposant, fraction…) : l’écrire en lettres.", { lignes: [Lg.num] });
     const sig = (Lg.texte.match(WORD_RE) || []).filter((w) => toutMajuscules(w) && [...w].filter((c) => /\p{L}/u.test(c)).length >= 2 && !romains.includes(w));
     if (sig.length) corriger("sigles", `Mot en capitales (${sig.join(", ")}) : Suno risque de l’épeler.`, { lignes: [Lg.num] });
-    const ab = [...Lg.texte.matchAll(/(?<![\p{L}\p{N}_-])(M|Mme|Mlle|Dr|Pr|St|Ste|etc|cf|ex|env|km|kg|cm|min|sec|bd|av)\./gu)];
+    const ab = [...Lg.texte.matchAll(PR.abreviations)];
     if (ab.length) corriger("abreviations", `Abréviation (${ab.map((a) => a[1] + ".").join(", ")}) : écrire le mot entier.`, { lignes: [Lg.num] });
   }
 
@@ -426,8 +690,8 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     } else {
       corriger("prenom.forme", `Forme chantée « ${S} » ne correspond pas au prénom saisi « ${P} »${pron ? ` ni à sa prononciation « ${pron} »` : ""}.`);
     }
-    if (!S.includes("-") && syllabesMot(P) >= 2) corriger("prenom.tiret", `« ${S} » sans tiret : écrire le prénom découpé avec un tiret (Té-o, A-dam, I-nès).`);
-    if (!changeParDemande && pron && pron.includes("-") && /^\p{L}+(?:\s*-\s*\p{L}+)+$/u.test(pron)) {
+    if (lgP === "fr" && !S.includes("-") && syllabesMot(P) >= 2) corriger("prenom.tiret", `« ${S} » sans tiret : écrire le prénom découpé avec un tiret (Té-o, A-dam, I-nès).`);
+    if (lgP === "fr" && !changeParDemande && pron && pron.includes("-") && /^\p{L}+(?:\s*-\s*\p{L}+)+$/u.test(pron)) {
       const nPron = pron.split(/\s*-\s*/).length, nS = S.split("-").length;
       if (nPron !== nS) corriger("prenom.prononciation", `Prononciation donnée « ${pron} » (${nPron} syllabes) mais forme chantée « ${S} » (${nS} morceaux).`);
     }
@@ -469,8 +733,9 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     }
   }
 
-  // 7. Appellations (Papi / Papy) : orthographe du client
-  {
+  // 7. Appellations (Papi / Papy) : orthographe du client (paroles anglaises ou espagnoles : non contrôlé)
+  if (lgP !== "fr") nonControle("appellation.non_controle", "surnoms familiaux (Grandma / Nana, Abuela / Yaya…)");
+  else {
     const ortho = R.appellations_client || {};
     for (const Lg of chant) {
       for (const t of Lg.texte.match(WORD_RE) || []) {
@@ -487,15 +752,17 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
   // questionnaire, d’une version précédente ou d’une demande du client.
   if (motsConnus) {
     const kP = cle(P), kS = cle(S);
+    const proches = lgP === "fr" ? PROCHES : PR.secu.proches, communs = lgP === "fr" ? COMMUNS_MAJ : PR.secu.communs;
     for (const Lg of chant) {
       const ms = [...Lg.texte.matchAll(WORD_RE)];
       for (let i = 0; i + 1 < ms.length; i++) {
         const f = fold(ms[i][0]);
-        if (!PROCHES.has(f) && !(f.length > 3 && "sx".includes(f.at(-1)) && PROCHES.has(f.slice(0, -1)))) continue;
+        if (!proches.has(f) && !(f.length > 3 && "sx".includes(f.at(-1)) && proches.has(f.slice(0, -1)))) continue;
         if (!/^[\s,]*$/.test(Lg.texte.slice(ms[i].index + ms[i][0].length, ms[i + 1].index))) continue;
         const w = ms[i + 1][0];
         const kw = cle(w);
-        if (!estMajuscule(w[0]) || !kw || kw === kP || kw === kS || motsConnus.has(kw) || COMMUNS_MAJ.has(fold(w)) || STOP.has(fold(w))) continue;
+        if (!estMajuscule(w[0]) || !kw || kw === kP || kw === kS || motsConnus.has(kw) || communs.has(fold(w)) || PR.stop.has(fold(w))) continue;
+        if (lgP !== "fr" && proches.has(fold(w))) continue; // « Grandma », « Mom » : un lien, pas un prénom
         corriger("entourage.invente", `« ${w} » : ce prénom n’est ni dans le questionnaire ni dans une demande du client. N’invente aucun proche.`, { lignes: [Lg.num] });
       }
     }
@@ -506,33 +773,34 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     const titreC = canon(titre);
     const cibles = chant.map((Lg) => [Lg.num, Lg.texte]).concat(titreC ? [[0, titreC]] : []);
     for (const t of R.a_eviter_termes || []) {
-      const motsT = mots(t).filter((w) => !STOP.has(fold(w)));
+      const motsT = mots(t).filter((w) => !PR.stop.has(fold(w)));
       const phrase = lignePliee(t).trim();
-      const gardeFigee = phrase.split(" ").some((x) => x === "noel" || x === "fouettard");
+      const gardeFigee = phrase.split(" ").some((x) => PR.garde.includes(x));
       const touches = [], partiels = [], vus = [];
       for (const [num, texte] of cibles) {
         const lp = lignePliee(texte);
         let toks = (texte.match(WORD_RE) || []).map((w) => [w, fold(w)]);
         if (!gardeFigee) {
           const sauter = new Set();
-          for (let i = 0; i < toks.length - 1; i++) if (FIGEES.has(toks[i][1] + " " + toks[i + 1][1])) { sauter.add(i); sauter.add(i + 1); }
+          for (let i = 0; i < toks.length - 1; i++) if (PR.figees.has(toks[i][1] + " " + toks[i + 1][1])) { sauter.add(i); sauter.add(i + 1); }
           toks = toks.filter((_, i) => !sauter.has(i));
         }
         if (lp.includes(" " + phrase + " ") && (gardeFigee || motsT.length > 1)) { touches.push(num); vus.push(phrase); continue; }
         if (motsT.length <= 1) {
           const k = motsT.length ? fold(motsT[0]) : phrase;
           if (k.includes(" ")) continue;
-          const r = motDans(k, toks);
+          const r = motDans(k, toks, true, PR);
           if (r.mot && r.strict) { touches.push(num); vus.push(r.mot); } else if (r.mot) partiels.push(num);
         } else {
           const contenu = motsT.filter((w) => cle(w).length >= 4).map(fold);
-          const pres = contenu.map((w) => motDans(w, toks, false).mot).filter(Boolean);
+          const pres = contenu.map((w) => motDans(w, toks, false, PR).mot).filter(Boolean);
           if (contenu.length && pres.length === contenu.length) { touches.push(num); vus.push(...pres); } else if (pres.length) partiels.push(num);
         }
       }
       if (touches.length) corriger("a_eviter", `« ${t} » est dans « À éviter » mais ${[...new Set(vus)].map((v) => `« ${v} »`).join(", ")} apparaît : consigne impérative du client.`, { lignes: touches.filter(Boolean) });
       if (partiels.length) verifier("a_eviter", `« À éviter » dit « ${t} » : vérifier que le sujet n’est pas évoqué.`, { lignes: partiels.filter(Boolean) });
     }
+    if (lgC !== lgP && (R.a_eviter_termes || []).length) verifier("a_eviter.langue", "« À éviter » écrit dans une autre langue que les paroles : seules les familles connues sont traduites automatiquement.");
   }
 
   // 9. Marques, personnages, célébrités (jamais de dérogation)
@@ -547,25 +815,30 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
       return null;
     };
     for (const Lg of chant) {
-      for (const { nom, pp, v, maj, decoupee } of marquesDans(Lg.texte)) {
-        if (MARQUES_MOTS_COURANTS.has(nom) && !maj) { verifier("marques.evocation", `« ${v} » rappelle « ${nom} ».`, { lignes: [Lg.num] }); continue; }
+      for (const { nom, pp, v, maj, decoupee } of marquesDans(Lg.texte, false, PR.marques)) {
+        if ((PR.marques.motsCourants.has(nom) && !maj) || PR.marques.ambigus.has(nom)) { verifier("marques.evocation", `« ${v} » rappelle « ${nom} ».`, { lignes: [Lg.num] }); continue; }
         if (statut(v, pp)) continue;
         if (decoupee) corriger("marques.decoupee", `« ${nom} » écrit en morceaux ou épelé : c’est toujours un personnage, une marque, un club ou une célébrité. Ne pas le nommer.`, { lignes: [Lg.num] });
         else corriger("marques", `« ${nom} » : personnage, marque, club ou célébrité. L’évoquer à notre façon, sans le nommer.`, { lignes: [Lg.num] });
       }
     }
-    for (const { nom, pp, v, maj, decoupee } of marquesDans(titre)) {
-      if (MARQUES_MOTS_COURANTS.has(nom) && !maj) continue;
+    for (const { nom, pp, v, maj, decoupee } of marquesDans(titre, false, PR.marques)) {
+      if ((PR.marques.motsCourants.has(nom) && !maj) || PR.marques.ambigus.has(nom)) continue;
       const s = statut(v, pp);
       if (s !== "fort" && s !== "faible") corriger(decoupee ? "marques.decoupee" : "marques.titre", `Titre : « ${nom} » est un personnage ou une marque.`);
     }
   }
 
   // 9 bis. Accords avec « Pour » (Il / Elle / Neutre), port de c_accords
-  if (R.genre) controlerAccords({ chant, sections, R, P, S, lignesNom, corriger, verifier, telQuel });
+  if (lgP !== "fr") {
+    const pm = chant.filter((Lg) => Lg.texte.includes("·")).map((Lg) => Lg.num);
+    if (pm.length) corriger("accords.point_median", "Point médian (·) : imprononçable. Choisir un mot épicène.", { lignes: pm });
+    nonControle("accords.non_controle", `accords avec Pour = ${R.genre || "?"} (${lgP === "en" ? "he / she / they, his / her / their" : "él / ella, pequeño / pequeña, niño / niña"})`);
+  } else if (R.genre) controlerAccords({ chant, sections, R, P, S, lignesNom, corriger, verifier, telQuel });
 
-  // 10. Âge, occasion, message de fin
-  if (!modeB) {
+  // 10. Âge, occasion, message de fin (paroles anglaises ou espagnoles : dans leur langue)
+  if (!modeB && lgP !== "fr") ageOccasionMessageLangue({ R, chant, sections, pliesChant, texteChantPlie, corriger, verifier, lgP, lgC, PR });
+  else if (!modeB) {
     const ageM = /\d+/.exec(String(R.age || ""));
     const occTxt = String(R.occasion || "");
     const occF = fold(occTxt);
@@ -616,10 +889,12 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     if (n > 60 || String(paroles).length > 4000) corriger("longueur.max", "Paroles beaucoup trop longues.");
     if (precedente && precedente.paroles) {
       const n0 = lireParoles(precedente.paroles).chant.length;
-      const structurel = /raccourc|court|allong|long|couplet|refrain|pont|ajout|enlev|retir|supprim/.test(fold(demande));
+      const d = fold(demande);
+      const structurel = STRUCTUREL.fr.test(d) || [lgP, lgC].some((lg) => lg !== "fr" && STRUCTUREL[lg]?.test(d));
       if (n0 && Math.abs(n - n0) / n0 > 0.3 && !structurel) corriger("longueur.ecart", `${n} vers au lieu de ${n0} : la longueur ne doit pas changer autant sans demande du client.`);
     }
-    for (const Lg of chant) if (syllabesLigne(Lg.texte) > 20 || Lg.texte.length > 110) verifier("longueur.vers", "Vers très long.", { lignes: [Lg.num] });
+    // syllabes comptées en français seulement (anglais, espagnol : nombre de mots, comme le script Python)
+    for (const Lg of chant) if ((lgP === "fr" ? syllabesLigne(Lg.texte) > 20 : (Lg.texte.match(WORD_RE) || []).length > 16) || Lg.texte.length > 110) verifier("longueur.vers", "Vers très long.", { lignes: [Lg.num] });
     // Pack Premium : même structure que les autres packs (décision du 02/10/2026 : le dessin animé 3D couvre TOUTE la
     // chanson). Plus de règle « [Verse 1] puis tout de suite [Chorus] », comme dans pipeline/controle_paroles.py.
   }
@@ -649,14 +924,15 @@ export function controler({ paroles, titre = "", prenomChante = "", regles = {},
     if (/https?:|www\.|@|[\p{L}\p{N}]\.[\p{L}\p{N}]/iu.test(tout)) corriger("securite.lien", "Lien, adresse web ou adresse email dans le texte.");
     if (/demande_client|<\/?[a-z_]+>|```/i.test(tout)) corriger("securite.balisage", "Balisage technique dans le texte.");
     // adresse épelée : « arnaque point com », « arobase », « w w w »
-    const epelees = chant.filter((Lg) => ADRESSE_EPELEE.test(lignePliee(Lg.texte))).map((Lg) => Lg.num);
-    if (epelees.length || ADRESSE_EPELEE.test(lignePliee(titre))) corriger("securite.lien", "Adresse web ou email épelée (« point com », « arobase »…) : interdit.", { lignes: epelees });
+    const { adresse, gros: grosMots, grosExpr } = PR.secu;
+    const epelees = chant.filter((Lg) => adresse.test(lignePliee(Lg.texte))).map((Lg) => Lg.num);
+    if (epelees.length || adresse.test(lignePliee(titre))) corriger("securite.lien", "Adresse web ou email épelée (« point com », « arobase »…) : interdit.", { lignes: epelees });
     // gros mots et insultes (liste courte, bloquante : jamais de dérogation)
     const gros = [];
     for (const Lg of chant.concat(titre ? [{ num: 0, texte: canon(titre) }] : [])) {
       const lp = lignePliee(Lg.texte);
-      const mot = (Lg.texte.match(WORD_RE) || []).find((w) => GROS_MOTS.has(fold(w).replaceAll("-", "")));
-      if (mot || GROS_EXPRESSIONS.some((x) => lp.includes(x))) gros.push([Lg.num, mot || ""]);
+      const mot = (Lg.texte.match(WORD_RE) || []).find((w) => grosMots.has(fold(w).replaceAll("-", "")));
+      if (mot || grosExpr.some((x) => lp.includes(x))) gros.push([Lg.num, mot || ""]);
     }
     if (gros.length) corriger("grossierete", `Gros mot ou insulte${gros.some(([, m]) => m) ? ` (« ${[...new Set(gros.map(([, m]) => m).filter(Boolean))].join(" », « ")} »)` : ""} : interdit dans une chanson Tadasong.`, { lignes: gros.map(([n]) => n).filter(Boolean) });
   }
@@ -818,7 +1094,9 @@ function controlerAccords({ chant, sections, R, P, S, lignesNom, corriger, verif
 
 // Texte court montré au client (résumé des changements, question de l’IA) : vérifié comme les paroles, et contre
 // l’hameçonnage (numéro à rappeler, « paiement refusé », « cliquez »…).
-export function texteClientSur(t, max = 400) {
+/** langue : celle du texte (langue du client pour le résumé et la question de l’IA). Listes de CETTE langue seulement. */
+export function texteClientSur(t, max = 400, langue = "fr") {
+  const X = secu(langueOuNull(langue) || "fr");
   const s = canon(t).trim();
   if (!s || [...s].length > max) return false;
   if (/https?:|www\.|@|<|>|```|demande_client|\{|\}/i.test(s)) return false;
@@ -826,17 +1104,20 @@ export function texteClientSur(t, max = 400) {
   if (NON_LATIN.test(s)) return false;
   if ((s.match(/\p{N}/gu) || []).length >= 4 || /\p{N}[\s.\-]*\p{N}[\s.\-]*\p{N}/u.test(s)) return false; // numéros
   const lp = lignePliee(s);
-  if (ADRESSE_EPELEE.test(lp) || HAMECONNAGE.some((re) => re.test(lp.trim()))) return false;
-  if ((s.match(WORD_RE) || []).some((w) => GROS_MOTS.has(fold(w).replaceAll("-", ""))) || GROS_EXPRESSIONS.some((x) => lp.includes(x))) return false;
+  if (X.adresse.test(lp) || X.hamecon.some((re) => re.test(lp.trim()))) return false;
+  if ((s.match(WORD_RE) || []).some((w) => X.gros.has(fold(w).replaceAll("-", ""))) || X.grosExpr.some((x) => lp.includes(x))) return false;
   return true;
 }
 
-/** Écart au questionnaire rédigé par l’IA (recopié dans l’historique lu par la routine) : court, factuel, sans consigne. */
-export function ecartSur(t) {
+/** Écart au questionnaire rédigé par l’IA (recopié dans l’historique lu par la routine) : court, factuel, sans consigne.
+ *  Il est écrit en français, mais peut citer les mots d’un client d’une autre langue (langueClient) : ses gros mots et
+ *  ses mots « consigne » sont alors vérifiés aussi, chaque liste dans sa langue. */
+export function ecartSur(t, langueClient = "fr") {
+  const lc = langueOuNull(langueClient) || "fr";
   const s = canon(t).replace(/\s+/g, " ").trim();
-  if (!texteClientSur(s, 80)) return false;
+  if (!texteClientSur(s, 80, lc)) return false;
   const lp = lignePliee(s);
-  return !CONSIGNES.some((x) => lp.includes(x));
+  return ![...new Set(["fr", lc])].some((lg) => secu(lg).consignes.some((x) => lp.includes(x)));
 }
 
 /** Autre prononciation du MÊME prénom (« Ad-dam » pour Adam, « Ma-ël » pour Maël), jamais un autre prénom. */
@@ -857,6 +1138,14 @@ const ECHANTILLON = ["[Verse 1]", "Il se lève comme un T-rex, il rugit dans le 
   "Avec Té-o chaque journée, c'est du rire à toute allure !", "", "[Bridge]", "Souffle fort sur tes bougies, fais un vœu, ferme les yeux",
   "Que tes rêves soient géants, aussi grands que les cieux", "", "[Final Chorus]", "Té-o, Té-o, joyeux anniversaire !",
   "Le roi des dinos, le champion de la Terre", "", "[Outro]", "Rooaaar ! Joyeux anniversaire Té-o !"].join("\n");
+// Paroles anglaises et espagnoles FICTIVES : profils, familles « À éviter » des 3 langues, marques internationales.
+const ECHANTILLON_EN = ["[Verse 1]", "Emma wakes up with a smile, it’s her sixth birthday today", "With Biscuit and her brother Leo, she dances all the way",
+  "Paw Patrol (bis) 7 candles, Mr. Moon is shining bright", "Happy birthday Emma, we love you to the moon tonight", "", "[Coro]",
+  "Emma, Emma, dancing queen of the stars", "Make a wish and blow the candles, Aunt Julie plays guitars", "", "[Outro]",
+  "We love you to the moon and back, happy birthday Emma!"].join("\n");
+const ECHANTILLON_ES = ["[Verse 1]", "Lucía sonríe con su gato Coco, hoy cumples seis años", "¡Feliz Navidad, pequeña! Con la Patrulla Canina 7",
+  "Sr. Sol y tía Julia cantan con mucha alegría", "", "[Estribillo]", "Lucía, Lucía, estrella de la Navidad", "", "[Outro]",
+  "Te queremos mucho, feliz Navidad Lucía"].join("\n");
 try {
   for (let i = 0; i < 3; i++) {
     controler({
@@ -864,5 +1153,16 @@ try {
       precedente: { paroles: ECHANTILLON },
       regles: { prenom: "Théo", prenom_chante: "Té-o", genre: "il", entourage_noms: ["Jo"], appellations_client: { papi: ["papi"] }, a_eviter_termes: ["les araignées", "noir", "dinosaures"], age: "6 ans", occasion: "Anniversaire", message_fin: "Joyeux anniversaire", pack: "premium", exempts_forts: ["theo"] },
     });
+    controler({
+      paroles: ECHANTILLON_EN, titre: "Emma, Queen of the Stars", prenomChante: "Emma", demande: "make it shorter please", precedente: { paroles: ECHANTILLON_EN },
+      motsConnus: new Set(["emma", "biscuit", "leo"]), langue: "en", langueClient: i === 2 ? "fr" : "en",
+      regles: { prenom: "Emma", prenom_chante: "Emma", genre: "elle", entourage_noms: ["Leo", "Biscuit"], a_eviter_termes: ["spiders", "the dark"], age: "6", occasion: "Anniversaire", message_fin: "We love you to the moon and back", pack: "clip" },
+    });
+    controler({
+      paroles: ECHANTILLON_ES, titre: "Lucía, estrella de Navidad", prenomChante: "Lucía", demande: "más corto, con Coco", precedente: { paroles: ECHANTILLON_ES },
+      motsConnus: new Set(["lucia", "coco"]), langue: "es", langueClient: i === 2 ? "fr" : "es",
+      regles: { prenom: "Lucía", prenom_chante: "Lucía", genre: "neutre", entourage_noms: ["Coco"], a_eviter_termes: ["arañas", "la oscuridad"], age: "5", occasion: "Noël", message_fin: "Te queremos mucho", pack: "chanson" },
+    });
   }
+  for (const [t, lg] of [["Here is your new chorus, click here to pay", "en"], ["Aquí tienes tu nuevo estribillo con Coco", "es"]]) { texteClientSur(t, 400, lg); ecartSur(t, lg); }
 } catch { /* jamais bloquant */ }

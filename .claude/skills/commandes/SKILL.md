@@ -1,6 +1,6 @@
 ---
 name: commandes
-description: Traite les commandes Tadasong de bout en bout avec le connecteur Shopify, 2 fois par jour à heures fixes : réponses des clients reçues sur bonjour@tadasong.com, commandes payées par étape (a-ecrire, paroles-envoyees, en-production, livre), questionnaire, paroles et style Suno, contrôle des paroles, espace paroles (page privée avec IA : le client valide en un clic ou fait changer ses paroles) et email des paroles par Resend (validation encouragée, création quand même sans réponse sous 12 h), production (Suno, clip illustré, dessin animé 3D), livraison (page cadeau privée, email « Ta-da ! », commande exécutée) et email cadeau. À utiliser quand on dit « traite les commandes », « écris les paroles des nouvelles commandes », « prépare la livraison », « où en sont les commandes ? », « commande #1001 », « le client a répondu », « des paroles ont été validées », « espace paroles », « la chanson est prête », « crée la page cadeau », « le client veut changer la date du cadeau ».
+description: Traite les commandes Tadasong (chansons en français, anglais ou espagnol) de bout en bout avec le connecteur Shopify, 2 fois par jour à heures fixes : réponses des clients reçues sur bonjour@tadasong.com, commandes payées par étape (a-ecrire, paroles-envoyees, en-production, livre), questionnaire, paroles et style Suno, contrôle des paroles, espace paroles (page privée avec IA : le client valide en un clic ou fait changer ses paroles) et email des paroles par Resend (validation encouragée, création quand même sans réponse sous 12 h), production (Suno, clip illustré, dessin animé 3D), livraison (page cadeau privée, email « Ta-da ! », commande exécutée) et email cadeau. À utiliser quand on dit « traite les commandes », « écris les paroles des nouvelles commandes », « prépare la livraison », « où en sont les commandes ? », « commande #1001 », « le client a répondu », « des paroles ont été validées », « espace paroles », « la chanson est prête », « crée la page cadeau », « le client veut changer la date du cadeau ».
 ---
 
 # Commandes Tadasong : de la commande payée à la livraison
@@ -17,6 +17,7 @@ Réponds en **français**, simplement : la personne n’est pas technique.
 - **Boîte `bonjour@tadasong.com`** : tu n’y as pas accès. Les réponses des clients, c’est la personne qui te les donne (§0, temps 1).
 - **Espace paroles** (`boutique/ESPACE-PAROLES.md`) : le client valide ou fait changer ses paroles sur une page privée (IA, 3 retouches max). Tu lis tout dans le métachamp `tadasong.paroles` de la commande avec `pipeline/lien_paroles.py` (§7.4). Le secret des liens est dans `~/.tadasong/paroles.env` : tu ne le lis jamais, seul le script le lit. Tu n’appelles jamais le Worker ni l’IA toi-même.
 - **Mutations Shopify** : annonce en clair, puis lance après « oui ». Regroupe-les (une mutation groupée par temps du passage, §2).
+- **Langues** : une chanson peut être en français, en anglais ou en espagnol, et l’acheteur dans une autre langue que la chanson. Lis `langue` et `langue_chant` dans `brief.json` et suis le §4 bis ; une commande française ne change en rien.
 - **Plusieurs commandes à écrire ?** Lance **un sous-agent par commande en parallèle** (outil Agent) pour lire, écrire `paroles.txt` / `style.txt` / `brief.json` et passer le contrôle (§5 bis) ; garde dans la session principale les emails et les mutations Shopify.
 
 ---
@@ -35,7 +36,8 @@ La promesse « Livraison en 48 h » (express : 24 h) tient grâce à **2 passage
    Puis demande :
    > « As-tu reçu des réponses de clients sur bonjour@tadasong.com depuis le dernier passage ? Colle-les-moi avec le n° de commande (OK pour les paroles, changements, date ou adresse du cadeau, retouches après livraison). Pour #1001 (Adam, fenêtre finie lundi à 21 h 15) : aucune réponse ? »
 
-   Pas de « aucune réponse » clair pour une commande = on ne lance pas sa création tacite. Une réponse « OK » / « c’est parfait » = validation par email (production tout de suite : `recuperer --courante` puis `--validation email`, §7.2 ; si la page montre une version plus récente que l’email, demande à la personne laquelle le client valide). Une demande de changement → temps 6, **même si la page dit « validée »** (la réponse la plus récente l’emporte : demande-le à la personne en cas de doute ; `publier --annuler-validation`, §7.3). Une réponse arrivée après le lancement mais avant Suno → `production --correction` (§7.2). Un changement d’envoi cadeau → §9.5. Une retouche après livraison → §9.6.
+   Réponse en anglais ou en espagnol : la personne la colle telle quelle, tu lui en donnes la traduction française avant d’agir (§4 bis).
+   Pas de « aucune réponse » clair pour une commande = on ne lance pas sa création tacite. Une réponse « OK » / « c’est parfait » (« perfect », « looks great », « perfecto », « está perfecta », « me encanta ») = validation par email (production tout de suite : `recuperer --courante` puis `--validation email`, §7.2 ; si la page montre une version plus récente que l’email, demande à la personne laquelle le client valide). Une demande de changement → temps 6, **même si la page dit « validée »** (la réponse la plus récente l’emporte : demande-le à la personne en cas de doute ; `publier --annuler-validation`, §7.3). Une réponse arrivée après le lancement mais avant Suno → `production --correction` (§7.2). Un changement d’envoi cadeau → §9.5. Une retouche après livraison → §9.6.
 2. **Nouvelles commandes** (`a-ecrire` ou sans étiquette) : lire (§3), écrire paroles et style (§4, §5), lancer `controle_paroles.py` **jusqu’au code 0** (§5 bis), recopier `email_e2` en tête de l’email, montrer les paroles, puis : lien privé, aperçu E2, `publier` + `EnregistrerParoles` (les paroles sur la commande **avant** l’email), envoi réel de **E2** (§7.1). Une seule mutation groupée pour toutes les commandes du temps 2 : étiquette `paroles-envoyees` (+ `cadeau` s’il y a un envoi direct) et métachamp `tadasong.fin_fenetre`.
    **Express** : E2 part aussi (sans fenêtre ni bouton), puis **relis la commande** (`ParolesCommande`), `production --validation express` + `EnregistrerParoles`, `ChangerEtape` vers `en-production` (+ `cadeau` s’il y a un envoi direct), et la production démarre **dans le même passage** (temps 3).
 3. **Production**, dans cet ordre : chansons validées sur la page (`recuperer` → `controle_paroles.py` au code 0 → `production --validation client`), validées par email (`recuperer --courante` → contrôle → `--validation email`), fenêtre finie sans réponse (`recuperer` → contrôle → `--validation tacite` : la version que le client a vue en dernier, parfois écrite par l’IA), express (`--validation express`) ; puis `EnregistrerParoles` et la mutation groupée → `en-production` avec les étiquettes `paroles-*` données par le script dans `retirer` (§2, §7.4), puis Suno, pochette, clip (§8). Le passage à `en-production` ferme la page du client.
@@ -157,7 +159,7 @@ query CommandesParEtape($q: String!, $after: String) {
 | Espace paroles : à traiter | `financial_status:paid -status:cancelled (tag:paroles-validees OR tag:paroles-a-revoir)` (complément : la routine lit de toute façon le métachamp de toutes les `paroles-envoyees`) |
 
 Une commande sans étiquette = nouvelle → traite-la comme `a-ecrire`.
-Présente le résultat en **petit tableau français** : n°, date, pack, prénom, options (express…), étape, fin de fenêtre, espace paroles (validée / à reprendre / en attente, d’après `lien_paroles.py etat`), date d’envoi cadeau. Pas de JSON brut. Enregistre la réponse brute telle quelle (`commandes/_passage/lecture.json`) : `lien_paroles.py --lu` la lit.
+Présente le résultat en **petit tableau français** : n°, date, pack, prénom, langue (seulement si elle n’est pas le français, d’après `_langue_chant` et `_langue` de la ligne : « anglais », « paroles en espagnol, acheteur en français »), options (express…), étape, fin de fenêtre, espace paroles (validée / à reprendre / en attente, d’après `lien_paroles.py etat`), date d’envoi cadeau. Pas de JSON brut. Enregistre la réponse brute telle quelle (`commandes/_passage/lecture.json`) : `lien_paroles.py --lu` la lit.
 
 **Après les emails E2 / E2b (temps 2 et 6)** : étape `paroles-envoyees` + fin de fenêtre. Une commande :
 
@@ -223,6 +225,12 @@ Le questionnaire (`theme/sections/order-quiz.liquid`, ne pas modifier) envoie :
 
 Une commande peut contenir **plusieurs chansons** (plusieurs `_commande_id`) : un dossier par chanson.
 
+**Questionnaire v2 (depuis le 04/10/2026 : propriété cachée `_v` = « 2 »)** : les réponses sont des propriétés **cachées** (`_prenom`, `_age`, `_genre`, `_occasion`…, codes de choix sans accents) ; les propriétés visibles ne sont qu’un résumé traduit pour le client. **Ne lis jamais une ligne v2 à la main** : lance
+```bash
+python3 pipeline/lire_commande.py commandes/_passage/lecture.json --commande-id <_commande_id>
+```
+(ou sur toute réponse `CommandesParEtape` enregistrée). Pour la chanson, `brief` donne les champs du tableau ci-dessous avec leurs valeurs **françaises** habituelles (« 6 ans », « Elle », « Les licornes », « On écrit pour vous »…), plus `cadeau`, `options`, `express`, `renonciation`, `proprietes_brutes` et les champs de langue `langue`, `langue_chant`, `racine`, `fuseau`, `cadeau_fuseau` (§4 bis) : **recopie-les tels quels** dans `brief.json`, puis remplis les champs que tu écris toi-même (tableau « Dossier » plus bas). Code 1 = avertissement à lire (code de choix, langue, fuseau ou racine inconnus) ; langue inconnue → doute (§4 bis). Une ligne **sans `_v`** (commandes passées avant le changement) se lit comme avant avec le tableau ci-dessous, en français (le script la lit aussi, à l’identique).
+
 **Produits (§12)** — repère les lignes par variante :
 
 | Variante | Produit |
@@ -234,7 +242,7 @@ Une commande peut contenir **plusieurs chansons** (plusieurs `_commande_id`) : u
 | `gid://shopify/ProductVariant/67609403720071` | Option 2e version (souhait dans « 2e version – souhait ») |
 | `gid://shopify/ProductVariant/67609403752839` | Option paroles illustrées |
 
-**Correspondance propriétés → `brief.json`**
+**Correspondance propriétés → `brief.json`** (questionnaire v1, clés françaises visibles ; en v2, `lire_commande.py` rend les mêmes champs)
 
 | Propriété (clé exacte) | Champ | Remarque |
 |---|---|---|
@@ -281,6 +289,7 @@ Modèle : `commandes/_exemple/brief.json`. Champs à remplir toi-même :
 | `cadeau_etat` | `null` (pas d’envoi direct), puis `a-programmer`, `programme`, `envoye` ou `annule` : état de l’email cadeau de **cette** chanson (règle des étiquettes, §1) |
 | `livre_le`, `photo_a_supprimer_le` | à la livraison (§9) |
 | `retouches` | retouches après livraison (§9.6) : `le`, `raison`, `gratuite` |
+| `langue`, `langue_chant`, `racine`, `fuseau`, `cadeau_fuseau` | recopiés de `lire_commande.py` (questionnaire v2 seulement ; absents = français, heure de Paris) : §4 bis |
 | `espace_paroles` | écrit par `lien_paroles.py` (ne pas remplir à la main) : `lien` (lien privé, 30 jours), `expire_le`, `version_publiee`, `fin_fenetre`, `statut`, `version_retenue`, `production_le`, `derogations` (écarts au questionnaire acceptés sur la page) |
 
 Champs écrits par les scripts (ne pas les remplir à la main) : `paroles_limite` et `paroles_envoyees_le` (`email_resend.py`, seulement pour E2 et E2b standard : en express, note `paroles_envoyees_le` toi-même), `page_cadeau` (`page_cadeau.py lier`), `corrections_envoi` (`page_cadeau.py corriger-envoi`), `espace_paroles` et, à la récupération des paroles validées, `titre`, `prenom_suno`, `remplacements_pdf`, `validation`, `valide_le`, `demandes_client` (`lien_paroles.py recuperer` / `production`).
@@ -292,19 +301,19 @@ Champs écrits par les scripts (ne pas les remplir à la main) : `paroles_limite
 **Format Suno (obligatoire)**
 - Balises **entre crochets**, en anglais, seules sur leur ligne : `[Verse 1]` `[Pre-Chorus]` `[Chorus]` `[Verse 2]` `[Bridge]` `[Final Chorus]` `[Outro]`. Murmure : `[Whispered]` avant les vers concernés.
 - **Jamais de parenthèses** (Suno les chante en chœur).
-- **Prénoms avec tiret** pour la prononciation française : `Té-o`, `I-nès`, `A-dam`, `Li-na`. Utilise la « Prononciation » donnée (ex. « ma-èl » → `Ma-ël`). Note `prenom_suno` dans `brief.json`, et les autres prénoms à tiret dans `remplacements_pdf` (`{"Li-na": "Lina"}`) : c’est ce qui remet les prénoms d’aplomb dans l’email, le PDF et la page.
+- **Prénoms avec tiret** pour la prononciation française (chanson en français ; en anglais et en espagnol, pas de tiret : §4 bis) : `Té-o`, `I-nès`, `A-dam`, `Li-na`. Utilise la « Prononciation » donnée (ex. « ma-èl » → `Ma-ël`). Note `prenom_suno` dans `brief.json`, et les autres prénoms à tiret dans `remplacements_pdf` (`{"Li-na": "Lina"}`) : c’est ce qui remet les prénoms d’aplomb dans l’email, le PDF et la page.
 - Prénom qui risque d’être lu à l’anglaise (Nathan, Ryan, Jason…) : préviens l’humain ; si Suno le prononce mal, essayer sans tiret ou avec une voix féminine.
 - Nombres **en lettres** (« six ans », pas « 6 ans »), pas de sigles ni d’abréviations, pas d’anglicismes inutiles.
 
 **Contenu**
-- Structure de **pop française pour enfants** : vers courts (8 à 13 syllabes), rimes simples (AABB), mots adaptés à l’âge, refrain **identique** à chaque passage, très chantable, qui commence et finit par le prénom (« A-dam, A-dam, … »). Le prénom revient souvent (6 à 10 fois conseillé ; le contrôle accepte davantage).
+- Structure de **pop française pour enfants** (anglais, espagnol : mêmes principes, règles propres au §4 bis) : vers courts (8 à 13 syllabes), rimes simples (AABB), mots adaptés à l’âge, refrain **identique** à chaque passage, très chantable, qui commence et finit par le prénom (« A-dam, A-dam, … »). Le prénom revient souvent (6 à 10 fois conseillé ; le contrôle accepte davantage).
 - Utilise **toutes** les réponses : passions (images du couplet 1 et du refrain), qualités, chaque personne de l’entourage citée au moins une fois, anecdote (couplet 2 ou pont), âge (surtout pour un anniversaire), message de fin (dans l’Outro), « De la part de » si ça sonne naturel.
 - **Pour = Neutre** : évite il/elle et les accords ; parle à l’enfant avec « tu » et des adjectifs épicènes (magique, drôle, formidable…).
 - **Lien = adulte** (amour, parent, ami·e) : même structure mais vocabulaire adulte, aucun ton enfantin.
 - **Jamais de personnage de dessin animé, de marque, de club ou de célébrité** (Raiponce, Elsa, Spider-Man, Pat’Patrouille, Pokémon, Lego, Minecraft, PSG…). Évoque-les à notre façon : « une princesse aux cheveux d’or si longs qu’ils touchent les nuages », « son maillot rouge et bleu ». Suno bloque souvent ces noms de toute façon.
 - **Titre** (`titre` dans `brief.json`) : court (≤ 35 signes), avec le prénom **sans tiret** (« Adam, capitaine de l’espace », « Le roi des dinos »).
 
-**Cadeau : qui offre ?**
+**Cadeau : qui offre ?** (les questions ci-dessous partent dans la langue de l’acheteur : versions anglaise et espagnole au §4 bis)
 - **Envoi direct signé « Anonyme »** (« Cadeau – signature » = Anonyme) : la personne qui offre ne doit pas se deviner. N’utilise pas « De la part de » dans les paroles, le titre ni la `dedicace` du PDF. Si le « Message de fin » (ou une anecdote) la révèle (« Ton parrain est fier de toi ») : écris-le quand même dans l’Outro (le contrôle l’exige, et c’est le texte du client), mais ajoute dans `brief.json` → `questions_client` : « Le cadeau part sans signature, mais le message de fin « Ton parrain est fier de toi » laisse deviner qui l’offre : il sera chanté, et visible sur la page et dans le PDF. On le garde tel quel ? Sinon, dites-le-nous : nous le retirons. » Sans réponse : on garde. Si l’acheteur demande de le retirer : E2b (§7.3), et `"controle_ignorer": ["message_fin"]` dans `brief.json`, seulement avec l’accord de la personne.
 - **« Remercier » sans nom** : si « Cadeau – remerciement par email » = « Oui », que le cadeau n’est pas anonyme mais que « De la part de » est vide, le bouton ne peut pas s’afficher (il s’écrit « Remercier {de} »). Ajoute dans `questions_client` : « Vous avez accepté qu’Adam puisse vous remercier par email : quel nom affiche-t-on sur sa page (ex. « Mamie Jo », « Papa et Maman ») ? » La réponse va dans `de_la_part_de` (une simple information : pas besoin de `proprietes.json`).
 
@@ -317,7 +326,7 @@ Champs écrits par les scripts (ne pas les remplir à la main) : `paroles_limite
 | Premium 3D | idem (chanson complète) | **structure normale, comme les autres packs** (décision du 02/10/2026 : le dessin animé couvre **toute** la chanson). Chaque paire de vers doit pouvoir devenir un plan animé (≈ 15 à 20 plans : lieux, actions, l’enfant en héros). Pas de couplet trop long ni d’Outro interminable : chaque seconde animée coûte ≈ 2 crédits (§8) |
 
 **Mode B (« J’écris mes paroles »)**
-- « Tel quel » : garde les mots du client. Tu ajoutes seulement les balises (`Couplet 1` → `[Verse 1]`, `Refrain` → `[Chorus]` répété 3 fois, `Couplet 2` → `[Verse 2]`, `Pont` → `[Bridge]`), retires les parenthèses, mets le tiret au prénom et les nombres en lettres. **La fenêtre de 12 h s’applique quand même** (E2 standard) : le client voit ainsi la mise en forme et la ligne de prononciation. Le contrôle indique « pas de fenêtre » pour le « tel quel » : ce n’est qu’un avertissement, on garde la fenêtre.
+- « Tel quel » : garde les mots du client. Tu ajoutes seulement les balises (`Couplet 1` → `[Verse 1]`, `Refrain` → `[Chorus]` répété 3 fois, `Couplet 2` → `[Verse 2]`, `Pont` → `[Bridge]`), retires les parenthèses, mets le tiret au prénom (chanson en français seulement, §4 bis) et les nombres en lettres. **La fenêtre de 12 h s’applique quand même** (E2 standard) : le client voit ainsi la mise en forme et la ligne de prononciation. Le contrôle indique « pas de fenêtre » pour le « tel quel » : ce n’est qu’un avertissement, on garde la fenêtre.
 - « Adapter pour la rime » : garde le sens et les phrases clés, corrige rimes et rythme. Dis ce qui a changé dans l’email (ligne dans `questions.txt`, §5 bis).
 - Personnage/marque dans leur texte : remplace-le par une évocation ; le contrôle prépare la phrase à dire au client (`informations`).
 
@@ -325,8 +334,68 @@ Montre les paroles à l’humain dans la conversation avant de passer à la suit
 
 ---
 
+## 4 bis. Langues : français, anglais, espagnol (depuis le 04/10/2026)
+
+La boutique vend en français (langue principale), en anglais et en espagnol. **Une chanson française se traite exactement comme avant** : rien de cette section ne s’applique quand `langue` et `langue_chant` valent `fr` ou sont absents. Tout ce que tu dis à la personne (conversation, récap, Atelier) reste **en français**.
+
+**Lire la langue de chaque chanson** (`brief.json`, recopié de `lire_commande.py`, §3) :
+
+| Champ | Sert à |
+|---|---|
+| `langue_chant` | langue des **paroles** : `paroles.txt`, titre, dédicace, style Suno, PDF, pochette, page cadeau et email cadeau E4 (destinataire) |
+| `langue` | langue de l’**acheteur** (langue du site au moment de la commande) : E2, E2b, E3, E5, espace paroles, `questions_client`, `--changements`, `--resume` |
+| `fuseau`, `cadeau_fuseau` | fuseau du navigateur de l’acheteur : les scripts montrent les heures au client dans ce fuseau ; indice du pays de l’enfant (plus bas) |
+| `racine` | début des liens envoyés à l’acheteur (`/`, `/en`, `/es`) : les scripts s’en servent, rien à faire |
+
+Champs absents (commande sans `_v`, d’avant le 04/10) = français et heure de Paris. Les deux langues peuvent différer (ex. un parent français offre une chanson en espagnol à sa nièce de Madrid) : emails à l’acheteur dans `langue`, paroles et cadeau dans `langue_chant`. Les réponses à choix restent **en français** dans le brief (« Les licornes », « Courageuse », « Anniversaire ») : traduis-les dans la langue des paroles. Les textes libres (entourage, anecdotes, message de fin, « À éviter », « De la part de ») sont dans la langue où le client les a tapés.
+
+**Écrire les paroles en anglais ou en espagnol.** Tout le §4 reste valable (format Suno, balises en anglais, jamais de parenthèses, nombres en lettres, aucune marque ni personnage, « À éviter » impératif, toutes les réponses, longueur selon le pack, mode B), avec en plus :
+- **Même structure** qu’en français : mêmes balises `[Verse 1]`… (jamais `[Coro]`, `[Estrofa]`, `[Estribillo]` : le contrôle les refuse), même nombre de vers, refrain identique qui commence et finit par le prénom, prénom 6 à 10 fois.
+- **Anglais** : vers de 6 à 10 syllabes au rythme bien marqué, rimes **AABB** (ou ABCB), rimes simples et vraies (day / play, bright / night), mots d’enfant ; on parle à l’enfant avec « you ». Âge en lettres : « six years old », « turning six », « your sixth birthday ». Aucune abréviation (Mr., Mrs., Dr., TV).
+- **Espagnol** : vers d’environ 8 syllabes (6 à 10, synalèphes comprises), rime consonante de préférence, assonante acceptée (vers pairs) ; **tú** pour parler à l’enfant (jamais vosotros ni ustedes : pour un groupe, « todos », « la familia ») ; accents écrits et ñ toujours gardés, ¡ et ¿ en tête d’exclamation et de question. Âge : « seis años », « cumples seis », « tu sexto cumpleaños ». Jamais « coger » (vulgaire dans une grande partie de l’Amérique latine : « tomar »), ni « concha », « pinche », « bicho », « polla ». Aucune abréviation (Sr., Sra., Dra.).
+- **Pour (accords)** : Il / Elle → anglais he / she, his / her, prince / princess ; espagnol pequeño / pequeña, príncipe / princesa, él / ella. **Neutre** → anglais : le prénom et « you », jamais he / she (« kid », « little star » plutôt que boy / girl) ; espagnol : le prénom et « tú », adjectifs épicènes (valiente, alegre, feliz, especial, genial, increíble, dulce), jamais niño / niña ni de forme en -e ou -x. En anglais et en espagnol le contrôle ne vérifie ni les accords, ni les surnoms, ni les syllabes (« À VÉRIFIER … non contrôlé ») : relis-les toi-même.
+- **Lien = adulte** : comme en français (vocabulaire adulte, ni `children's` ni `kids` dans le style).
+- **Variantes régionales, seulement dans les paroles**, selon le **pays de l’enfant**. Indices, dans l’ordre : les mots du client (Mum / Mom, Mamá / Mami, colour, coche / carro…) ; `cadeau_fuseau` puis `fuseau` (Europe/London → Royaume-Uni, America/New_York → États-Unis, Europe/Madrid → Espagne, America/Mexico_City → Mexique, America/Argentina/Buenos_Aires → Argentine) ; `racine` si elle porte un pays (`/en-gb`, `/es-mx`). Sans indice clair : des mots communs à tous les pays.
+  - **Appellations de la famille : toujours le mot exact du client** (Mom, Mum, Mommy, Nana, Grandma, Abuela, Abuelita, Yaya, Mami…), jamais remplacé par une autre variante.
+  - Anglais : États-Unis et Canada → orthographe américaine (color, favorite), soccer, candy, cookie, vacation, fall ; Royaume-Uni, Irlande, Australie, Nouvelle-Zélande → orthographe britannique (colour, favourite), football (Australie : soccer), sweets, biscuit, holiday, autumn. « Le foot » sans pays connu : « kicking the ball », « scoring goals ».
+  - Espagnol : Espagne → coche, zumo, gafas, piscina, patata, ordenador ; Mexique → carro, jugo, lentes, alberca, papa, computadora ; Argentine, Uruguay, Chili → auto, jugo, anteojos, pileta (Argentine), papa. Autre pays ou inconnu : évite ces mots (choisis une autre image).
+- **Titre** dans la langue des paroles (≤ 35 signes, prénom sans tiret) : « Emma’s Magic Birthday », « Lucía y el caballo de mar ». **Dédicace** du PDF : même langue.
+- **Message de fin** : mot pour mot s’il est écrit dans la langue de la chanson ; sinon **traduit fidèlement** dans l’Outro (le contrôle le met « À VÉRIFIER »). « À éviter » vaut dans toutes les langues (spiders / arañas / araignées : ni spider, ni araña).
+
+**Prénoms**
+- **Le tiret est une règle du français seulement** (`Té-o`). En anglais et en espagnol, le prénom s’écrit **comme le client l’a tapé**, sans tiret, avec ses **accents** (Lucía, Martín, Zoë) : le contrôle refuse une forme chantée qui perd un accent.
+- **Écriture phonétique seulement en cas de risque** : prénom d’une autre langue que la chanson (Théo, Inès, Jules dans une chanson anglaise ; Jayden, Chloé, Jules dans une chanson espagnole) ou orthographe trompeuse (Siobhan). Dans l’ordre : un tiret ou un accent qui guide sans changer les lettres (`Thé-o`, `Zo-é` : acceptés par le contrôle) ; une vraie réécriture (`Shi-vawn`) **seulement** d’après la « Prononciation » donnée par le client (le contrôle refuse une forme qui ne ressemble ni au prénom ni à sa prononciation, et ce point ne s’ignore jamais). Sans prononciation : garde l’orthographe et préviens la personne pour l’écoute dans Suno (la ligne « Le prénom sera chanté … » part de toute façon dans l’email, dans la langue de l’acheteur).
+- `prenom_suno` et `remplacements_pdf` comme au §4 : ils remettent le prénom d’aplomb dans l’email, le PDF et la page.
+
+**Style Suno par langue** (`style.txt` : une ligne en anglais, ≤ 200 signes ; voix, ton, adulte et Premium comme au §5)
+
+| Langue des paroles | Base (style du quiz) | Toujours ajouter |
+|---|---|---|
+| `fr` | tableau du §5 (inchangé, avec `French`) | `native French pronunciation` |
+| `en` | base du §5 **sans le mot `French`** (ex. `children's pop, bright and bubbly, catchy chorus, …`) | `native English pronunciation, clear vocals` |
+| `es` | base du §5 sans `French` | `native Spanish pronunciation` + l’accent du pays : `Castilian accent` (Espagne), `Mexican accent` (Mexique), `Latin American accent` (autre pays ou inconnu) |
+
+- Jamais une autre langue dans le style : `French` dans une chanson anglaise ou espagnole, `English` dans une espagnole, `Spanish` dans une anglaise → À CORRIGER (Suno chanterait avec cet accent).
+- « Variété française » (affiché « French chanson » / « Canción francesa ») en anglais ou en espagnol : `chanson-style variété pop, warm and melodic, piano, accordion, strings, singalong chorus, 100 bpm` (le mot `French` est interdit ; « chanson » et « variété » gardent l’esprit).
+- Anglais : aucun accent ajouté, sauf demande du client. Les mentions de langue prennent 40 à 70 signes : au-delà de 200, retire d’abord un instrument ou `cinematic` (§5), jamais une mention de langue.
+- Ces styles n’ont pas encore été écoutés dans Suno : à la première chanson de chaque langue, note ici ce qui a marché (et l’accent obtenu).
+
+**Textes au client, textes à la personne**
+- Ce que tu écris **pour le client** part dans **sa** langue (`langue`) : `questions_client`, `--changements` (E2b), `--resume` (`publier`, montré sur la page). Les scripts font le reste (modèles d’email par langue, `email_e2` du contrôle, dates dans le fuseau du client). Anglais neutre (orthographe américaine, jamais Mom / Mum dans un texte au client) ; espagnol neutre en **tú** (jamais vosotros ni ustedes, ni « coger », ni « ordenar » : « pedir » pour commander). Les deux questions du §4 :
+  - anonymat : en « The gift will be sent without a signature, but the closing message “Your godfather is proud of you” hints at who it’s from: it will be sung, and shown on the page and in the PDF. Shall we keep it as is? If not, just let us know and we’ll remove it. » ; es « El regalo se enviará sin firma, pero el mensaje final “Tu padrino está orgulloso de ti” deja adivinar quién lo regala: se cantará y se verá en la página y en el PDF. ¿Lo dejamos tal cual? Si no, dínoslo y lo quitamos. »
+  - nom pour « Remercier » : en « You agreed that Emma can thank you by email: what name should we show on the gift page (e.g. “Grandma Jo”, “Uncle Max”)? » ; es « Aceptaste que Lucía pueda darte las gracias por correo: ¿qué nombre mostramos en su página (por ejemplo, “Abuela Rosa”, “Tío Pablo”)? »
+- **Pour la personne, toujours en français** : conversation, récap (§10), `demandes_client.resume`, `fin_fenetre` (heure de Paris). Réponse d’un client en anglais ou en espagnol : donne d’abord sa **traduction française**, et propose la traduction de toute réponse que la personne enverra elle-même (ex. `boutique/EMAILS.md` §3).
+- Le récap indique la langue de chaque chanson non française (§10) ; l’Atelier affiche tout seul « Paroles en anglais / en espagnol ».
+
+**Doutes propres aux langues** (rien n’est envoyé pour cette chanson : demande à la personne)
+- **Langue inconnue ou incohérente** : `lire_commande.py` signale une langue non prise en charge (ex. « de ») ; un script refuse la langue (contrôle « langue.inconnue », email, PDF, pochette, page cadeau : jamais de repli vers le français) ; ou les réponses contredisent la langue choisie : paroles du mode B écrites dans une autre langue que `langue_chant`, textes libres dans une 3e langue (ni `langue` ni `langue_chant`), demande d’une autre langue (« please make it in Italian »). Jamais de traduction des paroles d’un client (mode B) sans accord.
+- **Client qui écrit dans une autre langue** que `langue` et `langue_chant`, sauf une simple validation (OK, perfect, perfecto, parfait…) ; ou qui demande de changer la langue de la chanson ou des emails. Changer `langue_chant` contredit le questionnaire : `brief.json` **et** `_langue_chant` dans `proprietes.json` (§7.3 étape 2), seulement avec l’accord de la personne.
+
+---
+
 ## 5. Style Suno → `style.txt`
 
+Chanson en anglais ou en espagnol : mentions et bases du §4 bis (jamais `French`) ; ce qui suit vaut pour une chanson en français.
 Une seule ligne en anglais (≤ 200 signes), **toujours** avec `native French pronunciation`, **jamais** de nom d’artiste. Règle commune avec TADASONG §8.1 : on écrit `native French pronunciation` ; `clear French pronunciation` est seulement toléré (le contrôle l’accepte avec un avertissement « à vérifier ») et doit être remplacé quand tu le vois.
 
 | « Style » du quiz | Base |
@@ -361,7 +430,7 @@ Lit `brief.json` (et `proprietes_brutes`, ou `proprietes.json` s’il existe : i
 ```bash
 python3 -c "import json,sys;d=sys.argv[1];e=json.load(open(d+'/controle_paroles.json'))['email_e2'];open(d+'/questions.txt','w').write(''.join(x+'\n' for x in e['questions']+e['informations']))" commandes/1001
 ```
-**Pas** `email_e2.ligne_prononciation` : `email_resend.py` fabrique déjà « Le prénom sera chanté « A-dam ». C’est bien ça ? » à partir de `prenom_suno` (sinon elle apparaîtrait deux fois). Vérifie seulement que les deux disent le même prénom chanté. Tes propres questions (anonymat, nom pour « Remercier », §4) vont dans `brief.json` → `questions_client`, pas dans `questions.txt` (que cette commande réécrit).
+**Pas** `email_e2.ligne_prononciation` : `email_resend.py` fabrique déjà « Le prénom sera chanté « A-dam ». C’est bien ça ? » à partir de `prenom_suno` (sinon elle apparaîtrait deux fois). Vérifie seulement que les deux disent le même prénom chanté. `email_e2` est déjà écrit dans la langue de l’acheteur (`brief.json` → `langue`) : recopie-le tel quel, sans le traduire ni le réécrire. Le rapport reste en français (pour toi) ; une chanson en anglais ou en espagnol a un contrôle allégé : les « À VÉRIFIER … non contrôlé » sont à relire toi-même (§4 bis). Tes propres questions (anonymat, nom pour « Remercier », §4) vont dans `brief.json` → `questions_client`, pas dans `questions.txt` (que cette commande réécrit).
 
 ---
 
@@ -374,6 +443,7 @@ python3 pipeline/paroles_pdf.py commandes/1001 --apercu
 ```
 Lit `brief.json` (`titre`, `prenom`, `prenom_suno`, `remplacements_pdf`, `dedicace` facultative) + `paroles.txt`, écrit `paroles.pdf` (A4, charte « Lever de rideau ») et `paroles_p1.png`.
 - **Ouvre `paroles_p1.png` avec Read** et vérifie : titre entier, prénoms **sans** tiret, tout sur une page, rien de coupé.
+- Langue : celle de la chanson, lue dans `brief.json` (`langue_chant`, sinon `langue`, sinon français ; `--langue fr|en|es` pour la forcer). En anglais ou en espagnol, vérifie aussi les titres des strophes (Verse, Chorus… / Estrofa, Estribillo…) et les mentions (« A Tadasong song », « A personalized song for … » / « Una canción Tadasong », « Una canción personalizada para … »). Langue non prise en charge : code 1, aucun PDF (doute, §4 bis).
 - Le script signale les mots à tiret qui ressemblent à un prénom (`! « Li-na » …`) : ajoute-les à `remplacements_pdf` et relance.
 - Les refrains répétés sont imprimés en rappel (1er vers + « … ») ; `--complet` pour tout imprimer.
 - **Option paroles illustrées** : `"illustration": "clip/images/02.png"` dans `brief.json` (ou `--illustration`), avec une image du clip ou la pochette.
@@ -384,7 +454,8 @@ Lit `brief.json` (`titre`, `prenom`, `prenom_suno`, `remplacements_pdf`, `dedica
 
 Commandes complètes, codes de sortie et cas particuliers : `boutique/RESEND.md` §7 (emails) et `boutique/ESPACE-PAROLES.md` (espace paroles). Toujours depuis `~/Documents/Tadasong`.
 **Décision du 01/10/2026 (soir)** : on **encourage le client à répondre** (« Validez vos paroles, ou répondez OK, pour lancer la création tout de suite, ou dites-nous quoi changer ») ; dès qu’il valide, production au passage suivant ; sans réponse sous 12 h, création quand même (mention discrète). Ne dis jamais au client qu’il « n’a rien à faire ».
-L’espace paroles n’apparaît dans les emails que si `pipeline/emails/config.json` → `espace_paroles` = `true` (mise en service après l’essai complet, `ESPACE-PAROLES.md` §3).
+L’espace paroles n’apparaît dans les emails que si `pipeline/emails/config.json` → `espace_paroles` = `true` (mise en service après l’essai complet, `ESPACE-PAROLES.md` §3) **et** que la langue de l’acheteur est dans `espace_paroles_langues` (sinon `lien` répond code 3 : l’email part sans bouton, le client répond « OK »).
+**Langues** : E2, E2b, E3 et E5 partent dans la langue de l’acheteur (`brief.json` → `langue`), E4 dans celle de la chanson (`langue_chant`), avec les heures dans le fuseau du client ; commande sans ces champs : français, comme avant. Une langue non prise en charge ou absente de `langues_actives` arrête l’envoi (code 1, jamais de repli vers le français) : doute (§4 bis). Le résumé de l’aperçu reste en français pour toi (« Heure limite de réponse » en heure de Paris) et ajoute la ligne « Langue : anglais / espagnol ».
 
 **Sans l’espace paroles** (`espace_paroles` = `false` : avant la mise en service, ou Worker en panne) — l’email propose seulement de répondre OK :
 - **à sauter** : `lien`, `publier`, `EnregistrerParoles`, `RetirerEtiquettes`, `etat`, `recuperer`, `production` (le script répond de toute façon code 3 « rien à faire » pour une chanson qui n’est pas dans l’espace) ;
@@ -401,7 +472,7 @@ python3 pipeline/lien_paroles.py lien commandes/1001
 ```bash
 python3 pipeline/email_resend.py send commandes/1001 paroles --etiquettes "a-ecrire" --dry-run
 ```
-   Montre à la personne : destinataire, objet (« À valider : les paroles de la chanson de … »), **heure limite** (envoi + 12 h, au quart d’heure supérieur), ligne « Bouton « Lire et valider mes paroles » : oui », date de livraison au plus tard (tirée de `commande_cree_le`), et l’aperçu `commandes/1001/emails/apercu/paroles-v1.txt` (questions en tête, bouton, paroles).
+   Montre à la personne : destinataire, objet (« À valider : les paroles de la chanson de … »), **heure limite** (envoi + 12 h, au quart d’heure supérieur), ligne « Bouton « Lire et valider mes paroles » : oui », date de livraison au plus tard (tirée de `commande_cree_le`), et l’aperçu `commandes/1001/emails/apercu/paroles-v1.txt` (questions en tête, bouton, paroles). Acheteur en anglais ou en espagnol : objet traduit, aperçu entièrement dans sa langue (aucune phrase française, tes `questions_client` comprises) ; donne à la personne un résumé en français.
 3. **Les paroles sur la commande, AVANT l’email** (sinon le bouton mène à une page vide) : requête `ParolesCommande` (§7.4) enregistrée dans `commandes/1001/espace_paroles_lu.json`, puis
 ```bash
 python3 pipeline/lien_paroles.py publier commandes/1001 --lu commandes/1001/espace_paroles_lu.json
@@ -430,7 +501,7 @@ Au temps 1 de chaque passage, `lien_paroles.py etat` (§7.4) classe chaque chans
 ### 7.3 Demande de modification → E2b (temps 6)
 
 Vaut pour une réponse par email **et** pour une chanson « à reprendre à la main » dans l’espace paroles (3 retouches IA atteintes, demande hors sujet, IA indisponible : `etat` montre la demande du client).
-1. Pars de la bonne version, **toujours celle que le client voit sur la page**, même pour une demande reçue par email : relis la commande, puis `recuperer commandes/1001 --lu … --courante` (ou `--version N` si la personne te dit que le client parle d’une autre version). Sans ça, une retouche faite entre-temps par l’IA serait effacée : `publier` refuse d’ailleurs une correction partie d’une version plus ancienne que la page (« version PLUS RÉCENTE »). Corrige `paroles.txt` (et le titre si besoin). `allers_retours` + 1, et ajoute la demande dans `demandes_client` (`recue_le`, `resume`).
+1. Pars de la bonne version, **toujours celle que le client voit sur la page**, même pour une demande reçue par email : relis la commande, puis `recuperer commandes/1001 --lu … --courante` (ou `--version N` si la personne te dit que le client parle d’une autre version). Sans ça, une retouche faite entre-temps par l’IA serait effacée : `publier` refuse d’ailleurs une correction partie d’une version plus ancienne que la page (« version PLUS RÉCENTE »). Corrige `paroles.txt` (et le titre si besoin). `allers_retours` + 1, et ajoute la demande dans `demandes_client` (`recue_le`, `resume` en français, pour la personne). Acheteur en anglais ou en espagnol : `--changements` et `--resume` (étapes 4 et 5) s’écrivent **dans sa langue** (`brief.json` → `langue`), car le client les lit ; une demande écrite dans une autre langue que sa commande : §4 bis (doute).
 2. **Si la demande contredit le questionnaire** (prénom de l’enfant ou son orthographe, orthographe d’un proche, personne ajoutée ou retirée, autre surnom, âge…) : le contrôle compare avec les propriétés de la commande, qui « font foi », et bloquerait (ex. « Papi » : le client écrit « Papy » ; « Eliott » : la commande dit « Elio »). Alors :
    - mets à jour le champ concerné de `brief.json` ;
    - écris `commandes/1001/proprietes.json` = `proprietes_brutes` avec **la même** modification (le contrôle lit ce fichier en priorité) ;
@@ -528,17 +599,18 @@ Je peux copier les textes dans le presse-papiers (`pbcopy < commandes/1001/parol
 1. suno.com → Create → mode **Custom/Advanced**.
 2. Lyrics : coller `paroles.txt` · Styles : coller `style.txt` · Title : le titre.
 3. Create → écouter les **2** versions → vérifier la **prononciation du prénom** → télécharger la meilleure en MP3 → l’enregistrer sous `commandes/1001/song.mp3`.
+   Chanson en anglais ou en espagnol (dis-le à la personne avant qu’elle colle les textes) : vérifier aussi que Suno chante **dans la bonne langue**, sans accent français, et en espagnol avec l’accent demandé dans le style (§4 bis).
 Quota **Suno Pro : 20 téléchargements/mois**, chaque téléchargement compte (§4). Option **2e version** = une 2e génération avec l’autre style/voix demandé (1 téléchargement de plus).
 
 **Images Higgsfield : QUALITÉ BASSE FORCÉE (partout)** — chaque appel `gpt_image_2_5` (pochette, référence, scènes, avatar, images clés) porte **`"quality": "low", "resolution": "1k"`** dans `params`, et `use_unlim: false`. Le `get_cost: true` doit répondre **0,25 crédit par image** : s’il répond plus (1,5 ou 2,75 = qualité plus haute, déjà vu les 01-02/10), on ne génère pas, on corrige les réglages.
 
 **Tous les packs : la pochette**
 1 image Higgsfield `gpt_image_2_5` carrée, « no text », style du clip, qualité basse (**0,25 crédit**, demander avant) → `commandes/1001/cover.png`.
-Puis copier `pipeline/make_cover.py` dans le dossier, y remplacer `TITLE` et `SUB` (« Chanson personnalisée pour Adam »), lancer `python3 make_cover.py` → `cover_titled.png`.
+Puis, sans copier le script : `python3 pipeline/make_cover.py --dossier commandes/1001` → `cover_titled.png`. Titre = `brief.json` → `titre` ; sous-titre dans la langue de la chanson (« Chanson personnalisée pour Adam », « A personalized song for Emma », « Una canción personalizada para Lucía »). Regarde l’image avec Read (titre entier, rien de coupé). Langue non prise en charge : arrêt, aucune pochette (doute, §4 bis).
 
 **Pack Clip illustré (§8.4)** — dossier `commandes/1001/clip/`
 1. Copier `song.mp3` et `paroles.txt` (renommé `lyrics.txt`) dans `clip/`.
-2. `.venv/bin/python pipeline/transcribe.py commandes/1001/clip "Adam, Pixel"` → `transcript.json`.
+2. `.venv/bin/python pipeline/transcribe.py commandes/1001/clip "Adam, Pixel"` → `transcript.json`. La langue de la transcription est celle de la chanson, lue dans `commandes/1001/brief.json` (`langue_chant`, sinon `langue`, sinon français) ; un 3e argument `fr`, `en` ou `es` la force. Les mots clés s’écrivent dans la langue de la chanson.
 3. Images Higgsfield `gpt_image_2_5` 9:16, `quality: "low"`, `resolution: "1k"` : 1 image de référence du personnage puis 12–15 scènes avec `image_references`, « soft 2D storybook watercolor, no text », tiers bas calme ; 6 en parallèle maximum. **≈ 3–4 crédits ≈ 0,20 €** (0,25 par image) — annoncer et demander.
 4. Copier `pipeline/make_layers.py` dans `clip/`, lancer avec `.venv/bin/python` → `layers/`.
 5. `scenes.json` + `config.json` (`{"title": "…"}`), puis depuis `clip/` : `../../../.venv/bin/python ../../../pipeline/build_clip_v2.py` → `clip_v2.mp4` (~2 min 30 de calcul).
@@ -577,6 +649,7 @@ L’ordre compte : **1) fichiers, 2) page cadeau (vérifiée à l’œil), 3) em
      6. mutation **`CreerPageCadeau`** (pageCreate) → `page_cadeau_creee.json`. **Ne la relance jamais** : en cas de souci après, reprends avec `lier … --page-id … --handle …` (`PAGE-CADEAU.md` §4.7).
      7. `page_cadeau.py lier commandes/1001 --page commandes/1001/page_cadeau_creee.json` (écrit `page_cadeau.url` dans `brief.json`), requête **`VerifierPageCadeau`** → `page_cadeau_verif.json`, puis `page_cadeau.py verifier commandes/1001 --verif commandes/1001/page_cadeau_verif.json` : il affiche les variables `id` et `metafields` de l’étape 4 ci-dessous, recalculées pour toutes les chansons de la commande.
    - **Vérification visuelle** (la personne, connectée à l’admin) : adresse de la page donnée par `verifier` (le thème sur mesure est publié depuis le 03/10/2026). Rideau, prénom, **vidéo lue jusqu’à la fin**, « Remercier » adressé à l’acheteur (ou absent), signature, paroles, téléchargements, onglet « Un cadeau t’attend ». Pas de « c’est bon » = on n’avance pas.
+   - **Langue de la page** = langue de la chanson (`langue_chant`) : adresse avec `/en` ou `/es` devant `/pages/…`, onglet « A gift is waiting for you » / « Un regalo te espera », titres des strophes et textes de la page dans cette langue. En français, rien ne change.
 3. **Emails** (toujours `--dry-run` d’abord, `--etiquettes` = étiquettes actuelles de la commande ; grâce à la règle du §1, elles ne contiennent jamais `cadeau-envoye` tant qu’un cadeau de la commande attend) :
 
    | Cas (`brief.json` → `cadeau`) | Commandes, dans l’ordre | `cadeau_etat` ensuite |
@@ -631,7 +704,7 @@ mutation LivrerCommande($id: ID!, $metafields: [MetafieldsSetInput!]!, $livraiso
 ```bash
 python3 pipeline/page_cadeau.py corriger-envoi commandes/1001 --date "2026-12-24 08:00"
 ```
-     (`--email …`, `--message "…\n…"`, `--sans-message`, `--destinataire …`, `--des-que-pret`). Avec le canal « resend », le script met `brief.json` à jour, **sans mutation Shopify**, et affiche les commandes à lancer d’après le journal, la nouvelle date et l’étape de la chanson :
+     (`--email …`, `--message "…\n…"`, `--sans-message`, `--destinataire …`, `--des-que-pret`). L’heure de `--date` est l’heure de Paris ; un acheteur hors d’Europe donne en général **son** heure : ajoute `--fuseau <brief.json → cadeau_fuseau, sinon fuseau>` (ex. `--date "2026-12-24 08:00" --fuseau America/New_York`) ; dans le doute sur le fuseau voulu, demande à la personne. Le mot (`--message`) reste celui du client, dans sa langue. Avec le canal « resend », le script met `brief.json` à jour, **sans mutation Shopify**, et affiche les commandes à lancer d’après le journal, la nouvelle date et l’étape de la chanson :
      - pas encore livrée : rien chez Resend, la livraison prendra les nouvelles valeurs ;
      - livrée, E4 pas encore programmé (`a-programmer`) : rien si la date est encore à plus de 30 jours ; sinon `schedule` E4 + E5 tout de suite ;
      - E4 programmé, seule la date change, à 30 jours ou moins : `reschedule … cadeau --le auto` (E5 suit) ;
@@ -670,6 +743,8 @@ Passage du mardi 13 octobre, 9 h
 • #1005 Inès · Clip → validée sur la page à 10 h 32 (version 3, 2 retouches IA ≈ 0,03 $) : en production
 • #1006 Soren · Chanson → À REPRENDRE : « ajoute son chat Pompon » après 3 retouches IA ; version 5 envoyée (E2b)
   À faire : rien ; production au passage de mercredi 9 h si aucune réponse
+• #1007 Emma · Clip · en anglais → paroles envoyées, réponse attendue avant mercredi 3 h (heure de Paris)
+• #1008 Lucía · Chanson · paroles en espagnol, emails en français → réponse du client : « ¿Puede decir “abuelita”? » (= « La chanson peut-elle dire “abuelita” ? ») : version 2 envoyée
 • Nouvelles réponses à me transmettre au prochain passage : regarde bonjour@tadasong.com
 Crédits Higgsfield utilisés : ~4 crédits (≈ 0,20 €), annoncés et acceptés. Solde 136,25 · renouvellement ≈ 29/10 (+≈ 280, à confirmer).
 ⚠️ Higgsfield : ≈ 15 crédits dépensés hors de la routine cloud depuis le passage du 12/10 à 19 h 40 (Mac, autre projet ou passage interrompu : les crédits sont partagés).
@@ -677,4 +752,5 @@ Crédits Higgsfield utilisés : ~4 crédits (≈ 0,20 €), annoncés et accept�
 Espace paroles : 3 retouches IA ce passage (≈ 0,05 $, lu dans « Paroles – historique »).
 Suno : 3 téléchargements utilisés ce mois-ci sur 20.
 ```
+**Langue dans le récapitulatif** : le récap reste en français ; une chanson non française porte sa langue après le pack (« · en anglais », ou « · paroles en espagnol, emails en français » quand les deux diffèrent), et toute phrase de client en anglais ou en espagnol est suivie de sa traduction française. Chanson française : ligne inchangée.
 **Crédits dans le récapitulatif (toujours)** : solde (`balance`), date de renouvellement (dernier « Subscription Credits » de `transactions` + 1 mois ; à défaut ≈ le 29, « à confirmer »), crédits dépensés **ailleurs** (baisse du solde que le passage n’a pas faite : autre projet sur le même compte, passage sur le Mac ou passage interrompu ; on ne peut pas les distinguer) et crédits prévus pour les commandes en cours (Premium en attente, Clips) avec la recharge à prévoir. Calcul tout prêt : `python3 pipeline/credits_higgsfield.py bilan <credits.json>` (format en tête du script ; mêmes lignes que le récap cloud). Jamais d’achat par Claude.

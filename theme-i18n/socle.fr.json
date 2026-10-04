@@ -1,0 +1,15 @@
+{
+  "products": {
+    "product": {
+      "eyebrow": "Création sur mesure",
+      "add_to_cart": "Ajouter au panier",
+      "unavailable": "Indisponible",
+      "price": "Prix",
+      "reassurance": {
+        "lyrics": "Paroles à valider avant la création",
+        "delivery": "Livrée en 48 h après paiement",
+        "gift": "Page cadeau et envoi programmé"
+      }
+    }
+  }
+}

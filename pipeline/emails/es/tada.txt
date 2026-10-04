@@ -1,0 +1,28 @@
+{# E3, version texte brut. #}¡Ta-da! La canción {{ de_prenom }} está lista
+
+Hola{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+“{{ titre }}” te espera en su página privada: puedes escucharla, leer la letra y descargar tus archivos.
+
+Abrir la página de la canción:
+{{ lien }}
+{% if telechargements_texte %}
+Para descargar en la página:
+{{ telechargements_texte }}
+{% endif %}
+Descarga tus archivos ahora para guardar una copia.
+
+{% if cadeau_programme %}{{ destinataire }} la recibirá el {{ cadeau_date }}, por email{% if avec_message %}, con tu mensaje{% endif %}.
+
+Es la misma página que la suya: para mantener la sorpresa, no compartas este enlace antes. Para cambiar la fecha o cancelar el envío, responde a este email antes del gran día.
+
+{% endif %}{% if cadeau_immediat %}{{ destinataire }} acaba de recibirla por email{% if avec_message %}, con tu mensaje{% endif %}.
+
+{% endif %}{% if not cadeau_programme %}{% if not cadeau_immediat %}Para regalarla, comparte el enlace de la página (WhatsApp, SMS, email)… ¡o hazla sonar en persona!
+
+{% endif %}{% endif %}¿Un nombre mal pronunciado? Responde a este email: lo corregimos gratis.
+
+Y si grabas su reacción, ¡nos encantaría verla!
+
+Con toda nuestra alegría,
+El equipo de Tadasong

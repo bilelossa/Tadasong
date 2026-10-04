@@ -1,0 +1,13 @@
+{# E5, version texte brut. #}¡Listo, el regalo ya salió!
+
+Hola{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+El email de regalo para {{ destinataire }} acaba de salir hacia {{ destinataire_email }}, con {% if avec_message %}tu mensaje y {% endif %}el botón “Abrir mi regalo”. Suele llegar en pocos minutos.
+
+¿Sin noticias? Puede que el email esté en su carpeta de correo no deseado. También puedes enviarle directamente el enlace de su página:
+{{ lien }}
+
+Y si te cuentan su reacción, ¡nos encantaría saberla!
+
+Con toda nuestra alegría,
+El equipo de Tadasong

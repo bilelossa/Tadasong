@@ -1,0 +1,51 @@
+{# E2 « Les paroles de la chanson de {prénom} sont prêtes » — à l'acheteur.
+   Décision du 01/10/2026 (soir) : on ENCOURAGE la réponse (« Validez, ou répondez OK »), production au passage suivant ;
+   sans réponse sous 12 h, création quand même (mention discrète, pour tenir les 48 h). Express : création déjà lancée.
+   lien_paroles = page privée « Mes paroles » (espace paroles, boutique/ESPACE-PAROLES.md) ; vide = pas de bouton.
+   Blocs construits par email_resend.py : html_questions (prononciation + doutes), html_paroles (couplets/refrains). #}
+        <tr>
+          <td class="tds-pad" style="padding:32px 32px 6px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+            <h1 class="tds-h1" style="margin:0 0 18px;font-family:'Bodoni Moda',Georgia,'Times New Roman',Times,serif;font-size:30px;line-height:1.2;font-weight:700;color:#45185A;">La letra de la canción {{ de_prenom }} está lista</h1>
+            <p style="margin:0 0 14px;">Hola{% if client_prenom %} {{ client_prenom }}{% endif %},</p>
+            {% if express %}<p style="margin:0 0 14px;">Aquí tienes la letra de “{{ titre }}”. Elegiste la opción exprés: <strong>la creación de la canción ya empezó</strong>, para que esté lista en 24&nbsp;h.</p>{% else %}<p style="margin:0 0 14px;">Aquí tienes la letra de “{{ titre }}”. Léela con calma, en voz alta si puedes: así es como mejor se escucha.</p>{% endif %}
+          </td>
+        </tr>
+{{{ html_questions }}}
+        <tr>
+          <td class="tds-pad" style="padding:8px 32px 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EFEAFB;border-radius:14px;">
+              <tr>
+                <td style="padding:18px 20px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+                  {% if express %}<p style="margin:0;"><strong style="color:#45185A;">¿Un error en un nombre, un ser querido, un detalle?</strong> Responde a este email lo antes posible: haremos todo lo posible para corregirlo antes de la entrega.</p>{% else %}<p style="margin:0;"><strong style="color:#45185A;">Valida tu letra (o responde OK a este email) para empezar la creación enseguida, o dinos qué cambiar.</strong></p>{% endif %}
+                  {% if lien_paroles %}<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:16px auto 0;">
+                    <tr>
+                      <td align="center" bgcolor="#45185A" style="background:#45185A;border-radius:999px;">
+                        <a href="{{ lien_paroles }}" style="display:inline-block;padding:15px 30px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:17px;line-height:1.2;font-weight:700;color:#FFFCF7;text-decoration:none;border-radius:999px;">Leer y validar mi letra</a>
+                      </td>
+                    </tr>
+                  </table>
+                  <p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#6B5A78;text-align:center;">En la página: “Está perfecta” o “Quiero cambiar algo”. La nueva versión aparece en unos segundos.</p>{% endif %}
+                  {% if not express %}<p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#6B5A78;">Si no sabemos nada de ti antes del {{ limite }}, empezamos la creación para cumplir el plazo de 48&nbsp;h.</p>{% endif %}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+{{{ html_paroles }}}
+        <tr>
+          <td class="tds-pad" style="padding:4px 32px 26px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#241330;">
+            {% if express %}<p style="margin:0 0 14px;">Tu canción llega en las 24&nbsp;h siguientes a tu pedido, con su página privada.</p>{% else %}<p style="margin:0 0 14px;"><strong>¿Te gusta todo?</strong> {% if lien_paroles %}Un clic en “Está perfecta” en la página de tu letra, o una respuesta “OK” a este email, y la creación empieza en las horas siguientes.{% else %}Responde simplemente “OK” a este email: la creación empieza en las horas siguientes.{% endif %}</p>
+            {% if lien_paroles %}<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;">
+              <tr>
+                <td align="center" bgcolor="#45185A" style="background:#45185A;border-radius:999px;">
+                  <a href="{{ lien_paroles }}" style="display:inline-block;padding:12px 24px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.2;font-weight:700;color:#FFFCF7;text-decoration:none;border-radius:999px;">Validar mi letra</a>
+                </td>
+              </tr>
+            </table>{% endif %}
+            <p style="margin:0 0 14px;"><strong>¿Una palabra que cambiar, un detalle que añadir?</strong> {% if lien_paroles %}Dínoslo en la página (la nueva versión aparece en unos segundos), o responde a este email diciéndonos qué modificar.{% else %}Responde simplemente a este email diciéndonos qué modificar. Incluye dos rondas de cambios.{% endif %}</p>
+            <p style="margin:0 0 14px;">{% if livraison %}Tu canción llegará a más tardar el {{ livraison }}.{% else %}Tu canción llegará a más tardar 48&nbsp;h después de tu pedido.{% endif %} Si pides un cambio, este plazo vuelve a empezar desde la nueva versión.</p>{% endif %}
+            {% if lien_paroles %}<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#6B5A78;">¿El botón no se abre? Copia este enlace en tu navegador:<br><a href="{{ lien_paroles }}" style="color:#45185A;word-break:break-all;">{{ lien_paroles_affiche }}</a></p>{% endif %}
+            <p style="margin:0 0 14px;">Los nombres están escritos de forma normal en esta letra; al grabar, cuidamos mucho su pronunciación.</p>
+            <p style="margin:0;">¡Hasta muy pronto!<br>El equipo de Tadasong</p>
+          </td>
+        </tr>

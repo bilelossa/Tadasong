@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{ request.locale.iso_code }}">
 <head>
 <meta charset="utf-8">
 {%- if template.suffix == 'paroles' %}
@@ -35,7 +35,8 @@
       assign seo_title = seo_title | append: ' – ' | append: current_tags.first
     endif
     if current_page != 1
-      assign seo_title = seo_title | append: ' – page ' | append: current_page
+      assign seo_page = 'boutique.seo.page' | t: number: current_page
+      assign seo_title = seo_title | append: ' – ' | append: seo_page
     endif
     unless seo_title contains shop.name
       assign seo_title = seo_title | append: ' — ' | append: shop.name
@@ -55,6 +56,7 @@
 <meta name="theme-color" content="#1B1640">
 <link rel="canonical" href="{{ canonical_url }}">
 <meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:locale" content="{{ 'boutique.seo.og_locale' | t }}">
 <meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
 <meta property="og:title" content="{{ seo_title | escape }}">
 <meta property="og:description" content="{{ seo_description | escape }}">
@@ -82,6 +84,17 @@
   /* Les états « avant animation » ne s'appliquent qu'avec JS ; filet de sécurité : si main.js ne démarre pas, tout s'affiche. */
   document.documentElement.classList.add('js');
   setTimeout(function () { if (!window.__tada) document.documentElement.classList.add('no-anim'); }, 2500);
+  /* Textes des scripts (main.js, gift.js) dans la langue de la page ; chaque script garde le français en secours. */
+  window.TADA_T = {
+    menuOpen: {{ 'boutique.a11y.menu_open' | t | json }},
+    menuClose: {{ 'boutique.a11y.menu_close' | t | json }},
+    videoPause: {{ 'boutique.a11y.video_pause' | t | json }},
+    animPause: {{ 'boutique.a11y.anim_pause' | t | json }},
+    animPlay: {{ 'boutique.a11y.anim_play' | t | json }},
+    demoPause: {{ 'boutique.js.demo_pause' | t | json }},
+    demoResume: {{ 'boutique.js.demo_resume' | t | json }},
+    copyDone: {{ 'cadeau.copy_done' | t | json }}
+  };
 </script>
 <script src="{{ 'main.js' | asset_url }}" defer></script>
 {%- if request.design_mode %}
@@ -90,7 +103,7 @@
 {{ content_for_header }}
 </head>
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a>
+<a class="skip-link" href="#contenu">{{ 'general.skip_to_content' | t }}</a>
 
 {% render 'icons-sprite' %}
 

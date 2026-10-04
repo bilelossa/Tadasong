@@ -1,0 +1,17 @@
+{# E4, version texte brut. #}{% if signature %}{{ signature }} {{ a_ont }} sent you a song{% else %}A song was written just for you{% endif %}
+
+Hello{% if destinataire %} {{ destinataire }}{% endif %},
+
+{% if signature %}A song was created just for you. It’s waiting for you{% else %}It was created just for you, and it’s waiting{% endif %} behind the curtain: one click, and the show begins.
+{% if message %}
+“{{ message }}”{% if signature %}
+— {{ signature }}{% endif %}
+{% endif %}
+Open my gift:
+{{ lien }}
+
+Nothing to install, no account to create.
+
+Tadasong creates personalized songs. {% if signature %}{{ signature }} {{ a_ont }} chosen to give you one.{% else %}Someone who cares about you chose to give you one.{% endif %}
+
+{% if signature_tiers %}{{ signature }} {{ a_ont }} given us this email address for this gift.{% else %}This email address was given to us by the person giving this gift.{% endif %} No other emails will follow.

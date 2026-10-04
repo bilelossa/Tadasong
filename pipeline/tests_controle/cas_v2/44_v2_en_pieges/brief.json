@@ -1,0 +1,48 @@
+{
+  "_note": "CAS DE TEST FICTIF : commande v2 avec pièges, brief écrit d’après pipeline/lire_commande.py.",
+  "commande": "#TEST",
+  "commande_gid": "",
+  "commande_cree_le": "2026-10-12T14:20:11Z",
+  "etape": "a-ecrire",
+  "paroles_client": {},
+  "prenom": "Noah",
+  "age": "6 ans",
+  "pour": "Il",
+  "lien": "Mon enfant",
+  "occasion": "Anniversaire",
+  "de_la_part_de": "Mom and Dad",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "Les dinosaures",
+    "Paw Patrol"
+  ],
+  "qualites": [
+    "Curieux"
+  ],
+  "entourage": "His grandma Ruth",
+  "a_eviter": "No spiders please",
+  "style_client": "Pop",
+  "voix": "Féminine",
+  "ton": "Rigolo",
+  "commande_id_quiz": "TS-EN44-NOAH",
+  "pack": "clip",
+  "cadeau": {
+    "remerciement_email": "Oui"
+  },
+  "langue": "en",
+  "langue_chant": "en",
+  "racine": "/en",
+  "fuseau": "America/New_York",
+  "options": [],
+  "express": false,
+  "renonciation": "",
+  "titre": "Noah and the Dinosaurs",
+  "prenom_suno": "Noah",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "client": {
+    "nom": "",
+    "prenom": "",
+    "email": ""
+  }
+}

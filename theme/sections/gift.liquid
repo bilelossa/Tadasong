@@ -16,7 +16,7 @@
     <div class="gift-visual" data-reveal style="--rd:.15s">
       <div class="mail-card" aria-hidden="true">
         <div class="mail-top"><span class="mail-dots"><i></i><i></i><i></i></span><span class="mail-subject">{{ section.settings.mail_subject }}</span></div>
-        <div class="mail-meta"><span><b>De</b>{{ section.settings.mail_from }}</span><span><b>À</b>{{ section.settings.mail_to }}</span></div>
+        <div class="mail-meta"><span><b>{{ 'boutique.gift.mail_from_label' | t }}</b>{{ section.settings.mail_from }}</span><span><b>{{ 'boutique.gift.mail_to_label' | t }}</b>{{ section.settings.mail_to }}</span></div>
         <div class="mail-body">
           <svg class="mail-logo" viewBox="4 6 92 92"><use href="#sym"/></svg>
           <p class="mail-h">{{ section.settings.mail_title }}</p>

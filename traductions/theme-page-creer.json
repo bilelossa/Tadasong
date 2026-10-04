@@ -1,0 +1,17 @@
+{
+  "main.eyebrow": {
+    "fr": "Votre commande",
+    "en": "Your order",
+    "es": "Tu pedido"
+  },
+  "main.heading": {
+    "fr": "Créons <em>sa chanson</em>",
+    "en": "Let’s create <em>their song</em>",
+    "es": "Vamos a crear <em>su canción</em>"
+  },
+  "main.note": {
+    "fr": "Vos paroles à valider en un clic · Livraison en 48 h",
+    "en": "Your lyrics to approve in one click · Delivered within 48 hours",
+    "es": "Tu letra para aprobar en un clic · Entrega en 48 h"
+  }
+}

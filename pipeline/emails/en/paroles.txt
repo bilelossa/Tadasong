@@ -1,0 +1,30 @@
+{# E2, version texte brut. #}The lyrics for {{ de_prenom }} song are ready
+
+Hello{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+{% if express %}Here are the lyrics for “{{ titre }}”. You chose the express option: we’ve already started creating your song, so it’s ready within 24 hours.
+
+A mistake in a name, a loved one, a detail? Reply to this email as soon as possible: we’ll do everything we can to fix it before delivery.{% else %}Here are the lyrics for “{{ titre }}”. Take your time reading them, out loud if you can: that’s the best way to hear them.
+
+>> Approve your lyrics (or reply OK to this email) to start creating right away, or tell us what to change.{% endif %}
+{% if lien_paroles %}
+>> Read and approve my lyrics: {{ lien_paroles }}
+{% endif %}{% if not express %}
+If we haven’t heard from you by {{ limite }}, we’ll start creating your song so it’s ready within 48 hours.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if express %}Your song arrives within 24 hours of your order, with its private page.{% else %}Love everything? {% if lien_paroles %}One click on “It’s perfect” on your lyrics page, or a reply saying “OK” to this email, and creation starts within a few hours.{% else %}Just reply “OK” to this email: creation starts within a few hours.{% endif %}
+
+A word to change, a detail to add? {% if lien_paroles %}Tell us on the page (the new version appears in a few seconds), or reply to this email and tell us what to change.{% else %}Just reply to this email and tell us what to change. Two rounds of changes are included.{% endif %}
+
+{% if livraison %}Your song will arrive no later than {{ livraison }}.{% else %}Your song will arrive no later than 48 hours after your order.{% endif %} If you ask for a change, this timeframe starts over from the new version.{% endif %}
+
+Names are written normally in these lyrics; when we record, we take special care with how they’re pronounced.
+
+Talk soon,
+The Tadasong team

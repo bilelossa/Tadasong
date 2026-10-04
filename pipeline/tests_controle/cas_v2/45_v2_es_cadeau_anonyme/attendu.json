@@ -1,0 +1,29 @@
+{
+  "description": "Questionnaire v2 en ESPAGNOL (Lucía, 5 ans, Noël, cadeau envoyé à une date précise et signé « anonyme ») : paroles espagnoles correctes → code 0 ; ligne de prononciation en espagnol ; « arañas » à éviter, absent. (La lecture du cadeau est testée dans pipeline/tests_cloud/test_langues.py.)",
+  "code": 0,
+  "json": {
+    "langue": "es",
+    "langue_client": "es"
+  },
+  "email_e2_sans_francais": true,
+  "ligne_prononciation": "El nombre se cantará así: “Lucía”",
+  "doit_contenir": {
+    "ok": [
+      "age",
+      "occasion",
+      "message_fin",
+      "entourage",
+      "style",
+      "a_eviter",
+      "prenom"
+    ],
+    "a_verifier": [
+      "accords.non_controle"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ]
+  }
+}

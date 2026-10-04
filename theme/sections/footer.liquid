@@ -52,9 +52,38 @@
           {%- if section.settings.handle != blank -%}<span>{{ section.settings.handle }}</span>{%- endif -%}
         </p>
         {%- endif %}
-        {%- if section.settings.show_country and localization.available_countries.size > 1 %}
+        {%- liquid
+          # Pays (marchés actifs) et langue (langues publiées) : un seul formulaire « localization » de Shopify.
+          # Chaque liste n'apparaît que s'il y a au moins deux choix ; sans aucune liste, pas de formulaire.
+          assign show_countries = false
+          if section.settings.show_country and localization.available_countries.size > 1
+            assign show_countries = true
+          endif
+          assign show_languages = false
+          if localization.available_languages.size > 1
+            assign show_languages = true
+          endif
+        -%}
+        {%- if show_countries or show_languages %}
         {%- form 'localization', id: 'FooterCountryForm', class: 'footer-locale', data-country-form: 'true' %}
-          <label class="footer-locale-label" for="FooterCountry">{{ section.settings.country_label }}</label>
+          {%- if show_languages %}
+          <label class="footer-locale-label" for="FooterLanguage">{{ 'boutique.footer.language_label' | t }}</label>
+          <div class="footer-locale-row">
+            <select class="footer-locale-select" id="FooterLanguage" name="language_code" aria-describedby="{% if show_countries %}FooterCountryHint{% else %}FooterLanguageHint{% endif %}">
+              {%- for language in localization.available_languages %}
+              <option value="{{ language.iso_code | escape }}" lang="{{ language.iso_code | escape }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize }}</option>
+              {%- endfor %}
+            </select>
+            {%- unless show_countries %}
+            <button class="footer-locale-btn" type="submit" data-country-submit>{{ 'boutique.footer.country_button' | t }}</button>
+            {%- endunless %}
+          </div>
+          {%- unless show_countries %}
+          <p class="footer-locale-hint" id="FooterLanguageHint"><span data-country-auto hidden>{{ 'boutique.footer.language_hint_auto' | t }}</span></p>
+          {%- endunless %}
+          {%- endif %}
+          {%- if show_countries %}
+          <label class="footer-locale-label" for="FooterCountry"{% if show_languages %} style="margin-top: 22px"{% endif %}>{{ 'boutique.footer.country_label' | t }}</label>
           <div class="footer-locale-row">
             <select class="footer-locale-select" id="FooterCountry" name="country_code" aria-describedby="FooterCountryHint">
               {%- for country in localization.available_countries %}
@@ -62,14 +91,15 @@
                 {{- country.name }} ({{ country.currency.iso_code }}{% if country.currency.symbol != blank and country.currency.symbol != country.currency.iso_code %} {{ country.currency.symbol }}{% endif %})</option>
               {%- endfor %}
             </select>
-            <button class="footer-locale-btn" type="submit" data-country-submit>{{ section.settings.country_button }}</button>
+            <button class="footer-locale-btn" type="submit" data-country-submit>{{ 'boutique.footer.country_button' | t }}</button>
           </div>
-          <p class="footer-locale-hint" id="FooterCountryHint">{{ section.settings.country_hint }}{% if section.settings.country_hint_auto != blank %}<span data-country-auto hidden> {{ section.settings.country_hint_auto }}</span>{% endif %}</p>
+          <p class="footer-locale-hint" id="FooterCountryHint">{{ 'boutique.footer.country_hint' | t }}<span data-country-auto hidden> {% if show_languages %}{{ 'boutique.footer.both_hint_auto' | t }}{% else %}{{ 'boutique.footer.country_hint_auto' | t }}{% endif %}</span></p>
+          {%- endif %}
         {%- endform %}
         <script src="{{ 'country-selector.js' | asset_url }}" defer></script>
         {%- endif %}
       </div>
-      <nav class="footer-cols" aria-label="Pied de page">
+      <nav class="footer-cols" aria-label="{{ 'boutique.a11y.footer_nav' | t }}">
         {%- for block in section.blocks %}
         <div {{ block.shopify_attributes }}><p class="footer-h">{{ block.settings.heading }}</p><ul>
           {%- if block.settings.menu != blank -%}
@@ -111,10 +141,7 @@
     { "type": "header", "content": "Pays et devise" },
     { "type": "paragraph", "content": "Liste des pays des marchés actifs (Paramètres > Marchés). Le visiteur choisit son pays : les prix passent en € ou en CHF. Le sélecteur ne s'affiche que s'il y a au moins deux pays." },
     { "type": "checkbox", "id": "show_country", "label": "Afficher le sélecteur de pays", "default": true },
-    { "type": "text", "id": "country_label", "label": "Titre du sélecteur", "default": "Pays et devise" },
-    { "type": "text", "id": "country_hint", "label": "Aide sous le sélecteur", "default": "Les prix et le paiement suivent la devise du pays choisi." },
-    { "type": "text", "id": "country_hint_auto", "label": "Aide : rechargement de la page", "default": "La page se met à jour dès que vous choisissez un pays.", "info": "Ajoutée à l'aide quand le pays change dès le choix (JavaScript actif). Prévient que la page se recharge." },
-    { "type": "text", "id": "country_button", "label": "Bouton de validation", "default": "Valider", "info": "Affiché sans JavaScript, ou après un choix au clavier. Sinon, le pays change dès qu'on le choisit." },
+    { "type": "paragraph", "content": "Textes du sélecteur (titre, aide, bouton) : fichiers de langue du thème (boutique.footer.*), traduits en anglais et en espagnol. Le choix de la langue s'ajoute tout seul dès qu'au moins deux langues sont publiées." },
     { "type": "header", "content": "Bas de page" },
     { "type": "text", "id": "copyright", "label": "Mentions", "default": "© 2026 Tadasong · Chansons et clips personnalisés, créés avec l’aide de l’intelligence artificielle et vérifiés un par un." },
     { "type": "text", "id": "note", "label": "Note (vide = masquée)" }

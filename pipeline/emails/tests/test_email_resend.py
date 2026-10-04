@@ -463,9 +463,11 @@ class TestRendu(unittest.TestCase):
         self.assertEqual(er.signature_cadeau({"signature": "Anonyme"}), "")
 
     def test_tous_les_modeles_ont_html_et_texte(self):
-        for m in er.MODELES:
-            for ext in ("html", "txt"):
-                self.assertTrue((er.DOSSIER_MODELES / f"{m}.{ext}").exists(), f"{m}.{ext}")
+        # modèles rangés par langue depuis le 04/10/2026 : pipeline/emails/fr|en|es/
+        for langue in ("fr", "en", "es"):
+            for m in er.MODELES:
+                for ext in ("html", "txt"):
+                    self.assertTrue((er.DOSSIER_MODELES / langue / f"{m}.{ext}").exists(), f"{langue}/{m}.{ext}")
 
 
 class TestCorrectionsEnvoi(Base):

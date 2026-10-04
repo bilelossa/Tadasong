@@ -121,8 +121,8 @@ function calculerRacine(m) {
 
 export const STOP = new Set(L.stop);
 
-export function motsContenu(texte, minLen = 3) {
-  return mots(texte).filter((m) => cle(m).length >= minLen && !STOP.has(fold(m)));
+export function motsContenu(texte, minLen = 3, stop = STOP) {
+  return mots(texte).filter((m) => cle(m).length >= minLen && !stop.has(fold(m)));
 }
 
 // --------------------------------------------------------------------------------------------- nombres en lettres

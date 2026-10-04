@@ -3,7 +3,7 @@
     <header class="faq-head" data-reveal>
       <p class="eyebrow">{{ section.settings.eyebrow }}</p>
       <h2 id="faq-title">{{ section.settings.heading }}</h2>
-      <p class="lead">{{ section.settings.lead_before }} <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>&nbsp;: {{ section.settings.lead_after }}</p>
+      <p class="lead">{{ section.settings.lead_before }} <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{{ 'boutique.punct.colon_html' | t }} {{ section.settings.lead_after }}</p>
     </header>
 
     <div class="faq-list" data-reveal style="--rd:.1s">

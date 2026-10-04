@@ -1,0 +1,29 @@
+{# E2b, version texte brut. #}Updated lyrics: {{ de_prenom }} song
+
+Hello{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+Thank you for your feedback! Here’s version {{ version }} of the lyrics for “{{ titre }}”, with the changes you asked for.
+{% if changements %}
+What we changed:
+{{ changements }}
+{% endif %}
+{% if express %}Creation continues with this version. Another mistake? Reply to this email as soon as possible.{% else %}>> Approve this version (or reply OK to this email) to start creating right away, or tell us what to change.{% endif %}
+{% if lien_paroles %}
+>> Read and approve my lyrics: {{ lien_paroles }}
+{% endif %}{% if not express %}
+If we haven’t heard from you by {{ limite }}, we’ll start creating your song with this version to stay on schedule.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if not express %}Love everything? {% if lien_paroles %}One click on “It’s perfect” on your lyrics page, or a reply saying “OK” to this email, and creation starts within a few hours.{% else %}Just reply “OK” to this email: creation starts within a few hours.{% endif %}
+
+The delivery timeframe starts over from this new version: your song will arrive no later than {{ livraison }}.
+
+{% endif %}Names are written normally in these lyrics; when we record, we take special care with how they’re pronounced.
+
+Talk soon,
+The Tadasong team

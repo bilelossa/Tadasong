@@ -1,0 +1,8 @@
+{
+  "description": "Questionnaire v2 en FRANÇAIS de la commande du cas 04 (brief.json écrit « Ines » au lieu de « Inès ») : même brief, mêmes pièges trouvés, JSON IDENTIQUE au cas 04 (la langue « fr » absente de brief.json n’est pas signalée).",
+  "code": 1,
+  "meme_resultat_que": "cas/04_ines_accent_mal_recopie",
+  "json_absent": [
+    "langue"
+  ]
+}

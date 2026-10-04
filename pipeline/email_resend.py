@@ -16,6 +16,13 @@ Commandes (le dossier est celui de la chanson : commandes/1001, commandes/1001-2
 Modèles : paroles (E2) · paroles-modifiees (E2b) · tada (E3) · cadeau (E4, au destinataire) · cadeau-parti (E5)
 (numérotation de la mission « emails » ; correspondance avec recherche/process-apres-achat.md §2.4 : RESEND.md §0)
 
+Langues (04/10/2026) : modèles dans pipeline/emails/fr/, en/, es/ (mêmes fichiers, mêmes variables). E2, E2b, E3, E5 dans
+la langue de l'acheteur (brief.json → langue), E4 dans celle de la chanson (brief.json → langue_chant) ; commande sans ces
+champs : français, exactement comme avant. Langue inconnue, absente de config.json → langues_actives, ou modèle manquant :
+refus (code 1), jamais de repli vers le français. Heures montrées dans le fuseau du client (brief.json → fuseau, cadeau :
+cadeau_fuseau) ; liens vers le site avec brief.json → racine (« /en »…), page cadeau avec le préfixe de la langue de la
+chanson (config.json → prefixes). Les textes pour la personne (sorties, journal, récap) restent en français, heure de Paris.
+
 Toujours commencer par --dry-run : rien n'est envoyé, la requête exacte (sans la clé) et les aperçus HTML / texte
 sont écrits dans <dossier>/emails/apercu/. L'envoi réel qui suit reprend l'heure limite de l'aperçu (si l'envoi a
 lieu dans le quart d'heure) ; sinon il la recalcule et le dit.
@@ -78,7 +85,13 @@ from zoneinfo import ZoneInfo
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 from paroles_pdf import lire_sections, marquer_reprises, suspects, typo  # noqa: E402
+import langues  # noqa: E402
+import langues_emails as le  # noqa: E402
 
+# Modèles par langue : emails/fr/, emails/en/, emails/es/ (mêmes noms de fichiers, mêmes variables). La langue vient de
+# brief.json : « langue » pour les emails à l'acheteur, « langue_chant » pour l'email cadeau (E4) ; sans ces champs
+# (questionnaire v1), « fr ». Un modèle absent ARRÊTE tout : jamais de repli silencieux vers le français.
+# Le récapitulatif de la routine (recap.html / recap.txt, à la racine) reste en français.
 DOSSIER_MODELES = ICI / "emails"
 USER_AGENT = "tadasong-pipeline/1.0"          # obligatoire chez Resend (sinon 403)
 API_DEFAUT = "https://api.resend.com"
@@ -105,6 +118,8 @@ MODELES = {
     "cadeau": ("E4", "destinataire", "cadeau-parti"),
     "cadeau-parti": ("E5", "acheteur", None),
 }
+# Fichiers que chaque dossier de langue (emails/fr, emails/en, emails/es) doit avoir
+FICHIERS_MODELES = ["modeles.json", "_base.html", "_base.txt"] + [f"{m}.{x}" for m in MODELES for x in ("html", "txt")]
 ALIAS = {"e2": "paroles", "e2b": "paroles-modifiees", "e3": "tada", "e4": "cadeau", "e5": "cadeau-parti",
          "paroles-modifiées": "paroles-modifiees", "ta-da": "tada"}
 
@@ -296,6 +311,10 @@ def lire_config(chemin):
         raise Arret(E_USAGE, "config.json → canal_cadeau : « resend » ou « mechanic »")
     if c.get("logo_url") and not str(c["logo_url"]).startswith("https://"):
         raise Arret(E_USAGE, "logo_url doit commencer par https:// (ou rester vide : logo en texte)")
+    try:                                            # langues_actives, prefixes, espace_paroles_langues (facultatifs)
+        le.langues_actives(c), le.prefixes(c), le.espace_paroles_langues(c)
+    except ValueError as e:
+        raise Arret(E_USAGE, str(e))
     return c
 
 
@@ -544,10 +563,15 @@ def rendre(modele, variables, en_html, nom="?"):
     return _VAR.sub(var, t)  # un seul passage : une valeur insérée n'est jamais relue comme du modèle
 
 
-def lire_modele(nom):
-    p = DOSSIER_MODELES / nom
+def lire_modele(nom, langue=None):
+    """Modèle de pipeline/emails/<langue>/ (langue None : racine de pipeline/emails/, pour le récap en français).
+    Introuvable : arrêt (code 1), JAMAIS de repli vers le français : l'email n'est pas envoyé."""
+    if langue is not None and langue not in langues.LANGUES:
+        raise Arret(E_USAGE, f"langue « {langue} » sans modèles d’email : rien n’est envoyé")
+    p = (DOSSIER_MODELES / langue / nom) if langue else (DOSSIER_MODELES / nom)
     if not p.exists():
-        raise Arret(E_USAGE, f"modèle introuvable : {p}")
+        raise Arret(E_USAGE, f"modèle introuvable : {p}" + (f" (langue « {langue} » : rien n’est envoyé, jamais de "
+                                                              f"repli vers le français)" if langue else ""))
     return p.read_text(encoding="utf-8")
 
 
@@ -568,6 +592,16 @@ def insecables(t):
     return re.sub(r"« ", "« ", t)
 
 
+def insecables_l(t, langue="fr"):
+    """insecables() en français (inchangé) ; en anglais et en espagnol, rien avant la ponctuation (langues.insecables)."""
+    return insecables(t) if langue == "fr" else langues.insecables(t, langue)
+
+
+def typo_l(t, remplacements, langue="fr"):
+    """paroles_pdf.typo en français (inchangé) ; guillemets “ ” et ponctuation collée en anglais et en espagnol."""
+    return typo(t, remplacements) if langue == "fr" else langues.typo(t, remplacements, langue)
+
+
 def propre(v, limite=None):
     t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", str(v or "")).strip()
     return t[:limite] if limite else t
@@ -586,7 +620,9 @@ LIVRET = "Georgia,'Times New Roman',Times,serif"
 ENCRE, PRUNE, DOUX, LILAS, CREME, OR = "#241330", "#45185A", "#6B5A78", "#EFEAFB", "#FBF5EC", "#EDB445"
 
 
-def sections_paroles(dossier, brief):
+def sections_paroles(dossier, brief, langue="fr", langue_chant="fr"):
+    """Strophes de paroles.txt pour l'email : titres de strophes dans la langue de l'email (langue), typographie dans
+    la langue des paroles (langue_chant). Français : comme avant."""
     p = dossier / "paroles.txt"
     if not p.exists():
         raise Arret(E_USAGE, f"paroles introuvables : {p}")
@@ -594,7 +630,7 @@ def sections_paroles(dossier, brief):
     prenom = brief.get("prenom") or ""
     if brief.get("prenom_suno") and brief["prenom_suno"] != prenom:
         remplacements.setdefault(brief["prenom_suno"], prenom)
-    sections = lire_sections(p.read_text(encoding="utf-8"))
+    sections = lire_sections(p.read_text(encoding="utf-8"), langue)
     if not sections:
         raise Arret(E_USAGE, f"aucune parole lue dans {p}")
     textes = [v[0] for s in sections for v in s["vers"] if v]
@@ -603,29 +639,32 @@ def sections_paroles(dossier, brief):
         dire(f"  ! « {mot} » ressemble à un prénom écrit avec tiret pour Suno : ajoutez-le à remplacements_pdf "
              f"dans brief.json (sinon le client le lira tel quel).")
     for s in sections:
-        s["vers"] = [None if v is None else (insecables(typo(v[0], remplacements)), v[1]) for v in s["vers"]]
+        s["vers"] = [None if v is None else (insecables_l(typo_l(v[0], remplacements, langue_chant), langue_chant), v[1])
+                     for v in s["vers"]]
     if not brief.get("email_paroles_complet"):
         marquer_reprises(sections)
     return sections, remplacements
 
 
-def bloc_paroles(titre, sections):
+def bloc_paroles(titre, sections, langue="fr"):
+    og, fg = ("« ", " »") if langue == "fr" else ("“", "”")
+    reprise = le.texte("paroles_reprise", langue)
     h = [f'<tr><td class="tds-pad" style="padding:24px 32px 4px;">',
          f'<h2 style="margin:0 0 6px;font-family:{SERIF};font-size:24px;line-height:1.3;font-weight:700;color:{PRUNE};">'
-         f'« {esc(titre)} »</h2>',
+         f'{og}{esc(titre)}{fg}</h2>',
          f'<p style="margin:0 0 20px;font-family:{SANS};font-size:15px;line-height:1.6;color:{DOUX};">'
-         f'Les paroles complètes, telles qu’elles seront chantées.</p>']
-    t = [f"« {titre} »", ""]
+         f'{le.texte("paroles_intro", langue)}</p>']
+    t = [f"{og}{titre}{fg}", ""]
     for s in sections:
-        label = s["label"] or "Paroles"
+        label = s["label"] or le.texte("paroles_etiquette", langue)
         etiquette = (f'<p style="margin:0 0 6px;font-family:{SANS};font-size:15px;line-height:1.4;font-weight:700;'
                      f'letter-spacing:1px;text-transform:uppercase;color:{PRUNE};">{esc(label)}</p>')
         if s.get("reprise"):
             premier = next(v[0] for v in s["vers"] if v)
             corps = (f'<p style="margin:0 0 20px;font-family:{LIVRET};font-size:17px;line-height:1.65;color:{DOUX};">'
                      f'<em>{esc(premier)}&nbsp;…</em><br><span style="font-family:{SANS};font-size:15px;">'
-                     f'(même texte que plus haut)</span></p>')
-            t += [label.upper(), f"{premier} … (même texte que plus haut)", ""]
+                     f'{reprise}</span></p>')
+            t += [label.upper(), f"{premier} … {reprise}", ""]
         else:
             strophes, cur = [], []
             for v in s["vers"]:
@@ -673,9 +712,11 @@ def bloc_encadre(titre, lignes_html, fond=CREME, bord=OR):
             f'{esc(titre)}</p>{contenu}</td></tr></table></td></tr>')
 
 
-def questions(dossier, brief, a, remplacements):
+def questions(dossier, brief, a, remplacements, langue="fr"):
     """Questions en tête de l'email des paroles : (texte, html). La prononciation d'abord (seul contrôle possible
-    avant Suno), puis questions.txt du dossier, brief.json → questions_client, et --question."""
+    avant Suno), puis questions.txt du dossier, brief.json → questions_client, et --question. langue = celle de l'email
+    (questions.txt et questions_client sont déjà écrits dans cette langue par le contrôle des paroles et Claude)."""
+    og, fg, ogh, fgh = ("« ", " »", "«&nbsp;", "&nbsp;»") if langue == "fr" else ("“", "”", "“", "”")
     q = []
     if not a.sans_prononciation:
         chantes = []
@@ -683,12 +724,12 @@ def questions(dossier, brief, a, remplacements):
             chantes.append(propre(brief["prenom_suno"], 60))
         chantes += [propre(k, 60) for k in (brief.get("remplacements_pdf") or {}) if k not in chantes]
         if chantes:
-            debut = "Le prénom sera chanté " if len(chantes) == 1 else "Les prénoms seront chantés "
-            fin = ". C’est bien ça ?" if len(chantes) == 1 else ". C’est bien ainsi qu’on les prononce ?"
-            texte = debut + ", ".join(f"« {c} »" for c in chantes) + fin
-            code = (esc(debut) + ", ".join(f'<span style="white-space:nowrap;">«&nbsp;{esc(c)}&nbsp;»</span>' for c in chantes)
-                    + esc(insecables(fin)))
-            q.append((insecables(texte), code))
+            n = "1" if len(chantes) == 1 else "n"
+            debut, fin = le.texte("prononciation_debut_" + n, langue), le.texte("prononciation_fin_" + n, langue)
+            texte = debut + ", ".join(f"{og}{c}{fg}" for c in chantes) + fin
+            code = (esc(debut) + ", ".join(f'<span style="white-space:nowrap;">{ogh}{esc(c)}{fgh}</span>' for c in chantes)
+                    + esc(insecables_l(fin, langue)))
+            q.append((insecables_l(texte, langue), code))
     autres = []
     f = dossier / "questions.txt"
     if f.exists():
@@ -696,16 +737,17 @@ def questions(dossier, brief, a, remplacements):
     autres += [str(x) for x in (brief.get("questions_client") or [])]
     autres += list(a.question or [])
     for x in autres:
-        x = insecables(propre(x, 400).replace("'", "’"))
+        x = insecables_l(propre(x, 400).replace("'", "’"), langue)
         if x:
             q.append((x, esc(x)))
     if not q:
         return "", ""
-    titre = "Une petite vérification avant de commencer" if len(q) == 1 else "Quelques vérifications avant de commencer"
-    return bloc_encadre(titre, [h for _, h in q]), titre + " :\n" + "\n".join(f"- {t}" for t, _ in q)
+    titre = le.texte("questions_titre_1" if len(q) == 1 else "questions_titre_n", langue)
+    deux_points = " :\n" if langue == "fr" else ":\n"
+    return bloc_encadre(titre, [h for _, h in q]), titre + deux_points + "\n".join(f"- {t}" for t, _ in q)
 
 
-def telechargements(dossier, brief):
+def telechargements(dossier, brief, langue="fr"):
     roles = set()
     pc = dossier / "page_cadeau.json"
     if pc.exists():
@@ -720,11 +762,12 @@ def telechargements(dossier, brief):
         roles = {"audio", "pdf_paroles"} | ({"video"} if pack in ("clip", "premium") else set())
     l = []
     if "audio" in roles:
-        l.append("la chanson en MP3" + (" (et sa 2e version)" if "2e version" in options or "version2" in options else ""))
+        l.append(le.texte("dl_audio", langue)
+                 + (le.texte("dl_audio_v2", langue) if "2e version" in options or "version2" in options else ""))
     if "video" in roles:
-        l.append("le dessin animé de toute la chanson en MP4" if pack == "premium" else "le clip en MP4")
+        l.append(le.texte("dl_video_premium" if pack == "premium" else "dl_video", langue))
     if "pdf_paroles" in roles:
-        l.append("les paroles illustrées à imprimer (PDF)" if "illustr" in options else "les paroles en PDF")
+        l.append(le.texte("dl_pdf_illustre" if "illustr" in options else "dl_pdf", langue))
     return l
 
 
@@ -759,11 +802,11 @@ def prenom_client(brief):
     return p[:40]
 
 
-def signature_cadeau(cadeau):
+def signature_cadeau(cadeau, langue="fr"):
     s = propre(cadeau.get("signature") or "", 120)
-    if not s or s.lower().startswith("anonyme"):
+    if not s or s.lower().startswith("anonyme") or (langue != "fr" and le.ANONYME_RE.match(s)):
         return ""
-    m = re.match(r"^de la part de\s*:\s*(.+)$", s, re.I)
+    m = re.match(r"^de la part de\s*:\s*(.+)$", s, re.I) if langue == "fr" else le.SIGNATURE_RE.match(s)
     s = (m.group(1) if m else s).strip()
     s = re.sub(r'^[«"“‘\'\s]+|[»"”’\'\s]+$', "", s)   # « Mamie & Papi » -> Mamie & Papi
     return s.strip()
@@ -777,13 +820,20 @@ def signature_plurielle(signature, cadeau):
     return bool(re.search(r"\s(et|&|\+)\s|,|^\s(tes|vos|les|toute? la bande)\s", s))
 
 
-def premiere_personne(signature):
-    """« Nous », « Nous deux », « Nous, tes parents » : 1re personne du pluriel (« Nous t’avons préparé »)."""
+def premiere_personne(signature, langue="fr"):
+    """« Nous », « Nous deux », « Nous, tes parents » : 1re personne du pluriel (« Nous t’avons préparé »).
+    Anglais « We… », espagnol « Nosotros… » (langues.premiere_personne)."""
+    if langue != "fr":
+        return langues.premiere_personne(signature, langue)
     return bool(re.match(r"^nous\b", signature.strip().lower()))
 
 
-def accord(signature, cadeau):
-    """Auxiliaire après la signature : a (Tata Jo) · ont (Mamie & Papi) · avons (Nous)."""
+def accord(signature, cadeau, langue="fr"):
+    """Auxiliaire après la signature : a (Tata Jo) · ont (Mamie & Papi) · avons (Nous).
+    Anglais has / have / have ; espagnol ha / han / hemos (langues.auxiliaire_signature, réglage signature_pluriel gardé)."""
+    if langue != "fr":
+        p = cadeau.get("signature_pluriel")
+        return langues.auxiliaire_signature(signature, langue, pluriel=p if isinstance(p, bool) else None)
     if not signature:
         return "a"
     if premiere_personne(signature):
@@ -802,8 +852,11 @@ H_ASPIRE = {"harry", "hailey", "haley", "hayley", "hayden", "harley", "holly", "
             "hunter", "huxley"}   # prénoms dont le h se prononce : « de Harry » (sinon « d’Hugo », « d’Hélène »)
 
 
-def de(nom):
-    """« de Zoé-Lou », « d’Anaïs », « d’Hugo », « d’Yves », mais « de Yanis », « de Harry » (élision devant un son voyelle)."""
+def de(nom, langue="fr"):
+    """« de Zoé-Lou », « d’Anaïs », « d’Hugo », « d’Yves », mais « de Yanis », « de Harry » (élision devant un son voyelle).
+    Anglais « Emma’s » / « James’ », espagnol « de Ana » (langues.possessif)."""
+    if langue != "fr":
+        return langues.possessif(nom, langue)
     nom = (nom or "").strip()
     bas = nom.lower()
     premier = re.split(r"[\s-]", bas)[0] if bas else ""
@@ -840,7 +893,9 @@ def slug(t):
     return t[:60] or "x"
 
 
-def lien_page(brief, a, config, dossier):
+def lien_page(brief, a, config, dossier, langue_chant="fr"):
+    """Lien de la page cadeau. Chanson en anglais ou en espagnol : préfixe de sa langue (config.json → prefixes, /en ou
+    /es) pour que la page s'affiche dans la langue de la chanson (contrat : même lien pour l'acheteur et le destinataire)."""
     lien = a.lien or ((brief.get("page_cadeau") or {}).get("url") if isinstance(brief.get("page_cadeau"), dict) else "")
     if not lien:
         pc = dossier / "page_cadeau.json"
@@ -862,17 +917,21 @@ def lien_page(brief, a, config, dossier):
     elif site.hostname and u.hostname not in (site.hostname, "www." + site.hostname):
         dire(f"Attention : le lien n’est pas sur le domaine de la boutique ({u.hostname} au lieu de {site.hostname}). "
              f"Un lien sur un autre domaine fait plus « spam ».")
-    return urlunsplit(u._replace(query="", fragment=""))
+    propre_ = urlunsplit(u._replace(query="", fragment=""))
+    if langue_chant != "fr":
+        propre_ = le.localiser(propre_, le.prefixe(langue_chant, config))
+    return propre_
 
 
 JETON_PAROLES_RE = re.compile(r"(?:^|&)c=([A-Za-z0-9_-]{20,400})\.([A-Za-z0-9_-]{43})$")
 
 
-def lien_espace_paroles(brief, config, now):
+def lien_espace_paroles(brief, config, now, langue="fr"):
     """Lien privé de la page « Mes paroles » (brief.json → espace_paroles.lien, fabriqué par pipeline/lien_paroles.py).
     Vide si l'espace paroles est coupé (config.json → espace_paroles = false) ou pas encore fait : l'email propose alors
-    seulement de répondre OK. Le jeton (#c=…) est gardé tel quel ; seule son expiration est lue (pas besoin du secret)."""
-    if not config.get("espace_paroles") or express(brief):
+    seulement de répondre OK. Le jeton (#c=…) est gardé tel quel ; seule son expiration est lue (pas besoin du secret).
+    langue = celle de l'acheteur : l'espace doit aussi être prévu pour elle (config.json → espace_paroles_langues)."""
+    if not le.espace_paroles_actif(config, langue) or express(brief):
         return ""                                  # express : création lancée tout de suite, pas de page à valider
     ep = brief.get("espace_paroles") if isinstance(brief.get("espace_paroles"), dict) else {}
     lien = str(ep.get("lien") or "").strip()
@@ -926,26 +985,52 @@ def publication_espace(dossier, brief, version):
 # ----------------------------------------------------------------------------------------------------------
 # Construction d'un email
 # ----------------------------------------------------------------------------------------------------------
-def variables_communes(config, brief, now):
+def variables_communes(config, brief, now, langue="fr", prefixe="", langue_chant=None):
+    """Variables de tous les modèles. langue = langue de l'email ; prefixe = préfixe de langue des liens vers le site
+    (« » en français : liens d'avant ; « /en »… sinon) ; langue_chant = langue du titre (typographie), défaut langue."""
     site = config["site"].rstrip("/")
+    confidentialite = config.get("confidentialite_url") or site + "/policies/privacy-policy"
+    if prefixe and urlsplit(confidentialite).hostname == urlsplit(site).hostname:
+        confidentialite = le.localiser(confidentialite, prefixe)
+    lc = langue_chant or langue
     return {
-        "site": site,
+        "site": le.localiser(site, prefixe) if prefixe else site,
         "site_affiche": urlsplit(site).hostname or site,
-        "confidentialite_url": config.get("confidentialite_url") or site + "/policies/privacy-policy",
+        "confidentialite_url": confidentialite,
         "logo_url": config.get("logo_url") or "",
         "commande": propre(brief.get("commande") or "", 30),
         "prenom": propre(brief.get("prenom") or "", 60),
-        "de_prenom": de(propre(brief.get("prenom") or "", 60)),
-        "titre": insecables(typo(propre(brief.get("titre") or "", 120), {})),
+        "de_prenom": de(propre(brief.get("prenom") or "", 60), langue),
+        "titre": insecables_l(typo_l(propre(brief.get("titre") or "", 120), {}, lc), lc),
         "client_prenom": prenom_client(brief),
         "annee": str(now.astimezone(PARIS).year),
         "pour_acheteur": True,
     }
 
 
-def date_livraison(brief, config, now):
+def date_client(instant, langue="fr", fuseau=None, now=None):
+    """Date et heure montrées au client, dans SON fuseau (brief.fuseau ; absent = heure de Paris).
+    fr : comme avant, « dimanche 25 octobre à 7 h 15 » (le modèle ajoute « (heure de Paris) ») ; fuseau loin de Paris
+    (ex. Québec) : « dimanche 25 octobre à 2 h 15 (heure locale, America/Toronto), soit dimanche 25 octobre à 7 h 15 »,
+    suivi du « (heure de Paris) » du modèle, inchangé.
+    en / es : « Sunday, October 25 at 2:15 AM (New York time) », mention comprise (les modèles n'en ajoutent pas)."""
+    if langue == "fr":
+        if not fuseau or fuseau in FUSEAUX_COMME_PARIS or not le.fuseau_valide(fuseau):
+            return date_fr(instant, ref=now)
+        z = ZoneInfo(fuseau)
+        return f"{date_fr(instant, z, ref=now)} ({precision_zone(z)}), soit {date_fr(instant, ref=now)}"
+    return langues.date_et_fuseau(instant, fuseau or "Europe/Paris", langue, ref=now)
+
+
+def date_et_mention(instant, langue="fr", fuseau=None, now=None):
+    """date_client avec la mention du fuseau toujours comprise (« … (heure de Paris) » en français)."""
+    return date_client(instant, langue, fuseau, now) + (" (heure de Paris)" if langue == "fr" else "")
+
+
+def date_livraison(brief, config, now, langue="fr", fuseau=None):
     """« lundi 26 octobre à 18 h 10 (heure de Paris) » si l'heure de commande est connue (commande_cree_le = createdAt
-    de Shopify, ou date avec heure) ; « lundi 26 octobre » si brief.json → date n'a que le jour (borne sûre : jour + 2)."""
+    de Shopify, ou date avec heure) ; « lundi 26 octobre » si brief.json → date n'a que le jour (borne sûre : jour + 2).
+    En anglais / espagnol, dans le fuseau du client : « Monday, October 26 at 12:10 PM (New York time) »."""
     delai = timedelta(hours=float(config["delai_livraison_heures"]))
     for champ in ("commande_cree_le", "cree_le", "date"):
         brut = str(brief.get(champ) or "").strip()
@@ -958,9 +1043,11 @@ def date_livraison(brief, config, now):
                 continue
             fin = jour + timedelta(days=int(-(-delai.total_seconds() // 86400)))   # 48 h -> jour + 2 (fin de journée)
             midi = localiser(datetime(fin.year, fin.month, fin.day, 12))
+            if langue != "fr":
+                return langues.date_texte(midi, "Europe/Paris", langue, heure=False, ref=now)
             return date_fr(midi, heure=False, ref=now)
         try:
-            return date_fr(lire_date(brut, champ) + delai, ref=now) + " (heure de Paris)"
+            return date_et_mention(lire_date(brut, champ) + delai, langue, fuseau, now)
         except Arret:
             continue
     return ""
@@ -975,16 +1062,40 @@ def limite_de_l_apercu(dossier, nom_fichier):
         return None
 
 
+def langues_de_l_email(brief, modele, config):
+    """(langue de l'email, langue des paroles). Email à l'acheteur : brief.langue ; email cadeau (E4) : brief.langue_chant.
+    Une langue non prise en charge ou absente de config.json → langues_actives ARRÊTE tout (jamais de repli vers le
+    français)."""
+    lc = le.langue_chanson(brief)
+    if lc is None:
+        raise Arret(E_USAGE, f"brief.json → langue_chant « {le.valeur_brute(brief, 'langue_chant')[:20]} » non prise en "
+                             f"charge (fr, en, es) : rien n’est envoyé (jamais de repli vers le français).")
+    langue = lc if MODELES[modele][1] == "destinataire" else le.langue_acheteur(brief)
+    if langue is None:
+        raise Arret(E_USAGE, f"brief.json → langue « {le.valeur_brute(brief, 'langue')[:20]} » non prise en charge "
+                             f"(fr, en, es) : rien n’est envoyé (jamais de repli vers le français).")
+    actives = le.langues_actives(config)
+    if langue not in actives:
+        raise Arret(E_USAGE, f"langue « {langue} » pas active (config.json → langues_actives : {', '.join(actives)}) : "
+                             f"rien n’est envoyé.")
+    return langue, lc
+
+
 def construire(dossier, modele, a, config, now, depart=None, limite_apercu=None, journal=None):
     """depart = heure d'envoi programmée (sinon maintenant) : l'échéance de réponse se compte à partir de là.
     limite_apercu = heure limite montrée par le dernier --dry-run : reprise si elle laisse encore la fenêtre presque
     entière (à TOLERANCE_APERCU près), pour que l'email parte tel qu'il a été validé."""
     brief = lire_brief(dossier)
     depart = depart or now
-    v = variables_communes(config, brief, now)
+    langue, lc = langues_de_l_email(brief, modele, config)
+    au_destinataire = MODELES[modele][1] == "destinataire"
+    # liens vers le site : préfixe de la langue de la chanson pour le destinataire, _racine de la commande pour l'acheteur
+    v = variables_communes(config, brief, now, langue,
+                           le.prefixe(lc, config) if au_destinataire else le.racine_acheteur(brief, config), lc)
+    fz = None if au_destinataire else le.fuseau_acheteur(brief)       # heures dans le fuseau de l'acheteur
     if not v["prenom"]:
         raise Arret(E_USAGE, "brief.json : « prenom » manquant")
-    info = {"limite": None}
+    info = {"limite": None, "langue": langue}
     x = express(brief)
     v["express"] = x
     cadeau = brief.get("cadeau") if isinstance(brief.get("cadeau"), dict) else {}
@@ -993,10 +1104,10 @@ def construire(dossier, modele, a, config, now, depart=None, limite_apercu=None,
     if modele in ("paroles", "paroles-modifiees"):
         if not v["titre"]:
             raise Arret(E_USAGE, "brief.json : « titre » manquant")
-        sections, remplacements = sections_paroles(dossier, brief)
-        v["html_paroles"], v["paroles_texte"] = bloc_paroles(v["titre"], sections)
-        v["html_questions"], v["questions_texte"] = questions(dossier, brief, a, remplacements)
-        v["lien_paroles"] = info["lien_paroles"] = lien_espace_paroles(brief, config, now)
+        sections, remplacements = sections_paroles(dossier, brief, langue, lc)
+        v["html_paroles"], v["paroles_texte"] = bloc_paroles(v["titre"], sections, langue)
+        v["html_questions"], v["questions_texte"] = questions(dossier, brief, a, remplacements, langue)
+        v["lien_paroles"] = info["lien_paroles"] = lien_espace_paroles(brief, config, now, langue)
         v["lien_paroles_affiche"] = re.sub(r"^https://", "", v["lien_paroles"])
         v["limite"] = v["limite_courte"] = v["livraison"] = ""
         if not x:
@@ -1011,27 +1122,27 @@ def construire(dossier, modele, a, config, now, depart=None, limite_apercu=None,
                         depart + fenetre - TOLERANCE_APERCU <= limite_apercu <= depart + fenetre + TOLERANCE_APERCU:
                     limite = limite_apercu                   # l'heure validée sur l'aperçu (envoi dans le quart d'heure)
             info["limite"] = limite
-            v["limite"] = date_fr(limite, ref=now)
-            v["limite_courte"] = date_fr(limite, ref=now)
+            v["limite"] = date_client(limite, langue, fz, now)
+            v["limite_courte"] = date_client(limite, langue, fz, now)
             if modele == "paroles-modifiees":
                 livraison = limite + timedelta(hours=float(config["delai_livraison_heures"]))
-                v["livraison"] = date_fr(livraison, ref=now) + " (heure de Paris)"
+                v["livraison"] = date_et_mention(livraison, langue, fz, now)
             elif a.livraison:
-                v["livraison"] = date_fr(lire_date(a.livraison, "--livraison"), ref=now) + " (heure de Paris)"
+                v["livraison"] = date_et_mention(lire_date(a.livraison, "--livraison"), langue, fz, now)
             else:
-                v["livraison"] = date_livraison(brief, config, now)
+                v["livraison"] = date_livraison(brief, config, now, langue, fz)
         v["version"] = str(a.version)
-        v["changements"] = insecables(propre(a.changements or "", 1500)) if modele == "paroles-modifiees" else ""
+        v["changements"] = insecables_l(propre(a.changements or "", 1500), langue) if modele == "paroles-modifiees" else ""
         v["html_changements"] = nl2br(v["changements"])
 
     if modele in ("tada", "cadeau", "cadeau-parti"):
-        v["lien"] = lien_page(brief, a, config, dossier)
+        v["lien"] = lien_page(brief, a, config, dossier, lc)
         u = urlsplit(v["lien"])
         v["lien_affiche"] = u.hostname + u.path
 
     if modele == "tada":
-        l = telechargements(dossier, brief)
-        v["html_telechargements"] = bloc_encadre("À télécharger sur la page", [esc(x) for x in l]) if l else ""
+        l = telechargements(dossier, brief, langue)
+        v["html_telechargements"] = bloc_encadre(le.texte("dl_titre", langue), [esc(x) for x in l]) if l else ""
         v["telechargements_texte"] = "\n".join(f"- {x}" for x in l)
         v["destinataire"] = propre(cadeau.get("destinataire") or "", 60)
         v["cadeau_programme"] = bool(cadeau.get("email") and cadeau.get("envoi_iso"))
@@ -1046,6 +1157,8 @@ def construire(dossier, modele, a, config, now, depart=None, limite_apercu=None,
             v["cadeau_programme"], v["cadeau_immediat"] = False, True
         if v["cadeau_programme"]:
             z = zone_du_libelle(cadeau.get("envoi_le"))
+            if langue != "fr" and not re.search(r"\([A-Za-z]+/", cadeau.get("envoi_le") or "") and le.fuseau_cadeau(brief):
+                z = ZoneInfo(le.fuseau_cadeau(brief))     # libellé sans fuseau : celui choisi pour le cadeau (cadeau_fuseau)
             # date réelle d'E4 si déjà programmé (elle a pu être changée), sinon celle du questionnaire
             quand = lire_date(e4[-1]["programme_pour"]) if e4 and e4[-1].get("programme_pour") \
                 else lire_date(cadeau["envoi_iso"], "date du cadeau")
@@ -1056,36 +1169,40 @@ def construire(dossier, modele, a, config, now, depart=None, limite_apercu=None,
                      f"L’email dit donc « vient de la recevoir » : envoyez le cadeau MAINTENANT avec "
                      f"« send {a.dossier} cadeau » (pas schedule).")
             else:
-                v["cadeau_date"] = f"{date_fr(quand, z, ref=now)} ({precision_zone(z)})"
+                v["cadeau_date"] = (f"{date_fr(quand, z, ref=now)} ({precision_zone(z)})" if langue == "fr"
+                                    else langues.date_et_fuseau(quand, z, langue, ref=now))
         if (v["cadeau_programme"] or v["cadeau_immediat"]) and not v["destinataire"]:
-            v["destinataire"] = "la personne qui la reçoit"
+            v["destinataire"] = le.texte("destinataire_tada", langue)
 
     if modele in ("cadeau", "cadeau-parti"):
         if not cadeau.get("email"):
             raise Arret(E_USAGE, "pas d’envoi cadeau dans brief.json (cadeau.email vide)")
         v["destinataire"] = propre(cadeau.get("destinataire") or "", 60)
         v["destinataire_email"] = propre(cadeau.get("email"), 254)
-        v["signature"] = signature_cadeau(cadeau)
-        v["a_ont"] = accord(v["signature"], cadeau)
-        v["signature_tiers"] = bool(v["signature"]) and not premiere_personne(v["signature"])
+        v["signature"] = signature_cadeau(cadeau, langue)
+        v["a_ont"] = accord(v["signature"], cadeau, langue)
+        v["signature_tiers"] = bool(v["signature"]) and not premiere_personne(v["signature"], langue)
         v["message"] = propre(cadeau.get("message") or "", 1000)
         v["html_message"] = nl2br(v["message"])
         v["avec_message"] = bool(v["message"])
         v["pour_acheteur"] = modele != "cadeau"
-        v["de_destinataire"] = de(v["destinataire"])
+        v["de_destinataire"] = de(v["destinataire"], langue)
         if modele == "cadeau-parti" and not v["destinataire"]:
-            v["destinataire"], v["de_destinataire"] = "votre destinataire", "de votre destinataire"
+            v["destinataire"], v["de_destinataire"] = le.texte("destinataire_e5", langue), le.texte("de_destinataire_e5", langue)
 
-    meta = json.loads(lire_modele("modeles.json"))
-    m = meta[modele]
+    meta = json.loads(lire_modele("modeles.json", langue))
+    m = meta.get(modele)
+    if not isinstance(m, dict) or "objet" not in m or "apercu" not in m:
+        raise Arret(E_USAGE, f"modèle {modele} absent de pipeline/emails/{langue}/modeles.json : rien n’est envoyé "
+                             f"(jamais de repli vers le français)")
     objet = une_ligne(rendre(m["objet"], v, False, modele + " (objet)"), 180)
     apercu = une_ligne(rendre(m["apercu"], v, False, modele + " (aperçu)"), 160)
     v["objet"], v["apercu"] = objet, apercu
-    contenu_html = rendre(lire_modele(modele + ".html"), v, True, modele + ".html")
-    contenu_txt = rendre(lire_modele(modele + ".txt"), v, False, modele + ".txt")
+    contenu_html = rendre(lire_modele(modele + ".html", langue), v, True, modele + ".html")
+    contenu_txt = rendre(lire_modele(modele + ".txt", langue), v, False, modele + ".txt")
     base = dict(v, html_contenu=contenu_html, contenu=contenu_txt.strip())
-    page = rendre(lire_modele("_base.html"), base, True, "_base.html")
-    texte = rendre(lire_modele("_base.txt"), base, False, "_base.txt")
+    page = rendre(lire_modele("_base.html", langue), base, True, "_base.html")
+    texte = rendre(lire_modele("_base.txt", langue), base, False, "_base.txt")
     texte = re.sub(r"\n{3,}", "\n\n", texte).strip() + "\n"
 
     if a.a:
@@ -1343,8 +1460,8 @@ def cmd_envoyer(a, config, programme_demande):
         nom_fichier = f"{modele}-v{a.version}" + ("-test" if a.a else "")
         limite_apercu = None if a.dry_run else limite_de_l_apercu(dossier, nom_fichier)
         info = construire(dossier, modele, a, config, now, depart=programme, limite_apercu=limite_apercu, journal=j)
-        if modele in ("paroles", "paroles-modifiees") and config.get("espace_paroles") and not info.get("lien_paroles") \
-                and not express(info["brief"]):
+        if modele in ("paroles", "paroles-modifiees") and le.espace_paroles_actif(config, info["langue"]) \
+                and not info.get("lien_paroles") and not express(info["brief"]):
             msg = (f"espace paroles activé mais pas de lien pour {dossier.name} : lancez d’abord « python3 pipeline/"
                    f"lien_paroles.py lien {a.dossier} » (puis publier, boutique/ESPACE-PAROLES.md §6).")
             if a.dry_run or a.a:
@@ -1367,6 +1484,8 @@ def cmd_envoyer(a, config, programme_demande):
         def resume():
             lignes = [f"Email {MODELES[modele][0]} « {modele} » v{a.version} pour {dossier.name}",
                       f"  À : {info['a']}", f"  Objet : {info['objet']}",
+                      *([f"  Langue : {langues.NOMS_LANGUES[info['langue']]} (modèles pipeline/emails/{info['langue']}/)"]
+                        if info["langue"] != "fr" else []),
                       f"  Réponses vers : {config.get('repondre_a') or '(à régler)'}"]
             if programme:
                 lignes.append(f"  Programmé pour : {date_fr(programme, ref=now)} (heure de Paris) = {iso_resend(programme)}")
@@ -1453,6 +1572,8 @@ def cmd_envoyer(a, config, programme_demande):
                            "limite_reponse": iso_paris(info["limite"]) if info["limite"] else None})
             if empreinte:
                 entree["empreinte"] = empreinte
+            if info["langue"] != "fr":
+                entree["langue"] = info["langue"]
             entree.setdefault("cree_le", iso_paris(now))
             if MODELES[modele][2]:
                 entree["lie"] = MODELES[modele][2]
@@ -1672,6 +1793,14 @@ def cmd_verifier(a, config):
            + (" (la tâche Mechanic ne doit pas l’envoyer aussi)" if config.get("canal_cadeau") == "resend"
               else " (le script refuse cadeau / cadeau-parti)"))
     code = OK
+    actives = le.langues_actives(config)
+    sortie(f"  langues des emails : {', '.join(actives)} · espace paroles : "
+           f"{', '.join(le.espace_paroles_langues(config)) or '(aucune)'} · préfixes des liens : "
+           + ", ".join(f"{l} « {le.prefixe(l, config) or '/'} »" for l in actives))
+    manquants = [f"{l}/{f}" for l in actives for f in FICHIERS_MODELES if not (DOSSIER_MODELES / l / f).exists()]
+    if manquants:
+        sortie("  ✗ modèles d’email manquants (ces emails seraient refusés) : " + ", ".join(manquants))
+        code = E_USAGE
     try:
         controler_config_envoi(config)
         sortie("  ✓ réglages complets")

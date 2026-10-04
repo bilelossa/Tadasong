@@ -1,0 +1,23 @@
+{
+  "_note": "Objet et texte d'aperçu (la ligne grise sous l'objet dans la boîte de réception) de chaque email, en ANGLAIS (version neutre, orthographe américaine). Mêmes balises et mêmes variables que pipeline/emails/fr/modeles.json.",
+  "paroles": {
+    "objet": "{% if express %}The lyrics for {{ de_prenom }} song are ready{% else %}Please approve: the lyrics for {{ de_prenom }} song{% endif %}",
+    "apercu": "{% if express %}We’ve started creating your song: spotted a mistake? Reply to this email quickly.{% else %}Approve them (or reply OK) to start creating right away, or tell us what to change.{% endif %}"
+  },
+  "paroles-modifiees": {
+    "objet": "Updated lyrics: {{ de_prenom }} song (version {{ version }})",
+    "apercu": "{% if express %}Here are the corrected lyrics.{% else %}Here’s the new version: approve it (or reply OK) to start creating right away.{% endif %}"
+  },
+  "tada": {
+    "objet": "Ta-da! {{ de_prenom }} song is ready",
+    "apercu": "Its private page is waiting for you: listen, read the lyrics, download."
+  },
+  "cadeau": {
+    "objet": "{% if signature %}{{ signature }} {{ a_ont }} sent you a song · Tadasong{% else %}A song was written just for you · Tadasong{% endif %}",
+    "apercu": "{% if destinataire %}{{ destinataire }}, your{% else %}Your{% endif %} personalized song is waiting for you on its private tadasong.com page. One click to listen."
+  },
+  "cadeau-parti": {
+    "objet": "That’s it: the gift for {{ destinataire }} is on its way",
+    "apercu": "The gift email for {{ destinataire }} was just sent, with the “Open my gift” button."
+  }
+}

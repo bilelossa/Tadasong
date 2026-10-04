@@ -1,0 +1,263 @@
+{
+  "general": {
+    "skip_to_content": "Ir al contenido",
+    "back_home": "Volver al inicio",
+    "continue": "Continuar",
+    "see_offers": "Ver los packs",
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "regular_price": "Precio habitual",
+      "sale_price": "Precio rebajado",
+      "from_price": "desde"
+    }
+  },
+  "collections": {
+    "eyebrow": "Nuestras creaciones",
+    "empty": "Todavía no hay creaciones en esta colección.",
+    "view": "Descubrir",
+    "all_title": "Todas las colecciones"
+  },
+  "search": {
+    "eyebrow": "Búsqueda",
+    "title": "¿Qué estás buscando?",
+    "placeholder": "Una canción, un pack, una ocasión…",
+    "submit": "Buscar",
+    "results": "Resultados para «{{ terms }}»",
+    "no_results": "No hay resultados para «{{ terms }}». Prueba con otra palabra."
+  },
+  "not_found": {
+    "eyebrow": "Error 404",
+    "title": "El telón ha caído sobre esta página.",
+    "text": "No existe o ha cambiado de dirección. El escenario principal te espera.",
+    "cta": "Volver al inicio"
+  },
+  "password": {
+    "eyebrow": "Muy pronto",
+    "title": "El telón se levanta muy pronto.",
+    "text": "Tadasong prepara su primera función: canciones y videoclips donde tu hijo o tu hija es la estrella.",
+    "label": "Contraseña de la tienda",
+    "submit": "Entrar",
+    "admin": "¿Administras esta tienda?",
+    "admin_link": "Inicia sesión aquí"
+  },
+  "blogs": {
+    "eyebrow": "El diario",
+    "read_more": "Leer más",
+    "back": "Volver al diario",
+    "empty": "Todavía no hay artículos."
+  },
+  "customer": {
+    "eyebrow": "Área de cliente",
+    "login": {
+      "title": "Iniciar sesión",
+      "text": "Encuentra tus pedidos y sigue su entrega.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "create": "Crear una cuenta",
+      "guest": "Continuar sin cuenta",
+      "no_account": "¿Todavía no tienes cuenta?"
+    },
+    "recover": {
+      "title": "Restablecer la contraseña",
+      "text": "Te enviamos un correo para elegir una nueva contraseña.",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "success": "Te acabamos de enviar un correo."
+    },
+    "register": {
+      "title": "Crear una cuenta",
+      "text": "Para encontrar tus pedidos y seguir su entrega.",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear mi cuenta",
+      "have_account": "¿Ya tienes cuenta?"
+    },
+    "account": {
+      "title": "Mi cuenta",
+      "hello": "Hola, {{ name }}",
+      "orders": "Mis pedidos",
+      "no_orders": "Todavía no has hecho ningún pedido.",
+      "order": "Pedido",
+      "date": "Fecha",
+      "payment": "Pago",
+      "status": "Estado",
+      "total": "Total",
+      "details": "Mis datos",
+      "addresses": "Mis direcciones ({{ number }})",
+      "logout": "Cerrar sesión"
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "date": "Realizado el {{ date }}",
+      "cancelled": "Pedido cancelado el {{ date }}",
+      "product": "Creación",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Entrega",
+      "tax": "Impuestos",
+      "discount": "Descuento",
+      "billing": "Dirección de facturación",
+      "shipping_address": "Dirección de entrega",
+      "payment_status": "Pago: {{ status }}",
+      "fulfillment_status": "Entrega: {{ status }}",
+      "back": "Volver a mi cuenta"
+    },
+    "addresses": {
+      "title": "Mis direcciones",
+      "add": "Añadir una dirección",
+      "edit": "Modificar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Eliminar esta dirección?",
+      "default": "Dirección predeterminada",
+      "set_default": "Usar como dirección predeterminada",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "company": "Empresa",
+      "address1": "Dirección",
+      "address2": "Piso, puerta, etc.",
+      "city": "Ciudad",
+      "country": "País",
+      "province": "Provincia / Región",
+      "zip": "Código postal",
+      "phone": "Teléfono",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "back": "Volver a mi cuenta"
+    },
+    "reset_password": {
+      "title": "Nueva contraseña",
+      "text": "Elige una nueva contraseña para tu cuenta.",
+      "password": "Contraseña",
+      "confirm": "Confirmar la contraseña",
+      "submit": "Guardar"
+    },
+    "activate_account": {
+      "title": "Activar mi cuenta",
+      "text": "Elige una contraseña para activar tu cuenta.",
+      "password": "Contraseña",
+      "confirm": "Confirmar la contraseña",
+      "submit": "Activar mi cuenta",
+      "decline": "Rechazar la invitación"
+    }
+  },
+  "date_formats": {
+    "short_date": "%d/%m/%Y"
+  },
+  "boutique": {
+    "seo": {
+      "page": "página {{ number }}",
+      "og_locale": "es_ES"
+    },
+    "punct": {
+      "colon_html": ":"
+    },
+    "a11y": {
+      "main_nav": "Navegación principal",
+      "menu_open": "Abrir el menú",
+      "menu_close": "Cerrar el menú",
+      "footer_nav": "Pie de página",
+      "pagination": "Paginación",
+      "anim_pause": "Pausar la animación",
+      "anim_play": "Reanudar la animación",
+      "video_pause": "Pausar",
+      "stars_5": "5 de 5 estrellas"
+    },
+    "js": {
+      "demo_pause": "Pausa",
+      "demo_resume": "Reanudar"
+    },
+    "footer": {
+      "country_label": "País y moneda",
+      "country_hint": "Los precios y el pago siguen la moneda del país elegido.",
+      "country_hint_auto": "La página se actualiza en cuanto eliges un país.",
+      "country_button": "Confirmar",
+      "language_label": "Idioma",
+      "language_hint_auto": "La página se actualiza en cuanto eliges un idioma.",
+      "both_hint_auto": "La página se actualiza en cuanto eliges un idioma o un país."
+    },
+    "illustrations": {
+      "form": {
+        "start_aria": "Empezar el cuestionario",
+        "question_html": "¿Quién es la estrella de la canción?",
+        "mode_a": "La escribimos por ti",
+        "mode_b": "Escribo mi letra",
+        "mode_b_aria": "Escribo mi letra: empezar el cuestionario",
+        "first_name": "Nombre",
+        "pronounce_html": "¿Cómo se pronuncia? <small>opcional</small>",
+        "pronounce_value": "a-dam",
+        "pronounce_hint": "«a» como en «amigo»",
+        "passions_html": "Lo que más le gusta <small>3 máx.</small>",
+        "chip_1": "El espacio",
+        "chip_2": "Su perro Pixel",
+        "chip_3": "Los cohetes",
+        "tone": "El tono",
+        "tone_1": "Tierno",
+        "tone_2": "Divertido",
+        "tone_3": "Épico"
+      },
+      "lyrics": {
+        "head_html": "Letra para Adam · versión&nbsp;2",
+        "badge": "Por validar",
+        "tag": "[Estribillo]",
+        "lines_html": "Adam, Adam, capitán del espacio<br>Nada te detiene, valiente y sin cansancio<br><mark>Con Pixel a tu lado, llegas cada vez más alto</mark><br>Adam, Adam, ¡nuestro héroe, nuestro astro!",
+        "note_html": "<strong>Tu petición</strong>«¿Puedes añadir a Pixel en el estribillo?» <em>Hecho.</em>",
+        "ask_change": "Pedir un cambio",
+        "approve": "Validar la letra"
+      },
+      "fan": {
+        "character_sheet": "Ficha del personaje",
+        "status": "En creación · música, voz, animación"
+      },
+      "deliver": {
+        "notif_title_html": "¡La canción de Adam está lista!",
+        "notif_meta": "Tadasong · ahora mismo",
+        "private_page": "Página de regalo privada",
+        "song_title": "Adam, capitán del espacio",
+        "send_day_html": "Envío el gran día"
+      }
+    },
+    "gift": {
+      "mail_from_label": "De",
+      "mail_to_label": "Para"
+    },
+    "offers": {
+      "lead_sale": "Un precio claro, que pagas una sola vez: sin suscripción. El precio tachado es nuestro precio habitual. Cada pack incluye la letra para validar antes de crear, entrega en 48 h y página de regalo."
+    },
+    "contact": {
+      "eyebrow": "¿Alguna pregunta?",
+      "lead": "¿Una idea, una pregunta, un problema con un pedido? Escríbenos.",
+      "name_label": "Tu nombre y apellidos",
+      "email_label": "Tu correo electrónico",
+      "order_label": "Número de pedido",
+      "order_help": "Por ejemplo, #1001: aparece en el correo de confirmación.",
+      "message_label": "Tu mensaje",
+      "required_note": "Campos obligatorios. Tu dirección solo sirve para responderte.",
+      "submit_label": "Enviar el mensaje",
+      "success_text": "Gracias, tu mensaje se ha enviado. Te respondemos por correo en menos de 24 h.",
+      "error_title": "El mensaje no se ha enviado. Revisa estos campos:",
+      "email_intro": "¿Prefieres el correo? Escríbenos a",
+      "delay_text": "Una persona de verdad te responde en menos de 24 h.",
+      "lyrics_text": "¿Una pregunta sobre tu letra? Responde al correo con el que te la enviamos.",
+      "optional": "(opcional)"
+    },
+    "collections": {
+      "count_one": "{{ number }} creación",
+      "count_other": "{{ number }} creaciones"
+    },
+    "page": {
+      "eyebrow": "Tadasong"
+    }
+  }
+}

@@ -13,13 +13,20 @@
       endif
     endif
   endfor
+  # introduction « promotion » : réglage lead_sale s'il est rempli, sinon le texte de la langue du site (boutique.offers.lead_sale)
+  # anglais : symbole avant le montant (« €34.90 »), comme snippets/price.liquid ; français et espagnol : après
+  assign cur_first = false
+  assign offers_lang = request.locale.iso_code | slice: 0, 2
+  if offers_lang == 'en'
+    assign cur_first = true
+  endif
 -%}
 <section class="section offers" id="offres" aria-labelledby="offres-title">
   <div class="container">
     <header class="section-head section-head--center" data-reveal>
       <p class="eyebrow">{{ section.settings.eyebrow }}</p>
       <h2 id="offres-title">{{ section.settings.heading }}</h2>
-      <p class="lead">{% if offers_on_sale and section.settings.lead_sale != blank %}{{ section.settings.lead_sale }}{% else %}{{ section.settings.lead }}{% endif %}</p>
+      <p class="lead">{% if offers_on_sale %}{% if section.settings.lead_sale != blank %}{{ section.settings.lead_sale }}{% else %}{{ 'boutique.offers.lead_sale' | t }}{% endif %}{% else %}{{ section.settings.lead }}{% endif %}</p>
     </header>
 
     <div class="plans">
@@ -50,10 +57,10 @@
             {%- assign plan_cents = plan_variant.price -%}
             {%- assign plan_was = plan_variant.compare_at_price | default: 0 -%}
             {%- if plan_was > plan_cents %}
-          <p class="plan-was"><span class="sr-only">{{ 'products.product.regular_price' | t }}&nbsp;: </span><s>{% render 'price', amount: plan_was %}</s></p>
-          <p class="plan-price plan-price--sale"><span class="sr-only">{{ 'products.product.sale_price' | t }}&nbsp;: </span><span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span><span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span></p>
+          <p class="plan-was"><span class="sr-only">{{ 'products.product.regular_price' | t }}{{ 'boutique.punct.colon_html' | t }} </span><s>{% render 'price', amount: plan_was %}</s></p>
+          <p class="plan-price plan-price--sale"><span class="sr-only">{{ 'products.product.sale_price' | t }}{{ 'boutique.punct.colon_html' | t }} </span>{% if cur_first %}<span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span>{% endif %}<span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span>{% unless cur_first %}<span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span>{% endunless %}</p>
             {%- else %}
-          <p class="plan-price"><span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span><span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span></p>
+          <p class="plan-price">{% if cur_first %}<span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span>{% endif %}<span class="amount">{% render 'price', amount: plan_cents, part: 'amount' %}</span>{% unless cur_first %}<span class="cur">{% render 'price', amount: plan_cents, part: 'currency' %}</span>{% endunless %}</p>
             {%- endif %}
           {%- else %}
           <p class="plan-price"><span class="amount">{{ block.settings.price_amount }}</span><span class="cur">{{ block.settings.price_currency }}</span></p>
@@ -95,7 +102,7 @@
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Le programme" },
     { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "Choisissez <em>son spectacle.</em>", "info": "La partie en italique s'affiche en framboise." },
     { "type": "inline_richtext", "id": "lead", "label": "Introduction", "default": "Un prix clair, payé une fois : pas d’abonnement, pas de faux prix barrés. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau." },
-    { "type": "inline_richtext", "id": "lead_sale", "label": "Introduction pendant une promotion", "default": "Un prix clair, payé une fois : pas d’abonnement. Le prix barré est notre prix habituel. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau.", "info": "Remplace l'introduction dès qu'un pack ou une option affiche un prix barré (ex. Black Friday). Vide = introduction habituelle." },
+    { "type": "inline_richtext", "id": "lead_sale", "label": "Introduction pendant une promotion", "info": "Remplace l'introduction dès qu'un pack ou une option affiche un prix barré (ex. Black Friday). Vide = texte de la langue du site (fichiers de langue, boutique.offers.lead_sale)." },
     { "type": "header", "content": "Options (les options sont des blocs)" },
     { "type": "text", "id": "options_title", "label": "Titre des options", "default": "Les options" },
     { "type": "text", "id": "options_subtitle", "label": "Sous-titre des options", "default": "À ajouter au moment de la commande, sur tous les packs." },

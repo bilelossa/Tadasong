@@ -140,7 +140,7 @@
     copyBtn.hidden = false;
     copyBtn.addEventListener('click', function () {
       navigator.clipboard.writeText(pageUrl).then(function () {
-        say(copyBtn.getAttribute('data-done') || 'Lien copié');
+        say(copyBtn.getAttribute('data-done') || (window.TADA_T && window.TADA_T.copyDone) || 'Lien copié');
       }, function () {});
     });
   }

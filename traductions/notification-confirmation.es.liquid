@@ -1,0 +1,101 @@
+{%- comment -%} ===== TADASONG · bloc « Et maintenant ? » · version ESPAGNOLE (traductions/notification-confirmation.es.liquid, 04/10/2026) =====
+  Où le coller : Paramètres → Notifications → Confirmation de commande → Localiser → Español,
+  sur la ligne juste après celle qui contient {{ email_body }} (même place que le bloc français, boutique/NOTIFICATIONS.md §1).
+  Même logique que le bloc français. Ajouts nécessaires pour les commandes passées en espagnol (questionnaire v2) :
+  - pack et option lus aussi dans les propriétés cachées _pack (premium) et _option (express) ;
+  - envoi au destinataire lu d'abord dans _cadeau, _cadeau_prenom, _cadeau_email, _cadeau_quand (ISO 8601 ou "pret"), _cadeau_fuseau,
+    puis, en secours, dans les clés françaises de l'ancien questionnaire et les attributs « Cadeau – … » ;
+  - date mise en forme à l'espagnole (25 de diciembre de 2026, a las 08:00) dans le fuseau choisi par l'acheteur ;
+  - option express reconnue aussi sous le titre espagnol « exprés ».
+{%- endcomment -%}
+{%- assign tds_premium = false -%}
+{%- assign tds_express = false -%}
+{%- for tds_line in line_items -%}
+  {%- assign tds_titre = tds_line.title | downcase -%}
+  {%- if tds_titre contains 'premium' -%}{%- assign tds_premium = true -%}{%- endif -%}
+  {%- if tds_titre contains 'express' or tds_titre contains 'exprés' -%}{%- assign tds_express = true -%}{%- endif -%}
+  {%- for tds_prop in tds_line.properties -%}
+    {%- if tds_prop.first == '_pack' and tds_prop.last == 'premium' -%}{%- assign tds_premium = true -%}{%- endif -%}
+    {%- if tds_prop.first == '_option' and tds_prop.last == 'express' -%}{%- assign tds_express = true -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign tds_cadeau_email = attributes['Cadeau – email'] -%}
+{%- assign tds_renonciation = attributes['Renonciation rétractation'] | default: attributes['Fourniture immédiate et renonciation au droit de rétractation'] -%}
+{%- comment -%} Envois au destinataire : une entrée par chanson-cadeau, champs séparés par |~| et entrées par #~# {%- endcomment -%}
+{%- assign tds_envois = '' -%}
+{%- for tds_line in line_items -%}
+  {%- assign tds_v2_cadeau = '' -%}{%- assign tds_v2_dest = '' -%}{%- assign tds_v2_mail = '' -%}{%- assign tds_v2_quand = '' -%}{%- assign tds_v2_fuseau = '' -%}
+  {%- assign tds_fr_dest = '' -%}{%- assign tds_fr_mail = '' -%}{%- assign tds_fr_quand = '' -%}
+  {%- for tds_prop in tds_line.properties -%}
+    {%- if tds_prop.first == '_cadeau' -%}{%- assign tds_v2_cadeau = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == '_cadeau_prenom' -%}{%- assign tds_v2_dest = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == '_cadeau_email' -%}{%- assign tds_v2_mail = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == '_cadeau_quand' -%}{%- assign tds_v2_quand = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == '_cadeau_fuseau' -%}{%- assign tds_v2_fuseau = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == 'Cadeau – destinataire' -%}{%- assign tds_fr_dest = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == 'Cadeau – email' -%}{%- assign tds_fr_mail = tds_prop.last -%}{%- endif -%}
+    {%- if tds_prop.first == 'Cadeau – envoi le' -%}{%- assign tds_fr_quand = tds_prop.last | split: ' – ' | last -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign tds_dest = tds_v2_dest | default: tds_fr_dest -%}
+  {%- assign tds_mail = tds_v2_mail | default: tds_fr_mail -%}
+  {%- assign tds_quand = tds_v2_quand | default: tds_fr_quand -%}
+  {%- if tds_v2_cadeau == 'non' -%}{%- assign tds_mail = '' -%}{%- endif -%}
+  {%- if tds_mail != blank -%}
+    {%- assign tds_envois = tds_envois | append: tds_dest | append: '|~|' | append: tds_mail | append: '|~|' | append: tds_quand | append: '|~|' | append: tds_v2_fuseau | append: '#~#' -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if tds_envois == '' and tds_cadeau_email != blank -%}
+  {%- assign tds_quand = attributes['Cadeau – envoi le'] | split: ' – ' | last -%}
+  {%- assign tds_envois = attributes['Cadeau – destinataire'] | append: '|~|' | append: tds_cadeau_email | append: '|~|' | append: tds_quand | append: '|~|#~#' -%}
+{%- endif -%}
+{%- assign tds_mois = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre' | split: ',' -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 16px;background:#EFEAFB;border-radius:14px;">
+  <tr>
+    <td style="padding:20px 22px;color:#241330;font-size:16px;line-height:1.6;font-weight:500;">
+      <p style="margin:0 0 12px;font-size:20px;font-weight:700;color:#45185A;">¿Y ahora qué?</p>
+      {%- if tds_express %}
+      <p style="margin:0 0 10px;"><strong>1. Tu letra te llega por email con prioridad</strong> y empezamos a crear la canción enseguida, para cumplir con la opción exprés.</p>
+      <p style="margin:0 0 10px;"><strong>2. ¿Un error en un nombre o en algún detalle?</strong> Responde al email de la letra lo antes posible: lo corregimos antes de la entrega.</p>
+      <p style="margin:0 0 10px;"><strong>3. ¡Ta-da! Entrega en 24 h</strong> desde tu pedido: un email con el enlace a tu página privada (escuchar, leer la letra, descargar).</p>
+      {%- else %}
+      <p style="margin:0 0 10px;"><strong>1. Tu letra te llega por email en 24 h como máximo.</strong> Va escrita en el propio email, fácil de leer en el teléfono.</p>
+      <p style="margin:0 0 10px;"><strong>2. Apruébala en un clic</strong> (o responde “OK”) para empezar la creación enseguida, o pide un cambio. Si no sabemos nada de ti en 12 h, empezamos a crearla para cumplir el plazo. Un cambio hace que el plazo de entrega empiece de nuevo desde la nueva versión.</p>
+      <p style="margin:0 0 10px;"><strong>3. ¡Ta-da! Entrega en 48 h</strong> desde tu pedido: un email con el enlace a tu página privada (escuchar, leer la letra, descargar). El email de la letra te indica la fecha exacta.</p>
+      {%- endif %}
+      <p style="margin:0;">Para no perderte nada, guarda <strong>bonjour@tadasong.com</strong> en tus contactos.</p>
+      {%- if tds_premium %}
+      <p style="margin:12px 0 0;">Para tu pack Premium: si quieres añadir una foto para el avatar (es opcional), envíala respondiendo al email de tu letra.</p>
+      {%- endif %}
+      {%- assign tds_nb_envois = 0 -%}
+      {%- assign tds_liste = tds_envois | split: '#~#' -%}
+      {%- for tds_e in tds_liste -%}
+        {%- if tds_e != blank -%}
+          {%- assign tds_f = tds_e | split: '|~|' -%}
+          {%- assign tds_dest = tds_f[0] -%}{%- assign tds_mail = tds_f[1] -%}{%- assign tds_quand = tds_f[2] | strip -%}{%- assign tds_fuseau = tds_f[3] -%}
+          {%- assign tds_c4 = tds_quand | slice: 4 -%}{%- assign tds_c10 = tds_quand | slice: 10 -%}
+          {%- capture tds_date -%}
+            {%- if tds_c4 == '-' and tds_c10 == 'T' -%}
+              {%- assign tds_an = tds_quand | slice: 0, 4 -%}
+              {%- assign tds_mi = tds_quand | slice: 5, 2 | plus: 0 | minus: 1 -%}
+              {%- assign tds_jour = tds_quand | slice: 8, 2 | plus: 0 -%}
+              {{ tds_jour }} de {{ tds_mois[tds_mi] }} de {{ tds_an }}, a las {{ tds_quand | slice: 11, 5 }}{% if tds_fuseau != blank %} (zona horaria: {{ tds_fuseau | replace: '_', ' ' | escape }}){% endif %}
+            {%- elsif tds_quand == blank or tds_quand == 'pret' or tds_quand contains 'prêt' -%}
+              en cuanto la canción esté lista
+            {%- else -%}
+              {{ tds_quand | escape }}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- assign tds_nb_envois = tds_nb_envois | plus: 1 %}
+      <p style="margin:12px 0 0;"><strong>Envío a quien recibe el regalo</strong>: {{ tds_dest | escape }} ({{ tds_mail | escape }}).<br>Fecha de envío: {{ tds_date | strip }}.</p>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if tds_nb_envois > 0 %}
+      <p style="margin:8px 0 0;">{% if tds_nb_envois > 1 %}Cada regalo sale en su fecha{% else %}El regalo sale en esa fecha{% endif %}, una vez que la canción esté lista. Para cambiar o cancelar un envío, solo tienes que responder a este email.</p>
+      {%- endif %}
+    </td>
+  </tr>
+</table>
+{%- if tds_renonciation != blank %}
+<p style="margin:0 0 16px;font-size:13px;line-height:1.5;font-weight:500;color:#6B5A78;">Al pagar, marcaste la casilla: “Solicito el suministro inmediato de este contenido digital personalizado y reconozco que pierdo mi derecho de desistimiento”.</p>
+{%- endif %}
+{%- comment -%} ===== fin du bloc TADASONG ===== {%- endcomment -%}

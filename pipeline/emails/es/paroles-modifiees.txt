@@ -1,0 +1,29 @@
+{# E2b, version texte brut. #}Letra modificada: la canción {{ de_prenom }}
+
+Hola{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+¡Gracias por tu respuesta! Aquí tienes la versión {{ version }} de la letra de “{{ titre }}”, con los cambios que pediste.
+{% if changements %}
+Lo que cambiamos:
+{{ changements }}
+{% endif %}
+{% if express %}La creación continúa con esta versión. ¿Otro error? Responde a este email lo antes posible.{% else %}>> Valida esta versión (o responde OK a este email) para empezar la creación enseguida, o dinos qué cambiar.{% endif %}
+{% if lien_paroles %}
+>> Leer y validar mi letra: {{ lien_paroles }}
+{% endif %}{% if not express %}
+Si no sabemos nada de ti antes del {{ limite }}, empezamos la creación con esta versión para cumplir el plazo.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if not express %}¿Te gusta todo? {% if lien_paroles %}Un clic en “Está perfecta” en la página de tu letra, o una respuesta “OK” a este email, y la creación empieza en las horas siguientes.{% else %}Responde simplemente “OK” a este email: la creación empieza en las horas siguientes.{% endif %}
+
+El plazo de entrega vuelve a empezar desde esta nueva versión: tu canción llegará a más tardar el {{ livraison }}.
+
+{% endif %}Los nombres están escritos de forma normal en esta letra; al grabar, cuidamos mucho su pronunciación.
+
+¡Hasta muy pronto!
+El equipo de Tadasong

@@ -1,0 +1,87 @@
+{
+  "header.logo_label": {
+    "fr": "Tadasong — retour en haut de page",
+    "en": "Tadasong — back to top",
+    "es": "Tadasong — volver arriba"
+  },
+  "header.cta_label": {
+    "fr": "Créer sa chanson",
+    "en": "Create their song",
+    "es": "Crear su canción"
+  },
+  "header.menu_note": {
+    "fr": "Livrée en 48 h · paroles à valider avant la création",
+    "en": "Delivered within 48 hours · lyrics to approve before we create",
+    "es": "Entregada en 48 h · letra para aprobar antes de crearla"
+  },
+  "header.blocks.link_1.label": {
+    "fr": "Comment ça marche",
+    "en": "How it works",
+    "es": "Cómo funciona"
+  },
+  "header.blocks.link_2.label": {
+    "fr": "Démos",
+    "en": "Demos",
+    "es": "Demos"
+  },
+  "header.blocks.link_3.label": {
+    "fr": "Offres",
+    "en": "Pricing",
+    "es": "Precios"
+  },
+  "header.blocks.link_4.label": {
+    "fr": "Offrir",
+    "en": "Gifting",
+    "es": "Regalar"
+  },
+  "header.blocks.link_5.label": {
+    "fr": "FAQ",
+    "en": "FAQ",
+    "es": "FAQ"
+  },
+  "footer.tagline": {
+    "fr": "Ta-da ! La star, c’est toi.",
+    "en": "Ta-da! You’re the star.",
+    "es": "¡Ta-da! La estrella eres tú."
+  },
+  "footer.copyright": {
+    "fr": "© 2026 Tadasong · Chansons et clips personnalisés, créés avec l’aide de l’intelligence artificielle et vérifiés un par un.",
+    "en": "© 2026 Tadasong · Personalized songs and music videos, created with the help of artificial intelligence and checked one by one.",
+    "es": "© 2026 Tadasong · Canciones y videoclips personalizados, creados con ayuda de la inteligencia artificial y revisados uno a uno."
+  },
+  "footer.blocks.column_1.links": {
+    "fr": "Comment ça marche | #comment\nDémos | #demos\nOffres et prix | #offres\nOffrir | #offrir",
+    "en": "How it works | #comment\nDemos | #demos\nPackages and pricing | #offres\nGifting | #offrir",
+    "es": "Cómo funciona | #comment\nDemos | #demos\nPacks y precios | #offres\nRegalar | #offrir"
+  },
+  "footer.blocks.column_2.heading": {
+    "fr": "Aide",
+    "en": "Help",
+    "es": "Ayuda"
+  },
+  "footer.blocks.column_2.links": {
+    "fr": "FAQ | #faq\nSuivre ma commande | /account\nEspace client | /account\nContact | /pages/contact",
+    "en": "FAQ | #faq\nTrack my order | /account\nMy account | /account\nContact | /pages/contact",
+    "es": "Preguntas frecuentes | #faq\nSeguir mi pedido | /account\nMi cuenta | /account\nContacto | /pages/contact"
+  },
+  "footer.blocks.column_3.heading": {
+    "fr": "Légal",
+    "en": "Legal",
+    "es": "Legal"
+  },
+  "footer.blocks.column_3.links": {
+    "fr": "Confidentialité | /policies/privacy-policy\nCookies | /pages/cookies",
+    "en": "Privacy | /policies/privacy-policy\nCookies | /pages/cookies",
+    "es": "Privacidad | /policies/privacy-policy\nCookies | /pages/cookies"
+  },
+  "general.home_title": {
+    "fr": "Tadasong — Ta-da ! La chanson où votre enfant est la star",
+    "en": "Tadasong — Ta-da! The song where your child is the star",
+    "es": "Tadasong — ¡Ta-da! La canción en la que tu peque es la estrella"
+  },
+  "general.home_description": {
+    "fr": "Chansons et clips personnalisés à offrir : votre enfant devient la star de sa propre chanson. Paroles à valider avant la création, livrée en 48 h.",
+    "en": "Personalized songs and music videos to give as gifts: your child becomes the star of their very own song. Lyrics to approve before we create, delivered within 48 hours.",
+    "es": "Canciones y videoclips personalizados para regalar: tu peque se convierte en la estrella de su propia canción. Letra para aprobar antes de crearla, entregada en 48 h."
+  }
+}

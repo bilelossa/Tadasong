@@ -1,4 +1,5 @@
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: blog.title %}
+{%- assign blog_eyebrow = 'blogs.eyebrow' | t -%}
+{% render 'page-hero', eyebrow: blog_eyebrow, title: blog.title %}
 
 <section class="page-body">
   <div class="container">
@@ -30,7 +31,7 @@
 {
   "name": "Blog",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Le journal" }
+    { "type": "paragraph", "content": "Surtitre : fichiers de langue du thème (blogs.eyebrow)." }
   ]
 }
 {% endschema %}

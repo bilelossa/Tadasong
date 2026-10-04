@@ -1,0 +1,7 @@
+{
+  "description": "Même commande MIXTE : brief de la chanson v1 (Théo) → la ligne v1 est lue comme avant (clés françaises), JSON identique au cas 03, sans champ de langue.",
+  "meme_resultat_que": "cas/03_theo_demo",
+  "json_absent": [
+    "langue"
+  ]
+}

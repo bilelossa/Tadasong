@@ -1,0 +1,872 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "back_home": "Back to home",
+    "continue": "Continue",
+    "see_offers": "See the packages",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "eyebrow": "Made to measure",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Unavailable",
+      "unavailable": "Unavailable",
+      "choose": "Choose your option",
+      "price": "Price",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from_price": "from",
+      "reassurance": {
+        "lyrics": "Lyrics to approve before we create",
+        "delivery": "Delivered within 48 hours of payment",
+        "gift": "Gift page and scheduled sending"
+      }
+    }
+  },
+  "cart": {
+    "eyebrow": "Your cart",
+    "title": "Ready for the curtain to rise",
+    "empty": "Your cart is empty for now.",
+    "empty_cta": "Discover our packs",
+    "product": "Creation",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "update": "Update",
+    "subtotal": "Subtotal",
+    "taxes": "Taxes included where applicable. Secure payment on the next step.",
+    "checkout": "Go to checkout",
+    "waiver_hint": "Check the box above to go to checkout.",
+    "summary": "Summary"
+  },
+  "collections": {
+    "eyebrow": "Our creations",
+    "empty": "No creations in this collection yet.",
+    "view": "Discover",
+    "all_title": "All collections"
+  },
+  "search": {
+    "eyebrow": "Search",
+    "title": "What are you looking for?",
+    "placeholder": "A song, a package, an occasion…",
+    "submit": "Search",
+    "results": "Results for “{{ terms }}”",
+    "no_results": "No results for “{{ terms }}”. Try another word."
+  },
+  "not_found": {
+    "eyebrow": "Error 404",
+    "title": "The curtain has fallen on this page.",
+    "text": "It doesn’t exist or has moved. The main stage is waiting for you.",
+    "cta": "Back to home"
+  },
+  "password": {
+    "eyebrow": "Coming soon",
+    "title": "The curtain rises soon.",
+    "text": "Tadasong is getting ready for its opening night: songs and music videos where your child is the star.",
+    "label": "Store password",
+    "submit": "Enter",
+    "admin": "Are you the store owner?",
+    "admin_link": "Log in here"
+  },
+  "blogs": {
+    "eyebrow": "The journal",
+    "read_more": "Read more",
+    "back": "Back to the journal",
+    "empty": "No articles yet."
+  },
+  "customer": {
+    "eyebrow": "Your account",
+    "login": {
+      "title": "Log in",
+      "text": "Find your orders and follow their delivery.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "create": "Create an account",
+      "guest": "Continue without an account",
+      "no_account": "Don’t have an account yet?"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "text": "We’ll send you an email so you can choose a new password.",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "success": "We’ve just sent you an email."
+    },
+    "register": {
+      "title": "Create an account",
+      "text": "To find your orders and follow their delivery.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Create my account",
+      "have_account": "Already have an account?"
+    },
+    "account": {
+      "title": "My account",
+      "hello": "Hello {{ name }}",
+      "orders": "My orders",
+      "no_orders": "You haven’t placed any orders yet.",
+      "order": "Order",
+      "date": "Date",
+      "payment": "Payment",
+      "status": "Status",
+      "total": "Total",
+      "details": "My details",
+      "addresses": "My addresses ({{ number }})",
+      "logout": "Log out"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "cancelled": "Order canceled on {{ date }}",
+      "product": "Creation",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Delivery",
+      "tax": "Taxes",
+      "discount": "Discount",
+      "billing": "Billing address",
+      "shipping_address": "Delivery address",
+      "payment_status": "Payment: {{ status }}",
+      "fulfillment_status": "Delivery: {{ status }}",
+      "back": "Back to my account"
+    },
+    "addresses": {
+      "title": "My addresses",
+      "add": "Add an address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Delete this address?",
+      "default": "Default address",
+      "set_default": "Use as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "State / Region",
+      "zip": "ZIP / Postal code",
+      "phone": "Phone",
+      "save": "Save",
+      "cancel": "Cancel",
+      "back": "Back to my account"
+    },
+    "reset_password": {
+      "title": "New password",
+      "text": "Choose a new password for your account.",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "submit": "Save"
+    },
+    "activate_account": {
+      "title": "Activate my account",
+      "text": "Choose a password to activate your account.",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "submit": "Activate my account",
+      "decline": "Decline the invitation"
+    }
+  },
+  "date_formats": {
+    "short_date": "%B %-d, %Y"
+  },
+  "boutique": {
+    "seo": {
+      "page": "page {{ number }}",
+      "og_locale": "en_US"
+    },
+    "punct": {
+      "colon_html": ":"
+    },
+    "a11y": {
+      "main_nav": "Main navigation",
+      "menu_open": "Open menu",
+      "menu_close": "Close menu",
+      "footer_nav": "Footer",
+      "pagination": "Pagination",
+      "anim_pause": "Pause the animation",
+      "anim_play": "Play the animation",
+      "video_pause": "Pause",
+      "stars_5": "5 out of 5 stars"
+    },
+    "js": {
+      "demo_pause": "Pause",
+      "demo_resume": "Resume"
+    },
+    "footer": {
+      "country_label": "Country and currency",
+      "country_hint": "Prices and payment follow the currency of the country you choose.",
+      "country_hint_auto": "The page updates as soon as you choose a country.",
+      "country_button": "Confirm",
+      "language_label": "Language",
+      "language_hint_auto": "The page updates as soon as you choose a language.",
+      "both_hint_auto": "The page updates as soon as you choose a language or a country."
+    },
+    "illustrations": {
+      "form": {
+        "start_aria": "Start the questionnaire",
+        "question_html": "Who’s the star of the song?",
+        "mode_a": "We write it for you",
+        "mode_b": "I write my lyrics",
+        "mode_b_aria": "I write my lyrics: start the questionnaire",
+        "first_name": "First name",
+        "pronounce_html": "How do you say it? <small>optional</small>",
+        "pronounce_value": "AD-um",
+        "pronounce_hint": "“ad” as in “add”",
+        "passions_html": "Favorite things <small>3 max.</small>",
+        "chip_1": "Outer space",
+        "chip_2": "His dog Pixel",
+        "chip_3": "Rockets",
+        "tone": "The mood",
+        "tone_1": "Sweet",
+        "tone_2": "Funny",
+        "tone_3": "Epic"
+      },
+      "lyrics": {
+        "head_html": "Lyrics for Adam · version&nbsp;2",
+        "badge": "To approve",
+        "tag": "[Chorus]",
+        "lines_html": "Adam, Adam, captain of outer space<br>Nothing can stop you, you’re brave in every place<br><mark>With Pixel by your side, you’re flying way up high</mark><br>Adam, Adam, our hero in the sky!",
+        "note_html": "<strong>Your request</strong>“Can you add Pixel to the chorus?” <em>Done.</em>",
+        "ask_change": "Request a change",
+        "approve": "Approve the lyrics"
+      },
+      "fan": {
+        "character_sheet": "Character sheet",
+        "status": "In the making · music, vocals, animation"
+      },
+      "deliver": {
+        "notif_title_html": "Adam’s song is ready!",
+        "notif_meta": "Tadasong · just now",
+        "private_page": "Private gift page",
+        "song_title": "Adam, Captain of Outer Space",
+        "send_day_html": "Sent on the big day"
+      }
+    },
+    "gift": {
+      "mail_from_label": "From",
+      "mail_to_label": "To"
+    },
+    "offers": {
+      "lead_sale": "A clear price, paid once: no subscription. The crossed-out price is our regular price. Every package includes lyrics to approve before we create, delivery within 48 hours and a gift page."
+    },
+    "contact": {
+      "eyebrow": "Got a question?",
+      "lead": "An idea, a question, a problem with an order? Write to us.",
+      "name_label": "Your first and last name",
+      "email_label": "Your email address",
+      "order_label": "Order number",
+      "order_help": "For example #1001: you’ll find it in your confirmation email.",
+      "message_label": "Your message",
+      "required_note": "Required fields. We only use your email address to reply to you.",
+      "submit_label": "Send message",
+      "success_text": "Thank you, your message is on its way. We’ll reply by email within 24 hours.",
+      "error_title": "Your message wasn’t sent. Please check these fields:",
+      "email_intro": "Prefer email? Write to us at",
+      "delay_text": "A real person replies within 24 hours.",
+      "lyrics_text": "A question about your lyrics? Just reply to the email they came in.",
+      "optional": "(optional)"
+    },
+    "collections": {
+      "count_one": "{{ number }} creation",
+      "count_other": "{{ number }} creations"
+    },
+    "page": {
+      "eyebrow": "Tadasong"
+    }
+  },
+  "cadeau": {
+    "tag_kicker": "{de} sent you a gift",
+    "tag_title": "For {prenom}",
+    "open_label": "Open my gift",
+    "sound_hint": "Turn the sound up before you open it",
+    "tada": "Ta-da!",
+    "eyebrow": "A gift from {de} for {prenom}",
+    "note_title": "A note from {de}",
+    "gifts_title": "Your gift",
+    "thanks_label": "Thank {de}",
+    "thanks_subject": "Thank you for my song!",
+    "thanks_body": "Thank you, {de}! I loved my song “{titre}”.",
+    "thanks_demo_note": "On a real gift page, this button writes straight to the person who gave the song.",
+    "share_label": "Share on WhatsApp",
+    "share_text": "Look at the song {de} gave me:",
+    "dl_video_label": "Download the video",
+    "dl_audio_label": "Download the song",
+    "dl_pdf_label": "Download the lyrics",
+    "copy_label": "Copy the link",
+    "replay_label": "Replay the opening",
+    "lyrics_eyebrow": "The lyrics",
+    "lyrics_lead": "Written just for {prenom}, with everything we were told about you.",
+    "more_eyebrow": "Your turn",
+    "more_lead": "For a child, a grandma, a sweetheart: an original song with their name, and even a music video. Because you just received one, yours is 10% off.",
+    "more_label": "Create yours for 10% off",
+    "more_secondary_label": "Listen to the demos",
+    "privacy": "This page is private: only people with the link can open it, and it doesn’t appear on Google.",
+    "lyrics_heading_html": "Your song, <em>word by word.</em>",
+    "more_heading_html": "You can <em>give a song too.</em>",
+    "gifts_sub": "to keep",
+    "read_lyrics": "Read the lyrics",
+    "copy_done": "Link copied",
+    "you_default": "you",
+    "anon_eyebrow": "A gift for {prenom}",
+    "anon_kicker": "Someone sent you a gift",
+    "anon_note_title": "A little note for you",
+    "anon_share_text": "Look at the song I was given:",
+    "media_video": "The music video for {prenom}",
+    "media_audio": "The song for {prenom}",
+    "media_none": "The gift for {prenom}",
+    "media_with_title": "{label}: {titre}",
+    "nous_thanks_label": "Say thank you",
+    "nous_thanks_body": "Thank you! I loved my song “{titre}”.",
+    "pdf_suffix": "lyrics"
+  },
+  "paroles": {
+    "title": "The lyrics for {prenom}’s song",
+    "title_fallback": "Your song lyrics",
+    "intro": "Hello! Here are the lyrics for {prenom}’s song. Read them out loud if you can: that’s how they’ll be sung.",
+    "questions_title": "A quick check before we start",
+    "new_version": "Here’s version {n}. The changes are highlighted.",
+    "team_version": "Our team has prepared version {n}. The changes are highlighted.",
+    "changes": "What changed:",
+    "legend": "Highlighted: what changed",
+    "revert": "Go back to the previous version",
+    "pick_old": "Use this version",
+    "old_summary": "See version {n}",
+    "reverted_ask": "I’d rather go back to a previous version.",
+    "reverted": "Got it: version {src} is back (it becomes version {n}). Approve it if you’re happy with everything.",
+    "reverted_no_src": "Got it: these lyrics are the chosen ones again (version {n}).",
+    "lost_demande": "This request didn’t go through. You can send it again, or write to us.",
+    "validated_msg": "It’s perfect ✅",
+    "thanks": "Thank you! We’ve started creating your song. Expected delivery: {date} at the latest.",
+    "thanks_no_date": "Thank you! We’ve started creating your song: it will arrive within the promised time.",
+    "thanks_sub": "You’ll get a “Ta-da!” email as soon as your song is ready.",
+    "locked": "We’ve started creating your song with these lyrics. A question? Write to us.",
+    "locked_after": "The lyrics can no longer be changed here. A comment? Just reply to the lyrics email.",
+    "locked_after_express": "Spotted a mistake? Reply to the lyrics email right away: we’ll fix it before delivery.",
+    "human": "Our team is taking over your request and will email you very soon.",
+    "revoir_note": "Happy with these lyrics after all? Approve them as they are to start creating your song.",
+    "working": "Tadasong is rewriting your lyrics…",
+    "working_sub": "Usually less than 30 seconds.",
+    "working_long": "This is taking longer than expected. Your request is safe: come back to this page in a few minutes.",
+    "poll_lost": "We can’t reach our service right now. Your request is safe: reload this page in a few minutes.",
+    "counter": "Edits left: {n}",
+    "counter_none": "Automatic edits used",
+    "window": "If we don’t hear from you by {date}, we’ll start creating your song with these lyrics.",
+    "window_generic": "If we don’t hear from you, we start creating your song 12 hours after your lyrics were sent.",
+    "window_past": "The review time is over: creation starts the next time our studio runs.",
+    "express": "Express order: creation starts right away. Spotted a mistake? Let us know quickly.",
+    "you": "You",
+    "not_sent": "Not sent",
+    "too_late": "Your request couldn’t be sent here: we’ve already started creating your song. Copy it into a reply to the lyrics email: we’ll get back to you quickly.",
+    "too_late_team": "Your request couldn’t be sent here: our team is already editing your lyrics by hand. Copy it into a reply to the lyrics email.",
+    "loaded": "Your lyrics are on screen.",
+    "err_link_title": "This link doesn’t work",
+    "err_link_text": "It’s incomplete or no longer valid. Open the link in the lyrics email, or write to us: we’ll get back to you quickly.",
+    "err_expired_title": "This link has expired",
+    "err_expired_text": "For any question about your lyrics, write to us: we’ll get back to you quickly.",
+    "err_network_title": "Can’t connect",
+    "err_network_text": "Check your internet connection, then try again.",
+    "err_down_title": "Service temporarily unavailable",
+    "err_down_text": "Try again in a few minutes, or just reply to the lyrics email.",
+    "err_cancel_title": "This order has been canceled",
+    "err_cancel_text": "Its lyrics are no longer available. A question? Write to us.",
+    "err_short": "Write your request: a few words are enough.",
+    "err_placeholder": "Replace the words in brackets [ ] with your idea.",
+    "err_send_lost": "The connection dropped: your request wasn’t sent. Try again.",
+    "err_send_offline": "Connection lost: your request may not have been sent. Check your connection, then send it again.",
+    "err_send_unknown": "Our service isn’t responding right now: your request is kept below. Send it again in a few minutes, or write to us.",
+    "err_busy": "Just a moment: wait a few seconds before making a new request.",
+    "err_stale": "Your lyrics changed in the meantime (another tab?): here’s the latest version.",
+    "err_action": "That didn’t work. Try again in a moment, or write to us.",
+    "demo_note": "Theme editor demo · fictional lyrics, no call to the Worker",
+    "eyebrow": "Your lyrics",
+    "lead": "Love everything? Approve, and we start creating. Something to change? Tell us here: the new version arrives in seconds.",
+    "validate_label": "It’s perfect ✅ — start creating",
+    "change_label": "I’d like to change something ✏️",
+    "form_label": "What would you like to change?",
+    "form_help": "Tell us where (verse, chorus…) and what. No addresses, emails or phone numbers.",
+    "examples_title": "For example (tap, then fill in):",
+    "send_label": "Send my request",
+    "send_team_label": "Send to the team",
+    "cancel_label": "Cancel",
+    "form_note": "Our AI rewrites your lyrics in a few seconds, following our writing rules.",
+    "last_note": "You’ve used your automatic edits: this request will go to our team, who will reply by email.",
+    "help_text": "Prefer to write to us?",
+    "email_label": "Reply by email",
+    "example_1": "Add [the name of the cuddly toy] to the second verse",
+    "example_2": "The name is pronounced “[like this]”",
+    "example_3": "Replace “[this word]” with “[that other word]”",
+    "example_4": "A funnier chorus",
+    "conv_title": "Your conversation with Tadasong",
+    "loading": "Loading your lyrics…",
+    "retry": "Try again",
+    "nojs_title": "Your lyrics need JavaScript",
+    "nojs_text": "Turn on JavaScript to see them, or just reply to the lyrics email.",
+    "modified": "Changed:",
+    "sheet_label": "Lyrics, version {n}",
+    "same_as_above": "(same as above)",
+    "version_tag": "Version {n}",
+    "lines_changed_one": "{n} line changed.",
+    "lines_changed_other": "{n} lines changed."
+  },
+  "quiz": {
+    "optional": "optional",
+    "soon": "Coming soon",
+    "add": "Add",
+    "noscript": "This questionnaire needs JavaScript to work. Turn it on in your browser, then reload the page.",
+    "admin_missing_html": "<strong>Only visible in the editor:</strong> product not found or not published — {{ list }}. The fallback variant ID is used; on the store, this pack or option shows “Coming soon” (not selectable) until the product is active on the online store.",
+    "progress_label": "Order progress",
+    "step_of": "Step {{ n }} of {{ total }}",
+    "step_sr": "Step {{ n }} of {{ total }}:",
+    "step_valuetext": "Step {{ n }} of {{ total }}: {{ name }}",
+    "restored": "We found your answers: pick up right where you left off.",
+    "steps": {
+      "pack": "The pack",
+      "who": "Who it’s for",
+      "lyrics": "The lyrics",
+      "story": "Their story",
+      "own": "Your lyrics",
+      "music": "The music",
+      "options": "Options and gift",
+      "recap": "Summary"
+    },
+    "pack": {
+      "title_html": "Which show <em>will you give?</em>",
+      "intro": "Every pack includes lyrics to approve in one click and a gift page.",
+      "closed_html": "Orders open very soon. Come back in a few hours: everything will be ready to create their song.",
+      "legend": "Choose your pack"
+    },
+    "who": {
+      "title_html": "Who’s <em>the star?</em>",
+      "intro_html": "The song is written around their first name: tell us how to say it.",
+      "prenom": "Their first name",
+      "pron_html": "How do you say it?",
+      "pron_help_html": "Example: Siobhan = shi-VAWN",
+      "age": "Their age",
+      "age_unit": "years old",
+      "genre": "In the song, we say…",
+      "lien": "This is…",
+      "occasion": "The occasion",
+      "occasion_autre_html": "Which one?",
+      "de_la_part": "From",
+      "de_la_part_help_html": "Example: Dad, Grandma Jo, the whole Owl class…"
+    },
+    "genre": {
+      "il": "He",
+      "elle": "She",
+      "neutre": "They"
+    },
+    "lien": {
+      "mon_enfant": "My child",
+      "mon_petit_enfant": "My grandchild",
+      "mon_neveu_ma_niece": "My nephew / niece",
+      "mon_filleul_ma_filleule": "My godchild",
+      "l_enfant_d_un_e_proche": "A loved one’s child",
+      "un_e_adulte_amour_parent_ami_e": "An adult (partner, parent, friend…)",
+      "autre": "Other"
+    },
+    "occasion": {
+      "anniversaire": "Birthday",
+      "noel": "Christmas",
+      "naissance": "New baby",
+      "histoire_du_soir": "Bedtime story",
+      "juste_pour_dire_je_t_aime": "Just to say I love you",
+      "autre": "Other"
+    },
+    "mode": {
+      "title_html": "Who writes <em>the lyrics?</em>",
+      "intro": "Either way, you receive your lyrics by email, to approve in one click.",
+      "legend": "Choose who writes the lyrics",
+      "a_title": "We write them for you",
+      "badge": "Recommended",
+      "a_desc_html": "Tell us about what they love, their loved ones, a little story: we write made-to-measure lyrics that rhyme and are easy to sing.",
+      "b_title": "I’ll write my own lyrics",
+      "b_desc_html": "Already have your words? We set them to music, as written or adapted to rhyme."
+    },
+    "story": {
+      "title_html": "Tell us about <em>their world</em>",
+      "intro_html": "A few details are enough: they’re what make [star] smile from the very first listen.",
+      "passions": "What they love",
+      "qualites": "Their qualities",
+      "max": "3 max",
+      "passion_add": "Add something else they love",
+      "passion_placeholder": "Something else?",
+      "qualite_add": "Add another quality",
+      "qualite_placeholder": "Another quality?",
+      "entourage": "Loved ones to mention",
+      "entourage_help_html": "Brother, sister, “twin” cousin, cuddly toy, pet… with their names.",
+      "anecdotes": "One or two little stories",
+      "anecdotes_help_html": "Example: they run around the house shouting “Liftoff!” before every snack.",
+      "message_fin": "The final words",
+      "message_fin_help_html": "Example: we love you to the moon and back.",
+      "a_eviter": "Anything to avoid",
+      "a_eviter_help": "A topic, a nickname, a word…"
+    },
+    "passions": {
+      "les_dinosaures": "Dinosaurs",
+      "les_licornes": "Unicorns",
+      "l_espace": "Space",
+      "le_foot": "Football (soccer)",
+      "la_danse": "Dancing",
+      "les_animaux": "Animals",
+      "le_dessin": "Drawing",
+      "la_musique": "Music",
+      "les_voitures": "Cars",
+      "la_mer": "The sea",
+      "les_chevaux": "Horses",
+      "les_super_heros": "Superheroes"
+    },
+    "qualites": {
+      "drole": {
+        "m": "Funny",
+        "f": "Funny",
+        "n": "Funny"
+      },
+      "courageux": {
+        "m": "Brave",
+        "f": "Brave",
+        "n": "Brave"
+      },
+      "curieux": {
+        "m": "Curious",
+        "f": "Curious",
+        "n": "Curious"
+      },
+      "genereux": {
+        "m": "Generous",
+        "f": "Generous",
+        "n": "Generous"
+      },
+      "calin": {
+        "m": "Cuddly",
+        "f": "Cuddly",
+        "n": "Cuddly"
+      },
+      "reveur": {
+        "m": "Dreamy",
+        "f": "Dreamy",
+        "n": "Dreamy"
+      },
+      "malin": {
+        "m": "Clever",
+        "f": "Clever",
+        "n": "Clever"
+      },
+      "gentil": {
+        "m": "Kind",
+        "f": "Kind",
+        "n": "Kind"
+      },
+      "plein_d_energie": {
+        "m": "Full of energy",
+        "f": "Full of energy",
+        "n": "Full of energy"
+      },
+      "creatif": {
+        "m": "Creative",
+        "f": "Creative",
+        "n": "Creative"
+      },
+      "doux": {
+        "m": "Gentle",
+        "f": "Gentle",
+        "n": "Gentle"
+      },
+      "bavard": {
+        "m": "Chatty",
+        "f": "Chatty",
+        "n": "Chatty"
+      }
+    },
+    "own": {
+      "title_html": "Your lyrics, <em>our music</em>",
+      "intro_html": "Just write the words, with no music directions and nothing in parentheses: we take care of turning them into a song. For 2&nbsp;to&nbsp;3&nbsp;minutes: 4 to 8&nbsp;lines per verse, 4 for the chorus.",
+      "couplet1": "Verse 1",
+      "refrain": "Chorus",
+      "couplet2": "Verse 2",
+      "pont": "Bridge",
+      "count_sr": "600 characters max.",
+      "chant": "How to sing it",
+      "chanter_tel": "Sing it as written",
+      "chanter_rime": "Adapt it to rhyme",
+      "auteur": "I am the author of these lyrics"
+    },
+    "music": {
+      "title_html": "To what <em>tune?</em>",
+      "intro_html": "Choose the mood: we compose original music in that style.",
+      "style": "The style",
+      "voix": "The voice",
+      "ton": "The tone",
+      "langue": "The song’s language"
+    },
+    "styles": {
+      "berceuse": {
+        "name": "Lullaby",
+        "desc": "Soft and soothing, for bedtime"
+      },
+      "comptine": {
+        "name": "Nursery rhyme",
+        "desc": "Simple and catchy"
+      },
+      "pop": {
+        "name": "Pop",
+        "desc": "Bright and joyful"
+      },
+      "pop_rock": {
+        "name": "Pop rock",
+        "desc": "Guitars and energy"
+      },
+      "rap_enfant": {
+        "name": "Kids’ rap",
+        "desc": "Upbeat and full of humor"
+      },
+      "variete_francaise": {
+        "name": "French chanson",
+        "desc": "A melody to hum along to"
+      },
+      "reggae_doux": {
+        "name": "Gentle reggae",
+        "desc": "Laid-back and sunny"
+      },
+      "electro_joyeuse": {
+        "name": "Happy electro",
+        "desc": "For dancing at home"
+      }
+    },
+    "voix": {
+      "feminine": "Female",
+      "masculine": "Male"
+    },
+    "ton": {
+      "tendre": "Tender",
+      "rigolo": "Funny",
+      "epique": "Epic"
+    },
+    "langues": {
+      "fr": "French",
+      "en": "English",
+      "es": "Spanish"
+    },
+    "options": {
+      "title_html": "Options <em>&amp; gift</em>",
+      "intro": "Everything is optional. Options are added to your pack.",
+      "legend": "Options",
+      "v2_detail_html": "Which style or voice for the 2<sup>nd</sup> version?"
+    },
+    "gift": {
+      "switch_title": "Send it straight to the recipient",
+      "switch_desc_html": "An “Open my gift” email on the date you choose, with no ads.",
+      "prenom": "Recipient’s first name",
+      "email": "Their email address",
+      "email_help": "A parent’s, if it’s for a child.",
+      "message": "Your message",
+      "when_html": "When should we send it?",
+      "when_ready": "As soon as it’s ready",
+      "when_date": "On a specific date",
+      "date": "Date",
+      "time": "Time",
+      "min_help_html": "The song is delivered within 48&nbsp;hours: the email can be scheduled no earlier than 48&nbsp;hours after payment.",
+      "sign": "Signed",
+      "sign_nom": "From you",
+      "sign_anonyme": "Anonymous",
+      "sign_name": "From",
+      "thanks_html": "Let [name] thank me by email",
+      "thanks_fallback": "the person receiving the gift"
+    },
+    "recap": {
+      "title_html": "Before <em>the curtain rises</em>",
+      "intro_html": "Check your answers: each section can be changed in one click.",
+      "total": "Total",
+      "pay_note_html": "Secure payment on the next step: card, Apple Pay, Google Pay."
+    },
+    "nav": {
+      "back": "Back",
+      "next": "Continue",
+      "reset": "Clear my answers and start over",
+      "reset_confirm_html": "Clear everything?",
+      "reset_yes": "Yes, clear everything",
+      "reset_no": "Cancel"
+    },
+    "aside": {
+      "label": "Your order",
+      "title": "Your show",
+      "point1": "Your lyrics to approve in one click",
+      "point2_html": "Delivered within 48&nbsp;hours, or 24&nbsp;hours with express",
+      "point3_html": "Name mispronounced? We fix it for free"
+    },
+    "settings": {
+      "eyebrow": "Your order",
+      "heading_html": "Let’s create <em>their song</em>",
+      "note": "Lyrics to approve in one click · Delivered within 48 hours",
+      "chanson_name": "Song",
+      "chanson_pitch": "Their very own song, with their name in it.",
+      "chanson_features": "Song of about 2 to 3 min (MP3)\nIllustrated cover with their name\nGift page and scheduled sending",
+      "clip_name": "Animated Storybook Video",
+      "clip_pitch": "Their song, and their story in pictures.",
+      "clip_features": "Everything in the Song pack\nThe whole song as an illustrated video\nStorybook style, karaoke lyrics",
+      "premium_name": "Premium 3D Cartoon",
+      "premium_pitch": "Your child, the hero of their own movie.",
+      "premium_features": "Everything in the Song pack\nThe whole song as a 3D cartoon\nYour child as an avatar, based on a photo",
+      "premium_badge": "The most magical",
+      "premium_photo_note": "Optional photo: send it in reply to your lyrics email. It is deleted 30 days after delivery.",
+      "express_title": "24-hour express",
+      "express_text": "Delivered within 24 hours of payment",
+      "version2_title_html": "2<sup>nd</sup> version",
+      "version2_text": "Another style or another voice",
+      "paroles_title": "Illustrated lyrics",
+      "paroles_text": "To print and frame",
+      "characters_notice": "We don’t name cartoon characters or brands. Tell us what your child loves about them: we’ll bring it to life in our own way, like “a princess with golden hair so long it touches the clouds”.",
+      "pronunciation_note": "We check how the name is pronounced before delivery.",
+      "gift_notice": "Nothing is sent before the song is ready. You can change or cancel the sending until then. The recipient’s address is only used for this gift.",
+      "gift_thanks_help": "On their gift page, a “Thank you” button will let them write to you at your order’s email address. This address will be visible to anyone who has the page link.",
+      "lyrics_note": "Your lyrics arrive by email: approve them in one click, or ask for a change. If we don’t hear from you within 12 hours, we start creating.",
+      "lyrics_note_express": "Express: your lyrics are sent to you by email and creation starts right away. If there’s a mistake, reply to that email quickly.",
+      "waiver_label": "I request the immediate supply of this personalized digital content and acknowledge that I lose my right of withdrawal",
+      "submit_label": "Confirm and pay"
+    },
+    "product": {
+      "eyebrow": "Made to measure",
+      "button": "Create their song",
+      "point_1": "Lyrics to approve before we create",
+      "point_2": "Delivered within 48 hours of payment",
+      "point_2_express": "Delivered within 24 hours of payment",
+      "point_3": "Gift page and scheduled sending"
+    },
+    "cart_page": {
+      "eyebrow": "Your cart",
+      "heading": "Ready for the curtain to rise",
+      "waiver_label": "I request the immediate supply of this personalized digital content and acknowledge that I lose my right of withdrawal"
+    },
+    "js": {
+      "star": "the star",
+      "step_of": "Step {n} of {total}",
+      "step_valuetext": "Step {n} of {total}: {name}",
+      "next": "Continue",
+      "next_recap": "See the summary",
+      "back_recap": "Back to the summary",
+      "back_recap_short": "Summary",
+      "pay_busy": "Preparing payment…",
+      "errors_more": "{msg} ({n} answers to complete)",
+      "max_passions": "3 max: remove one to choose another.",
+      "max_qualites": "3 qualities max: remove one to choose another.",
+      "counter_limit": "{max}-character limit reached.",
+      "delay": "the song is delivered within 48 hours",
+      "delay_express": "with the Express option, the song is delivered within 24 hours",
+      "min_help": "{delay}, so the email can be scheduled from {moment}.",
+      "date_invalid": "This date isn’t valid.",
+      "date_past": "That time has already passed: choose a time from {moment}.",
+      "date_early": "Too soon: {delay}. Choose a time from {moment}.",
+      "at": "{date} at {time}",
+      "at_one": "{date} at {time}",
+      "err_pack": "Choose a pack to continue.",
+      "err_pack_closed": "Orders open very soon: no pack is available right now.",
+      "err_prenom": "Enter their first name: they’re the star of the song!",
+      "err_age": "Enter an age in numbers (or leave it blank).",
+      "err_genre": "Choose “he”, “she” or “they”: it’s so the lyrics fit.",
+      "err_mode": "Choose who writes the lyrics.",
+      "err_couplet1": "Write verse 1.",
+      "err_refrain": "Write the chorus.",
+      "err_couplet2": "Write verse 2.",
+      "err_lyrics_max": "{max} characters max.",
+      "err_chanter": "Choose: sing it as written, or adapt it to rhyme.",
+      "err_auteur": "Check this box to confirm that you are the author of these lyrics.",
+      "err_histoire": "Tell us at least one thing about {who}: something they love, a quality, their loved ones or a little story.",
+      "err_style": "Choose a music style.",
+      "err_voix": "Choose a voice.",
+      "err_ton": "Choose a tone.",
+      "err_langue": "Choose the song’s language.",
+      "err_gift_prenom": "Enter the recipient’s first name.",
+      "err_gift_email": "Enter the recipient’s email address.",
+      "err_gift_email_bad": "This address looks incomplete (example: name@example.com).",
+      "err_gift_date": "Choose the sending date.",
+      "err_gift_time": "Choose the sending time.",
+      "err_gift_sign": "Say who the gift is from, or choose “Anonymous”.",
+      "err_waiver": "Check this box to confirm your order: it is required for personalized digital content.",
+      "edit": "Edit",
+      "edit_aria": "Edit: {title}",
+      "r_pack": "Pack",
+      "r_prenom": "First name",
+      "r_age": "Age",
+      "age_value": "{n} years old",
+      "r_genre": "We say",
+      "r_lien": "This is",
+      "r_occasion": "Occasion",
+      "other_with": "Other: {text}",
+      "r_de_la_part": "From",
+      "r_written": "Written by",
+      "written_you": "You",
+      "written_us": "Tadasong, based on your answers",
+      "r_couplet1": "Verse 1",
+      "r_refrain": "Chorus",
+      "r_couplet2": "Verse 2",
+      "r_pont": "Bridge",
+      "r_chant": "Singing",
+      "chanter_tel": "As written",
+      "chanter_rime": "Adapted to rhyme",
+      "r_passions": "What they love",
+      "r_qualites": "Qualities",
+      "r_proches": "Loved ones",
+      "r_anecdotes": "Little stories",
+      "r_mot_fin": "Final words",
+      "r_a_eviter": "To avoid",
+      "r_style": "Style",
+      "r_voix": "Voice",
+      "r_ton": "Tone",
+      "r_langue": "Song language",
+      "r_options": "Options",
+      "options_none": "None",
+      "opt_price": "{label} (+ {price})",
+      "opt_detail": "{option}: {detail}",
+      "r_envoi": "Direct sending",
+      "envoi_to": "To {prenom} ({email})",
+      "envoi_no": "No: you receive the song and give it yourself",
+      "r_quand": "When",
+      "when_ready": "As soon as it’s ready",
+      "r_signe": "Signed",
+      "sign_anon": "Anonymous",
+      "sign_from": "From: {name}",
+      "r_remerciement": "Thank-you by email",
+      "thanks_anon": "No (anonymous gift)",
+      "thanks_yes": "Yes: your order email will be visible on their gift page",
+      "thanks_no": "No",
+      "r_message": "Message",
+      "sub_network": "We can’t reach the store. Check your internet connection, then try again: your answers are saved.",
+      "sub_unavailable": "This pack or option isn’t available right now. Your answers are saved: try again a little later.",
+      "sub_422": "The cart refused this order. Your answers are saved: try again, and if it happens again, write to us with the code below.",
+      "sub_429": "Too many attempts at once. Wait a few seconds, then try again.",
+      "sub_other": "Something went wrong while preparing your order. Try again: your answers are saved.",
+      "sub_code": "Error code: {status} · reference {id}",
+      "pack_gone": "This pack is no longer available for now: choose another one.",
+      "price_was_sr": "Regular price:",
+      "price_now_sr": "Sale price:",
+      "restored_pack": "We found your answers. Pack chosen: “{new}” (instead of “{old}”): you can change it in step 1.",
+      "restored_last": "The answers from your last order are filled in: change them for a new song, or clear them at the bottom of the page.",
+      "sum_name": "Name",
+      "sum_age": "Age",
+      "sum_occasion": "Occasion",
+      "sum_from": "From",
+      "sum_lyrics": "Lyrics",
+      "lyrics_us": "Written for you",
+      "lyrics_own": "Your own lyrics ({chant})",
+      "sum_music": "Music",
+      "sum_language": "Song language",
+      "sum_gift": "Gift email",
+      "gift_to": "To {prenom} · {when}",
+      "sum_v2": "2nd version",
+      "sum_photo": "Photo",
+      "photo_note": "Optional: send it in reply to the lyrics email",
+      "for_song": "Song for"
+    }
+  }
+}

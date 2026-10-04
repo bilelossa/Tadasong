@@ -1,0 +1,32 @@
+{
+  "description": "Acheteur FRANÇAIS (langue fr : email E2 en français) qui offre une chanson en ESPAGNOL (langue_chant es). « À éviter » écrit en français (« les araignées ») et « araña » chantée → à corriger grâce aux familles des 3 langues ; message de fin français, traduit dans les paroles → seulement à vérifier ; proches décrits en français (cousin, chatte) retrouvés dans les paroles espagnoles.",
+  "code": 1,
+  "json": {
+    "langue": "es",
+    "langue_client": "fr"
+  },
+  "ligne_prononciation": "Le prénom sera chanté : « Lucía ». C’est bien ça ?",
+  "doit_contenir": {
+    "a_corriger": [
+      "a_eviter"
+    ],
+    "a_verifier": [
+      "message_fin",
+      "a_eviter.langue"
+    ],
+    "ok": [
+      "entourage",
+      "age",
+      "occasion"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "message_fin",
+      "entourage",
+      "prenom",
+      "style",
+      "balises"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_note": "Objet et texte d'aperçu (la ligne grise sous l'objet dans la boîte de réception) de chaque email, en ESPAGNOL (version neutre, tutoiement « tú »). Mêmes balises et mêmes variables que pipeline/emails/fr/modeles.json.",
+  "paroles": {
+    "objet": "{% if express %}La letra de la canción {{ de_prenom }} está lista{% else %}Para validar: la letra de la canción {{ de_prenom }}{% endif %}",
+    "apercu": "{% if express %}La creación ya empezó: ¿ves un error? Responde rápido a este email.{% else %}Valídala (o responde OK) para empezar la creación enseguida, o dinos qué cambiar.{% endif %}"
+  },
+  "paroles-modifiees": {
+    "objet": "Letra modificada: la canción {{ de_prenom }} (versión {{ version }})",
+    "apercu": "{% if express %}Aquí tienes la letra corregida.{% else %}Aquí tienes la nueva versión: valídala (o responde OK) para empezar la creación enseguida.{% endif %}"
+  },
+  "tada": {
+    "objet": "¡Ta-da! La canción {{ de_prenom }} está lista",
+    "apercu": "Su página privada te espera: escúchala, lee la letra, descárgala."
+  },
+  "cadeau": {
+    "objet": "{% if signature %}{{ signature }} te {{ a_ont }} regalado una canción · Tadasong{% else %}Una canción escrita solo para ti · Tadasong{% endif %}",
+    "apercu": "{% if destinataire %}{{ destinataire }}, tu{% else %}Tu{% endif %} canción personalizada te espera en su página privada de tadasong.com. Un clic para escucharla."
+  },
+  "cadeau-parti": {
+    "objet": "¡Listo! El regalo {{ de_destinataire }} acaba de salir",
+    "apercu": "El email de regalo para {{ destinataire }} acaba de salir, con el botón “Abrir mi regalo”."
+  }
+}

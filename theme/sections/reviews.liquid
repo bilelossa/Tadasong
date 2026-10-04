@@ -22,7 +22,7 @@
         {%- if block.settings.flag != blank %}
         <span class="review-flag">{{ block.settings.flag }}</span>
         {%- endif %}
-        <div class="review-stars" role="img" aria-label="5 étoiles sur 5">{% render 'stars' %}</div>
+        <div class="review-stars" role="img" aria-label="{{ 'boutique.a11y.stars_5' | t }}">{% render 'stars' %}</div>
         <blockquote>{{ block.settings.quote }}</blockquote>
         <figcaption><span class="avatar" aria-hidden="true">{{ block.settings.initial }}</span><span><strong>{{ block.settings.name }}</strong>{{ block.settings.meta }}</span></figcaption>
         {%- if block.settings.pack != blank %}

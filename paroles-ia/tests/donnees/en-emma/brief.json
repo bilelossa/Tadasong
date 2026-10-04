@@ -1,0 +1,51 @@
+{
+  "_note": "DONNÉES FICTIVES pour les tests de paroles-ia (copie du cas pipeline/tests_controle/cas_v2/43_v2_en_complet). Aucune vraie commande.",
+  "commande": "#TEST",
+  "commande_gid": "gid://shopify/Order/1234567801",
+  "commande_cree_le": "2026-10-12T14:20:11Z",
+  "etape": "a-ecrire",
+  "paroles_client": {},
+  "prenom": "Emma",
+  "age": "6 ans",
+  "pour": "Elle",
+  "lien": "Mon enfant",
+  "occasion": "Anniversaire",
+  "de_la_part_de": "Mom and Dad",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "Les licornes",
+    "La danse"
+  ],
+  "qualites": [
+    "Courageuse",
+    "Drôle"
+  ],
+  "entourage": "Her big brother Leo and her dog Biscuit",
+  "anecdotes": "She dances in the kitchen every morning",
+  "message_fin": "We love you to the moon and back",
+  "a_eviter": "spiders",
+  "style_client": "Pop",
+  "voix": "Féminine",
+  "ton": "Rigolo",
+  "commande_id_quiz": "TS-EN43-EMMA",
+  "pack": "clip",
+  "cadeau": {
+    "remerciement_email": "Oui"
+  },
+  "langue": "en",
+  "langue_chant": "en",
+  "racine": "/en",
+  "fuseau": "America/New_York",
+  "options": [],
+  "express": false,
+  "renonciation": "",
+  "titre": "Emma’s Magic Birthday",
+  "prenom_suno": "Emma",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "client": {
+    "nom": "",
+    "prenom": "",
+    "email": ""
+  }
+}

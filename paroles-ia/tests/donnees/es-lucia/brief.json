@@ -1,0 +1,57 @@
+{
+  "_note": "DONNÉES FICTIVES pour les tests de paroles-ia (copie du cas pipeline/tests_controle/cas_v2/45_v2_es_cadeau_anonyme). Aucune vraie commande.",
+  "commande": "#TEST",
+  "commande_gid": "gid://shopify/Order/1234567802",
+  "commande_cree_le": "2026-10-12T14:20:11Z",
+  "etape": "a-ecrire",
+  "paroles_client": {},
+  "prenom": "Lucía",
+  "age": "5 ans",
+  "pour": "Elle",
+  "lien": "Mon petit-enfant",
+  "occasion": "Noël",
+  "de_la_part_de": "Abuela Rosa",
+  "mode": "On écrit pour vous",
+  "passions": [
+    "Les chevaux",
+    "La mer"
+  ],
+  "qualites": [
+    "Gentille",
+    "Rêveuse"
+  ],
+  "entourage": "Su primo Mateo y su gatita Luna",
+  "message_fin": "Te queremos mucho",
+  "a_eviter": "las arañas",
+  "style_client": "Berceuse",
+  "voix": "Féminine",
+  "ton": "Tendre",
+  "commande_id_quiz": "TS-ES45-LUCIA",
+  "pack": "chanson",
+  "cadeau": {
+    "destinataire": "Lucía",
+    "email": "destinataire-fictif@exemple.invalid",
+    "message": "Feliz Navidad, mi niña",
+    "signature": "Anonyme",
+    "remerciement_email": "Non",
+    "envoi_le": "jeudi 24 décembre 2026 à 20:00 (America/Mexico_City) – 2026-12-24T20:00:00-06:00",
+    "envoi_iso": "2026-12-24T20:00:00-06:00"
+  },
+  "langue": "es",
+  "langue_chant": "es",
+  "racine": "/es",
+  "fuseau": "America/Mexico_City",
+  "cadeau_fuseau": "America/Mexico_City",
+  "options": [],
+  "express": false,
+  "renonciation": "",
+  "titre": "La Navidad de Lucía",
+  "prenom_suno": "Lucía",
+  "remplacements_pdf": {},
+  "dedicace": "",
+  "client": {
+    "nom": "",
+    "prenom": "",
+    "email": ""
+  }
+}

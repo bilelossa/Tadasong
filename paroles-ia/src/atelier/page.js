@@ -225,6 +225,11 @@ function libellePack(p) {
   return ({ chanson: "Chanson", clip: "Clip illustré", premium: "Premium 3D" })[p] || (p ? String(p) : "");
 }
 
+/** Langue des paroles notée par la routine (vitrine tadasong.routine, chansons non françaises seulement). */
+function libelleLangue(l) {
+  return ({ en: "Paroles en anglais", es: "Paroles en espagnol" })[l] || "";
+}
+
 /** « aujourd’hui 9 h 07 », « hier 19 h 05 », « demain 7 h 15 », « sam. 12/10 à 9 h 05 » (heure de Paris). */
 function quand(iso, maintenant) {
   const t = Date.parse(iso || "");
@@ -587,6 +592,7 @@ function atelierClient() {
         elems.push(h("div", { class: "carte" },
           h("div", { class: "ligne-titre" }, h("h3", null, "Créer dans Suno · " + (x.chanson.prenom || "?")), c.express ? h("span", { class: "pastille or" }, "Express") : null),
           h("p", { class: "sous" }, [c.nom, libellePack(x.chanson.pack), x.version === 2 ? "2e version" : null].filter(Boolean).join(" · ")),
+          libelleLangue(x.chanson.langue) ? h("p", null, h("span", { class: "pastille rose" }, libelleLangue(x.chanson.langue))) : null,
           x.chanson.livraison_max ? h("p", { class: "sous" }, "Livraison promise avant " + quand(x.chanson.livraison_max, m)) : null,
           h("div", { class: "boutons deux" },
             h("a", { class: "bouton", href: "#/suno/" + c.id + "/" + encodeURIComponent(x.chanson.id) }, "Textes Suno"),
@@ -640,6 +646,7 @@ function atelierClient() {
       const carte = h("div", { class: "carte" },
         h("div", { class: "ligne-titre" }, h("h3", null, (ch.prenom || "?") + " · " + libellePack(ch.pack)), h("span", { class: "pastille" }, libelleAFaire(ch.a_faire) || "—")),
         ch.texte ? h("p", null, String(ch.texte)) : null,
+        libelleLangue(ch.langue) ? h("p", null, h("span", { class: "pastille rose" }, libelleLangue(ch.langue))) : null,
         ch.fin_fenetre ? h("p", { class: "sous" }, "Réponse du client attendue avant " + quand(ch.fin_fenetre, m)) : null,
         ch.livraison_max ? h("p", { class: "sous" }, "Livraison promise avant " + quand(ch.livraison_max, m)) : null);
       const versions = ch.suno && Number(ch.suno.versions) >= 2 ? [1, 2] : [1];
@@ -710,6 +717,7 @@ function atelierClient() {
     const s = ch.suno;
     const elems = [retour("#/commande/" + c.id, c.nom), h("h1", null, "Suno · " + (ch.prenom || "")),
       h("p", { class: "rappel" }, "Mode Custom · le prénom doit être chanté « " + (s.prenom_chante || ch.prenom || "") + " »"),
+      libelleLangue(ch.langue) ? h("p", { class: "rappel" }, libelleLangue(ch.langue) + " : vérifiez à l’écoute que Suno chante bien dans cette langue.") : null,
       cadre("Titre", String(s.titre || "")), cadre("Style", String(s.style || "")), cadre("Paroles", String(s.paroles || "")),
       h("div", { class: "boutons" },
         h("a", { class: "bouton or", href: "https://suno.com/create", target: "_blank", rel: "noopener noreferrer" }, "Ouvrir Suno"),
@@ -980,7 +988,7 @@ function atelierClient() {
   demarrer();
 }
 
-const FONCTIONS_PAGE = [libelleEtape, libelleAFaire, libellePack, quand, simplifier, nomRessemble, enTeteMp3, aucuneReponseConfirmee, analyser, atelierClient];
+const FONCTIONS_PAGE = [libelleEtape, libelleAFaire, libellePack, libelleLangue, quand, simplifier, nomRessemble, enTeteMp3, aucuneReponseConfirmee, analyser, atelierClient];
 
 // « __name » : l’outil de mise en ligne (esbuild de wrangler, option keep_names) ajoute des appels __name(f, "f")
 // DANS le texte des fonctions ; servis par .toString(), ils plantaient la page (« Chargement… » sans fin, 03/10/2026).

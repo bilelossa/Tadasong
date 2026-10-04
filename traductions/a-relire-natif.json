@@ -1,0 +1,223 @@
+[
+  {
+    "n": 1,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "hero.title_line1/title_line2/title_accent",
+    "texte": "Ta-da! The star / is / your child.",
+    "doute": "Le titre est coupé en 3 morceaux (le dernier en doré). L’ordre « The star is your child » est-il naturel, ou vaut-il mieux « Your child / is the / star » ?",
+    "alternatives": [
+      "Your child / is the / star."
+    ]
+  },
+  {
+    "n": 2,
+    "langue": "en",
+    "fichier": "theme-index.json, shopify-contenus.json",
+    "cle": "noms des packs",
+    "texte": "Song · Animated Storybook Video · Premium 3D Cartoon",
+    "doute": "Noms des 3 packs. « Cartoon » fait-il bon marché pour un pack à 99 € ? « Storybook » rend-il bien « clip illustré animé » ?",
+    "alternatives": [
+      "Illustrated Music Video",
+      "Premium 3D Animated Film"
+    ]
+  },
+  {
+    "n": 3,
+    "langue": "en",
+    "fichier": "theme-index.json, theme-groupes.json",
+    "cle": "cta_primary_label, header.cta_label",
+    "texte": "Create their song",
+    "doute": "Bouton principal du site. « their » (neutre) est-il naturel sur un bouton ?",
+    "alternatives": [
+      "Create a song",
+      "Start their song"
+    ]
+  },
+  {
+    "n": 4,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "hero.blocks.step_4.text, how_it_works.blocks.act_4.title",
+    "texte": "Ta-da! You gift it",
+    "doute": "« gift » comme verbe : naturel pour tous les pays anglophones ?",
+    "alternatives": [
+      "Ta-da! Give it",
+      "Ta-da! Time to give it"
+    ]
+  },
+  {
+    "n": 5,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "demos.blocks.demo_1.brief",
+    "texte": "“Théo, 6, loves dinosaurs and sports, and it’s his birthday. He has a big sister, Margot.”",
+    "doute": "Le français dit « foot » : remplacé par « sports » pour éviter soccer (US) / football (UK). Acceptable ?",
+    "alternatives": [
+      "loves dinosaurs and ball games"
+    ]
+  },
+  {
+    "n": 6,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "faq.blocks.question_2.answer",
+    "texte": "“Siobhan = shi-VAWN”",
+    "doute": "Exemple d’aide à la prononciation (le français dit « Maël = ma-èl »). Parlant aux États-Unis, au Royaume-Uni et en Australie ?",
+    "alternatives": [
+      "“Niamh = NEEV”",
+      "“Zoë = ZO-ee”"
+    ]
+  },
+  {
+    "n": 7,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "gift.*",
+    "texte": "Grandma Jo sent you a song · Adam’s parents · mother of Léna",
+    "doute": "« Mamie Jo » devient « Grandma Jo ». Grandma convient-il aussi au Royaume-Uni et en Irlande (Nan, Granny) ? « mother of Léna » évite Mom/Mum : trop raide ?",
+    "alternatives": [
+      "Granny Jo"
+    ]
+  },
+  {
+    "n": 8,
+    "langue": "en",
+    "fichier": "theme-index.json, notification-confirmation.en.liquid",
+    "cle": "faq.blocks.question_7.answer + case de renonciation",
+    "texte": "request its immediate supply and waive your right of withdrawal",
+    "doute": "Termes du droit européen (« right of withdrawal ») traduits fidèlement. Compréhensibles pour un client américain ? Validité juridique par pays : à la personne.",
+    "alternatives": []
+  },
+  {
+    "n": 9,
+    "langue": "en",
+    "fichier": "theme-index.json",
+    "cle": "finale.eyebrow, offers.eyebrow, hero.programme_title",
+    "texte": "Curtain call · The program · On the program",
+    "doute": "Jeu de mots théâtral du français (« Rappel », « Le programme »). Orthographe américaine « program » retenue : gênant pour un lecteur britannique dans un contexte de théâtre (programme) ?",
+    "alternatives": [
+      "Encore",
+      "Tonight’s lineup"
+    ]
+  },
+  {
+    "n": 10,
+    "langue": "en",
+    "fichier": "theme-index.json, notification-confirmation.en.liquid",
+    "cle": "gift.chip_schedule, dates de la notification",
+    "texte": "Dec 25, 8:00 AM · December 25, 2026 at 8:00 AM",
+    "doute": "Format américain (mois avant le jour, AM/PM). Acceptable au Royaume-Uni, en Irlande et en Australie ?",
+    "alternatives": [
+      "25 Dec, 8:00"
+    ]
+  },
+  {
+    "n": 11,
+    "langue": "es",
+    "fichier": "tous les fichiers es",
+    "cle": "« tu peque »",
+    "texte": "La estrella es tu peque.",
+    "doute": "« peque » est utilisé comme mot neutre (fille ou garçon) pour « votre enfant ». Naturel au Mexique et en Amérique latine, ou trop espagnol d’Espagne ?",
+    "alternatives": [
+      "tu hijo o hija",
+      "tu pequeño"
+    ]
+  },
+  {
+    "n": 12,
+    "langue": "es",
+    "fichier": "tous les fichiers es",
+    "cle": "« ¡Ta-da! »",
+    "texte": "¡Ta-da! Lo regalas",
+    "doute": "L’interjection de la marque est gardée telle quelle avec ¡ !. Un hispanophone dirait « ¡Tachán! » : garder « Ta-da » (nom de la marque) ?",
+    "alternatives": [
+      "¡Tachán!"
+    ]
+  },
+  {
+    "n": 13,
+    "langue": "es",
+    "fichier": "theme-index.json",
+    "cle": "hero.blocks.occasion_11.label",
+    "texte": "Primer día de clase",
+    "doute": "Pour « Rentrée des classes ». « Vuelta al cole » (Espagne) et « Regreso a clases » (Amérique latine) sont régionaux : la formule neutre est-elle naturelle ?",
+    "alternatives": [
+      "Vuelta a clases",
+      "Regreso a clases"
+    ]
+  },
+  {
+    "n": 14,
+    "langue": "es",
+    "fichier": "theme-index.json, shopify-contenus.json",
+    "cle": "noms des packs",
+    "texte": "Canción · Videoclip ilustrado animado · Premium animación 3D",
+    "doute": "« dibujos animados » (Espagne) / « caricaturas » (Mexique) évités au profit de « animación 3D ». Nom clair et vendeur ? « Crear su canción » : « su » est-il assez clair (sa chanson à lui/elle) ?",
+    "alternatives": [
+      "Premium película animada 3D"
+    ]
+  },
+  {
+    "n": 15,
+    "langue": "es",
+    "fichier": "theme-index.json, shopify-contenus.json",
+    "cle": "paillettes",
+    "texte": "con destellos",
+    "doute": "« paillettes » : purpurina (Espagne), diamantina (Mexique), brillantina (Argentine). « destellos » est-il compris partout et assez magique ?",
+    "alternatives": [
+      "con brillos"
+    ]
+  },
+  {
+    "n": 16,
+    "langue": "es",
+    "fichier": "theme-index.json",
+    "cle": "gift.mail_message",
+    "texte": "“Feliz Navidad, mi pequeño capitán. Te quiero hasta la luna, ida y vuelta.”",
+    "doute": "Expression « je t’aime jusqu’à la lune, et retour ». Forme la plus naturelle en espagnol ?",
+    "alternatives": [
+      "Te quiero hasta la luna y de vuelta"
+    ]
+  },
+  {
+    "n": 17,
+    "langue": "es",
+    "fichier": "tous les fichiers es",
+    "cle": "guillemets",
+    "texte": "“ ”",
+    "doute": "Guillemets anglais “ ” choisis pour un espagnol neutre (Amérique latine). La RAE préfère « ». Garder “ ” ?",
+    "alternatives": [
+      "« »"
+    ]
+  },
+  {
+    "n": 18,
+    "langue": "es",
+    "fichier": "theme-index.json, notification-confirmation.es.liquid",
+    "cle": "temps du passé",
+    "texte": "La abuela Jo nos dio tu email · Al pagar, marcaste la casilla",
+    "doute": "Passé simple (courant en Amérique latine). En Espagne on dirait plutôt « nos ha dado », « has marcado ». Acceptable des deux côtés ?",
+    "alternatives": []
+  },
+  {
+    "n": 19,
+    "langue": "es",
+    "fichier": "theme-index.json, notification-confirmation.es.liquid",
+    "cle": "faq.blocks.question_7.answer, question_4.answer + case de renonciation",
+    "texte": "suministro inmediato · derecho de desistimiento · su madre, su padre o su tutor legal",
+    "doute": "Termes du droit européen et espagnol, traduits fidèlement du français. En Amérique latine on parle de « derecho de retracto » ou « revocación ». Validité juridique par pays : à la personne.",
+    "alternatives": []
+  },
+  {
+    "n": 20,
+    "langue": "es",
+    "fichier": "theme-index.json, notification-confirmation.es.liquid, politique-confidentialite.es.html",
+    "cle": "« añadir »",
+    "texte": "Puedes añadirlas · si quieres añadir una foto",
+    "doute": "« añadir » penche vers l’Espagne, « agregar » vers l’Amérique latine. Les deux sont-ils acceptables dans un texte neutre ?",
+    "alternatives": [
+      "agregar"
+    ]
+  }
+]

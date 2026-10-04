@@ -1,0 +1,156 @@
+{
+  "gid://shopify/Product/16603055489415": {
+    "title": {
+      "en": "Personalized Song",
+      "es": "Canción personalizada"
+    },
+    "body_html": {
+      "en": "<p>An original song of about 2 to 3 minutes, written for your child (or anyone you choose) from what you tell us.</p><ul>\n<li>Personalized song in MP3</li>\n<li>Illustrated cover art with their name</li>\n<li>Written for you, or with your own lyrics</li>\n<li>Lyrics to approve in one click before we create</li>\n<li>Private gift page and scheduled sending to the recipient</li>\n</ul><p>Delivered within 48 hours of payment.</p>",
+      "es": "<p>Una canción original de unos 2 a 3 minutos, escrita para tu peque (o para quien tú elijas) a partir de lo que nos cuentes.</p><ul>\n<li>Canción personalizada en MP3</li>\n<li>Portada ilustrada con su nombre</li>\n<li>Escrita para ti o con tu propia letra</li>\n<li>Letra para aprobar en un clic antes de crearla</li>\n<li>Página de regalo privada y envío programado a quien lo recibe</li>\n</ul><p>Entrega en 48 h tras el pago.</p>"
+    }
+  },
+  "gid://shopify/Product/16603055915399": {
+    "title": {
+      "en": "Animated Storybook Video",
+      "es": "Videoclip ilustrado animado"
+    },
+    "body_html": {
+      "en": "<p>Their personalized song, with their story told in pictures: the whole song as an animated illustrated video, storybook style.</p><ul>\n<li>Everything in the Song pack</li>\n<li>The whole song as an animated illustrated video (original illustrations)</li>\n<li>Depth effects, sparkles and karaoke lyrics</li>\n<li>Vertical format, perfect on a phone</li>\n</ul><p>Delivered within 48 hours of payment.</p>",
+      "es": "<p>Su canción personalizada y su historia contada en imágenes: toda la canción en videoclip ilustrado animado, al estilo de un libro de cuentos.</p><ul>\n<li>Todo el pack Canción</li>\n<li>Toda la canción en videoclip ilustrado animado (ilustraciones originales)</li>\n<li>Profundidad, destellos y letra karaoke</li>\n<li>Formato vertical, perfecto para el teléfono</li>\n</ul><p>Entrega en 48 h tras el pago.</p>"
+    }
+  },
+  "gid://shopify/Product/16603055948167": {
+    "title": {
+      "en": "Premium 3D Cartoon",
+      "es": "Premium animación 3D"
+    },
+    "body_html": {
+      "en": "<p>Your child becomes the hero of their very own cartoon: the whole song, animated in 3D like an animated movie.</p><ul>\n<li>Everything in the Song pack</li>\n<li>The whole song as a 3D cartoon</li>\n<li>Your child as an avatar, based on a photo (optional)</li>\n<li>Photo deleted 30 days after delivery</li>\n</ul><p>Delivered within 48 hours of payment.</p>",
+      "es": "<p>Tu peque se convierte en protagonista de su propia película animada: toda la canción, animada en 3D como una película de animación.</p><ul>\n<li>Todo el pack Canción</li>\n<li>Toda la canción en animación 3D</li>\n<li>Tu peque como avatar, a partir de una foto (opcional)</li>\n<li>Foto eliminada 30 días después de la entrega</li>\n</ul><p>Entrega en 48 h tras el pago.</p>"
+    }
+  },
+  "gid://shopify/Product/16603055980935": {
+    "title": {
+      "en": "Express 24h Option",
+      "es": "Opción exprés 24 h"
+    },
+    "body_html": {
+      "en": "<p>Your order delivered within 24 hours of payment, instead of 48 hours: your lyrics are emailed to you and creation starts right away.</p>",
+      "es": "<p>Tu pedido entregado en 24 h tras el pago, en lugar de 48 h: te enviamos la letra por email y la creación empieza enseguida.</p>"
+    }
+  },
+  "gid://shopify/Product/16603056013703": {
+    "title": {
+      "en": "2nd Version Option",
+      "es": "Opción segunda versión"
+    },
+    "body_html": {
+      "en": "<p>A second version of the song, in another musical style or with another voice.</p>",
+      "es": "<p>Una segunda versión de la canción, con otro estilo musical o con otra voz.</p>"
+    }
+  },
+  "gid://shopify/Product/16603056046471": {
+    "title": {
+      "en": "Illustrated Lyrics Option",
+      "es": "Opción letra ilustrada"
+    },
+    "body_html": {
+      "en": "<p>The song’s lyrics, laid out and illustrated, ready to print and frame (high-definition PDF file).</p>",
+      "es": "<p>La letra de la canción con diseño e ilustraciones, lista para imprimir y enmarcar (archivo PDF en alta definición).</p>"
+    }
+  },
+  "gid://shopify/Page/762725269895": {
+    "title": {
+      "en": "Contact",
+      "es": "Contacto"
+    }
+  },
+  "gid://shopify/Page/762727760263": {
+    "title": {
+      "en": "Create their song",
+      "es": "Crear su canción"
+    },
+    "body_html": {
+      "en": "<p>The order questionnaire is coming very soon.</p>",
+      "es": "<p>El cuestionario de pedido llegará muy pronto.</p>"
+    }
+  },
+  "gid://shopify/Page/762727793031": {
+    "title": {
+      "en": "Cookies",
+      "es": "Cookies"
+    },
+    "body_html": {
+      "en": "<p>This page will detail the use of cookies on tadasong.com.</p>",
+      "es": "<p>Esta página detallará el uso de cookies en tadasong.com.</p>"
+    }
+  },
+  "gid://shopify/Page/762766066055": {
+    "title": {
+      "en": "My lyrics",
+      "es": "Mi letra"
+    },
+    "meta_title": {
+      "en": "Your lyrics",
+      "es": "Tu letra"
+    },
+    "meta_description": {
+      "en": "Review and approve the lyrics of your Tadasong song.",
+      "es": "Revisa y aprueba la letra de tu canción Tadasong."
+    }
+  },
+  "gid://shopify/Menu/366630535559": {
+    "title": {
+      "en": "Main menu",
+      "es": "Menú principal"
+    }
+  },
+  "gid://shopify/Menu/366630568327": {
+    "title": {
+      "en": "Footer menu",
+      "es": "Menú del pie de página"
+    }
+  },
+  "gid://shopify/Menu/366630601095": {
+    "title": {
+      "en": "Customer account main menu",
+      "es": "Menú principal de la cuenta de cliente"
+    }
+  },
+  "gid://shopify/Link/1474572124551": {
+    "title": {
+      "en": "Home",
+      "es": "Inicio"
+    }
+  },
+  "gid://shopify/Link/1474572157319": {
+    "title": {
+      "en": "Catalog",
+      "es": "Catálogo"
+    }
+  },
+  "gid://shopify/Link/1474572190087": {
+    "title": {
+      "en": "Contact",
+      "es": "Contacto"
+    }
+  },
+  "gid://shopify/Link/1474572222855": {
+    "title": {
+      "en": "Search",
+      "es": "Buscar"
+    }
+  },
+  "gid://shopify/Link/1474572255623": {
+    "title": {
+      "en": "Orders",
+      "es": "Pedidos"
+    }
+  },
+  "gid://shopify/Link/1474572288391": {
+    "title": {
+      "en": "Profile",
+      "es": "Perfil"
+    }
+  }
+}

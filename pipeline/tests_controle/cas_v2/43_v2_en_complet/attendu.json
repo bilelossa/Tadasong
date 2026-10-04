@@ -1,0 +1,35 @@
+{
+  "description": "Questionnaire v2 en ANGLAIS (Emma, 6 ans, licornes et danse, « spiders » à éviter) : codes → libellés français canoniques dans le brief, paroles anglaises correctes → code 0. Contrôle allégé : accords, surnoms, syllabes et prénoms courants « non contrôlés » (à vérifier). Ligne de prononciation en anglais, aucun français dans email_e2.",
+  "code": 0,
+  "json": {
+    "langue": "en",
+    "langue_client": "en"
+  },
+  "email_e2_sans_francais": true,
+  "ligne_prononciation": "The name will be sung like this: “Emma”",
+  "doit_contenir": {
+    "ok": [
+      "age",
+      "occasion",
+      "message_fin",
+      "entourage",
+      "style",
+      "a_eviter",
+      "contenu"
+    ],
+    "a_verifier": [
+      "accords.non_controle",
+      "appellation.non_controle",
+      "longueur.non_controle",
+      "prenom.non_controle"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      ""
+    ],
+    "question": [
+      ""
+    ]
+  }
+}

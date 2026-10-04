@@ -1,4 +1,5 @@
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: page.title %}
+{%- assign page_eyebrow = 'boutique.page.eyebrow' | t -%}
+{% render 'page-hero', eyebrow: page_eyebrow, title: page.title %}
 
 <section class="page-body">
   <div class="container page-narrow">
@@ -10,7 +11,7 @@
 {
   "name": "Page",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Tadasong" }
+    { "type": "paragraph", "content": "Surtitre : fichiers de langue du thème (boutique.page.eyebrow)." }
   ]
 }
 {% endschema %}

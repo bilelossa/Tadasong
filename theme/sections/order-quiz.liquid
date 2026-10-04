@@ -7,6 +7,11 @@
   sont utilisés, et le pack ou l’option est désactivé (« Bientôt disponible ») sur la boutique —
   quiz.js vérifie alors /products/<handle>.js et le réactive s’il est en vente.
   Dans l’éditeur de thème, rien n’est désactivé (pour pouvoir parcourir les étapes).
+  Langues (04/10/2026) : fr (principale), en, es. Textes : clés « quiz.* » des fichiers de langue
+  (fragments theme-i18n/quiz.*.json). Les textes réglables dans l’éditeur restent ceux des réglages
+  en français ; en anglais et en espagnol, ils viennent des clés « quiz.settings.* » (snippets/quiz-setting).
+  Chaque choix de liste envoie un code stable (slug du libellé français) ; seul le libellé est traduit.
+  quiz.js lit ses textes dans le bloc JSON data-quiz-i18n (repli en français).
 {%- endcomment -%}
 {{ 'quiz.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'quiz.js' | asset_url }}" defer></script>
@@ -42,7 +47,34 @@
     render 'price', amount: 123456
   endcapture
   assign total_steps = 7
+  # langue du site : fr (principale), en ou es ; toute autre langue suit le français
+  assign lang = request.locale.iso_code | slice: 0, 2 | downcase
+  unless lang == 'en' or lang == 'es'
+    assign lang = 'fr'
+  endunless
+  assign song_langs = 'fr,en,es' | split: ','
+  assign step_pack_name = 'quiz.steps.pack' | t
+  assign missing_list = missing_products | remove_last: ' · '
 -%}
+{%- capture i18n_list -%}
+steps.pack,steps.who,steps.lyrics,steps.story,steps.own,steps.music,steps.options,steps.recap,langues.fr,
+langues.en,langues.es,js.star,js.step_of,js.step_valuetext,js.next,js.next_recap,js.back_recap,js.back_recap_short,
+js.pay_busy,js.errors_more,js.max_passions,js.max_qualites,js.counter_limit,js.delay,js.delay_express,
+js.min_help,js.date_invalid,js.date_past,js.date_early,js.at,js.at_one,js.err_pack,js.err_pack_closed,
+js.err_prenom,js.err_age,js.err_genre,js.err_mode,js.err_couplet1,js.err_refrain,js.err_couplet2,
+js.err_lyrics_max,js.err_chanter,js.err_auteur,js.err_histoire,js.err_style,js.err_voix,js.err_ton,
+js.err_langue,js.err_gift_prenom,js.err_gift_email,js.err_gift_email_bad,js.err_gift_date,js.err_gift_time,
+js.err_gift_sign,js.err_waiver,js.edit,js.edit_aria,js.r_pack,js.r_prenom,js.r_age,js.age_value,js.r_genre,
+js.r_lien,js.r_occasion,js.other_with,js.r_de_la_part,js.r_written,js.written_you,js.written_us,js.r_couplet1,js.r_refrain,js.r_couplet2,js.r_pont,js.r_chant,
+js.chanter_tel,js.chanter_rime,js.r_passions,js.r_qualites,js.r_proches,js.r_anecdotes,js.r_mot_fin,
+js.r_a_eviter,js.r_style,js.r_voix,js.r_ton,js.r_langue,js.r_options,js.options_none,js.opt_price,
+js.opt_detail,js.r_envoi,js.envoi_to,js.envoi_no,js.r_quand,js.when_ready,js.r_signe,js.sign_anon,js.sign_from,
+js.r_remerciement,js.thanks_anon,js.thanks_yes,js.thanks_no,js.r_message,js.sub_network,js.sub_unavailable,
+js.sub_422,js.sub_429,js.sub_other,js.sub_code,js.pack_gone,js.price_was_sr,js.price_now_sr,js.restored_pack,
+js.restored_last,js.sum_name,js.sum_age,js.sum_occasion,js.sum_from,js.sum_lyrics,js.lyrics_us,js.lyrics_own,
+js.sum_music,js.sum_language,js.sum_gift,js.gift_to,js.sum_v2,js.sum_photo,js.photo_note,js.for_song
+{%- endcapture -%}
+{%- assign i18n_keys = i18n_list | strip_newlines | remove: ' ' | split: ',' -%}
 <div class="quiz" data-quiz
   data-cart="{{ routes.cart_url }}"
   data-cart-add="{{ routes.cart_add_url }}"
@@ -51,7 +83,11 @@
   data-root="{{ routes.root_url }}"
   data-design-mode="{{ request.design_mode }}"
   data-currency="{{ cart.currency.iso_code }}"
-  data-money-sample="{{ money_sample | strip_html | escape }}">
+  data-money-sample="{{ money_sample | strip_html | escape }}"
+  data-locale="{{ request.locale.iso_code }}"
+  data-lang="{{ lang }}">
+  {%- comment -%} Textes de quiz.js dans la langue du site (« t » échappe le HTML : quiz.js décode les entités) {%- endcomment %}
+  <script type="application/json" data-quiz-i18n>{ {%- for k in i18n_keys -%}{%- if k != blank -%}{%- assign full = 'quiz.' | append: k -%}{%- unless forloop.first -%},{%- endunless -%}{{ k | json }}:{{ full | t | json }}{%- endif -%}{%- endfor -%} }</script>
 
   <section class="hero page-hero quiz-hero" aria-labelledby="quiz-title">
     <div class="hero-bg" aria-hidden="true">
@@ -62,11 +98,11 @@
     </div>
     <div class="container page-hero-inner quiz-hero-inner">
       {%- if section.settings.eyebrow != blank %}
-      <p class="eyebrow eyebrow--gold">{{ section.settings.eyebrow }}</p>
+      <p class="eyebrow eyebrow--gold">{% render 'quiz-setting', lang: lang, value: section.settings.eyebrow, key: 'quiz.settings.eyebrow' %}</p>
       {%- endif %}
-      <h1 class="page-title quiz-title" id="quiz-title">{{ section.settings.heading }}</h1>
+      <h1 class="page-title quiz-title" id="quiz-title">{% render 'quiz-setting', lang: lang, value: section.settings.heading, key: 'quiz.settings.heading_html' %}</h1>
       {%- if section.settings.note != blank %}
-      <p class="hero-eyebrow quiz-note"><span class="pulse" aria-hidden="true"></span>{{ section.settings.note }}</p>
+      <p class="hero-eyebrow quiz-note"><span class="pulse" aria-hidden="true"></span>{% render 'quiz-setting', lang: lang, value: section.settings.note, key: 'quiz.settings.note' %}</p>
       {%- endif %}
     </div>
   </section>
@@ -77,19 +113,19 @@
 
       {%- if request.design_mode and missing_products != blank %}
       <p class="form-message form-message--error quiz-admin">
-        <strong>Visible seulement dans l’éditeur :</strong> produit introuvable ou non publié — {{ missing_products | remove_last: ' · ' }}. L’identifiant de variante de secours est utilisé ; sur la boutique, ce pack ou cette option s’affiche « Bientôt disponible » (non sélectionnable) tant que le produit n’est pas actif sur la boutique en ligne.
+        {{ 'quiz.admin_missing_html' | t: list: missing_list }}
       </p>
       {%- endif %}
 
       <noscript>
-        <p class="form-message form-message--error quiz-noscript">Ce questionnaire a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur, puis rechargez la page.</p>
+        <p class="form-message form-message--error quiz-noscript">{{ 'quiz.noscript' | t }}</p>
       </noscript>
 
       <form class="quiz-card" data-quiz-form novalidate autocomplete="off" aria-labelledby="quiz-title">
 
         <div class="quiz-head">
-          <p class="quiz-count" aria-hidden="true"><span data-count>Étape 1 sur {{ total_steps }}</span><span class="quiz-count-sep">·</span><span data-step-name>Le pack</span></p>
-          <div class="quiz-segs" role="progressbar" aria-label="Progression de la commande" aria-valuemin="1" aria-valuemax="{{ total_steps }}" aria-valuenow="1" aria-valuetext="Étape 1 sur {{ total_steps }} : Le pack" data-progress>
+          <p class="quiz-count" aria-hidden="true"><span data-count>{{ 'quiz.step_of' | t: n: 1, total: total_steps }}</span><span class="quiz-count-sep">·</span><span data-step-name>{{ 'quiz.steps.pack' | t }}</span></p>
+          <div class="quiz-segs" role="progressbar" aria-label="{{ 'quiz.progress_label' | t }}" aria-valuemin="1" aria-valuemax="{{ total_steps }}" aria-valuenow="1" aria-valuetext="{{ 'quiz.step_valuetext' | t: n: 1, total: total_steps, name: step_pack_name }}" data-progress>
             {%- for i in (1..total_steps) %}<span class="quiz-seg{% if i == 1 %} is-current{% endif %}"></span>{% endfor -%}
           </div>
         </div>
@@ -98,19 +134,19 @@
 
         <div class="quiz-restored" data-restored hidden>
           <svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg>
-          <p data-restored-text>Vos réponses ont été retrouvées : reprenez là où vous en étiez.</p>
+          <p data-restored-text>{{ 'quiz.restored' | t }}</p>
         </div>
 
         {%- comment -%} ============ 1. LE PACK ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="1" data-name="Le pack" aria-labelledby="q1-title">
-          <h2 class="quiz-q" id="q1-title" tabindex="-1"><span class="sr-only">Étape 1 sur {{ total_steps }} : </span>Quel spectacle <em>lui offrir&nbsp;?</em></h2>
-          <p class="quiz-intro">Chaque pack comprend vos paroles à valider en un clic et une page cadeau.</p>
+        <section class="quiz-step" data-step="1" data-name="{{ 'quiz.steps.pack' | t }}" aria-labelledby="q1-title">
+          <h2 class="quiz-q" id="q1-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 1, total: total_steps }} </span>{{ 'quiz.pack.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.pack.intro' | t }}</p>
           <div class="q-notice q-closed" data-closed{% if open_packs > 0 or request.design_mode %} hidden{% endif %}>
             <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
-            <p>Les commandes ouvrent très bientôt. Revenez dans quelques heures&nbsp;: tout sera prêt pour créer sa chanson.</p>
+            <p>{{ 'quiz.pack.closed_html' | t }}</p>
           </div>
           <fieldset class="q-group">
-            <legend class="sr-only">Choisissez votre pack</legend>
+            <legend class="sr-only">{{ 'quiz.pack.legend' | t }}</legend>
             <div class="packs">
             {%- for slug in pack_slugs -%}
               {%- liquid
@@ -145,12 +181,25 @@
                 assign image_key = slug | append: '_image'
                 assign labelled_ok = 'pack-' | append: slug | append: '-name pack-' | append: slug | append: '-price'
                 assign labelled_soon = 'pack-' | append: slug | append: '-name pack-' | append: slug | append: '-soon'
+                # textes du pack : réglages de l'éditeur en français, clés « quiz.settings.* » en anglais et en espagnol
+                assign tk = 'quiz.settings.' | append: name_key
+                capture pack_name
+                  render 'quiz-setting', lang: lang, value: section.settings[name_key], key: tk
+                endcapture
+                assign tk = 'quiz.settings.' | append: pitch_key
+                capture pack_pitch
+                  render 'quiz-setting', lang: lang, value: section.settings[pitch_key], key: tk
+                endcapture
+                assign tk = 'quiz.settings.' | append: features_key
+                capture pack_features
+                  render 'quiz-setting', lang: lang, value: section.settings[features_key], key: tk
+                endcapture
               -%}
               <label class="pack pack--{{ slug }}{% if blocked %} is-unavailable{% endif %}">
                 <input class="q-input-hidden" type="radio" name="pack" value="{{ slug }}"{% if blocked %} disabled{% endif %}
                   aria-labelledby="{% if blocked %}{{ labelled_soon }}{% else %}{{ labelled_ok }}{% endif %}" data-labelledby-ok="{{ labelled_ok }}" data-labelledby-soon="{{ labelled_soon }}"
                   aria-describedby="pack-{{ slug }}-pitch pack-{{ slug }}-list"
-                  data-variant="{{ vid }}" data-price="{{ cents }}" data-price-label="{{ price_label | strip_html | escape }}" data-label="{{ section.settings[name_key] | escape }}"
+                  data-variant="{{ vid }}" data-price="{{ cents }}" data-price-label="{{ price_label | strip_html | escape }}" data-label="{{ pack_name | escape }}"
                   data-available="{{ available }}" data-resolved="{{ resolved }}" data-handle="{{ handle | escape }}">
                 <span class="pack-thumb arch" aria-hidden="true">
                   {%- assign img = section.settings[image_key] -%}
@@ -181,25 +230,25 @@
                 </span>
                 <span class="pack-head">
                   {%- if slug == 'premium' and section.settings.premium_badge != blank %}
-                  <span class="pack-badge">{{ section.settings.premium_badge }}</span>
+                  <span class="pack-badge">{% render 'quiz-setting', lang: lang, value: section.settings.premium_badge, key: 'quiz.settings.premium_badge' %}</span>
                   {%- endif %}
                   <span class="pack-top">
-                    <span class="pack-name" id="pack-{{ slug }}-name">{{ section.settings[name_key] }}</span>
+                    <span class="pack-name" id="pack-{{ slug }}-name">{{ pack_name }}</span>
                     <span class="pack-price" id="pack-{{ slug }}-price" data-price-text>{% render 'price', amount: cents, compare_at: was_cents %}</span>
-                    <span class="q-soon" id="pack-{{ slug }}-soon">Bientôt disponible</span>
+                    <span class="q-soon" id="pack-{{ slug }}-soon">{{ 'quiz.soon' | t }}</span>
                   </span>
-                  <span class="pack-pitch" id="pack-{{ slug }}-pitch">{{ section.settings[pitch_key] }}</span>
+                  <span class="pack-pitch" id="pack-{{ slug }}-pitch">{{ pack_pitch }}</span>
                 </span>
                 <span class="pack-more">
                   <span class="pack-list" id="pack-{{ slug }}-list">
-                    {%- assign lines = section.settings[features_key] | newline_to_br | split: '<br />' -%}
+                    {%- assign lines = pack_features | newline_to_br | split: '<br />' -%}
                     {%- for line in lines -%}
                       {%- assign l = line | strip -%}
                       {%- if l != blank %}<span class="pack-li">{{ l }}</span>{% endif -%}
                     {%- endfor -%}
                   </span>
                   {%- if slug == 'premium' and section.settings.premium_photo_note != blank %}
-                  <span class="pack-photo"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{{ section.settings.premium_photo_note }}</span></span>
+                  <span class="pack-photo"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{% render 'quiz-setting', lang: lang, value: section.settings.premium_photo_note, key: 'quiz.settings.premium_photo_note' %}</span></span>
                   {%- endif %}
                 </span>
                 <span class="pack-tick" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
@@ -211,87 +260,92 @@
         </section>
 
         {%- comment -%} ============ 2. POUR QUI ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="2" data-name="Pour qui" aria-labelledby="q2-title" hidden>
-          <h2 class="quiz-q" id="q2-title" tabindex="-1"><span class="sr-only">Étape 2 sur {{ total_steps }} : </span>Qui est <em>la star&nbsp;?</em></h2>
-          <p class="quiz-intro">La chanson est écrite autour de son prénom&nbsp;: dites-nous comment il se prononce.</p>
+        <section class="quiz-step" data-step="2" data-name="{{ 'quiz.steps.who' | t }}" aria-labelledby="q2-title" hidden>
+          <h2 class="quiz-q" id="q2-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 2, total: total_steps }} </span>{{ 'quiz.who.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.who.intro_html' | t }}</p>
 
           <div class="q-grid q-grid--2">
             <div class="q-field">
-              <label class="q-label" for="q-prenom">Son prénom</label>
+              <label class="q-label" for="q-prenom">{{ 'quiz.who.prenom' | t }}</label>
               <input class="input" id="q-prenom" name="prenom" type="text" maxlength="40" autocapitalize="words" spellcheck="false" required aria-describedby="err-prenom">
               <p class="q-error" id="err-prenom" hidden></p>
             </div>
             <div class="q-field">
-              <label class="q-label" for="q-prononciation">Comment le prononcer&nbsp;? <span class="q-opt">facultatif</span></label>
+              <label class="q-label" for="q-prononciation">{{ 'quiz.who.pron_html' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
               <input class="input" id="q-prononciation" name="prononciation" type="text" maxlength="60" spellcheck="false" aria-describedby="help-prononciation">
-              <p class="q-help" id="help-prononciation">Exemple&nbsp;: Maël = ma-èl</p>
+              <p class="q-help" id="help-prononciation">{{ 'quiz.who.pron_help_html' | t }}</p>
             </div>
           </div>
 
           <div class="q-grid q-grid--2">
             <div class="q-field">
-              <label class="q-label" for="q-age">Son âge <span class="q-opt">facultatif</span></label>
+              <label class="q-label" for="q-age">{{ 'quiz.who.age' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
               <div class="q-suffix">
                 <input class="input" id="q-age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-describedby="err-age">
-                <span aria-hidden="true">ans</span>
+                <span aria-hidden="true">{{ 'quiz.who.age_unit' | t }}</span>
               </div>
               <p class="q-error" id="err-age" hidden></p>
             </div>
             <fieldset class="q-field q-group">
-              <legend class="q-label">Dans la chanson, on dit…</legend>
+              <legend class="q-label">{{ 'quiz.who.genre' | t }}</legend>
               <div class="q-seg q-seg--3">
-                <label><input class="q-input-hidden" type="radio" name="genre" value="il"><span>Il</span></label>
-                <label><input class="q-input-hidden" type="radio" name="genre" value="elle"><span>Elle</span></label>
-                <label><input class="q-input-hidden" type="radio" name="genre" value="neutre"><span>Neutre</span></label>
+                <label><input class="q-input-hidden" type="radio" name="genre" value="il" data-label="{{ 'quiz.genre.il' | t }}"><span>{{ 'quiz.genre.il' | t }}</span></label>
+                <label><input class="q-input-hidden" type="radio" name="genre" value="elle" data-label="{{ 'quiz.genre.elle' | t }}"><span>{{ 'quiz.genre.elle' | t }}</span></label>
+                <label><input class="q-input-hidden" type="radio" name="genre" value="neutre" data-label="{{ 'quiz.genre.neutre' | t }}"><span>{{ 'quiz.genre.neutre' | t }}</span></label>
               </div>
               <p class="q-error" id="err-genre" hidden></p>
             </fieldset>
           </div>
 
           <fieldset class="q-field q-group">
-            <legend class="q-label">C’est…</legend>
+            <legend class="q-label">{{ 'quiz.who.lien' | t }}</legend>
             <div class="q-chips">
-              {%- assign liens = "Mon enfant|Mon petit-enfant|Mon neveu / ma nièce|Mon filleul / ma filleule|L’enfant d’un·e proche|Un·e adulte (amour, parent, ami·e…)|Autre" | split: '|' -%}
-              {%- for l in liens %}
-              <label class="q-chip"><input class="q-input-hidden" type="radio" name="lien" value="{{ l | escape }}"><span>{{ l }}</span></label>
+              {%- comment -%} valeur = code stable (slug du libellé français), libellé traduit {%- endcomment -%}
+              {%- assign liens = 'mon-enfant,mon-petit-enfant,mon-neveu-ma-niece,mon-filleul-ma-filleule,l-enfant-d-un-e-proche,un-e-adulte-amour-parent-ami-e,autre' | split: ',' -%}
+              {%- for code in liens -%}
+                {%- assign lk = 'quiz.lien.' | append: code | replace: '-', '_' -%}
+                {%- assign label = lk | t %}
+              <label class="q-chip"><input class="q-input-hidden" type="radio" name="lien" value="{{ code }}" data-label="{{ label }}"><span>{{ label }}</span></label>
               {%- endfor %}
             </div>
           </fieldset>
 
           <fieldset class="q-field q-group">
-            <legend class="q-label">L’occasion</legend>
+            <legend class="q-label">{{ 'quiz.who.occasion' | t }}</legend>
             <div class="q-chips">
-              {%- assign occasions = "Anniversaire|Noël|Naissance|Histoire du soir|Juste pour dire je t’aime|Autre" | split: '|' -%}
-              {%- for o in occasions %}
-              <label class="q-chip"><input class="q-input-hidden" type="radio" name="occasion" value="{{ o | escape }}"><span>{{ o }}</span></label>
+              {%- assign occasions = 'anniversaire,noel,naissance,histoire-du-soir,juste-pour-dire-je-t-aime,autre' | split: ',' -%}
+              {%- for code in occasions -%}
+                {%- assign ok = 'quiz.occasion.' | append: code | replace: '-', '_' -%}
+                {%- assign label = ok | t %}
+              <label class="q-chip"><input class="q-input-hidden" type="radio" name="occasion" value="{{ code }}" data-label="{{ label }}"><span>{{ label }}</span></label>
               {%- endfor %}
             </div>
-            <div class="q-field q-sub" data-show-when="occasion=Autre" hidden>
-              <label class="q-label" for="q-occasion-autre">Laquelle&nbsp;?</label>
+            <div class="q-field q-sub" data-show-when="occasion=autre" hidden>
+              <label class="q-label" for="q-occasion-autre">{{ 'quiz.who.occasion_autre_html' | t }}</label>
               <input class="input" id="q-occasion-autre" name="occasion_autre" type="text" maxlength="80">
             </div>
           </fieldset>
 
           <div class="q-field">
-            <label class="q-label" for="q-de-la-part">De la part de <span class="q-opt">facultatif</span></label>
+            <label class="q-label" for="q-de-la-part">{{ 'quiz.who.de_la_part' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
             <input class="input" id="q-de-la-part" name="de_la_part" type="text" maxlength="80" aria-describedby="help-de-la-part">
-            <p class="q-help" id="help-de-la-part">Exemple&nbsp;: Papa et Maman, Mamie Jo, toute la classe des Hiboux…</p>
+            <p class="q-help" id="help-de-la-part">{{ 'quiz.who.de_la_part_help_html' | t }}</p>
           </div>
         </section>
 
         {%- comment -%} ============ 3. MODE ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="3" data-name="Les paroles" aria-labelledby="q3-title" hidden>
-          <h2 class="quiz-q" id="q3-title" tabindex="-1"><span class="sr-only">Étape 3 sur {{ total_steps }} : </span>Qui écrit <em>les paroles&nbsp;?</em></h2>
-          <p class="quiz-intro">Dans les deux cas, vous recevez vos paroles par email, à valider en un clic.</p>
+        <section class="quiz-step" data-step="3" data-name="{{ 'quiz.steps.lyrics' | t }}" aria-labelledby="q3-title" hidden>
+          <h2 class="quiz-q" id="q3-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 3, total: total_steps }} </span>{{ 'quiz.mode.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.mode.intro' | t }}</p>
           <fieldset class="q-group">
-            <legend class="sr-only">Choisissez qui écrit les paroles</legend>
+            <legend class="sr-only">{{ 'quiz.mode.legend' | t }}</legend>
             <div class="q-choices">
               <label class="q-choice">
                 <input class="q-input-hidden" type="radio" name="mode" value="a" checked aria-describedby="mode-a-desc">
                 <span class="q-choice-ico" aria-hidden="true"><svg class="ico"><use href="#i-feather"/></svg></span>
                 <span class="q-choice-txt">
-                  <span class="q-choice-title">On écrit pour vous <span class="q-badge">Recommandé</span></span>
-                  <span class="q-choice-desc" id="mode-a-desc">Racontez-nous ses passions, ses proches, une anecdote&nbsp;: on écrit des paroles sur mesure, rimées et chantables.</span>
+                  <span class="q-choice-title">{{ 'quiz.mode.a_title' | t }} <span class="q-badge">{{ 'quiz.mode.badge' | t }}</span></span>
+                  <span class="q-choice-desc" id="mode-a-desc">{{ 'quiz.mode.a_desc_html' | t }}</span>
                 </span>
                 <span class="q-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
               </label>
@@ -299,8 +353,8 @@
                 <input class="q-input-hidden" type="radio" name="mode" value="b" aria-describedby="mode-b-desc">
                 <span class="q-choice-ico" aria-hidden="true"><svg class="ico"><use href="#i-pen"/></svg></span>
                 <span class="q-choice-txt">
-                  <span class="q-choice-title">J’écris mes paroles</span>
-                  <span class="q-choice-desc" id="mode-b-desc">Vous avez déjà votre texte&nbsp;: on le met en musique, tel quel ou adapté pour la rime.</span>
+                  <span class="q-choice-title">{{ 'quiz.mode.b_title' | t }}</span>
+                  <span class="q-choice-desc" id="mode-b-desc">{{ 'quiz.mode.b_desc_html' | t }}</span>
                 </span>
                 <span class="q-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
               </label>
@@ -310,101 +364,108 @@
         </section>
 
         {%- comment -%} ============ 4A. ON ÉCRIT POUR VOUS ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="4a" data-name="Son histoire" aria-labelledby="q4a-title" hidden>
-          <h2 class="quiz-q" id="q4a-title" tabindex="-1"><span class="sr-only">Étape 4 sur {{ total_steps }} : </span>Racontez-nous <em>son monde</em></h2>
-          <p class="quiz-intro">Quelques détails suffisent&nbsp;: ce sont eux qui font sourire <span data-prenom data-fallback="la star">la star</span> dès la première écoute.</p>
+        <section class="quiz-step" data-step="4a" data-name="{{ 'quiz.steps.story' | t }}" aria-labelledby="q4a-title" hidden>
+          <h2 class="quiz-q" id="q4a-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 4, total: total_steps }} </span>{{ 'quiz.story.title_html' | t }}</h2>
+          {%- capture star_span -%}<span data-prenom data-fallback="{{ 'quiz.js.star' | t }}">{{ 'quiz.js.star' | t }}</span>{%- endcapture %}
+          <p class="quiz-intro">{{ 'quiz.story.intro_html' | t | replace: '[star]', star_span }}</p>
           <p class="q-error q-error--block" id="err-histoire" hidden></p>
 
           <fieldset class="q-field q-group" data-max-group="passions" data-max="3">
-            <legend class="q-label">Ses passions <span class="q-opt">3 maximum · <span data-max-count="passions">0</span>/3</span></legend>
+            <legend class="q-label">{{ 'quiz.story.passions' | t }} <span class="q-opt">{{ 'quiz.story.max' | t }} · <span data-max-count="passions">0</span>/3</span></legend>
             <div class="q-chips" data-chips="passions">
-              {%- assign passions = "Les dinosaures|Les licornes|L’espace|Le foot|La danse|Les animaux|Le dessin|La musique|Les voitures|La mer|Les chevaux|Les super-héros" | split: '|' -%}
-              {%- for x in passions %}
-              <label class="q-chip"><input class="q-input-hidden" type="checkbox" name="passions" value="{{ x | escape }}" data-multi><span>{{ x }}</span></label>
+              {%- assign passions = 'les-dinosaures,les-licornes,l-espace,le-foot,la-danse,les-animaux,le-dessin,la-musique,les-voitures,la-mer,les-chevaux,les-super-heros' | split: ',' -%}
+              {%- for code in passions -%}
+                {%- assign pk = 'quiz.passions.' | append: code | replace: '-', '_' -%}
+                {%- assign label = pk | t %}
+              <label class="q-chip"><input class="q-input-hidden" type="checkbox" name="passions" value="{{ code }}" data-label="{{ label }}" data-multi><span>{{ label }}</span></label>
               {%- endfor %}
             </div>
             <div class="q-add">
-              <label class="sr-only" for="q-passion-new">Ajouter une autre passion</label>
-              <input class="input" id="q-passion-new" type="text" maxlength="40" placeholder="Une autre passion ?" data-add-input="passions">
-              <button class="btn btn-ghost btn-sm" type="button" data-add="passions">Ajouter</button>
+              <label class="sr-only" for="q-passion-new">{{ 'quiz.story.passion_add' | t }}</label>
+              <input class="input" id="q-passion-new" type="text" maxlength="40" placeholder="{{ 'quiz.story.passion_placeholder' | t }}" data-add-input="passions">
+              <button class="btn btn-ghost btn-sm" type="button" data-add="passions">{{ 'quiz.add' | t }}</button>
             </div>
             <p class="q-error" id="err-passions" role="status" hidden></p>
           </fieldset>
 
           <fieldset class="q-field q-group" data-max-group="qualites" data-max="3">
-            <legend class="q-label">Ses qualités <span class="q-opt">3 maximum · <span data-max-count="qualites">0</span>/3</span></legend>
+            <legend class="q-label">{{ 'quiz.story.qualites' | t }} <span class="q-opt">{{ 'quiz.story.max' | t }} · <span data-max-count="qualites">0</span>/3</span></legend>
             <div class="q-chips" data-chips="qualites">
-              {%- assign qualites = "drole:Drôle:Drôle:Drôle|courageux:Courageux:Courageuse:Courageux·se|curieux:Curieux:Curieuse:Curieux·se|genereux:Généreux:Généreuse:Généreux·se|calin:Câlin:Câline:Câlin·e|reveur:Rêveur:Rêveuse:Rêveur·se|malin:Malin:Maligne:Malin·e|gentil:Gentil:Gentille:Gentil·le|energique:Plein d’énergie:Pleine d’énergie:Plein·e d’énergie|creatif:Créatif:Créative:Créatif·ve|doux:Doux:Douce:Doux·ce|bavard:Bavard:Bavarde:Bavard·e" | split: '|' -%}
-              {%- for q in qualites -%}
-                {%- assign parts = q | split: ':' %}
-              <label class="q-chip"><input class="q-input-hidden" type="checkbox" name="qualites" value="{{ parts[0] }}" data-multi data-m="{{ parts[1] | escape }}" data-f="{{ parts[2] | escape }}" data-n="{{ parts[3] | escape }}"><span>{{ parts[3] }}</span></label>
+              {%- comment -%} formes masculin / féminin / neutre, affichées selon « Il / Elle / Neutre » (quiz.js) {%- endcomment -%}
+              {%- assign qualites = 'drole,courageux,curieux,genereux,calin,reveur,malin,gentil,plein-d-energie,creatif,doux,bavard' | split: ',' -%}
+              {%- for code in qualites -%}
+                {%- assign qk = 'quiz.qualites.' | append: code | replace: '-', '_' -%}
+                {%- assign qm = qk | append: '.m' | t -%}
+                {%- assign qf = qk | append: '.f' | t -%}
+                {%- assign qn = qk | append: '.n' | t %}
+              <label class="q-chip"><input class="q-input-hidden" type="checkbox" name="qualites" value="{{ code }}" data-multi data-m="{{ qm }}" data-f="{{ qf }}" data-n="{{ qn }}"><span>{{ qn }}</span></label>
               {%- endfor %}
             </div>
             <div class="q-add">
-              <label class="sr-only" for="q-qualite-new">Ajouter une autre qualité</label>
-              <input class="input" id="q-qualite-new" type="text" maxlength="40" placeholder="Une autre qualité ?" data-add-input="qualites">
-              <button class="btn btn-ghost btn-sm" type="button" data-add="qualites">Ajouter</button>
+              <label class="sr-only" for="q-qualite-new">{{ 'quiz.story.qualite_add' | t }}</label>
+              <input class="input" id="q-qualite-new" type="text" maxlength="40" placeholder="{{ 'quiz.story.qualite_placeholder' | t }}" data-add-input="qualites">
+              <button class="btn btn-ghost btn-sm" type="button" data-add="qualites">{{ 'quiz.add' | t }}</button>
             </div>
             <p class="q-error" id="err-qualites" role="status" hidden></p>
           </fieldset>
 
           <div class="q-field">
-            <label class="q-label" for="q-entourage">Les proches à citer <span class="q-opt">facultatif</span></label>
+            <label class="q-label" for="q-entourage">{{ 'quiz.story.entourage' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
             <textarea class="textarea" id="q-entourage" name="entourage" rows="3" maxlength="400" aria-describedby="help-entourage"></textarea>
-            <p class="q-help" id="help-entourage">Frère, sœur, cousine «&nbsp;jumelle&nbsp;», doudou, animal… avec leurs prénoms.</p>
+            <p class="q-help" id="help-entourage">{{ 'quiz.story.entourage_help_html' | t }}</p>
           </div>
 
           <div class="q-field">
-            <label class="q-label" for="q-anecdotes">Une ou deux anecdotes <span class="q-opt">facultatif</span></label>
+            <label class="q-label" for="q-anecdotes">{{ 'quiz.story.anecdotes' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
             <textarea class="textarea" id="q-anecdotes" name="anecdotes" rows="4" maxlength="800" aria-describedby="help-anecdotes"></textarea>
-            <p class="q-help" id="help-anecdotes">Exemple&nbsp;: il fait le tour du jardin en criant «&nbsp;décollage&nbsp;!&nbsp;» avant chaque goûter.</p>
+            <p class="q-help" id="help-anecdotes">{{ 'quiz.story.anecdotes_help_html' | t }}</p>
           </div>
 
           <div class="q-grid q-grid--2">
             <div class="q-field">
-              <label class="q-label" for="q-message-fin">Le mot de la fin <span class="q-opt">facultatif</span></label>
+              <label class="q-label" for="q-message-fin">{{ 'quiz.story.message_fin' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
               <input class="input" id="q-message-fin" name="message_fin" type="text" maxlength="160" aria-describedby="help-message-fin">
-              <p class="q-help" id="help-message-fin">Exemple&nbsp;: on t’aime jusqu’à la lune.</p>
+              <p class="q-help" id="help-message-fin">{{ 'quiz.story.message_fin_help_html' | t }}</p>
             </div>
             <div class="q-field">
-              <label class="q-label" for="q-a-eviter">À éviter <span class="q-opt">facultatif</span></label>
+              <label class="q-label" for="q-a-eviter">{{ 'quiz.story.a_eviter' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
               <input class="input" id="q-a-eviter" name="a_eviter" type="text" maxlength="200" aria-describedby="help-a-eviter">
-              <p class="q-help" id="help-a-eviter">Un sujet, un surnom, un mot…</p>
+              <p class="q-help" id="help-a-eviter">{{ 'quiz.story.a_eviter_help' | t }}</p>
             </div>
           </div>
 
           {%- if section.settings.characters_notice != blank %}
           <div class="q-notice">
             <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
-            <p>{{ section.settings.characters_notice }}</p>
+            <p>{% render 'quiz-setting', lang: lang, value: section.settings.characters_notice, key: 'quiz.settings.characters_notice' %}</p>
           </div>
           {%- endif %}
         </section>
 
         {%- comment -%} ============ 4B. J’ÉCRIS MES PAROLES ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="4b" data-name="Vos paroles" aria-labelledby="q4b-title" hidden>
-          <h2 class="quiz-q" id="q4b-title" tabindex="-1"><span class="sr-only">Étape 4 sur {{ total_steps }} : </span>Vos paroles, <em>notre musique</em></h2>
-          <p class="quiz-intro">Écrivez simplement le texte, sans indication de musique ni passage entre parenthèses&nbsp;: on s’occupe de la mise en chant. Pour 2&nbsp;à&nbsp;3&nbsp;minutes&nbsp;: 4 à 8&nbsp;lignes par couplet, 4 au refrain.</p>
-          {%- assign lyric_parts = 'couplet1:Couplet 1|refrain:Refrain|couplet2:Couplet 2|pont:Pont' | split: '|' -%}
+        <section class="quiz-step" data-step="4b" data-name="{{ 'quiz.steps.own' | t }}" aria-labelledby="q4b-title" hidden>
+          <h2 class="quiz-q" id="q4b-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 4, total: total_steps }} </span>{{ 'quiz.own.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.own.intro_html' | t }}</p>
+          {%- assign lyric_parts = 'couplet1,refrain,couplet2,pont' | split: ',' -%}
           {%- for part in lyric_parts -%}
-            {%- assign bits = part | split: ':' %}
+            {%- assign part_key = 'quiz.own.' | append: part %}
           <div class="q-field">
             <div class="q-label-row">
-              <label class="q-label" for="q-{{ bits[0] }}">{{ bits[1] }}{% if bits[0] == 'pont' %} <span class="q-opt">facultatif</span>{% endif %}</label>
-              <span class="q-counter" aria-hidden="true" data-counter="{{ bits[0] }}"><span data-n>0</span>&nbsp;/&nbsp;600</span>
+              <label class="q-label" for="q-{{ part }}">{{ part_key | t }}{% if part == 'pont' %} <span class="q-opt">{{ 'quiz.optional' | t }}</span>{% endif %}</label>
+              <span class="q-counter" aria-hidden="true" data-counter="{{ part }}"><span data-n>0</span>&nbsp;/&nbsp;600</span>
             </div>
-            <textarea class="textarea q-lyrics" id="q-{{ bits[0] }}" name="{{ bits[0] }}" rows="5" maxlength="600" aria-describedby="count-{{ bits[0] }} err-{{ bits[0] }}"></textarea>
-            <span class="sr-only" id="count-{{ bits[0] }}">600 caractères maximum.</span>
-            <p class="q-error" id="err-{{ bits[0] }}" hidden></p>
+            <textarea class="textarea q-lyrics" id="q-{{ part }}" name="{{ part }}" rows="5" maxlength="600" aria-describedby="count-{{ part }} err-{{ part }}"></textarea>
+            <span class="sr-only" id="count-{{ part }}">{{ 'quiz.own.count_sr' | t }}</span>
+            <p class="q-error" id="err-{{ part }}" hidden></p>
           </div>
           {%- endfor %}
           <p class="sr-only" aria-live="polite" data-counter-live></p>
 
           <fieldset class="q-field q-group">
-            <legend class="q-label">Pour le chant</legend>
+            <legend class="q-label">{{ 'quiz.own.chant' | t }}</legend>
             <div class="q-seg q-seg--2 q-seg--tall">
-              <label><input class="q-input-hidden" type="radio" name="chanter" value="tel" aria-describedby="err-chanter"><span>Chanter tel quel</span></label>
-              <label><input class="q-input-hidden" type="radio" name="chanter" value="rime" aria-describedby="err-chanter"><span>Adapter pour la rime</span></label>
+              <label><input class="q-input-hidden" type="radio" name="chanter" value="tel" aria-describedby="err-chanter"><span>{{ 'quiz.own.chanter_tel' | t }}</span></label>
+              <label><input class="q-input-hidden" type="radio" name="chanter" value="rime" aria-describedby="err-chanter"><span>{{ 'quiz.own.chanter_rime' | t }}</span></label>
             </div>
             <p class="q-error" id="err-chanter" hidden></p>
           </fieldset>
@@ -412,24 +473,26 @@
           <div class="q-field">
             <label class="check q-check">
               <input type="checkbox" name="auteur" value="oui" aria-describedby="err-auteur">
-              <span>Je suis l’auteur de ces paroles</span>
+              <span>{{ 'quiz.own.auteur' | t }}</span>
             </label>
             <p class="q-error" id="err-auteur" hidden></p>
           </div>
         </section>
 
         {%- comment -%} ============ 5. MUSIQUE ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="5" data-name="La musique" aria-labelledby="q5-title" hidden>
-          <h2 class="quiz-q" id="q5-title" tabindex="-1"><span class="sr-only">Étape 5 sur {{ total_steps }} : </span>Sur quel <em>air&nbsp;?</em></h2>
-          <p class="quiz-intro">Choisissez l’ambiance&nbsp;: on compose une musique originale dans ce style.</p>
+        <section class="quiz-step" data-step="5" data-name="{{ 'quiz.steps.music' | t }}" aria-labelledby="q5-title" hidden>
+          <h2 class="quiz-q" id="q5-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 5, total: total_steps }} </span>{{ 'quiz.music.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.music.intro_html' | t }}</p>
 
           <fieldset class="q-field q-group">
-            <legend class="q-label">Le style</legend>
+            <legend class="q-label">{{ 'quiz.music.style' | t }}</legend>
             <div class="q-styles">
-              {%- assign styles = "Berceuse:Tout doux, pour le coucher|Comptine:Simple et entraînante|Pop:Lumineuse et joyeuse|Pop-rock:Guitares et énergie|Rap enfant:Rythmé, plein d’humour|Variété française:Une mélodie à fredonner|Reggae doux:Chaloupé et solaire|Électro joyeuse:Pour danser dans le salon" | split: '|' -%}
-              {%- for s in styles -%}
-                {%- assign sp = s | split: ':' %}
-              <label class="q-style"><input class="q-input-hidden" type="radio" name="style" value="{{ sp[0] | escape }}" aria-describedby="err-style"><span class="q-style-name">{{ sp[0] }}</span><span class="q-style-desc">{{ sp[1] }}</span></label>
+              {%- assign styles = 'berceuse,comptine,pop,pop-rock,rap-enfant,variete-francaise,reggae-doux,electro-joyeuse' | split: ',' -%}
+              {%- for code in styles -%}
+                {%- assign sk = 'quiz.styles.' | append: code | replace: '-', '_' -%}
+                {%- assign sname = sk | append: '.name' | t -%}
+                {%- assign sdesc = sk | append: '.desc' | t %}
+              <label class="q-style"><input class="q-input-hidden" type="radio" name="style" value="{{ code }}" data-label="{{ sname }}" aria-describedby="err-style"><span class="q-style-name">{{ sname }}</span><span class="q-style-desc">{{ sdesc }}</span></label>
               {%- endfor %}
             </div>
             <p class="q-error" id="err-style" hidden></p>
@@ -437,36 +500,52 @@
 
           <div class="q-grid q-grid--2">
             <fieldset class="q-field q-group">
-              <legend class="q-label">La voix</legend>
+              <legend class="q-label">{{ 'quiz.music.voix' | t }}</legend>
               <div class="q-seg q-seg--2">
-                <label><input class="q-input-hidden" type="radio" name="voix" value="Féminine" aria-describedby="err-voix"><span>Féminine</span></label>
-                <label><input class="q-input-hidden" type="radio" name="voix" value="Masculine" aria-describedby="err-voix"><span>Masculine</span></label>
+                <label><input class="q-input-hidden" type="radio" name="voix" value="feminine" data-label="{{ 'quiz.voix.feminine' | t }}" aria-describedby="err-voix"><span>{{ 'quiz.voix.feminine' | t }}</span></label>
+                <label><input class="q-input-hidden" type="radio" name="voix" value="masculine" data-label="{{ 'quiz.voix.masculine' | t }}" aria-describedby="err-voix"><span>{{ 'quiz.voix.masculine' | t }}</span></label>
               </div>
               <p class="q-error" id="err-voix" hidden></p>
             </fieldset>
             <fieldset class="q-field q-group">
-              <legend class="q-label">Le ton</legend>
+              <legend class="q-label">{{ 'quiz.music.ton' | t }}</legend>
               <div class="q-seg q-seg--3">
-                <label><input class="q-input-hidden" type="radio" name="ton" value="Tendre" aria-describedby="err-ton"><span>Tendre</span></label>
-                <label><input class="q-input-hidden" type="radio" name="ton" value="Rigolo" aria-describedby="err-ton"><span>Rigolo</span></label>
-                <label><input class="q-input-hidden" type="radio" name="ton" value="Épique" aria-describedby="err-ton"><span>Épique</span></label>
+                <label><input class="q-input-hidden" type="radio" name="ton" value="tendre" data-label="{{ 'quiz.ton.tendre' | t }}" aria-describedby="err-ton"><span>{{ 'quiz.ton.tendre' | t }}</span></label>
+                <label><input class="q-input-hidden" type="radio" name="ton" value="rigolo" data-label="{{ 'quiz.ton.rigolo' | t }}" aria-describedby="err-ton"><span>{{ 'quiz.ton.rigolo' | t }}</span></label>
+                <label><input class="q-input-hidden" type="radio" name="ton" value="epique" data-label="{{ 'quiz.ton.epique' | t }}" aria-describedby="err-ton"><span>{{ 'quiz.ton.epique' | t }}</span></label>
               </div>
               <p class="q-error" id="err-ton" hidden></p>
             </fieldset>
           </div>
 
+          {%- comment -%}
+            Langue des paroles (fr / en / es), cochée par défaut sur la langue du site.
+            quiz.js ne garde ce choix d'une visite à l'autre que s'il a été changé à la main.
+          {%- endcomment %}
+          <fieldset class="q-field q-group q-langue">
+            <legend class="q-label">{{ 'quiz.music.langue' | t }}</legend>
+            <div class="q-seg q-seg--3">
+              {%- for code in song_langs -%}
+                {%- assign lk = 'quiz.langues.' | append: code -%}
+                {%- assign label = lk | t %}
+              <label><input class="q-input-hidden" type="radio" name="langue_chant" value="{{ code }}" data-label="{{ label }}"{% if code == lang %} checked{% endif %} aria-describedby="err-langue_chant"><span>{{ label }}</span></label>
+              {%- endfor %}
+            </div>
+            <p class="q-error" id="err-langue_chant" hidden></p>
+          </fieldset>
+
           {%- if section.settings.pronunciation_note != blank %}
-          <p class="q-mini-note"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span>{{ section.settings.pronunciation_note }}</span></p>
+          <p class="q-mini-note"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span>{% render 'quiz-setting', lang: lang, value: section.settings.pronunciation_note, key: 'quiz.settings.pronunciation_note' %}</span></p>
           {%- endif %}
         </section>
 
         {%- comment -%} ============ 6. OPTIONS & CADEAU ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="6" data-name="Options et cadeau" aria-labelledby="q6-title" hidden>
-          <h2 class="quiz-q" id="q6-title" tabindex="-1"><span class="sr-only">Étape 6 sur {{ total_steps }} : </span>Options <em>&amp; cadeau</em></h2>
-          <p class="quiz-intro">Tout est facultatif. Les options s’ajoutent à votre pack.</p>
+        <section class="quiz-step" data-step="6" data-name="{{ 'quiz.steps.options' | t }}" aria-labelledby="q6-title" hidden>
+          <h2 class="quiz-q" id="q6-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 6, total: total_steps }} </span>{{ 'quiz.options.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.options.intro' | t }}</p>
 
           <fieldset class="q-group">
-            <legend class="q-label">Les options</legend>
+            <legend class="q-label">{{ 'quiz.options.legend' | t }}</legend>
             <div class="q-options">
             {%- assign opt_names = 'opt_express,opt_version2,opt_paroles' | split: ',' -%}
             {%- assign opt_icons = 'bolt,music,print' | split: ',' -%}
@@ -500,20 +579,32 @@
                 assign oslug = opt_slugs[forloop.index0]
                 assign t_key = oslug | append: '_title'
                 assign d_key = oslug | append: '_text'
+                # titre et texte : réglages de l'éditeur en français, clés « quiz.settings.* » en anglais et en espagnol
+                assign tk = 'quiz.settings.' | append: t_key
+                if oslug == 'version2'
+                  assign tk = tk | append: '_html'
+                endif
+                capture opt_title
+                  render 'quiz-setting', lang: lang, value: section.settings[t_key], key: tk
+                endcapture
+                assign tk = 'quiz.settings.' | append: d_key
+                capture opt_text
+                  render 'quiz-setting', lang: lang, value: section.settings[d_key], key: tk
+                endcapture
               -%}
               <label class="q-option{% if blocked %} is-unavailable{% endif %}">
                 <input type="checkbox" name="{{ oname }}" value="1" aria-describedby="opt-{{ oslug }}-desc"{% if blocked %} disabled{% endif %}
-                  data-variant="{{ vid }}" data-price="{{ cents }}" data-price-label="{{ price_label | strip_html | escape }}" data-label="{{ section.settings[t_key] | strip_html | escape }}"
+                  data-variant="{{ vid }}" data-price="{{ cents }}" data-price-label="{{ price_label | strip_html | escape }}" data-label="{{ opt_title | strip_html | escape }}"
                   data-available="{{ available }}" data-resolved="{{ resolved }}" data-handle="{{ handle | escape }}">
                 <span class="opt-ico" aria-hidden="true"><svg class="ico"><use href="#i-{{ opt_icons[forloop.index0] }}"/></svg></span>
-                <span class="q-option-txt"><span class="q-option-title">{{ section.settings[t_key] }}</span><span class="q-option-desc" id="opt-{{ oslug }}-desc">{{ section.settings[d_key] }}</span></span>
+                <span class="q-option-txt"><span class="q-option-title">{{ opt_title }}</span><span class="q-option-desc" id="opt-{{ oslug }}-desc">{{ opt_text }}</span></span>
                 <span class="q-option-price" data-price-text>{% render 'price', amount: cents, compare_at: was_cents, prefix: '+&nbsp;' %}</span>
-                <span class="q-soon">Bientôt disponible</span>
+                <span class="q-soon">{{ 'quiz.soon' | t }}</span>
                 <span class="q-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
               </label>
               {%- if oslug == 'version2' %}
               <div class="q-field q-sub q-sub--option" data-show-when="opt_version2=on" hidden>
-                <label class="q-label" for="q-version2-detail">Quel style ou quelle voix pour la 2<sup>e</sup> version&nbsp;? <span class="q-opt">facultatif</span></label>
+                <label class="q-label" for="q-version2-detail">{{ 'quiz.options.v2_detail_html' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
                 <input class="input" id="q-version2-detail" name="opt_version2_detail" type="text" maxlength="120">
               </div>
               {%- endif %}
@@ -525,58 +616,58 @@
             <label class="q-switch">
               <input type="checkbox" role="switch" name="gift" value="1" aria-describedby="gift-desc">
               <span class="q-switch-track" aria-hidden="true"></span>
-              <span class="q-switch-txt"><span class="q-switch-title"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Envoyer directement au destinataire</span><span class="q-switch-desc" id="gift-desc">Un email «&nbsp;Ouvrir mon cadeau&nbsp;» à la date de votre choix, sans publicité.</span></span>
+              <span class="q-switch-txt"><span class="q-switch-title"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>{{ 'quiz.gift.switch_title' | t }}</span><span class="q-switch-desc" id="gift-desc">{{ 'quiz.gift.switch_desc_html' | t }}</span></span>
             </label>
 
             <div class="q-gift-fields" data-show-when="gift=on" hidden>
               <div class="q-grid q-grid--2">
                 <div class="q-field">
-                  <label class="q-label" for="q-gift-prenom">Prénom du destinataire</label>
+                  <label class="q-label" for="q-gift-prenom">{{ 'quiz.gift.prenom' | t }}</label>
                   <input class="input" id="q-gift-prenom" name="gift_prenom" type="text" maxlength="60" aria-describedby="err-gift_prenom">
                   <p class="q-error" id="err-gift_prenom" hidden></p>
                 </div>
                 <div class="q-field">
-                  <label class="q-label" for="q-gift-email">Son adresse email</label>
+                  <label class="q-label" for="q-gift-email">{{ 'quiz.gift.email' | t }}</label>
                   <input class="input" id="q-gift-email" name="gift_email" type="email" inputmode="email" maxlength="120" spellcheck="false" autocapitalize="off" aria-describedby="help-gift-email err-gift_email">
-                  <p class="q-help" id="help-gift-email">Celle d’un parent si c’est pour un enfant.</p>
+                  <p class="q-help" id="help-gift-email">{{ 'quiz.gift.email_help' | t }}</p>
                   <p class="q-error" id="err-gift_email" hidden></p>
                 </div>
               </div>
               <div class="q-field">
-                <label class="q-label" for="q-gift-message">Votre message <span class="q-opt">facultatif</span></label>
+                <label class="q-label" for="q-gift-message">{{ 'quiz.gift.message' | t }} <span class="q-opt">{{ 'quiz.optional' | t }}</span></label>
                 <textarea class="textarea" id="q-gift-message" name="gift_message" rows="3" maxlength="400"></textarea>
               </div>
 
               <fieldset class="q-field q-group">
-                <legend class="q-label">Quand l’envoyer&nbsp;?</legend>
+                <legend class="q-label">{{ 'quiz.gift.when_html' | t }}</legend>
                 <div class="q-seg q-seg--2 q-seg--tall">
-                  <label><input class="q-input-hidden" type="radio" name="gift_when" value="ready" checked><span>Dès que c’est prêt</span></label>
-                  <label><input class="q-input-hidden" type="radio" name="gift_when" value="date"><span>À une date précise</span></label>
+                  <label><input class="q-input-hidden" type="radio" name="gift_when" value="ready" checked><span>{{ 'quiz.gift.when_ready' | t }}</span></label>
+                  <label><input class="q-input-hidden" type="radio" name="gift_when" value="date"><span>{{ 'quiz.gift.when_date' | t }}</span></label>
                 </div>
                 <div class="q-grid q-grid--2 q-sub" data-show-when="gift_when=date" hidden>
                   <div class="q-field">
-                    <label class="q-label" for="q-gift-date">Date</label>
+                    <label class="q-label" for="q-gift-date">{{ 'quiz.gift.date' | t }}</label>
                     <input class="input" id="q-gift-date" name="gift_date" type="date" aria-describedby="help-gift-date err-gift_date">
                     <p class="q-error" id="err-gift_date" hidden></p>
                   </div>
                   <div class="q-field">
-                    <label class="q-label" for="q-gift-time">Heure</label>
+                    <label class="q-label" for="q-gift-time">{{ 'quiz.gift.time' | t }}</label>
                     <input class="input" id="q-gift-time" name="gift_time" type="time" step="300" aria-describedby="help-gift-date err-gift_time">
                     <p class="q-error" id="err-gift_time" hidden></p>
                   </div>
                 </div>
-                {%- comment -%} Texte remplacé par quiz.js avec la date exacte (maintenant + 48 h, ou + 24 h avec Express, à l’heure pile suivante) {%- endcomment %}
-                <p class="q-help q-sub" id="help-gift-date" data-show-when="gift_when=date" data-gift-min-help hidden>La chanson est livrée en 48&nbsp;h&nbsp;: l’envoi peut être programmé au plus tôt 48&nbsp;h après le paiement.</p>
+                {%- comment -%} Texte remplacé par quiz.js avec la date exacte (maintenant + 48 h, ou + 24 h avec Express, à l’heure pile suivante), dans le fuseau du navigateur {%- endcomment %}
+                <p class="q-help q-sub" id="help-gift-date" data-show-when="gift_when=date" data-gift-min-help hidden>{{ 'quiz.gift.min_help_html' | t }}</p>
               </fieldset>
 
               <fieldset class="q-field q-group">
-                <legend class="q-label">Signé</legend>
+                <legend class="q-label">{{ 'quiz.gift.sign' | t }}</legend>
                 <div class="q-seg q-seg--2">
-                  <label><input class="q-input-hidden" type="radio" name="gift_sign" value="nom" checked><span>De votre part</span></label>
-                  <label><input class="q-input-hidden" type="radio" name="gift_sign" value="anonyme"><span>Anonyme</span></label>
+                  <label><input class="q-input-hidden" type="radio" name="gift_sign" value="nom" checked><span>{{ 'quiz.gift.sign_nom' | t }}</span></label>
+                  <label><input class="q-input-hidden" type="radio" name="gift_sign" value="anonyme"><span>{{ 'quiz.gift.sign_anonyme' | t }}</span></label>
                 </div>
                 <div class="q-field q-sub" data-show-when="gift_sign=nom" hidden>
-                  <label class="q-label" for="q-gift-sign-name">De la part de</label>
+                  <label class="q-label" for="q-gift-sign-name">{{ 'quiz.gift.sign_name' | t }}</label>
                   <input class="input" id="q-gift-sign-name" name="gift_sign_name" type="text" maxlength="80" aria-describedby="err-gift_sign_name">
                   <p class="q-error" id="err-gift_sign_name" hidden></p>
                 </div>
@@ -590,43 +681,44 @@
             <div class="q-field q-thanks" data-thanks>
               <label class="check q-check">
                 <input type="checkbox" name="gift_thanks" value="1" checked{% if section.settings.gift_thanks_help != blank %} aria-describedby="help-gift-thanks"{% endif %}>
-                <span>Permettre à <span data-gift-prenom data-fallback="la personne qui reçoit le cadeau">la personne qui reçoit le cadeau</span> de me remercier par email</span>
+                {%- capture gift_who -%}<span data-gift-prenom data-fallback="{{ 'quiz.gift.thanks_fallback' | t }}">{{ 'quiz.gift.thanks_fallback' | t }}</span>{%- endcapture %}
+                <span>{{ 'quiz.gift.thanks_html' | t | replace: '[name]', gift_who }}</span>
               </label>
               {%- if section.settings.gift_thanks_help != blank %}
-              <p class="q-help q-check-help" id="help-gift-thanks">{{ section.settings.gift_thanks_help }}</p>
+              <p class="q-help q-check-help" id="help-gift-thanks">{% render 'quiz-setting', lang: lang, value: section.settings.gift_thanks_help, key: 'quiz.settings.gift_thanks_help' %}</p>
               {%- endif %}
             </div>
 
             {%- if section.settings.gift_notice != blank %}
-            <p class="q-mini-note" data-show-when="gift=on" hidden><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{{ section.settings.gift_notice }}</span></p>
+            <p class="q-mini-note" data-show-when="gift=on" hidden><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{% render 'quiz-setting', lang: lang, value: section.settings.gift_notice, key: 'quiz.settings.gift_notice' %}</span></p>
             {%- endif %}
           </div>
         </section>
 
         {%- comment -%} ============ 7. RÉCAPITULATIF ============ {%- endcomment -%}
-        <section class="quiz-step" data-step="7" data-name="Récapitulatif" aria-labelledby="q7-title" hidden>
-          <h2 class="quiz-q" id="q7-title" tabindex="-1"><span class="sr-only">Étape 7 sur {{ total_steps }} : </span>Avant le <em>lever de rideau</em></h2>
-          <p class="quiz-intro">Relisez vos réponses&nbsp;: chaque bloc se modifie d’un clic.</p>
+        <section class="quiz-step" data-step="7" data-name="{{ 'quiz.steps.recap' | t }}" aria-labelledby="q7-title" hidden>
+          <h2 class="quiz-q" id="q7-title" tabindex="-1"><span class="sr-only">{{ 'quiz.step_sr' | t: n: 7, total: total_steps }} </span>{{ 'quiz.recap.title_html' | t }}</h2>
+          <p class="quiz-intro">{{ 'quiz.recap.intro_html' | t }}</p>
 
           <div class="recap" data-recap></div>
 
           <div class="recap-total">
-            <span>Total</span>
+            <span>{{ 'quiz.recap.total' | t }}</span>
             <strong data-total>—</strong>
           </div>
 
           {%- comment -%} Validation des paroles : sans Express (validation en un clic, création lancée sans nouvelles sous 12 h) ou avec Express (création tout de suite) {%- endcomment -%}
           {%- if section.settings.lyrics_note != blank %}
-          <p class="q-mini-note q-mini-note--lilas"{% if section.settings.lyrics_note_express != blank %} data-show-when="opt_express="{% endif %}><svg class="ico" aria-hidden="true"><use href="#i-feather"/></svg><span>{{ section.settings.lyrics_note }}</span></p>
+          <p class="q-mini-note q-mini-note--lilas"{% if section.settings.lyrics_note_express != blank %} data-show-when="opt_express="{% endif %}><svg class="ico" aria-hidden="true"><use href="#i-feather"/></svg><span>{% render 'quiz-setting', lang: lang, value: section.settings.lyrics_note, key: 'quiz.settings.lyrics_note' %}</span></p>
           {%- endif %}
           {%- if section.settings.lyrics_note_express != blank %}
-          <p class="q-mini-note q-mini-note--lilas" data-show-when="opt_express=on" hidden><svg class="ico" aria-hidden="true"><use href="#i-feather"/></svg><span>{{ section.settings.lyrics_note_express }}</span></p>
+          <p class="q-mini-note q-mini-note--lilas" data-show-when="opt_express=on" hidden><svg class="ico" aria-hidden="true"><use href="#i-feather"/></svg><span>{% render 'quiz-setting', lang: lang, value: section.settings.lyrics_note_express, key: 'quiz.settings.lyrics_note_express' %}</span></p>
           {%- endif %}
 
           <div class="q-field">
             <label class="check waiver q-waiver">
               <input type="checkbox" name="waiver" value="oui" aria-describedby="err-waiver" data-nosave>
-              <span>{{ section.settings.waiver_label }}</span>
+              <span>{% render 'quiz-setting', lang: lang, value: section.settings.waiver_label, key: 'quiz.settings.waiver_label' %}</span>
             </label>
             <p class="q-error" id="err-waiver" hidden></p>
           </div>
@@ -634,48 +726,48 @@
           <div class="q-submit-error form-message form-message--error" role="alert" data-submit-error hidden></div>
 
           <button class="btn btn-or btn-lg btn-block quiz-pay" type="submit" data-pay>
-            <span data-pay-label>{{ section.settings.submit_label }}</span>
+            <span data-pay-label>{% render 'quiz-setting', lang: lang, value: section.settings.submit_label, key: 'quiz.settings.submit_label' %}</span>
             <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
-          <p class="quiz-pay-note">Paiement sécurisé à l’étape suivante&nbsp;: carte, Apple Pay, Google Pay.</p>
+          <p class="quiz-pay-note">{{ 'quiz.recap.pay_note_html' | t }}</p>
         </section>
 
         <div class="quiz-nav" data-nav>
           <button class="btn btn-ghost quiz-back" type="button" data-back hidden>
-            <svg class="ico quiz-back-ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="quiz-back-txt">Retour</span>
+            <svg class="ico quiz-back-ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="quiz-back-txt">{{ 'quiz.nav.back' | t }}</span>
           </button>
-          <p class="quiz-mini-total"><span>Total</span><strong data-total>—</strong></p>
+          <p class="quiz-mini-total"><span>{{ 'quiz.recap.total' | t }}</span><strong data-total>—</strong></p>
           <button class="btn btn-prune quiz-next" type="submit" data-next>
-            <span class="quiz-next-long" data-next-label>Continuer</span><span class="quiz-next-short" data-next-short>Continuer</span><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <span class="quiz-next-long" data-next-label>{{ 'quiz.nav.next' | t }}</span><span class="quiz-next-short" data-next-short>{{ 'quiz.nav.next' | t }}</span><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
         </div>
       </form>
 
       <div class="quiz-reset" data-reset-wrap>
-        <button type="button" class="btn-link" data-reset>Effacer mes réponses et recommencer</button>
+        <button type="button" class="btn-link" data-reset>{{ 'quiz.nav.reset' | t }}</button>
         <span class="quiz-reset-confirm" data-reset-confirm hidden>
-          <span>Tout effacer&nbsp;?</span>
-          <button type="button" class="btn btn-ghost btn-sm" data-reset-yes>Oui, tout effacer</button>
-          <button type="button" class="btn-link" data-reset-no>Annuler</button>
+          <span>{{ 'quiz.nav.reset_confirm_html' | t }}</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-reset-yes>{{ 'quiz.nav.reset_yes' | t }}</button>
+          <button type="button" class="btn-link" data-reset-no>{{ 'quiz.nav.reset_no' | t }}</button>
         </span>
       </div>
       </div>
 
-      <aside class="quiz-aside" aria-label="Votre commande">
+      <aside class="quiz-aside" aria-label="{{ 'quiz.aside.label' | t }}">
         <div class="quiz-program">
-          <p class="quiz-aside-title">Votre spectacle</p>
+          <p class="quiz-aside-title">{{ 'quiz.aside.title' | t }}</p>
           <ol class="quiz-program-list" data-program>
-            {%- assign program = 'Le pack|Pour qui|Les paroles|Son histoire|La musique|Options et cadeau|Récapitulatif' | split: '|' -%}
+            {%- assign program = 'pack,who,lyrics,story,music,options,recap' | split: ',' -%}
             {%- for name in program %}
-            <li><button type="button" class="quiz-program-btn" data-goto="{{ forloop.index }}" disabled><span class="num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="txt" data-program-name="{{ forloop.index }}">{{ name }}</span><span class="state" data-program-state></span></button></li>
+            <li><button type="button" class="quiz-program-btn" data-goto="{{ forloop.index }}" disabled><span class="num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="txt" data-program-name="{{ forloop.index }}">{%- assign step_key = 'quiz.steps.' | append: name -%}{{ step_key | t }}</span><span class="state" data-program-state></span></button></li>
             {%- endfor %}
           </ol>
           <div class="quiz-lines" data-lines></div>
-          <p class="quiz-aside-total"><span>Total</span><strong data-total>—</strong></p>
+          <p class="quiz-aside-total"><span>{{ 'quiz.recap.total' | t }}</span><strong data-total>—</strong></p>
           <ul class="quiz-aside-points">
-            <li>Vos paroles à valider en un clic</li>
-            <li>Livraison en 48&nbsp;h, ou 24&nbsp;h en express</li>
-            <li>Prénom mal prononcé&nbsp;: corrigé gratuitement</li>
+            <li>{{ 'quiz.aside.point1' | t }}</li>
+            <li>{{ 'quiz.aside.point2_html' | t }}</li>
+            <li>{{ 'quiz.aside.point3_html' | t }}</li>
           </ul>
         </div>
       </aside>

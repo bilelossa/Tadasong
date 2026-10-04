@@ -1,12 +1,73 @@
 {%- comment -%}
-  Rend un lien utilisable partout : une ancre de l'accueil (« #offres ») reste telle quelle sur l'accueil
-  et devient « /#offres » sur les autres pages.
+  Rend un lien utilisable partout :
+  - une ancre de l'accueil (« #offres ») reste telle quelle sur l'accueil et devient « /#offres » sur les autres pages
+    (« /en/#offres » sur le site anglais) ;
+  - une adresse de la boutique (« /pages/creer?pack=chanson ») reçoit le préfixe de la langue du visiteur
+    (routes.root_url : « / » en français, donc rien ne change ; « /en » ou « /es » sinon) → « /en/pages/creer?pack=chanson ».
+    Jamais deux fois : une adresse qui commence déjà par le préfixe, ou par celui d'une autre langue publiée
+    (« /en/… » écrit dans une traduction), reste telle quelle ; « //cdn… » aussi.
+  - le paramètre redirect= d'un lien de réduction (« /discount/CADEAU10?redirect=/pages/creer ») reçoit le même préfixe.
+  Les adresses complètes (https://…, mailto:…) ne changent pas.
   Usage : href="(render 'link-href', url: block.settings.url)"
 {%- endcomment -%}
-{%- assign tada_href = url | default: '#' -%}
-{%- assign tada_first = tada_href | slice: 0 -%}
-{%- if tada_first == '#' and tada_href != '#' and request.page_type != 'index' -%}
-  {%- assign tada_href = routes.root_url | append: tada_href -%}
-  {%- assign tada_href = tada_href | replace: '/#', '#' | replace: '#', '/#' | replace: '//#', '/#' -%}
-{%- endif -%}
+{%- liquid
+  assign tada_href = url | default: '#'
+  assign tada_first = tada_href | slice: 0
+  assign tada_root = routes.root_url | default: '/'
+  if tada_first == '#' and tada_href != '#' and request.page_type != 'index'
+    assign tada_href = tada_root | append: tada_href
+    assign tada_href = tada_href | replace: '/#', '#' | replace: '#', '/#' | replace: '//#', '/#'
+  elsif tada_first == '/' and tada_root != '/'
+    # préfixes connus : celui de la page, puis ceux des langues publiées (« /en », « /es »)
+    assign tada_prefixes = tada_root
+    for tada_lang in localization.available_languages
+      assign tada_prefixes = tada_prefixes | append: '|/' | append: tada_lang.iso_code
+    endfor
+    assign tada_prefixes = tada_prefixes | downcase | split: '|'
+    assign tada_second = tada_href | slice: 1
+    # adresse principale, puis valeur de redirect= (lien de réduction)
+    assign tada_parts = tada_href | split: 'redirect=/'
+    assign tada_parts_n = tada_parts.size
+    for tada_n in (1..2)
+      if tada_n == 1
+        assign tada_chk = tada_href
+      elsif tada_parts_n == 2
+        assign tada_chk = tada_parts[1] | prepend: '/'
+      else
+        break
+      endif
+      assign tada_known = false
+      if tada_chk == '/'
+        assign tada_known = false
+      elsif tada_n == 1 and tada_second == '/'
+        assign tada_known = true
+      else
+        for tada_p in tada_prefixes
+          assign tada_cut = tada_p.size | plus: 1
+          assign tada_head = tada_chk | slice: 0, tada_cut | downcase
+          assign tada_p_slash = tada_p | append: '/'
+          assign tada_p_q = tada_p | append: '?'
+          assign tada_p_h = tada_p | append: '#'
+          assign tada_chk_low = tada_chk | downcase
+          if tada_chk_low == tada_p or tada_head == tada_p_slash or tada_head == tada_p_q or tada_head == tada_p_h
+            assign tada_known = true
+          endif
+        endfor
+      endif
+      unless tada_known
+        if tada_n == 1
+          if tada_href == '/'
+            assign tada_href = tada_root
+          else
+            assign tada_href = tada_root | append: tada_href
+          endif
+          assign tada_parts = tada_href | split: 'redirect=/'
+          assign tada_parts_n = tada_parts.size
+        else
+          assign tada_href = tada_parts[0] | append: 'redirect=' | append: tada_root | append: tada_chk
+        endif
+      endunless
+    endfor
+  endif
+-%}
 {{- tada_href -}}

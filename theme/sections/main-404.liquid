@@ -1,13 +1,17 @@
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: section.settings.heading, lead: section.settings.text, cta_label: section.settings.button_label, cta_url: routes.root_url, full: true %}
+{%- liquid
+  # Textes : fichiers de langue (not_found.*), dans la langue du visiteur
+  assign nf_eyebrow = 'not_found.eyebrow' | t
+  assign nf_title = 'not_found.title' | t
+  assign nf_text = 'not_found.text' | t
+  assign nf_cta = 'not_found.cta' | t
+-%}
+{% render 'page-hero', eyebrow: nf_eyebrow, title: nf_title, lead: nf_text, cta_label: nf_cta, cta_url: routes.root_url, full: true %}
 
 {% schema %}
 {
   "name": "Page introuvable",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Erreur 404" },
-    { "type": "text", "id": "heading", "label": "Titre", "default": "Le rideau est tombé sur cette page." },
-    { "type": "textarea", "id": "text", "label": "Texte", "default": "Elle n’existe pas ou a changé d’adresse. La scène principale vous attend." },
-    { "type": "text", "id": "button_label", "label": "Bouton", "default": "Retour à l’accueil" }
+    { "type": "paragraph", "content": "Textes (surtitre, titre, texte, bouton) : fichiers de langue du thème (not_found.*), en français, anglais et espagnol." }
   ]
 }
 {% endschema %}

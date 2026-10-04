@@ -88,7 +88,7 @@ exit 0
 - S'il dure moins de **5 minutes environ**, le résultat est mis en cache ≈ 7 jours : les passages suivants démarrent tout de suite [V]. Au-delà, il serait refait à **chaque** passage : à mesurer au 1er essai [T].
 - Le modèle de détourage vient des « releases » GitHub d'un autre dépôt : le proxy GitHub du cloud peut le refuser (403) [T]. Dans ce cas les clips se font **sans effet de profondeur** (plan B du skill, C4.5), ou le modèle est mis dans une release du dépôt Tadasong (`boutique/ROUTINE-CLOUD.md` §5).
 - L'étape « 2 bis » refait le Python de production si le 1er essai a échoué faute du paquet `python3-venv` (installé en 1). Quand tout marche du premier coup, elle ne fait rien.
-- La **police libre** des clips et des pochettes n'est pas installée ici : elle vient du dépôt (`pipeline/polices/`, guide étape 1, point 1a bis). Aucune variable `TADASONG_POLICE` à ajouter : le skill donne lui-même le chemin à la copie de `make_cover.py`.
+- La **police libre** des clips et des pochettes n'est pas installée ici : elle vient du dépôt (`pipeline/polices/`, guide étape 1, point 1a bis). Aucune variable `TADASONG_POLICE` à ajouter : le skill donne lui-même le chemin à `make_cover.py` (skill C3.5).
 - Toute modification de `pipeline/requirements.txt` doit être reportée ici **et** au §8.1.
 
 ## 5. API credentials (Edit → API credentials → Add credential, type **Bearer**)

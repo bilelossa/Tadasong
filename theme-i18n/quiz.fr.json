@@ -1,0 +1,472 @@
+{
+  "quiz": {
+    "optional": "facultatif",
+    "soon": "Bientôt disponible",
+    "add": "Ajouter",
+    "noscript": "Ce questionnaire a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur, puis rechargez la page.",
+    "admin_missing_html": "<strong>Visible seulement dans l’éditeur :</strong> produit introuvable ou non publié — {{ list }}. L’identifiant de variante de secours est utilisé ; sur la boutique, ce pack ou cette option s’affiche « Bientôt disponible » (non sélectionnable) tant que le produit n’est pas actif sur la boutique en ligne.",
+    "progress_label": "Progression de la commande",
+    "step_of": "Étape {{ n }} sur {{ total }}",
+    "step_sr": "Étape {{ n }} sur {{ total }} :",
+    "step_valuetext": "Étape {{ n }} sur {{ total }} : {{ name }}",
+    "restored": "Vos réponses ont été retrouvées : reprenez là où vous en étiez.",
+    "steps": {
+      "pack": "Le pack",
+      "who": "Pour qui",
+      "lyrics": "Les paroles",
+      "story": "Son histoire",
+      "own": "Vos paroles",
+      "music": "La musique",
+      "options": "Options et cadeau",
+      "recap": "Récapitulatif"
+    },
+    "pack": {
+      "title_html": "Quel spectacle <em>lui offrir&nbsp;?</em>",
+      "intro": "Chaque pack comprend vos paroles à valider en un clic et une page cadeau.",
+      "closed_html": "Les commandes ouvrent très bientôt. Revenez dans quelques heures&nbsp;: tout sera prêt pour créer sa chanson.",
+      "legend": "Choisissez votre pack"
+    },
+    "who": {
+      "title_html": "Qui est <em>la star&nbsp;?</em>",
+      "intro_html": "La chanson est écrite autour de son prénom&nbsp;: dites-nous comment il se prononce.",
+      "prenom": "Son prénom",
+      "pron_html": "Comment le prononcer&nbsp;?",
+      "pron_help_html": "Exemple&nbsp;: Maël = ma-èl",
+      "age": "Son âge",
+      "age_unit": "ans",
+      "genre": "Dans la chanson, on dit…",
+      "lien": "C’est…",
+      "occasion": "L’occasion",
+      "occasion_autre_html": "Laquelle&nbsp;?",
+      "de_la_part": "De la part de",
+      "de_la_part_help_html": "Exemple&nbsp;: Papa et Maman, Mamie Jo, toute la classe des Hiboux…"
+    },
+    "genre": {
+      "il": "Il",
+      "elle": "Elle",
+      "neutre": "Neutre"
+    },
+    "lien": {
+      "mon_enfant": "Mon enfant",
+      "mon_petit_enfant": "Mon petit-enfant",
+      "mon_neveu_ma_niece": "Mon neveu / ma nièce",
+      "mon_filleul_ma_filleule": "Mon filleul / ma filleule",
+      "l_enfant_d_un_e_proche": "L’enfant d’un·e proche",
+      "un_e_adulte_amour_parent_ami_e": "Un·e adulte (amour, parent, ami·e…)",
+      "autre": "Autre"
+    },
+    "occasion": {
+      "anniversaire": "Anniversaire",
+      "noel": "Noël",
+      "naissance": "Naissance",
+      "histoire_du_soir": "Histoire du soir",
+      "juste_pour_dire_je_t_aime": "Juste pour dire je t’aime",
+      "autre": "Autre"
+    },
+    "mode": {
+      "title_html": "Qui écrit <em>les paroles&nbsp;?</em>",
+      "intro": "Dans les deux cas, vous recevez vos paroles par email, à valider en un clic.",
+      "legend": "Choisissez qui écrit les paroles",
+      "a_title": "On écrit pour vous",
+      "badge": "Recommandé",
+      "a_desc_html": "Racontez-nous ses passions, ses proches, une anecdote&nbsp;: on écrit des paroles sur mesure, rimées et chantables.",
+      "b_title": "J’écris mes paroles",
+      "b_desc_html": "Vous avez déjà votre texte&nbsp;: on le met en musique, tel quel ou adapté pour la rime."
+    },
+    "story": {
+      "title_html": "Racontez-nous <em>son monde</em>",
+      "intro_html": "Quelques détails suffisent&nbsp;: ce sont eux qui font sourire [star] dès la première écoute.",
+      "passions": "Ses passions",
+      "qualites": "Ses qualités",
+      "max": "3 maximum",
+      "passion_add": "Ajouter une autre passion",
+      "passion_placeholder": "Une autre passion ?",
+      "qualite_add": "Ajouter une autre qualité",
+      "qualite_placeholder": "Une autre qualité ?",
+      "entourage": "Les proches à citer",
+      "entourage_help_html": "Frère, sœur, cousine «&nbsp;jumelle&nbsp;», doudou, animal… avec leurs prénoms.",
+      "anecdotes": "Une ou deux anecdotes",
+      "anecdotes_help_html": "Exemple&nbsp;: il fait le tour du jardin en criant «&nbsp;décollage&nbsp;!&nbsp;» avant chaque goûter.",
+      "message_fin": "Le mot de la fin",
+      "message_fin_help_html": "Exemple&nbsp;: on t’aime jusqu’à la lune.",
+      "a_eviter": "À éviter",
+      "a_eviter_help": "Un sujet, un surnom, un mot…"
+    },
+    "passions": {
+      "les_dinosaures": "Les dinosaures",
+      "les_licornes": "Les licornes",
+      "l_espace": "L’espace",
+      "le_foot": "Le foot",
+      "la_danse": "La danse",
+      "les_animaux": "Les animaux",
+      "le_dessin": "Le dessin",
+      "la_musique": "La musique",
+      "les_voitures": "Les voitures",
+      "la_mer": "La mer",
+      "les_chevaux": "Les chevaux",
+      "les_super_heros": "Les super-héros"
+    },
+    "qualites": {
+      "drole": {
+        "m": "Drôle",
+        "f": "Drôle",
+        "n": "Drôle"
+      },
+      "courageux": {
+        "m": "Courageux",
+        "f": "Courageuse",
+        "n": "Courageux·se"
+      },
+      "curieux": {
+        "m": "Curieux",
+        "f": "Curieuse",
+        "n": "Curieux·se"
+      },
+      "genereux": {
+        "m": "Généreux",
+        "f": "Généreuse",
+        "n": "Généreux·se"
+      },
+      "calin": {
+        "m": "Câlin",
+        "f": "Câline",
+        "n": "Câlin·e"
+      },
+      "reveur": {
+        "m": "Rêveur",
+        "f": "Rêveuse",
+        "n": "Rêveur·se"
+      },
+      "malin": {
+        "m": "Malin",
+        "f": "Maligne",
+        "n": "Malin·e"
+      },
+      "gentil": {
+        "m": "Gentil",
+        "f": "Gentille",
+        "n": "Gentil·le"
+      },
+      "plein_d_energie": {
+        "m": "Plein d’énergie",
+        "f": "Pleine d’énergie",
+        "n": "Plein·e d’énergie"
+      },
+      "creatif": {
+        "m": "Créatif",
+        "f": "Créative",
+        "n": "Créatif·ve"
+      },
+      "doux": {
+        "m": "Doux",
+        "f": "Douce",
+        "n": "Doux·ce"
+      },
+      "bavard": {
+        "m": "Bavard",
+        "f": "Bavarde",
+        "n": "Bavard·e"
+      }
+    },
+    "own": {
+      "title_html": "Vos paroles, <em>notre musique</em>",
+      "intro_html": "Écrivez simplement le texte, sans indication de musique ni passage entre parenthèses&nbsp;: on s’occupe de la mise en chant. Pour 2&nbsp;à&nbsp;3&nbsp;minutes&nbsp;: 4 à 8&nbsp;lignes par couplet, 4 au refrain.",
+      "couplet1": "Couplet 1",
+      "refrain": "Refrain",
+      "couplet2": "Couplet 2",
+      "pont": "Pont",
+      "count_sr": "600 caractères maximum.",
+      "chant": "Pour le chant",
+      "chanter_tel": "Chanter tel quel",
+      "chanter_rime": "Adapter pour la rime",
+      "auteur": "Je suis l’auteur de ces paroles"
+    },
+    "music": {
+      "title_html": "Sur quel <em>air&nbsp;?</em>",
+      "intro_html": "Choisissez l’ambiance&nbsp;: on compose une musique originale dans ce style.",
+      "style": "Le style",
+      "voix": "La voix",
+      "ton": "Le ton",
+      "langue": "La langue de la chanson"
+    },
+    "styles": {
+      "berceuse": {
+        "name": "Berceuse",
+        "desc": "Tout doux, pour le coucher"
+      },
+      "comptine": {
+        "name": "Comptine",
+        "desc": "Simple et entraînante"
+      },
+      "pop": {
+        "name": "Pop",
+        "desc": "Lumineuse et joyeuse"
+      },
+      "pop_rock": {
+        "name": "Pop-rock",
+        "desc": "Guitares et énergie"
+      },
+      "rap_enfant": {
+        "name": "Rap enfant",
+        "desc": "Rythmé, plein d’humour"
+      },
+      "variete_francaise": {
+        "name": "Variété française",
+        "desc": "Une mélodie à fredonner"
+      },
+      "reggae_doux": {
+        "name": "Reggae doux",
+        "desc": "Chaloupé et solaire"
+      },
+      "electro_joyeuse": {
+        "name": "Électro joyeuse",
+        "desc": "Pour danser dans le salon"
+      }
+    },
+    "voix": {
+      "feminine": "Féminine",
+      "masculine": "Masculine"
+    },
+    "ton": {
+      "tendre": "Tendre",
+      "rigolo": "Rigolo",
+      "epique": "Épique"
+    },
+    "langues": {
+      "fr": "Français",
+      "en": "Anglais",
+      "es": "Espagnol"
+    },
+    "options": {
+      "title_html": "Options <em>&amp; cadeau</em>",
+      "intro": "Tout est facultatif. Les options s’ajoutent à votre pack.",
+      "legend": "Les options",
+      "v2_detail_html": "Quel style ou quelle voix pour la 2<sup>e</sup> version&nbsp;?"
+    },
+    "gift": {
+      "switch_title": "Envoyer directement au destinataire",
+      "switch_desc_html": "Un email «&nbsp;Ouvrir mon cadeau&nbsp;» à la date de votre choix, sans publicité.",
+      "prenom": "Prénom du destinataire",
+      "email": "Son adresse email",
+      "email_help": "Celle d’un parent si c’est pour un enfant.",
+      "message": "Votre message",
+      "when_html": "Quand l’envoyer&nbsp;?",
+      "when_ready": "Dès que c’est prêt",
+      "when_date": "À une date précise",
+      "date": "Date",
+      "time": "Heure",
+      "min_help_html": "La chanson est livrée en 48&nbsp;h&nbsp;: l’envoi peut être programmé au plus tôt 48&nbsp;h après le paiement.",
+      "sign": "Signé",
+      "sign_nom": "De votre part",
+      "sign_anonyme": "Anonyme",
+      "sign_name": "De la part de",
+      "thanks_html": "Permettre à [name] de me remercier par email",
+      "thanks_fallback": "la personne qui reçoit le cadeau"
+    },
+    "recap": {
+      "title_html": "Avant le <em>lever de rideau</em>",
+      "intro_html": "Relisez vos réponses&nbsp;: chaque bloc se modifie d’un clic.",
+      "total": "Total",
+      "pay_note_html": "Paiement sécurisé à l’étape suivante&nbsp;: carte, Apple Pay, Google Pay."
+    },
+    "nav": {
+      "back": "Retour",
+      "next": "Continuer",
+      "reset": "Effacer mes réponses et recommencer",
+      "reset_confirm_html": "Tout effacer&nbsp;?",
+      "reset_yes": "Oui, tout effacer",
+      "reset_no": "Annuler"
+    },
+    "aside": {
+      "label": "Votre commande",
+      "title": "Votre spectacle",
+      "point1": "Vos paroles à valider en un clic",
+      "point2_html": "Livraison en 48&nbsp;h, ou 24&nbsp;h en express",
+      "point3_html": "Prénom mal prononcé&nbsp;: corrigé gratuitement"
+    },
+    "settings": {
+      "eyebrow": "Votre commande",
+      "heading_html": "Créons <em>sa chanson</em>",
+      "note": "Vos paroles à valider en un clic · Livraison en 48 h",
+      "chanson_name": "Chanson",
+      "chanson_pitch": "Sa chanson originale, à son prénom.",
+      "chanson_features": "Chanson d’environ 2 à 3 min (MP3)\nPochette illustrée à son prénom\nPage cadeau et envoi programmé",
+      "clip_name": "Clip illustré animé",
+      "clip_pitch": "Sa chanson, et son histoire en images.",
+      "clip_features": "Tout le pack Chanson\nToute la chanson en clip illustré\nFaçon livre de contes, paroles karaoké",
+      "premium_name": "Premium dessin animé 3D",
+      "premium_pitch": "Votre enfant, héros de son propre film.",
+      "premium_features": "Tout le pack Chanson\nToute la chanson en dessin animé 3D\nVotre enfant en avatar, d’après une photo",
+      "premium_badge": "Le plus magique",
+      "premium_photo_note": "Photo facultative : envoyez-la en réponse à l’email de vos paroles. Elle est supprimée 30 jours après la livraison.",
+      "express_title": "Express 24 h",
+      "express_text": "Livrée en 24 h après paiement",
+      "version2_title_html": "2<sup>e</sup> version",
+      "version2_text": "Un autre style ou une autre voix",
+      "paroles_title": "Paroles illustrées",
+      "paroles_text": "À imprimer et à encadrer",
+      "characters_notice": "Nous ne citons ni personnages de dessins animés ni marques. Dites-nous ce que votre enfant aime chez eux : nous l’évoquerons à notre façon, comme « une princesse aux cheveux d’or si longs qu’ils touchent les nuages ».",
+      "pronunciation_note": "On vérifie la prononciation du prénom avant la livraison.",
+      "gift_notice": "Aucun envoi avant que la chanson soit prête. Vous pouvez modifier ou annuler l’envoi d’ici là. L’adresse du destinataire ne sert qu’à ce cadeau.",
+      "gift_thanks_help": "Sur sa page cadeau, un bouton « Remercier » lui permettra de vous écrire à l’adresse email de votre commande. Cette adresse sera visible par toute personne qui a le lien de la page.",
+      "lyrics_note": "Vos paroles arrivent par email : validez-les en un clic, ou demandez une retouche. Sans nouvelles sous 12 h, nous lançons la création.",
+      "lyrics_note_express": "Express : vos paroles vous sont envoyées par email et la création est lancée tout de suite. En cas d’erreur, répondez vite à cet email.",
+      "waiver_label": "Je demande la fourniture immédiate de ce contenu numérique personnalisé et reconnais perdre mon droit de rétractation",
+      "submit_label": "Valider et payer"
+    },
+    "product": {
+      "eyebrow": "Création sur mesure",
+      "button": "Créer sa chanson",
+      "point_1": "Paroles à valider avant la création",
+      "point_2": "Livrée en 48 h après paiement",
+      "point_2_express": "Livrée en 24 h après paiement",
+      "point_3": "Page cadeau et envoi programmé"
+    },
+    "cart_page": {
+      "eyebrow": "Votre panier",
+      "heading": "Prêt pour le lever de rideau",
+      "waiver_label": "Je demande la fourniture immédiate de ce contenu numérique personnalisé et reconnais perdre mon droit de rétractation"
+    },
+    "js": {
+      "star": "la star",
+      "step_of": "Étape {n} sur {total}",
+      "step_valuetext": "Étape {n} sur {total} : {name}",
+      "next": "Continuer",
+      "next_recap": "Voir le récapitulatif",
+      "back_recap": "Revenir au récapitulatif",
+      "back_recap_short": "Récapitulatif",
+      "pay_busy": "Préparation du paiement…",
+      "errors_more": "{msg} ({n} réponses à compléter)",
+      "max_passions": "3 passions maximum : retirez-en une pour en choisir une autre.",
+      "max_qualites": "3 qualités maximum : retirez-en une pour en choisir une autre.",
+      "counter_limit": "Limite de {max} caractères atteinte.",
+      "delay": "la chanson est livrée en 48 h",
+      "delay_express": "avec l’option Express, la chanson est livrée en 24 h",
+      "min_help": "{delay} : l’envoi peut être programmé à partir du {moment}.",
+      "date_invalid": "Cette date n’est pas valide.",
+      "date_past": "Ce moment est déjà passé : choisissez un envoi à partir du {moment}.",
+      "date_early": "Trop tôt : {delay}. Choisissez un envoi à partir du {moment}.",
+      "at": "{date} à {time}",
+      "at_one": "{date} à {time}",
+      "err_pack": "Choisissez un pack pour continuer.",
+      "err_pack_closed": "Les commandes ouvrent très bientôt : aucun pack n’est disponible pour le moment.",
+      "err_prenom": "Indiquez son prénom : c’est la star de la chanson !",
+      "err_age": "Indiquez un âge en chiffres (ou laissez vide).",
+      "err_genre": "Choisissez « il », « elle » ou « neutre » : c’est pour accorder les paroles.",
+      "err_mode": "Choisissez qui écrit les paroles.",
+      "err_couplet1": "Écrivez le couplet 1.",
+      "err_refrain": "Écrivez le refrain.",
+      "err_couplet2": "Écrivez le couplet 2.",
+      "err_lyrics_max": "{max} caractères maximum.",
+      "err_chanter": "Choisissez : chanter tel quel, ou adapter pour la rime.",
+      "err_auteur": "Cochez cette case pour confirmer que vous êtes l’auteur de ces paroles.",
+      "err_histoire": "Dites-nous au moins une chose sur {who} : une passion, une qualité, ses proches ou une anecdote.",
+      "err_style": "Choisissez un style de musique.",
+      "err_voix": "Choisissez une voix.",
+      "err_ton": "Choisissez un ton.",
+      "err_langue": "Choisissez la langue de la chanson.",
+      "err_gift_prenom": "Indiquez le prénom du destinataire.",
+      "err_gift_email": "Indiquez l’adresse email du destinataire.",
+      "err_gift_email_bad": "Cette adresse semble incomplète (exemple : prenom@exemple.fr).",
+      "err_gift_date": "Choisissez la date d’envoi.",
+      "err_gift_time": "Choisissez l’heure d’envoi.",
+      "err_gift_sign": "Indiquez qui signe le cadeau, ou choisissez « Anonyme ».",
+      "err_waiver": "Cochez cette case pour valider la commande : elle est obligatoire pour un contenu numérique personnalisé.",
+      "edit": "Modifier",
+      "edit_aria": "Modifier : {title}",
+      "r_pack": "Pack",
+      "r_prenom": "Prénom",
+      "r_age": "Âge",
+      "age_value": "{n} ans",
+      "r_genre": "On dit",
+      "r_lien": "C’est",
+      "r_occasion": "Occasion",
+      "other_with": "Autre : {text}",
+      "r_de_la_part": "De la part de",
+      "r_written": "Écrites par",
+      "written_you": "Vous",
+      "written_us": "Tadasong, d’après vos réponses",
+      "r_couplet1": "Couplet 1",
+      "r_refrain": "Refrain",
+      "r_couplet2": "Couplet 2",
+      "r_pont": "Pont",
+      "r_chant": "Chant",
+      "chanter_tel": "Tel quel",
+      "chanter_rime": "Adapter pour la rime",
+      "r_passions": "Passions",
+      "r_qualites": "Qualités",
+      "r_proches": "Proches",
+      "r_anecdotes": "Anecdotes",
+      "r_mot_fin": "Mot de la fin",
+      "r_a_eviter": "À éviter",
+      "r_style": "Style",
+      "r_voix": "Voix",
+      "r_ton": "Ton",
+      "r_langue": "Langue de la chanson",
+      "r_options": "Options",
+      "options_none": "Aucune",
+      "opt_price": "{label} (+ {price})",
+      "opt_detail": "{option} : {detail}",
+      "r_envoi": "Envoi direct",
+      "envoi_to": "À {prenom} ({email})",
+      "envoi_no": "Non : vous recevez la chanson et l’offrez vous-même",
+      "r_quand": "Quand",
+      "when_ready": "Dès que c’est prêt",
+      "r_signe": "Signé",
+      "sign_anon": "Anonyme",
+      "sign_from": "De la part de : {name}",
+      "r_remerciement": "Remerciement par email",
+      "thanks_anon": "Non (cadeau anonyme)",
+      "thanks_yes": "Oui : l’email de votre commande sera visible sur sa page cadeau",
+      "thanks_no": "Non",
+      "r_message": "Message",
+      "sub_network": "Impossible de joindre la boutique. Vérifiez votre connexion internet, puis réessayez : vos réponses sont gardées.",
+      "sub_unavailable": "Ce pack ou cette option n’est pas disponible à la vente pour le moment. Vos réponses sont gardées : réessayez un peu plus tard.",
+      "sub_422": "Le panier a refusé cette commande. Vos réponses sont gardées : réessayez, et si cela recommence, écrivez-nous en indiquant le code ci-dessous.",
+      "sub_429": "Trop de tentatives d’un coup. Patientez quelques secondes, puis réessayez.",
+      "sub_other": "Une erreur est survenue pendant la préparation de votre commande. Réessayez : vos réponses sont gardées.",
+      "sub_code": "Code d’erreur : {status} · référence {id}",
+      "pack_gone": "Ce pack n’est plus disponible pour le moment : choisissez-en un autre.",
+      "price_was_sr": "Prix habituel :",
+      "price_now_sr": "Prix réduit :",
+      "restored_pack": "Vos réponses ont été retrouvées. Pack choisi : « {new} » (au lieu de « {old} ») : vous pouvez le changer à l’étape 1.",
+      "restored_last": "Les réponses de votre dernière commande sont pré-remplies : modifiez-les pour une nouvelle chanson, ou effacez-les en bas de page.",
+      "sum_name": "Prénom",
+      "sum_age": "Âge",
+      "sum_occasion": "Occasion",
+      "sum_from": "De la part de",
+      "sum_lyrics": "Paroles",
+      "lyrics_us": "On écrit pour vous",
+      "lyrics_own": "Vos paroles ({chant})",
+      "sum_music": "Musique",
+      "sum_language": "Langue de la chanson",
+      "sum_gift": "Envoi cadeau",
+      "gift_to": "À {prenom} · {when}",
+      "sum_v2": "2e version",
+      "sum_photo": "Photo",
+      "photo_note": "Facultative, à envoyer en réponse à l’email des paroles",
+      "for_song": "Pour la chanson de"
+    }
+  },
+  "cart": {
+    "eyebrow": "Votre panier",
+    "title": "Prêt pour le lever de rideau",
+    "empty": "Votre panier est vide pour l’instant.",
+    "empty_cta": "Découvrir les offres",
+    "product": "Création",
+    "quantity": "Quantité",
+    "remove": "Retirer",
+    "update": "Mettre à jour",
+    "subtotal": "Sous-total",
+    "taxes": "Taxes incluses le cas échéant. Paiement sécurisé à l’étape suivante.",
+    "checkout": "Passer au paiement",
+    "waiver_hint": "Cochez la case ci-dessus pour passer au paiement.",
+    "summary": "Récapitulatif"
+  },
+  "products": {
+    "product": {
+      "choose": "Choisissez votre formule",
+      "sold_out": "Indisponible"
+    }
+  }
+}

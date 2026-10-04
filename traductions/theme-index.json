@@ -1,0 +1,912 @@
+{
+  "hero.eyebrow": {
+    "fr": "Chansons et clips personnalisés à offrir",
+    "en": "Personalized songs and music videos, made to gift",
+    "es": "Canciones y videoclips personalizados para regalar"
+  },
+  "hero.title_tada": {
+    "fr": "Ta-da !",
+    "en": "Ta-da!",
+    "es": "¡Ta-da!"
+  },
+  "hero.title_line1": {
+    "fr": "La star,",
+    "en": "The star",
+    "es": "La estrella"
+  },
+  "hero.title_line2": {
+    "fr": "c’est",
+    "en": "is",
+    "es": "es"
+  },
+  "hero.title_accent": {
+    "fr": "votre enfant.",
+    "en": "your child.",
+    "es": "tu peque."
+  },
+  "hero.subtitle": {
+    "fr": "Une chanson originale à son prénom, et même un clip où votre enfant devient le héros. Vous validez les paroles, puis tout est livré en 48 h après paiement.",
+    "en": "An original song with their name, and even a music video where your child becomes the hero. You approve the lyrics, then everything is delivered within 48 hours of payment.",
+    "es": "Una canción original con su nombre, e incluso un videoclip en el que tu peque se convierte en protagonista. Tú apruebas la letra y lo recibes todo en 48 h tras el pago."
+  },
+  "hero.cta_primary_label": {
+    "fr": "Créer sa chanson",
+    "en": "Create their song",
+    "es": "Crear su canción"
+  },
+  "hero.cta_secondary_label": {
+    "fr": "Écouter une démo",
+    "en": "Hear a demo",
+    "es": "Escuchar una demo"
+  },
+  "hero.loop_label": {
+    "fr": "Extrait muet en boucle du clip Premium d’Adam, capitaine de l’espace",
+    "en": "Silent looping excerpt from the Premium video of Adam, Space Captain",
+    "es": "Fragmento sin sonido en bucle del videoclip Premium de Adam, capitán del espacio"
+  },
+  "hero.full_label": {
+    "fr": "Démo avec le son : Adam, capitaine de l’espace (30 secondes)",
+    "en": "Demo with sound: Adam, Space Captain (30 seconds)",
+    "es": "Demo con sonido: Adam, capitán del espacio (30 segundos)"
+  },
+  "hero.stage_tag": {
+    "fr": "Démo · Premium 3D",
+    "en": "Demo · Premium 3D",
+    "es": "Demo · Premium 3D"
+  },
+  "hero.sound_label": {
+    "fr": "Écouter la démo",
+    "en": "Hear the demo",
+    "es": "Escuchar la demo"
+  },
+  "hero.caption": {
+    "fr": "<strong>Adam, 7 ans</strong>, capitaine de l’espace · personnage fictif",
+    "en": "<strong>Adam, 7</strong>, space captain · fictional character",
+    "es": "<strong>Adam, 7 años</strong>, capitán del espacio · personaje ficticio"
+  },
+  "hero.programme_title": {
+    "fr": "Au programme",
+    "en": "On the program",
+    "es": "En el programa"
+  },
+  "hero.programme_sub": {
+    "fr": "4 actes",
+    "en": "4 acts",
+    "es": "4 actos"
+  },
+  "hero.replay_label": {
+    "fr": "Rejouer le lever de rideau",
+    "en": "Replay the curtain rise",
+    "es": "Volver a subir el telón"
+  },
+  "hero.rampe_label": {
+    "fr": "Pour toutes les occasions",
+    "en": "For every occasion",
+    "es": "Para todas las ocasiones"
+  },
+  "hero.blocks.step_1.text": {
+    "fr": "Vous nous racontez son histoire",
+    "en": "You tell us their story",
+    "es": "Nos cuentas su historia"
+  },
+  "hero.blocks.step_1.value": {
+    "fr": "5 min",
+    "en": "5 min",
+    "es": "5 min"
+  },
+  "hero.blocks.step_2.text": {
+    "fr": "Vous validez les paroles",
+    "en": "You approve the lyrics",
+    "es": "Apruebas la letra"
+  },
+  "hero.blocks.step_2.value": {
+    "fr": "avant création",
+    "en": "before we create",
+    "es": "antes de crearla"
+  },
+  "hero.blocks.step_3.text": {
+    "fr": "On crée la chanson et le clip",
+    "en": "We create the song and video",
+    "es": "Creamos la canción y el videoclip"
+  },
+  "hero.blocks.step_3.value": {
+    "fr": "48 h",
+    "en": "48h",
+    "es": "48 h"
+  },
+  "hero.blocks.step_4.text": {
+    "fr": "Ta-da ! Vous l’offrez",
+    "en": "Ta-da! You gift it",
+    "es": "¡Ta-da! Lo regalas"
+  },
+  "hero.blocks.step_4.value": {
+    "fr": "le jour J",
+    "en": "on the big day",
+    "es": "el gran día"
+  },
+  "hero.blocks.occasion_5.label": {
+    "fr": "Anniversaires",
+    "en": "Birthdays",
+    "es": "Cumpleaños"
+  },
+  "hero.blocks.occasion_6.label": {
+    "fr": "Naissances",
+    "en": "New babies",
+    "es": "Nacimientos"
+  },
+  "hero.blocks.occasion_7.label": {
+    "fr": "Noël",
+    "en": "Christmas",
+    "es": "Navidad"
+  },
+  "hero.blocks.occasion_8.label": {
+    "fr": "Histoires du soir",
+    "en": "Bedtime stories",
+    "es": "Cuentos para dormir"
+  },
+  "hero.blocks.occasion_9.label": {
+    "fr": "Pour mamie et papi",
+    "en": "For Grandma and Grandpa",
+    "es": "Para los abuelos"
+  },
+  "hero.blocks.occasion_10.label": {
+    "fr": "Baptêmes",
+    "en": "Baptisms",
+    "es": "Bautizos"
+  },
+  "hero.blocks.occasion_11.label": {
+    "fr": "Rentrée des classes",
+    "en": "Back to school",
+    "es": "Primer día de clase"
+  },
+  "hero.blocks.occasion_12.label": {
+    "fr": "Fête des pères",
+    "en": "Father’s Day",
+    "es": "Día del Padre"
+  },
+  "hero.blocks.occasion_13.label": {
+    "fr": "Saint-Valentin",
+    "en": "Valentine’s Day",
+    "es": "San Valentín"
+  },
+  "hero.blocks.occasion_14.label": {
+    "fr": "Juste pour dire je t’aime",
+    "en": "Just to say I love you",
+    "es": "Solo para decir te quiero"
+  },
+  "demos.eyebrow": {
+    "fr": "À l’affiche",
+    "en": "Now showing",
+    "es": "En cartelera"
+  },
+  "demos.heading": {
+    "fr": "Trois démos, <em>trois façons de dire Ta-da.</em>",
+    "en": "Three demos, <em>three ways to say Ta-da.</em>",
+    "es": "Tres demos, <em>tres maneras de decir Ta-da.</em>"
+  },
+  "demos.lead": {
+    "fr": "Quelques lignes d’un parent suffisent. Voici ce que nous en faisons, pack par pack : montez le son.",
+    "en": "A few lines from a parent are all it takes. Here’s what we make of them, pack by pack: turn up the sound.",
+    "es": "Bastan unas líneas de una madre o un padre. Esto es lo que hacemos con ellas, pack por pack: sube el volumen."
+  },
+  "demos.note": {
+    "fr": "Théo, Inès et Adam sont des enfants imaginaires, créés pour ces démos. Extraits de 30 secondes ; chaque chanson livrée dure environ 2 à 3 min.",
+    "en": "Théo, Inès and Adam are imaginary children, created for these demos. 30-second excerpts; every song we deliver lasts about 2 to 3 minutes. These demos are sung in French: your song is written and sung in the language you choose.",
+    "es": "Théo, Inès y Adam son niños imaginarios, creados para estas demos. Fragmentos de 30 segundos; cada canción que entregamos dura unos 2 a 3 minutos. Estas demos están cantadas en francés: tu canción se escribe y se canta en el idioma que elijas."
+  },
+  "demos.blocks.demo_1.video_label": {
+    "fr": "Démo du pack Chanson : « Le roi des dinos », pour Théo",
+    "en": "Song pack demo: “The Dino King,” for Théo",
+    "es": "Demo del pack Canción: “El rey de los dinos”, para Théo"
+  },
+  "demos.blocks.demo_1.play_label": {
+    "fr": "Écouter la démo de Théo, avec le son (30 secondes)",
+    "en": "Play Théo’s demo with sound (30 seconds)",
+    "es": "Escuchar la demo de Théo, con sonido (30 segundos)"
+  },
+  "demos.blocks.demo_1.pack": {
+    "fr": "Chanson",
+    "en": "Song",
+    "es": "Canción"
+  },
+  "demos.blocks.demo_1.number": {
+    "fr": "N° 1",
+    "en": "No. 1",
+    "es": "N.º 1"
+  },
+  "demos.blocks.demo_1.title": {
+    "fr": "Le roi des dinos",
+    "en": "The Dino King",
+    "es": "El rey de los dinos"
+  },
+  "demos.blocks.demo_1.format": {
+    "fr": "Audio seul (MP3) + pochette",
+    "en": "Audio only (MP3) + cover art",
+    "es": "Solo audio (MP3) + portada"
+  },
+  "demos.blocks.demo_1.brief": {
+    "fr": "« Théo, 6 ans, fan de dinosaures et de foot, fête son anniversaire. Il a une grande sœur, Margot. »",
+    "en": "“Théo, 6, loves dinosaurs and sports, and it’s his birthday. He has a big sister, Margot.”",
+    "es": "“Théo, 6 años, fan de los dinosaurios y del fútbol, celebra su cumpleaños. Tiene una hermana mayor, Margot.”"
+  },
+  "demos.blocks.demo_1.foot_left": {
+    "fr": "Anniversaire · pop-rock enfant",
+    "en": "Birthday · kids’ pop-rock",
+    "es": "Cumpleaños · pop-rock infantil"
+  },
+  "demos.blocks.demo_1.foot_pack": {
+    "fr": "Pack Chanson",
+    "en": "Song pack",
+    "es": "Pack Canción"
+  },
+  "demos.blocks.demo_2.video_label": {
+    "fr": "Démo du pack Clip illustré animé : « Inès, princesse arc-en-ciel »",
+    "en": "Animated Storybook Video pack demo: “Inès, Rainbow Princess”",
+    "es": "Demo del pack Videoclip ilustrado animado: “Inès, princesa arcoíris”"
+  },
+  "demos.blocks.demo_2.play_label": {
+    "fr": "Regarder la démo d’Inès, avec le son (30 secondes)",
+    "en": "Watch Inès’s demo with sound (30 seconds)",
+    "es": "Ver la demo de Inès, con sonido (30 segundos)"
+  },
+  "demos.blocks.demo_2.pack": {
+    "fr": "Clip illustré animé",
+    "en": "Animated Storybook Video",
+    "es": "Videoclip ilustrado animado"
+  },
+  "demos.blocks.demo_2.number": {
+    "fr": "N° 2",
+    "en": "No. 2",
+    "es": "N.º 2"
+  },
+  "demos.blocks.demo_2.title": {
+    "fr": "Inès, princesse <span class=\"nowrap\">arc-en-ciel</span>",
+    "en": "Inès, <span class=\"nowrap\">Rainbow Princess</span>",
+    "es": "Inès, princesa <span class=\"nowrap\">arcoíris</span>"
+  },
+  "demos.blocks.demo_2.format": {
+    "fr": "Chanson + clip façon livre de contes",
+    "en": "Song + storybook-style video",
+    "es": "Canción + videoclip estilo libro de cuentos"
+  },
+  "demos.blocks.demo_2.brief": {
+    "fr": "« Inès, 4 ans, adore les licornes et sa petite sœur Lina. Elle console Lina en lui prêtant son doudou. »",
+    "en": "“Inès, 4, loves unicorns and her little sister Lina. She comforts Lina by lending her favorite teddy.”",
+    "es": "“Inès, 4 años, adora los unicornios y a su hermanita Lina. Consuela a Lina prestándole su peluche.”"
+  },
+  "demos.blocks.demo_2.foot_left": {
+    "fr": "Histoire du soir · pop douce",
+    "en": "Bedtime story · gentle pop",
+    "es": "Cuento para dormir · pop suave"
+  },
+  "demos.blocks.demo_2.foot_pack": {
+    "fr": "Pack Clip",
+    "en": "Video pack",
+    "es": "Pack Videoclip"
+  },
+  "demos.blocks.demo_3.video_label": {
+    "fr": "Démo du pack Premium dessin animé 3D : « Adam, capitaine de l’espace »",
+    "en": "Premium 3D Cartoon pack demo: “Adam, Space Captain”",
+    "es": "Demo del pack Premium animación 3D: “Adam, capitán del espacio”"
+  },
+  "demos.blocks.demo_3.play_label": {
+    "fr": "Regarder la démo d’Adam, avec le son (30 secondes)",
+    "en": "Watch Adam’s demo with sound (30 seconds)",
+    "es": "Ver la demo de Adam, con sonido (30 segundos)"
+  },
+  "demos.blocks.demo_3.pack": {
+    "fr": "Premium dessin animé 3D",
+    "en": "Premium 3D Cartoon",
+    "es": "Premium animación 3D"
+  },
+  "demos.blocks.demo_3.number": {
+    "fr": "N° 3",
+    "en": "No. 3",
+    "es": "N.º 3"
+  },
+  "demos.blocks.demo_3.title": {
+    "fr": "Adam, capitaine de l’espace",
+    "en": "Adam, Space Captain",
+    "es": "Adam, capitán del espacio"
+  },
+  "demos.blocks.demo_3.format": {
+    "fr": "Chanson en dessin animé 3D, l’enfant en avatar",
+    "en": "The song as a 3D cartoon, with the child as an avatar",
+    "es": "Canción en animación 3D, con el peque convertido en avatar"
+  },
+  "demos.blocks.demo_3.brief": {
+    "fr": "« Adam, 7 ans, rêve d’être astronaute avec son chien Pixel. »",
+    "en": "“Adam, 7, dreams of being an astronaut with his dog Pixel.”",
+    "es": "“Adam, 7 años, sueña con ser astronauta junto a su perro Pixel.”"
+  },
+  "demos.blocks.demo_3.foot_left": {
+    "fr": "Anniversaire · pop orchestrale",
+    "en": "Birthday · orchestral pop",
+    "es": "Cumpleaños · pop orquestal"
+  },
+  "demos.blocks.demo_3.foot_pack": {
+    "fr": "Pack Premium",
+    "en": "Premium pack",
+    "es": "Pack Premium"
+  },
+  "how_it_works.eyebrow": {
+    "fr": "Dans les coulisses",
+    "en": "Behind the scenes",
+    "es": "Detrás del telón"
+  },
+  "how_it_works.heading": {
+    "fr": "Quatre actes, <em>et le rideau se lève.</em>",
+    "en": "Four acts, <em>and up goes the curtain.</em>",
+    "es": "Cuatro actos, <em>y se levanta el telón.</em>"
+  },
+  "how_it_works.lead": {
+    "fr": "Vous racontez, nous écrivons, vous validez en un clic. Un mot à changer ? Demandez une retouche.",
+    "en": "You tell us, we write, you approve in one click. Want to change a word? Just ask for a tweak.",
+    "es": "Tú nos cuentas, nosotros escribimos y tú apruebas en un clic. ¿Quieres cambiar una palabra? Pide un cambio."
+  },
+  "how_it_works.act_word": {
+    "fr": "Acte",
+    "en": "Act",
+    "es": "Acto"
+  },
+  "how_it_works.blocks.act_1.title": {
+    "fr": "Racontez-nous",
+    "en": "Tell us about them",
+    "es": "Cuéntanos"
+  },
+  "how_it_works.blocks.act_1.description": {
+    "fr": "Son prénom et comment le prononcer, son âge, ses passions, le doudou, le chien, la grande sœur… Quelques minutes sur votre téléphone, comme un petit quiz.",
+    "en": "Their name and how to say it, their age, what they love, the favorite teddy, the dog, the big sister… Just a few minutes on your phone, like a little quiz.",
+    "es": "Su nombre y cómo se pronuncia, su edad, lo que le apasiona, su peluche, el perro, la hermana mayor… Unos minutos en tu teléfono, como un pequeño cuestionario."
+  },
+  "how_it_works.blocks.act_1.mode_1_title": {
+    "fr": "On écrit pour vous",
+    "en": "We write it for you",
+    "es": "Lo escribimos por ti"
+  },
+  "how_it_works.blocks.act_1.mode_1_text": {
+    "fr": "3 passions, 3 qualités, son entourage, une anecdote : on trouve les rimes.",
+    "en": "3 passions, 3 qualities, the people around them, a little story: we find the rhymes.",
+    "es": "3 pasiones, 3 cualidades, su entorno, una anécdota: nosotros buscamos las rimas."
+  },
+  "how_it_works.blocks.act_1.mode_2_title": {
+    "fr": "J’écris mes paroles",
+    "en": "I’ll write my own lyrics",
+    "es": "Escribo mi letra"
+  },
+  "how_it_works.blocks.act_1.mode_2_text": {
+    "fr": "Couplets et refrain pré-découpés, chantés tels quels ou adaptés pour la rime.",
+    "en": "Verses and chorus laid out for you, sung as written or adapted to rhyme.",
+    "es": "Estrofas y estribillo ya separados, cantados tal cual o adaptados para que rimen."
+  },
+  "how_it_works.blocks.act_2.title": {
+    "fr": "Validez les paroles",
+    "en": "Approve the lyrics",
+    "es": "Aprueba la letra"
+  },
+  "how_it_works.blocks.act_2.description": {
+    "fr": "Vous recevez les paroles par email avant toute composition : validez-les en un clic, ou demandez une retouche. Sans nouvelles sous 12 h, on lance la création. Prénom mal prononcé ? On corrige gratuitement.",
+    "en": "You get the lyrics by email before any music is made: approve them in one click, or ask for a tweak. No reply within 12 hours? We start creating. Name mispronounced? We fix it for free.",
+    "es": "Recibes la letra por email antes de componer nada: apruébala en un clic o pide un cambio. Si no sabemos nada de ti en 12 h, empezamos a crearla. ¿Nombre mal pronunciado? Lo corregimos gratis."
+  },
+  "how_it_works.blocks.act_2.point_1": {
+    "fr": "Un clic pour valider vos paroles",
+    "en": "One click to approve your lyrics",
+    "es": "Un clic para aprobar tu letra"
+  },
+  "how_it_works.blocks.act_2.point_2": {
+    "fr": "2 allers-retours inclus",
+    "en": "2 rounds of changes included",
+    "es": "2 rondas de cambios incluidas"
+  },
+  "how_it_works.blocks.act_3.title": {
+    "fr": "On crée la chanson et le clip",
+    "en": "We create the song and video",
+    "es": "Creamos la canción y el videoclip"
+  },
+  "how_it_works.blocks.act_3.description": {
+    "fr": "Musique, voix et mixage, puis les illustrations ou l’animation 3D. Pour le Premium, une fiche personnage à son image (d’après une photo, si vous le souhaitez), puis chaque scène du clip. Tout est écouté et vérifié avant de partir.",
+    "en": "Music, vocals and mixing, then the illustrations or the 3D animation. For Premium, a character sheet in their likeness (from a photo, if you like), then every scene of the video. Everything is listened to and checked before it goes out.",
+    "es": "Música, voz y mezcla, y luego las ilustraciones o la animación 3D. Para el Premium, una ficha de personaje a su imagen (a partir de una foto, si quieres) y después cada escena del videoclip. Todo se escucha y se revisa antes de enviarlo."
+  },
+  "how_it_works.blocks.act_3.point_1": {
+    "fr": "Prénom bien prononcé, paroles calées",
+    "en": "Name pronounced right, lyrics in sync",
+    "es": "Nombre bien pronunciado, letra sincronizada"
+  },
+  "how_it_works.blocks.act_3.point_2": {
+    "fr": "Jamais de personnage de dessin animé existant",
+    "en": "Never an existing cartoon character",
+    "es": "Nunca un personaje animado existente"
+  },
+  "how_it_works.blocks.act_4.title": {
+    "fr": "Ta-da ! Vous l’offrez",
+    "en": "Ta-da! You gift it",
+    "es": "¡Ta-da! Lo regalas"
+  },
+  "how_it_works.blocks.act_4.description": {
+    "fr": "En 48 h, un email vous mène à votre page cadeau privée : lecture, paroles, téléchargement MP3 et MP4, partage WhatsApp. Vous pouvez aussi la faire envoyer directement au destinataire, le jour choisi.",
+    "en": "Within 48 hours, an email takes you to your private gift page: play, lyrics, MP3 and MP4 downloads, WhatsApp sharing. You can also have it sent straight to the recipient, on the day you choose.",
+    "es": "En 48 h, un email te lleva a tu página de regalo privada: reproducción, letra, descarga en MP3 y MP4 y opción de compartir por WhatsApp. También puedes hacer que se envíe directamente a quien lo recibe, el día que elijas."
+  },
+  "how_it_works.blocks.act_4.link_label": {
+    "fr": "Voir comment on l’offre",
+    "en": "See how gifting works",
+    "es": "Ver cómo se regala"
+  },
+  "offers.eyebrow": {
+    "fr": "Le programme",
+    "en": "The program",
+    "es": "El programa"
+  },
+  "offers.heading": {
+    "fr": "Choisissez <em>son spectacle.</em>",
+    "en": "Choose <em>their show.</em>",
+    "es": "Elige <em>su espectáculo.</em>"
+  },
+  "offers.lead": {
+    "fr": "Un prix clair, payé une fois : pas d’abonnement, pas de faux prix barrés. Dans chaque pack, paroles à valider avant la création, livraison en 48 h et page cadeau.",
+    "en": "One clear price, paid once: no subscription, no fake strikethrough prices. Every pack includes lyrics to approve before we create, delivery within 48 hours and a gift page.",
+    "es": "Un precio claro, que pagas una sola vez: sin suscripción ni falsos precios tachados. Cada pack incluye letra para aprobar antes de crearla, entrega en 48 h y página de regalo."
+  },
+  "offers.options_title": {
+    "fr": "Les options",
+    "en": "Add-ons",
+    "es": "Opciones extra"
+  },
+  "offers.options_subtitle": {
+    "fr": "À ajouter au moment de la commande, sur tous les packs.",
+    "en": "Add them when you order, on any pack.",
+    "es": "Puedes añadirlas al hacer tu pedido, en cualquier pack."
+  },
+  "offers.note": {
+    "fr": "Prénom mal prononcé ou erreur de notre part : on corrige, toujours gratuitement. Une retouche offerte après la livraison, les suivantes à [prix_retouche]. Paiement sécurisé : carte, Apple Pay, Google Pay, Bancontact.",
+    "en": "Name mispronounced or a mistake on our side: we fix it, always for free. One free revision after delivery, then [prix_retouche] for each additional one. Secure payment: card, Apple Pay, Google Pay, Bancontact.",
+    "es": "¿Nombre mal pronunciado o un error nuestro? Lo corregimos, siempre gratis. Un cambio gratis después de la entrega; los siguientes, a [prix_retouche]. Pago seguro: tarjeta, Apple Pay, Google Pay, Bancontact."
+  },
+  "offers.blocks.plan_1.name": {
+    "fr": "Chanson",
+    "en": "Song",
+    "es": "Canción"
+  },
+  "offers.blocks.plan_1.pitch": {
+    "fr": "Sa chanson originale, à son prénom.",
+    "en": "Their very own original song, with their name.",
+    "es": "Su propia canción original, con su nombre."
+  },
+  "offers.blocks.plan_1.button_label": {
+    "fr": "Choisir Chanson",
+    "en": "Choose Song",
+    "es": "Elegir Canción"
+  },
+  "offers.blocks.plan_1.features": {
+    "fr": "Chanson d’environ 2 à 3 min (MP3)\nPochette illustrée à son prénom\nÉcrite pour vous, ou avec vos paroles\nParoles à valider avant la création\nPage cadeau et envoi programmé",
+    "en": "A song of about 2 to 3 min (MP3)\nIllustrated cover art with their name\nWritten for you, or with your own lyrics\nLyrics to approve before we create\nGift page and scheduled sending",
+    "es": "Canción de unos 2 a 3 min (MP3)\nPortada ilustrada con su nombre\nEscrita para ti o con tu propia letra\nLetra para aprobar antes de crearla\nPágina de regalo y envío programado"
+  },
+  "offers.blocks.plan_1.image_alt": {
+    "fr": "Pochette « Le roi des dinos », créée pour Théo",
+    "en": "Cover art for “Le roi des dinos” (The Dino King), made for Théo",
+    "es": "Portada de “Le roi des dinos” (El rey de los dinos), creada para Théo"
+  },
+  "offers.blocks.plan_2.name": {
+    "fr": "Clip illustré animé",
+    "en": "Animated Storybook Video",
+    "es": "Videoclip ilustrado animado"
+  },
+  "offers.blocks.plan_2.pitch": {
+    "fr": "Sa chanson, et son histoire en images.",
+    "en": "Their song, and their story in pictures.",
+    "es": "Su canción, y su historia en imágenes."
+  },
+  "offers.blocks.plan_2.button_label": {
+    "fr": "Choisir le Clip",
+    "en": "Choose the Video",
+    "es": "Elegir el Videoclip"
+  },
+  "offers.blocks.plan_2.features": {
+    "fr": "Tout le pack Chanson\nToute la chanson en clip illustré animé\nFaçon livre de contes, avec paillettes\nParoles karaoké, en format vertical",
+    "en": "Everything in the Song pack\nThe whole song as an animated illustrated video\nStorybook style, with sparkles\nKaraoke lyrics, vertical format",
+    "es": "Todo el pack Canción\nToda la canción en videoclip ilustrado animado\nEstilo libro de cuentos, con destellos\nLetra karaoke, en formato vertical"
+  },
+  "offers.blocks.plan_3.name": {
+    "fr": "Premium dessin animé 3D",
+    "en": "Premium 3D Cartoon",
+    "es": "Premium animación 3D"
+  },
+  "offers.blocks.plan_3.pitch": {
+    "fr": "Votre enfant, héros de son propre film.",
+    "en": "Your child, the hero of their own movie.",
+    "es": "Tu peque, protagonista de su propia película."
+  },
+  "offers.blocks.plan_3.button_label": {
+    "fr": "Choisir le Premium",
+    "en": "Choose Premium",
+    "es": "Elegir el Premium"
+  },
+  "offers.blocks.plan_3.features": {
+    "fr": "Tout le pack Chanson\nToute la chanson en dessin animé 3D\nVotre enfant en avatar, d’après une photo (facultative)\nPhoto supprimée 30 jours après la livraison",
+    "en": "Everything in the Song pack\nThe whole song as a 3D cartoon\nYour child as an avatar, based on a photo (optional)\nPhoto deleted 30 days after delivery",
+    "es": "Todo el pack Canción\nToda la canción en animación 3D\nTu peque como avatar, a partir de una foto (opcional)\nFoto eliminada 30 días después de la entrega"
+  },
+  "offers.blocks.plan_3.badge": {
+    "fr": "Le plus magique",
+    "en": "Most magical",
+    "es": "El más mágico"
+  },
+  "offers.blocks.plan_3.image_alt": {
+    "fr": "Image du clip Premium : Adam et son chien Pixel dans l’espace",
+    "en": "Still from the Premium video: Adam and his dog Pixel in space",
+    "es": "Imagen del videoclip Premium: Adam y su perro Pixel en el espacio"
+  },
+  "offers.blocks.option_4.title": {
+    "fr": "Express 24 h",
+    "en": "Express 24h",
+    "es": "Exprés 24 h"
+  },
+  "offers.blocks.option_4.text": {
+    "fr": "Livrée en 24 h après paiement",
+    "en": "Delivered within 24 hours of payment",
+    "es": "Entregada en 24 h tras el pago"
+  },
+  "offers.blocks.option_5.title": {
+    "fr": "2<sup>e</sup> version",
+    "en": "2<sup>nd</sup> version",
+    "es": "2.<sup>a</sup> versión"
+  },
+  "offers.blocks.option_5.text": {
+    "fr": "Un autre style ou une autre voix",
+    "en": "Another style or another voice",
+    "es": "Otro estilo u otra voz"
+  },
+  "offers.blocks.option_6.title": {
+    "fr": "Paroles illustrées",
+    "en": "Illustrated lyrics",
+    "es": "Letra ilustrada"
+  },
+  "offers.blocks.option_6.text": {
+    "fr": "À imprimer et à encadrer",
+    "en": "To print and frame",
+    "es": "Para imprimir y enmarcar"
+  },
+  "gift.eyebrow": {
+    "fr": "Offrir",
+    "en": "Gifting",
+    "es": "Regalar"
+  },
+  "gift.heading": {
+    "fr": "Le cadeau arrive tout seul, <em>le jour que vous choisissez.</em>",
+    "en": "The gift arrives on its own, <em>on the day you choose.</em>",
+    "es": "El regalo llega solo, <em>el día que tú elijas.</em>"
+  },
+  "gift.lead": {
+    "fr": "Donnez-nous l’email du destinataire, votre message et la date d’envoi. Le jour J, il reçoit « Mamie Jo t’a offert une chanson », puis une page qui s’ouvre sur un lever de rideau.",
+    "en": "Give us the recipient’s email, your message and the send date. On the big day, they get “Grandma Jo sent you a song,” then a page that opens as the curtain rises.",
+    "es": "Danos el email de quien lo recibe, tu mensaje y la fecha de envío. El gran día recibe “La abuela Jo te regala una canción” y después una página que se abre como un telón que se levanta."
+  },
+  "gift.privacy": {
+    "fr": "Rien ne part avant que la chanson soit prête et vérifiée par nous. Aucune publicité ni pistage dans l’email cadeau.",
+    "en": "Nothing is sent until the song is ready and checked by us. No ads and no tracking in the gift email.",
+    "es": "No se envía nada hasta que la canción esté lista y revisada por nosotros. Sin publicidad ni rastreo en el email de regalo."
+  },
+  "gift.mail_subject": {
+    "fr": "Mamie Jo t’a offert une chanson",
+    "en": "Grandma Jo sent you a song",
+    "es": "La abuela Jo te regala una canción"
+  },
+  "gift.mail_to": {
+    "fr": "Les parents d’Adam",
+    "en": "Adam’s parents",
+    "es": "Los padres de Adam"
+  },
+  "gift.mail_title": {
+    "fr": "Mamie Jo t’a offert une chanson",
+    "en": "Grandma Jo sent you a song",
+    "es": "La abuela Jo te regala una canción"
+  },
+  "gift.mail_message": {
+    "fr": "« Joyeux Noël, mon petit capitaine. Je t’aime jusqu’à la lune, et retour. »",
+    "en": "“Merry Christmas, my little captain. I love you to the moon and back.”",
+    "es": "“Feliz Navidad, mi pequeño capitán. Te quiero hasta la luna, ida y vuelta.”"
+  },
+  "gift.mail_button": {
+    "fr": "Ouvrir mon cadeau",
+    "en": "Open my gift",
+    "es": "Abrir mi regalo"
+  },
+  "gift.mail_legal": {
+    "fr": "Mamie Jo nous a donné votre adresse pour ce cadeau. · Confidentialité",
+    "en": "Grandma Jo gave us your email address for this gift. · Privacy",
+    "es": "La abuela Jo nos dio tu email para este regalo. · Privacidad"
+  },
+  "gift.phone_from": {
+    "fr": "Pour Adam, de la part de Mamie Jo",
+    "en": "For Adam, from Grandma Jo",
+    "es": "Para Adam, de parte de la abuela Jo"
+  },
+  "gift.phone_image_alt": {
+    "fr": "Adam, personnage fictif, en astronaute avec son chien Pixel sous un feu d’artifice",
+    "en": "Adam, a fictional character, dressed as an astronaut with his dog Pixel under fireworks",
+    "es": "Adam, personaje ficticio, vestido de astronauta con su perro Pixel bajo unos fuegos artificiales"
+  },
+  "gift.phone_tada": {
+    "fr": "Ta-da !",
+    "en": "Ta-da!",
+    "es": "¡Ta-da!"
+  },
+  "gift.open_label": {
+    "fr": "Ouvrir mon cadeau",
+    "en": "Open my gift",
+    "es": "Abrir mi regalo"
+  },
+  "gift.action_play": {
+    "fr": "Lire le clip",
+    "en": "Play the video",
+    "es": "Ver el videoclip"
+  },
+  "gift.action_thanks": {
+    "fr": "Remercier Mamie Jo",
+    "en": "Thank Grandma Jo",
+    "es": "Agradecer a la abuela Jo"
+  },
+  "gift.replay_label": {
+    "fr": "Rejouer l’ouverture",
+    "en": "Replay the opening",
+    "es": "Ver de nuevo la apertura"
+  },
+  "gift.chip_schedule": {
+    "fr": "Envoi programmé · 25 déc., 8 h 00",
+    "en": "Scheduled · Dec 25, 8:00 AM",
+    "es": "Envío programado · 25 dic., 8:00"
+  },
+  "gift.chip_opened": {
+    "fr": "Adam vient de vous dire merci",
+    "en": "Adam just said thank you",
+    "es": "Adam acaba de darte las gracias"
+  },
+  "gift.blocks.feature_1.title": {
+    "fr": "Son email et votre message",
+    "en": "Their email and your message",
+    "es": "Su email y tu mensaje"
+  },
+  "gift.blocks.feature_1.text": {
+    "fr": "Celui d’un parent si c’est pour un enfant. Signé de votre prénom, ou anonyme.",
+    "en": "A parent’s email if it’s for a child. Signed with your name, or anonymous.",
+    "es": "El de su madre o su padre si es para un peque. Firmado con tu nombre o de forma anónima."
+  },
+  "gift.blocks.feature_2.title": {
+    "fr": "Une date d’envoi programmée",
+    "en": "A scheduled send date",
+    "es": "Una fecha de envío programada"
+  },
+  "gift.blocks.feature_2.text": {
+    "fr": "Le matin de son anniversaire, ou le 25 décembre à 8 h. Modifiable jusqu’au départ.",
+    "en": "The morning of their birthday, or December 25 at 8 AM. You can change it until it’s sent.",
+    "es": "La mañana de su cumpleaños, o el 25 de diciembre a las 8:00. Puedes cambiarla hasta el envío."
+  },
+  "gift.blocks.feature_3.title": {
+    "fr": "Une page cadeau qui s’ouvre",
+    "en": "A gift page that opens up",
+    "es": "Una página de regalo que se abre"
+  },
+  "gift.blocks.feature_3.text": {
+    "fr": "Le rideau se lève : clip, paroles, téléchargement et partage WhatsApp.",
+    "en": "The curtain rises: video, lyrics, download and WhatsApp sharing.",
+    "es": "Se levanta el telón: videoclip, letra, descarga y opción de compartir por WhatsApp."
+  },
+  "gift.blocks.feature_4.title": {
+    "fr": "Il peut vous dire merci",
+    "en": "They can say thank you",
+    "es": "Puede darte las gracias"
+  },
+  "gift.blocks.feature_4.text": {
+    "fr": "Un bouton lui permet de vous écrire.",
+    "en": "A button lets them write back to you.",
+    "es": "Un botón le permite escribirte."
+  },
+  "reviews.eyebrow": {
+    "fr": "Applaudissements",
+    "en": "Applause",
+    "es": "Aplausos"
+  },
+  "reviews.heading": {
+    "fr": "Le rideau tombe, <em>les yeux brillent.</em>",
+    "en": "The curtain falls, <em>eyes light up.</em>",
+    "es": "Cae el telón, <em>brillan los ojos.</em>"
+  },
+  "reviews.blocks.review_1.flag": {
+    "fr": "Exemple",
+    "en": "Example",
+    "es": "Ejemplo"
+  },
+  "reviews.blocks.review_1.quote": {
+    "fr": "Léna a demandé sa chanson onze fois de suite le jour de son anniversaire. Son prénom est parfaitement prononcé, et elle connaît déjà le refrain par cœur.",
+    "en": "Léna asked for her song eleven times in a row on her birthday. Her name is pronounced perfectly, and she already knows the chorus by heart.",
+    "es": "Léna pidió su canción once veces seguidas el día de su cumpleaños. Su nombre está perfectamente pronunciado y ya se sabe el estribillo de memoria."
+  },
+  "reviews.blocks.review_1.meta": {
+    "fr": "maman de Léna, 5 ans · Nantes",
+    "en": "mother of Léna, 5 · Nantes",
+    "es": "mamá de Léna, 5 años · Nantes"
+  },
+  "reviews.blocks.review_1.pack": {
+    "fr": "Clip illustré animé",
+    "en": "Animated Storybook Video",
+    "es": "Videoclip ilustrado animado"
+  },
+  "reviews.blocks.review_2.flag": {
+    "fr": "Exemple",
+    "en": "Example",
+    "es": "Ejemplo"
+  },
+  "reviews.blocks.review_2.quote": {
+    "fr": "J’ai programmé l’envoi pour 8 h le matin de Noël. Mon neveu a ouvert la page, le rideau s’est levé… et il s’est reconnu en astronaute. Trois minutes de danse dans le salon.",
+    "en": "I scheduled it for 8 AM on Christmas morning. My nephew opened the page, the curtain rose… and he recognized himself as an astronaut. Three minutes of dancing in the living room.",
+    "es": "Programé el envío para las 8:00 de la mañana de Navidad. Mi sobrino abrió la página, se levantó el telón… y se reconoció como astronauta. Tres minutos bailando por toda la casa."
+  },
+  "reviews.blocks.review_2.meta": {
+    "fr": "parrain de Nolan, 6 ans · Lille",
+    "en": "godfather of Nolan, 6 · Lille",
+    "es": "padrino de Nolan, 6 años · Lille"
+  },
+  "reviews.blocks.review_2.pack": {
+    "fr": "Premium dessin animé 3D",
+    "en": "Premium 3D Cartoon",
+    "es": "Premium animación 3D"
+  },
+  "reviews.blocks.review_3.flag": {
+    "fr": "Exemple",
+    "en": "Example",
+    "es": "Ejemplo"
+  },
+  "reviews.blocks.review_3.quote": {
+    "fr": "Tout y était : le chat Biscotte, la cabane au fond du jardin, les crêpes du dimanche. J’ai juste fait changer un mot aux paroles. Ma mère a pleuré avant la fin du premier refrain.",
+    "en": "Everything was there: Biscotte the cat, the little cabin out back, Sunday crêpes. I only had one word of the lyrics changed. My mother cried before the end of the first chorus.",
+    "es": "Estaba todo: el gato Biscotte, la cabaña al fondo del jardín, los crepes del domingo. Solo pedí cambiar una palabra de la letra. Mi madre lloró antes de que terminara el primer estribillo."
+  },
+  "reviews.blocks.review_3.meta": {
+    "fr": "pour les 70 ans de sa mère · Bruxelles",
+    "en": "for her mother’s 70th birthday · Brussels",
+    "es": "para los 70 años de su madre · Bruselas"
+  },
+  "reviews.blocks.review_3.pack": {
+    "fr": "Chanson",
+    "en": "Song",
+    "es": "Canción"
+  },
+  "faq.eyebrow": {
+    "fr": "Vos questions",
+    "en": "Your questions",
+    "es": "Tus preguntas"
+  },
+  "faq.heading": {
+    "fr": "Tout savoir <em>avant le lever de rideau.</em>",
+    "en": "Everything to know <em>before the curtain rises.</em>",
+    "es": "Todo lo que debes saber <em>antes de que suba el telón.</em>"
+  },
+  "faq.lead_before": {
+    "fr": "Une autre question ? Écrivez-nous à",
+    "en": "Another question? Write to us at",
+    "es": "¿Tienes otra pregunta? Escríbenos a"
+  },
+  "faq.lead_after": {
+    "fr": "une vraie personne vous répond sous 24 h.",
+    "en": "a real person replies within 24 hours.",
+    "es": "una persona de verdad te responde en menos de 24 h."
+  },
+  "faq.blocks.question_1.question": {
+    "fr": "En combien de temps vais-je recevoir la chanson ?",
+    "en": "How soon will I receive the song?",
+    "es": "¿En cuánto tiempo recibiré la canción?"
+  },
+  "faq.blocks.question_1.answer": {
+    "fr": "<p>Livraison en <strong>48 h</strong> après paiement. Paroles par email : validez-les en un clic ou demandez une retouche (48 h depuis la version validée). Sans nouvelles sous 12 h, nous lançons la création. Express <strong>24 h</strong> après paiement, sans attente : +[prix_express].</p>",
+    "en": "<p>Delivered within <strong>48 hours</strong> of payment. Your lyrics arrive by email: approve them in one click or ask for a change (48 hours from the approved version). If we don’t hear from you within 12 hours, we start creating. Express: <strong>24 hours</strong> after payment, with no waiting: +[prix_express].</p>",
+    "es": "<p>Entrega en <strong>48 h</strong> tras el pago. La letra te llega por email: apruébala en un clic o pide un cambio (48 h desde la versión aprobada). Si no sabemos nada de ti en 12 h, empezamos a crearla. Exprés: <strong>24 h</strong> tras el pago, sin esperas: +[prix_express].</p>"
+  },
+  "faq.blocks.question_duree.question": {
+    "fr": "Combien de temps durent la chanson et le clip ?",
+    "en": "How long are the song and the video?",
+    "es": "¿Cuánto duran la canción y el videoclip?"
+  },
+  "faq.blocks.question_duree.answer": {
+    "fr": "<p>Vous n’avez rien à choisir : la chanson dure environ <strong>2 à 3 minutes</strong>, quel que soit le pack. Le clip illustré et le dessin animé 3D du Premium l’accompagnent du début à la fin. Seule exception : si vous écrivez vos paroles, la durée dépend de leur longueur.</p>",
+    "en": "<p>There’s nothing to choose: the song lasts about <strong>2 to 3 minutes</strong>, whatever the pack. The storybook video and the Premium 3D cartoon follow it from start to finish. The only exception: if you write your own lyrics, the length depends on how long they are.</p>",
+    "es": "<p>No tienes que elegir nada: la canción dura unos <strong>2 a 3 minutos</strong>, sea cual sea el pack. El videoclip ilustrado y la animación 3D del Premium la acompañan de principio a fin. Única excepción: si escribes tu propia letra, la duración depende de su extensión.</p>"
+  },
+  "faq.blocks.question_recu.question": {
+    "fr": "Je n’ai reçu aucun email : que faire ?",
+    "en": "I haven’t received any email. What should I do?",
+    "es": "No encuentro ningún email: ¿qué hago?"
+  },
+  "faq.blocks.question_recu.answer": {
+    "fr": "<p>Rien reçu sous 24 h ? Regardez vos indésirables (ou écrivez-nous à <a href=\"mailto:bonjour@tadasong.com\">bonjour@tadasong.com</a>). Ajoutez aussi cette adresse à vos contacts : nos emails arriveront plus sûrement.</p>",
+    "en": "<p>Nothing after 24 hours? Check your spam or junk folder (or write to us at <a href=\"mailto:bonjour@tadasong.com\">bonjour@tadasong.com</a>). Also add this address to your contacts, so our emails reach you more reliably.</p>",
+    "es": "<p>¿Nada después de 24 h? Revisa tu carpeta de spam o de correo no deseado (o escríbenos a <a href=\"mailto:bonjour@tadasong.com\">bonjour@tadasong.com</a>). Guarda también esta dirección en tus contactos: así nuestros emails te llegarán con más seguridad.</p>"
+  },
+  "faq.blocks.question_2.question": {
+    "fr": "Comment être sûr que son prénom sera bien prononcé ?",
+    "en": "How can I be sure their name will be pronounced right?",
+    "es": "¿Cómo me aseguro de que su nombre se pronuncie bien?"
+  },
+  "faq.blocks.question_2.answer": {
+    "fr": "<p>Dans le formulaire, vous nous indiquez comment le dire (« Maël = ma-èl »). L’email des paroles vous dit comment il sera chanté : un doute, vous répondez. Nous écoutons chaque chanson avant de la livrer. Et si le prénom est malgré tout mal prononcé, nous corrigeons <strong>gratuitement</strong>, sans discussion.</p>",
+    "en": "<p>In the form, you tell us how to say it (“Siobhan = shi-VAWN”). The lyrics email tells you how it will be sung: if in doubt, just reply. We listen to every song before delivering it. And if the name is still mispronounced, we fix it <strong>for free</strong>, no questions asked.</p>",
+    "es": "<p>En el formulario nos indicas cómo se dice (“Ximena = Ji-MÉ-na”). El email de la letra te explica cómo se cantará: si tienes alguna duda, nos respondes. Escuchamos cada canción antes de entregarla. Y si aun así el nombre se pronuncia mal, lo corregimos <strong>gratis</strong>, sin discusión.</p>"
+  },
+  "faq.blocks.question_3.question": {
+    "fr": "Mon enfant adore un personnage de dessin animé. Pouvez-vous le citer ?",
+    "en": "My child loves a cartoon character. Can you mention them?",
+    "es": "A mi peque le encanta un personaje animado. ¿Se puede mencionar?"
+  },
+  "faq.blocks.question_3.answer": {
+    "fr": "<p>Nous ne citons ni personnages de dessins animés ni marques. Dites-nous ce que votre enfant aime chez eux : nous l’évoquerons à notre façon, par exemple « une princesse aux cheveux d’or si longs qu’ils touchent les nuages ». Même règle pour les images : jamais de ressemblance avec un personnage existant.</p>",
+    "en": "<p>We don’t mention cartoon characters or brands. Tell us what your child loves about them: we’ll evoke it in our own way, for example “a princess with golden hair so long it touches the clouds.” Same rule for the images: never a resemblance to an existing character.</p>",
+    "es": "<p>No mencionamos personajes animados ni marcas. Cuéntanos qué es lo que le gusta de ellos a tu peque: lo evocaremos a nuestra manera, por ejemplo, “una princesa con un cabello dorado tan largo que llega hasta las nubes”. La misma regla vale para las imágenes: nunca se parecerán a un personaje existente.</p>"
+  },
+  "faq.blocks.question_4.question": {
+    "fr": "Faut-il envoyer une photo pour le pack Premium ?",
+    "en": "Do I need to send a photo for the Premium pack?",
+    "es": "¿Hay que enviar una foto para el pack Premium?"
+  },
+  "faq.blocks.question_4.answer": {
+    "fr": "<p>C’est facultatif. Après l’achat, envoyez-la en réponse à l’email des paroles, en confirmant être titulaire de l’autorité parentale. La photo sert uniquement à créer l’avatar de ce clip, puis elle est <strong>supprimée automatiquement 30 jours après la livraison</strong>. Jamais d’usage publicitaire sans votre accord séparé.</p>",
+    "en": "<p>It’s optional. After your purchase, send it as a reply to the lyrics email, confirming that you are the child’s parent or legal guardian. The photo is used only to create the avatar for this video, then it is <strong>automatically deleted 30 days after delivery</strong>. Never used for advertising without your separate consent.</p>",
+    "es": "<p>Es opcional. Después de la compra, envíala respondiendo al email de la letra y confirma que eres su madre, su padre o su tutor legal. La foto solo sirve para crear el avatar de este videoclip y luego se <strong>elimina automáticamente 30 días después de la entrega</strong>. Nunca se usa con fines publicitarios sin tu consentimiento aparte.</p>"
+  },
+  "faq.blocks.question_5.question": {
+    "fr": "Puis-je écrire mes propres paroles ?",
+    "en": "Can I write my own lyrics?",
+    "es": "¿Puedo escribir mi propia letra?"
+  },
+  "faq.blocks.question_5.answer": {
+    "fr": "<p>Oui, choisissez « J’écris mes paroles ». Couplets et refrain sont pré-découpés, avec un compteur de caractères. Vous décidez si on les chante tels quels ou si on les adapte pour la rime.</p>",
+    "en": "<p>Yes, choose “I’ll write my own lyrics.” Verses and chorus are laid out for you, with a character counter. You decide whether we sing them as written or adapt them to rhyme.</p>",
+    "es": "<p>Sí, elige “Escribo mi letra”. Las estrofas y el estribillo ya vienen separados, con un contador de caracteres. Tú decides si los cantamos tal cual o si los adaptamos para que rimen.</p>"
+  },
+  "faq.blocks.question_6.question": {
+    "fr": "Qui crée la chanson et le clip ?",
+    "en": "Who creates the song and the video?",
+    "es": "¿Quién crea la canción y el videoclip?"
+  },
+  "faq.blocks.question_6.answer": {
+    "fr": "<p>Les paroles sont écrites sur mesure à partir de vos réponses. La musique, les voix et les images sont créées avec des outils d’intelligence artificielle, puis chaque création est écoutée et vérifiée par notre équipe avant de vous être livrée.</p>",
+    "en": "<p>The lyrics are custom-written from your answers. The music, vocals and images are created with artificial intelligence tools, then every creation is listened to and checked by our team before it’s delivered to you.</p>",
+    "es": "<p>La letra se escribe a medida a partir de tus respuestas. La música, las voces y las imágenes se crean con herramientas de inteligencia artificial, y después nuestro equipo escucha y revisa cada creación antes de entregártela.</p>"
+  },
+  "faq.blocks.question_7.question": {
+    "fr": "Et si je change d’avis après la commande ?",
+    "en": "What if I change my mind after ordering?",
+    "es": "¿Y si cambio de opinión después de hacer el pedido?"
+  },
+  "faq.blocks.question_7.answer": {
+    "fr": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, les paroles vous sont envoyées par email et vous avez 12 h pour demander un changement avant la création (en express, elle démarre tout de suite), deux allers-retours sont inclus et une retouche après livraison est offerte.</p>",
+    "en": "<p>The song is personalized digital content, created as soon as you order: at checkout, you request its immediate supply and waive your right of withdrawal (a checkbox, restated in the order confirmation email). In return, the lyrics are sent to you by email and you have 12 hours to request a change before creation (with express, it starts right away), two rounds of changes are included and one revision after delivery is free.</p>",
+    "es": "<p>La canción es un contenido digital personalizado, creado en cuanto haces tu pedido: al pagar, solicitas su suministro inmediato y renuncias al derecho de desistimiento (casilla que marcas, recordada en el email de confirmación del pedido). A cambio, te enviamos la letra por email y tienes 12 h para pedir un cambio antes de la creación (con la opción exprés, empieza enseguida), se incluyen dos rondas de cambios y un cambio después de la entrega es gratis.</p>"
+  },
+  "finale.eyebrow": {
+    "fr": "Rappel",
+    "en": "Curtain call",
+    "es": "Saludo final"
+  },
+  "finale.heading": {
+    "fr": "Et maintenant, <em>place à la star.</em>",
+    "en": "And now, <em>the star takes the stage.</em>",
+    "es": "Y ahora, <em>que brille la estrella.</em>"
+  },
+  "finale.lead": {
+    "fr": "Racontez-nous son histoire en quelques minutes. Vous validez les paroles, on s’occupe du reste : livrée en 48 h, à partir de [prix_chanson].",
+    "en": "Tell us their story in just a few minutes. You approve the lyrics, we take care of the rest: delivered within 48 hours, from [prix_chanson].",
+    "es": "Cuéntanos su historia en pocos minutos. Tú apruebas la letra y nosotros nos encargamos del resto: entregada en 48 h, desde [prix_chanson]."
+  },
+  "finale.cta_primary_label": {
+    "fr": "Créer sa chanson",
+    "en": "Create their song",
+    "es": "Crear su canción"
+  },
+  "finale.cta_secondary_label": {
+    "fr": "Revoir les démos",
+    "en": "Watch the demos again",
+    "es": "Volver a ver las demos"
+  }
+}

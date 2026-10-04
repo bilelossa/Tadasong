@@ -3,7 +3,7 @@
   <div class="container page-hero-inner">
     <p class="eyebrow eyebrow--gold">{{ blog.title }}</p>
     <h1 class="page-title" id="page-title">{{ article.title }}</h1>
-    <p class="article-meta">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+    <p class="article-meta">{{ article.published_at | date: format: 'short_date' }}</p>
   </div>
 </section>
 

@@ -1,0 +1,8 @@
+{
+  "description": "Commande MIXTE (une chanson v1 en français + une chanson v2 en anglais + option express) : brief de la chanson v2 → la ligne v2 est lue (codes, langue en), JSON identique au cas 43.",
+  "meme_resultat_que": "cas_v2/43_v2_en_complet",
+  "json": {
+    "langue": "en",
+    "langue_client": "en"
+  }
+}

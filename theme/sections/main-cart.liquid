@@ -1,4 +1,25 @@
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: section.settings.heading %}
+{%- liquid
+  # langue du site : fr (principale, réglages de l'éditeur, rendu inchangé), en ou es (clés « quiz.cart_page.* »)
+  assign lang = request.locale.iso_code | slice: 0, 2 | downcase
+  unless lang == 'en' or lang == 'es'
+    assign lang = 'fr'
+  endunless
+  capture cart_eyebrow
+    render 'quiz-setting', lang: lang, value: section.settings.eyebrow, key: 'quiz.cart_page.eyebrow'
+  endcapture
+  capture cart_heading
+    render 'quiz-setting', lang: lang, value: section.settings.heading, key: 'quiz.cart_page.heading'
+  endcapture
+  if section.settings.eyebrow == blank
+    assign cart_eyebrow = ''
+  endif
+  # « Prénom : Léo » en français, « Name: Léo » en anglais et en espagnol
+  assign prop_sep = ': '
+  if lang == 'fr'
+    assign prop_sep = ' : '
+  endif
+-%}
+{% render 'page-hero', eyebrow: cart_eyebrow, title: cart_heading %}
 
 <section class="page-body cart-page" aria-label="{{ 'cart.summary' | t }}">
   <div class="container page-medium">
@@ -18,7 +39,7 @@
             {%- for property in item.properties %}
               {%- assign property_first_char = property.first | slice: 0 -%}
               {%- if property.last != blank and property_first_char != '_' %}
-            <p class="cart-meta">{{ property.first }} : {{ property.last }}</p>
+            <p class="cart-meta">{{ property.first }}{{ prop_sep }}{{ property.last }}</p>
               {%- endif -%}
             {%- endfor %}
             {%- for discount in item.line_level_discount_allocations %}
@@ -59,7 +80,7 @@
 
         <label class="check waiver">
           <input type="checkbox" name="attributes[{{ section.settings.attribute_name | escape }}]" value="{{ section.settings.attribute_value | escape }}" required data-waiver>
-          <span>{{ section.settings.waiver_label }}</span>
+          <span>{% render 'quiz-setting', lang: lang, value: section.settings.waiver_label, key: 'quiz.cart_page.waiver_label' %}</span>
         </label>
 
         <button type="submit" name="checkout" class="btn btn-or btn-lg btn-block" disabled data-checkout>{{ 'cart.checkout' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>

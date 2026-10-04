@@ -1,0 +1,13 @@
+{# E5, version texte brut. #}That’s it, the gift is on its way!
+
+Hello{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+The gift email for {{ destinataire }} was just sent to {{ destinataire_email }}, with {% if avec_message %}your message and {% endif %}the “Open my gift” button. It usually arrives within a few minutes.
+
+No news? The email may have landed in their spam or junk folder. You can also send them the link to their page directly:
+{{ lien }}
+
+And if you hear about their reaction, we’d love to hear it too!
+
+With all our joy,
+The Tadasong team

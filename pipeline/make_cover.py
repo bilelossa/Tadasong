@@ -2,7 +2,14 @@
 
 Titre « Le roi des dinos » en haut (dégradé jaune, contour bleu nuit, ombre douce)
 et bandeau « Chanson personnalisée pour Théo » en bas.
-Usage : python make_cover.py [layout]   (layout = top | split, défaut split)
+Usage : python make_cover.py [layout] [sortie]   (layout = top | split, défaut split ; TITLE et SUB ci-dessous,
+        cover.png à côté du script : l'ancienne façon, copie du script modifiée, marche toujours)
+Sans copie ni modification (recommandé, langue de la chanson comprise) :
+  python3 pipeline/make_cover.py --dossier commandes/1001
+      titre = brief.json → titre ; sous-titre selon la langue de la chanson (brief.json → langue_chant, sinon langue) :
+      « Chanson personnalisée pour Théo » · « A personalized song for Emma » · « Una canción personalizada para Ana » ;
+      image <dossier>/cover.png → <dossier>/cover_titled.png
+  Options : --titre « … » --prenom « … » --langue fr|en|es --sous-titre « … » (texte imposé) --image F --sortie F --layout
 """
 import sys
 from pathlib import Path
@@ -78,8 +85,10 @@ def shadowed_text(size_wh, xy, text, font, fill, stroke, stroke_w, shadow_off, s
     return layer
 
 
-def build(layout="split"):
-    base = Image.open(ROOT / "cover.png").convert("RGBA")
+def build(layout="split", titre=None, sous_titre=None, image=None):
+    TITLE = titre or globals()["TITLE"]
+    SUB = sous_titre or globals()["SUB"]
+    base = Image.open(image or (ROOT / "cover.png")).convert("RGBA")
     W0, H0 = base.size
     W, H = W0 * SS, H0 * SS
     img = base.resize((W, H), Image.LANCZOS)
@@ -128,8 +137,51 @@ def build(layout="split"):
     return out
 
 
-if __name__ == "__main__":
-    layout = sys.argv[1] if len(sys.argv) > 1 else "split"
-    dest = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "cover_titled.png")
-    build(layout).save(dest)
+def sous_titre_pour(prenom, langue="fr"):
+    """« Chanson personnalisée pour Théo » (fr, inchangé) · « A personalized song for Emma » · « Una canción
+    personalizada para Ana »."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import langues_emails
+    return langues_emails.texte("pochette_sous_titre", langue, prenom=prenom)
+
+
+def main(argv=None):
+    import argparse
+    import json
+    ap = argparse.ArgumentParser(description="Pochette titrée : cover.png -> cover_titled.png")
+    ap.add_argument("layout_pos", nargs="?", choices=("top", "split"), help="mise en page (ancienne façon)")
+    ap.add_argument("sortie_pos", nargs="?", help="fichier de sortie (ancienne façon)")
+    ap.add_argument("--dossier", help="dossier de la chanson : brief.json, cover.png -> cover_titled.png")
+    ap.add_argument("--titre"), ap.add_argument("--prenom"), ap.add_argument("--sous-titre")
+    ap.add_argument("--langue", help="fr | en | es (défaut : brief.json → langue_chant, sinon langue, sinon fr)")
+    ap.add_argument("--image"), ap.add_argument("--sortie")
+    ap.add_argument("--layout", choices=("top", "split"))
+    a = ap.parse_args(argv)
+    layout = a.layout or a.layout_pos or "split"
+    brief, dossier = {}, Path(a.dossier).resolve() if a.dossier else None
+    if dossier:
+        try:
+            brief = json.loads((dossier / "brief.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            raise SystemExit(f"brief.json illisible dans {dossier} ({e})")
+    titre = a.titre or brief.get("titre")
+    sous_titre = a.sous_titre
+    if not sous_titre and (a.prenom or brief.get("prenom")):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import langues
+        import langues_emails
+        langue = langues.langue_ou_none(a.langue) if a.langue else langues_emails.langue_chanson(brief)
+        if langue is None:
+            raise SystemExit(f"Langue non prise en charge ({a.langue or brief.get('langue_chant') or brief.get('langue')}) : "
+                             "fr, en ou es. Aucune pochette écrite.")
+        sous_titre = sous_titre_pour(a.prenom or brief.get("prenom"), langue)
+    if dossier and not (titre and sous_titre):
+        raise SystemExit("Il manque le titre ou le prénom (brief.json : « titre », « prenom » — ou --titre / --prenom)")
+    image = a.image or (str(dossier / "cover.png") if dossier else None)
+    dest = a.sortie or a.sortie_pos or (str(dossier / "cover_titled.png") if dossier else str(ROOT / "cover_titled.png"))
+    build(layout, titre, sous_titre, image).save(dest)
     print("->", dest)
+
+
+if __name__ == "__main__":
+    main()

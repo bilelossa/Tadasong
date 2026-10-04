@@ -92,6 +92,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 sys.path.insert(0, str(ICI))
 import email_resend as er  # noqa: E402  (heure simulée TADASONG_MAINTENANT, dates en français, express)
+import lire_commande as lc  # noqa: E402  (lecteur unique des propriétés de ligne, questionnaire v1 et v2)
 
 OK, E_DONNEES, E_CLE, E_RIEN, E_TROP_GRAND, E_CONFLIT, E_RESEAU, E_BUG = 0, 1, 2, 3, 4, 5, 6, 8
 GRAVITE = {OK: 0, E_TROP_GRAND: 2, E_CONFLIT: 3, E_DONNEES: 4, E_RESEAU: 5, E_CLE: 6, E_BUG: 7}
@@ -596,15 +597,22 @@ def attributs(liste):
 
 
 def chansons_de(noeud):
+    """Chansons de la commande : lignes avec _commande_id sans _pour (lire_commande.est_ligne_chanson). Questionnaire
+    v2 : la langue des paroles (« langue ») et celle de l’acheteur (« langue_client ») sont notées ; v1 : inchangé."""
     res, vues = [], set()
     for li in ((noeud.get("lineItems") or {}).get("nodes") or []):
         if not isinstance(li, dict):
             continue
         at = attributs(li.get("customAttributes"))
         c = at.get("_commande_id", "").strip()
-        if c and not at.get("_pour") and CHANSON_RE.match(c) and c not in vues:
+        if lc.est_ligne_chanson(at) and CHANSON_RE.match(c) and c not in vues:
             vues.add(c)
-            res.append({"id": c, "pack": at.get("_pack") or None})
+            ch = {"id": c, "pack": at.get("_pack") or None}
+            if lc.version(at) >= 2:
+                langues_ = lc.champs_langue(at)
+                ch.update({"v": lc.version(at), "langue": langues_["langue_chant"],
+                           "langue_client": langues_["langue"]})
+            res.append(ch)
     return res
 
 
@@ -939,7 +947,10 @@ def ouvrir_commande(noeud, forcer, now):
     for n in nouvelles:
         (racine / n).mkdir(parents=True, exist_ok=True, mode=0o700)
         ch = next(c for c in chansons if c["dossier"] == n)
-        lignes.append(f"{n} : nouvelle chanson {ch['id']} ({ch['pack'] or 'pack ?'}) : dossier vide créé (brief.json à écrire)")
+        langue = "" if ch.get("langue", "fr") == "fr" and ch.get("langue_client", "fr") == "fr" else \
+            f", paroles en {ch['langue']}, acheteur en {ch['langue_client']}"
+        lignes.append(f"{n} : nouvelle chanson {ch['id']} ({ch['pack'] or 'pack ?'}{langue}) : dossier vide créé "
+                      f"(brief.json à écrire)")
     base.mkdir(parents=True, exist_ok=True, mode=0o700)
     if "paroles" in noeud or "journal" in noeud:
         commande = {k: noeud.get(k) for k in ("id", "name", "cancelledAt", "closed", "tags", "paroles", "journal")}
@@ -1657,6 +1668,11 @@ def chanson_vitrine(c, dossier):
           "express": er.express(brief), "etape": brief.get("etape") or "a-ecrire", "a_faire": af, "texte": texte,
           "fin_fenetre": brief.get("fin_fenetre"), "livraison_max": livraison_max_de(c, brief, ident),
           "page_cadeau": (brief.get("page_cadeau") or {}).get("url") if isinstance(brief.get("page_cadeau"), dict) else None}
+    chant = str(brief.get("langue_chant") or brief.get("langue") or "fr")
+    client = str(brief.get("langue") or chant)
+    if (chant, client) != ("fr", "fr"):   # chanson française : vitrine inchangée
+        ch["langue"] = chant               # langue des paroles (texte Suno), ex. « en »
+        ch["langue_client"] = client       # langue des emails à l’acheteur
     if af == "suno":
         lire = lambda n: (dossier / n).read_text(encoding="utf-8").strip() if (dossier / n).is_file() else ""  # noqa: E731
         v2 = deux_versions(brief)

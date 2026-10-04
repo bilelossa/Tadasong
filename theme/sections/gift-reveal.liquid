@@ -13,7 +13,10 @@
   - DÉMO (page sans ces métachamps, ou aperçu ?view=cadeau) : réglages de la section (Adam).
     Vidéo de la démo : le réglage « Vidéo de démo » (clip complet choisi dans Contenu > Fichiers) passe en premier ;
     tant qu'il est vide, on garde le fichier du thème adam-30s.mp4 (extrait de 30 s) en repli.
-  Les libellés (boutons, titres) viennent toujours des réglages.
+  Les libellés (boutons, titres, phrases) viennent des fichiers de langue du thème (cadeau.*), dans la langue de la
+  page = langue de la chanson (/pages/cadeau-… en français, /en/pages/… en anglais, /es/pages/… en espagnol).
+  Français : moteur d'accord d'origine (pluriel, « Nous », élision) ; anglais : sans accord ; espagnol : te envió /
+  te enviaron / te enviamos, « del », « al ». Guillemets du mot : « » (fr), “ ” (en), «» (es).
   Textes : {prenom} = prénom de la personne qui reçoit, {de} = personne qui offre, {titre} = titre de la chanson.
   « Remercier » : lien email vers email_remerciement (vraie page, seulement si l'acheteur l'a accepté) ;
   sans email, pas de bouton ; sur la démo, le bouton affiche une explication au lieu d'ouvrir un email vide.
@@ -31,6 +34,8 @@
 {%- liquid
   assign s = section.settings
   assign mf = page.metafields.tadasong
+  # Langue de la page = langue de la chanson (adresse /pages/cadeau-… en français, /en/… ou /es/… sinon)
+  assign lang = request.locale.iso_code | slice: 0, 2 | downcase
   assign reel = false
   if mf.video or mf.audio or mf.destinataire or mf.commande
     assign reel = true
@@ -43,6 +48,11 @@
     assign de = mf.de_la_part.value | replace: ' ', ' ' | replace: ' ', ' ' | strip | remove_first: 'De la part de :' | remove_first: 'De la part de' | strip
     assign titre = mf.titre.value | strip
     assign message = mf.message.value | strip
+    if lang == 'en'
+      assign de = de | remove_first: 'From:' | strip
+    elsif lang == 'es'
+      assign de = de | remove_first: 'De parte de:' | remove_first: 'De parte de ' | strip
+    endif
     assign thanks_email = mf.email_remerciement.value | strip
     assign vfile = mf.video.value
     assign afile = mf.audio.value
@@ -64,6 +74,10 @@
   assign de_min = de | downcase
   if de_min == 'anonyme'
     assign de = ''
+  elsif lang != 'fr'
+    if de_min == 'anonymous' or de_min == 'anónimo' or de_min == 'anonimo' or de_min == 'anónima' or de_min == 'anonima'
+      assign de = ''
+    endif
   endif
   # Signature à plusieurs (« Mamie & Papi », « Papa et Maman », « Léa, Tom et Zoé », « Les parents de Léo ») :
   # le verbe qui suit {de} passe au pluriel (« t’a » → « t’ont », « m’a » → « m’ont ») ; « Nous… » → « t’avons ». Voir plus bas.
@@ -78,7 +92,7 @@
   assign de_bas = de
   assign de_moi = de
   assign de_cap = de
-  if de != blank
+  if de != blank and lang == 'fr'
     assign de_t = de | downcase | replace: "'", '’' | replace: ',', ' , ' | replace: '&', ' & ' | replace: '+', ' + ' | replace: '/', ' / ' | split: ' ' | join: ' ' | prepend: ' ' | append: ' '
     # virgule devant ton, ta, son, sa, mon, ma, votre, notre, leur, le, la, l’, qui : même personne (¤) ; sinon, liste de noms
     assign de_t = de_t | replace: ' , ton ', ' ¤ ' | replace: ' , ta ', ' ¤ ' | replace: ' , son ', ' ¤ ' | replace: ' , sa ', ' ¤ ' | replace: ' , mon ', ' ¤ ' | replace: ' , ma ', ' ¤ ' | replace: ' , votre ', ' ¤ ' | replace: ' , notre ', ' ¤ ' | replace: ' , leur ', ' ¤ ' | replace: ' , le ', ' ¤ ' | replace: ' , la ', ' ¤ ' | replace: ' , l’', ' ¤ ' | replace: ' , qui ', ' ¤ '
@@ -133,9 +147,75 @@
         assign de_cap = de_cap | append: ','
       endif
     endif
+  elsif de != blank
+    # ---------- Anglais et espagnol (page cadeau dans la langue de la chanson) ----------
+    # Anglais : aucun accord (« {de} sent you a gift ») ; « We… » / « Us… » = 1re personne comme « Nous ».
+    # Espagnol : « {de} te envió » → « te enviaron » au pluriel (« Los abuelos », « Ana y Leo », « Papá, mamá »,
+    # deux mots de famille) ; « Nosotros… » → « te enviamos ». Article en minuscule au milieu d'une phrase
+    # (« Un regalo de los abuelos »), « de el » → « del », « a el » → « al » ; au nom de l'enfant : tu → mi, your → my.
+    assign de_t = de | downcase | replace: "'", '’' | replace: ',', ' , ' | replace: '&', ' & ' | replace: '+', ' + ' | replace: '/', ' / ' | split: ' ' | join: ' ' | prepend: ' ' | append: ' '
+    assign de_m1 = de_t | split: ' ' | first
+    if lang == 'es'
+      # coma delante de tu, su, mi, nuestro, el, la, que : la misma persona (« Marta, tu madrina ») ; si no, lista de nombres
+      assign de_t = de_t | replace: ' , tu ', ' ¤ ' | replace: ' , tus ', ' ¤ ' | replace: ' , su ', ' ¤ ' | replace: ' , sus ', ' ¤ ' | replace: ' , mi ', ' ¤ ' | replace: ' , mis ', ' ¤ ' | replace: ' , nuestro ', ' ¤ ' | replace: ' , nuestra ', ' ¤ ' | replace: ' , el ', ' ¤ ' | replace: ' , la ', ' ¤ ' | replace: ' , que ', ' ¤ '
+      assign de_t2 = de_t | replace: ' y ', ' § ' | replace: ' e ', ' § ' | replace: ' & ', ' § ' | replace: ' + ', ' § ' | replace: ' / ', ' § ' | replace: ' , ', ' § '
+      if de_t2 contains ' § '
+        assign de_pluriel = true
+      endif
+      assign mm = ' ' | append: de_m1 | append: ' '
+      if ' los las tus mis nuestros nuestras sus vuestros vuestras todos todas ' contains mm
+        assign de_pluriel = true
+      endif
+      assign de_t3 = de_t | split: ' ¤ ' | first | append: ' '
+      assign de_famille = 0
+      assign familles = 'papá papa mamá mama papi mami abuelo abuela abuelito abuelita yayo yaya tío tio tía tia tito tita padrino madrina nono nona' | split: ' '
+      for f in familles
+        assign fm = ' ' | append: f | append: ' '
+        if de_t3 contains fm
+          assign de_famille = de_famille | plus: 1
+        endif
+      endfor
+      if de_famille > 1
+        assign de_pluriel = true
+      endif
+    endif
+    assign de_force = mf.signature_pluriel.value | append: ''
+    if de_force == 'true'
+      assign de_pluriel = true
+    elsif de_force == 'false'
+      assign de_pluriel = false
+    endif
+    assign de_w1 = de | split: ' ' | first
+    assign de_reste = de | remove_first: de_w1
+    assign de_w1b = de_w1 | downcase | remove: ','
+    assign mm = ' ' | append: de_w1b | append: ' '
+    if lang == 'es'
+      assign dets = ' el la los las tu tus mi mis nuestro nuestra nuestros nuestras su sus todo toda todos todas un una unos unas nosotros nosotras '
+    else
+      assign dets = ' the your my our his her their all '
+    endif
+    if dets contains mm
+      assign de_bas = de_w1 | downcase | append: de_reste
+    endif
+    if lang == 'es'
+      assign de_moi = ' ' | append: de_bas | append: ' ' | replace: ' tus ', ' mis ' | replace: ' tu ', ' mi ' | strip
+    else
+      assign de_moi = ' ' | append: de_bas | append: ' ' | replace: ' your ', ' my ' | strip
+    endif
+    assign de_cap = de | slice: 0 | upcase
+    assign de_cap = de | slice: 1, de.size | prepend: de_cap
+    if de_m1 == 'we' or de_m1 == 'us' or de_m1 == 'nosotros' or de_m1 == 'nosotras'
+      assign de_nous = true
+      assign de_pluriel = false
+      assign de_tiers = ''
+      if de contains ','
+        assign de_cap = de_cap | append: ','
+      endif
+    endif
   endif
   assign sign_name = prenom
-  assign prenom = prenom | default: 'toi'
+  assign you_default = 'cadeau.you_default' | t
+  assign prenom = prenom | default: you_default
 
   # ---------- Les fichiers ----------
   # Vidéo de Contenu > Fichiers : la meilleure source MP4 jusqu'à 1080p (petit côté ≤ 1080 px, vidéo verticale comprise).
@@ -205,16 +285,18 @@
 
   if video_url != blank
     assign mode = 'video'
-    assign media_label = 'Le clip de {prenom}'
+    assign media_label = 'cadeau.media_video' | t
   elsif audio_url != blank
     assign mode = 'audio'
-    assign media_label = 'La chanson de {prenom}'
+    assign media_label = 'cadeau.media_audio' | t
   else
     assign mode = 'none'
-    assign media_label = 'Le cadeau de {prenom}'
+    assign media_label = 'cadeau.media_none' | t
   endif
   if titre != blank
-    assign media_label = media_label | append: ' : {titre}'
+    # « Le clip de {prenom} : {titre} »
+    assign media_label_tpl = 'cadeau.media_with_title' | t
+    assign media_label = media_label_tpl | replace: '{label}', media_label
   endif
 
   # ---------- Le message et les paroles ----------
@@ -231,6 +313,10 @@
     # [Instrumental] et co. sont ignorés.
     assign lyrics_html = ''
     assign heads = ' couplet refrain pré-refrain pre-refrain dernier pont final finale fin intro outro verse chorus bridge hook '
+    if lang != 'fr'
+      # titres anglais et espagnols en plus (« Last chorus », « Estribillo », « Último estribillo »)
+      assign heads = heads | append: 'pre-chorus prechorus last estrofa estribillo coro precoro pre-coro puente último ultimo verso '
+    endif
     assign raw = mf.paroles.value | escape | newline_to_br | strip_newlines
     assign lines = raw | split: '<br />'
     assign cur = ''
@@ -305,47 +391,75 @@
     endif
   endif
 
-  assign thanks_label_tpl = s.thanks_label
-  assign thanks_body_tpl = s.thanks_body
+  # ---------- Les textes : fichiers de langue du thème (cadeau.*), dans la langue de la page ----------
+  assign thanks_label_tpl = 'cadeau.thanks_label' | t
+  assign thanks_body_tpl = 'cadeau.thanks_body' | t
   if de != blank
-    assign eyebrow = s.eyebrow
-    assign kicker = s.tag_kicker
-    assign note_title = s.note_title
+    assign eyebrow = 'cadeau.eyebrow' | t
+    assign kicker = 'cadeau.tag_kicker' | t
+    assign note_title = 'cadeau.note_title' | t
   else
-    assign eyebrow = 'Un cadeau pour {prenom}'
-    assign kicker = 'Quelqu’un t’a envoyé un cadeau'
-    assign note_title = 'Un petit mot pour toi'
+    assign eyebrow = 'cadeau.anon_eyebrow' | t
+    assign kicker = 'cadeau.anon_kicker' | t
+    assign note_title = 'cadeau.anon_note_title' | t
   endif
   if de_nous
     # « Nous… » : pas de « Un cadeau de nous », « Le mot de nous », « Remercier nous »
-    assign eyebrow = 'Un cadeau pour {prenom}'
-    assign note_title = 'Un petit mot pour toi'
-    assign thanks_label_tpl = thanks_label_tpl | remove: ' {de}'
-    assign thanks_body_tpl = thanks_body_tpl | remove: ' {de}'
+    assign eyebrow = 'cadeau.anon_eyebrow' | t
+    assign note_title = 'cadeau.anon_note_title' | t
+    assign thanks_label_tpl = 'cadeau.nous_thanks_label' | t
+    assign thanks_body_tpl = 'cadeau.nous_thanks_body' | t
   endif
-  assign share_tpl = s.share_text
+  assign share_tpl = 'cadeau.share_text' | t
   if de_tiers == blank and share_tpl contains '{de}'
-    assign share_tpl = 'Regarde la chanson qu’on m’a offerte :'
+    assign share_tpl = 'cadeau.anon_share_text' | t
   endif
+  assign tag_title_tpl = 'cadeau.tag_title' | t
+  assign lyrics_lead_tpl = 'cadeau.lyrics_lead' | t
+  assign thanks_subject_tpl = 'cadeau.thanks_subject' | t
+  assign thanks_demo_tpl = 'cadeau.thanks_demo_note' | t
 
   # Tous les textes en une passe : {prenom}, {de}, {titre}, puis l'élision (« de Adam » → « d’Adam », « que Inès » → « qu’Inès »)
   assign sep = ' |§| '
-  assign texts = ' ' | append: eyebrow | append: sep | append: kicker | append: sep | append: note_title | append: sep | append: s.tag_title | append: sep | append: thanks_label_tpl | append: sep | append: s.lyrics_lead | append: sep | append: share_tpl | append: sep | append: s.thanks_subject | append: sep | append: thanks_body_tpl | append: sep | append: media_label | append: sep | append: s.thanks_demo_note
+  assign texts = ' ' | append: eyebrow | append: sep | append: kicker | append: sep | append: note_title | append: sep | append: tag_title_tpl | append: sep | append: thanks_label_tpl | append: sep | append: lyrics_lead_tpl | append: sep | append: share_tpl | append: sep | append: thanks_subject_tpl | append: sep | append: thanks_body_tpl | append: sep | append: media_label | append: sep | append: thanks_demo_tpl
+  # textes des fichiers de langue : Shopify les échappe pour le HTML ; on les remet en texte brut (chaque texte est échappé à l'affichage)
+  assign texts = texts | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
   if titre == blank
-    assign texts = texts | replace: ' « {titre} »', '' | replace: ' “{titre}”', ''
+    assign texts = texts | replace: ' « {titre} »', '' | replace: ' “{titre}”', '' | replace: ' «{titre}»', ''
   endif
-  if de_nous
-    assign texts = texts | replace: '{de} t’a ', '{de} t’avons ' | replace: "{de} t'a ", "{de} t'avons " | replace: '{de} a ', '{de} avons '
-  elsif de_pluriel
-    assign texts = texts | replace: '{de} t’a ', '{de} t’ont ' | replace: "{de} t'a ", "{de} t'ont " | replace: '{de} m’a ', '{de} m’ont ' | replace: "{de} m'a ", "{de} m'ont " | replace: '{de} a ', '{de} ont '
+  if lang == 'fr'
+    if de_nous
+      assign texts = texts | replace: '{de} t’a ', '{de} t’avons ' | replace: "{de} t'a ", "{de} t'avons " | replace: '{de} a ', '{de} avons '
+    elsif de_pluriel
+      assign texts = texts | replace: '{de} t’a ', '{de} t’ont ' | replace: "{de} t'a ", "{de} t'ont " | replace: '{de} m’a ', '{de} m’ont ' | replace: "{de} m'a ", "{de} m'ont " | replace: '{de} a ', '{de} ont '
+    endif
+  elsif lang == 'es'
+    # « {de} te envió » → « te enviamos » (Nosotros…) ou « te enviaron » (pluriel) ; « {de} me regaló » → « me regalaron »
+    if de_nous
+      assign texts = texts | replace: '{de} te envió ', '{de} te enviamos '
+    elsif de_pluriel
+      assign texts = texts | replace: '{de} te envió ', '{de} te enviaron ' | replace: '{de} me regaló', '{de} me regalaron'
+    endif
   endif
   # {de} en début de texte : de_cap ; après « de » : « des » / « du » pour « les » / « le » ; ailleurs : de_bas
   assign texts = '§§' | append: texts | replace: '§§ {de}', ' {De}' | remove_first: '§§' | replace: '|§| {de}', '|§| {De}'
-  assign de_de = ' de ' | append: de_bas | replace_first: ' de les ', ' des ' | replace_first: ' de le ', ' du '
-  assign de_de_cap = ' De ' | append: de_bas | replace_first: ' De les ', ' Des ' | replace_first: ' De le ', ' Du '
-  assign texts = texts | replace: ' de {de}', de_de | replace: ' De {de}', de_de_cap
+  if lang == 'fr'
+    assign de_de = ' de ' | append: de_bas | replace_first: ' de les ', ' des ' | replace_first: ' de le ', ' du '
+    assign de_de_cap = ' De ' | append: de_bas | replace_first: ' De les ', ' Des ' | replace_first: ' De le ', ' Du '
+    assign texts = texts | replace: ' de {de}', de_de | replace: ' De {de}', de_de_cap
+  endif
   assign texts = texts | replace: '{prenom}', prenom | replace: '{De}', de_cap | replace: '{de}', de_bas | replace: '{titre}', titre
+  if lang == 'es'
+    # contractions espagnoles : « de el tío » → « del tío », « a el abuelo » → « al abuelo »
+    assign texts = texts | replace: ' de el ', ' del ' | replace: ' De el ', ' Del ' | replace: ' a el ', ' al '
+    # remerciement au nom de l'enfant, sans article : « ¡Gracias, los abuelos! » → « ¡Gracias, abuelos! »
+    assign texts = texts | replace: '¡Gracias, el ', '¡Gracias, ' | replace: '¡Gracias, la ', '¡Gracias, ' | replace: '¡Gracias, los ', '¡Gracias, ' | replace: '¡Gracias, las ', '¡Gracias, '
+  endif
+  # élision (« de Adam » → « d’Adam ») : français seulement
   assign vowels = 'aàâäeéèêëiîïoôöuùûüyh'
+  if lang != 'fr'
+    assign vowels = ''
+  endif
   for name in (1..2)
     if forloop.first
       assign who = prenom
@@ -353,7 +467,7 @@
       assign who = de_bas
     endif
     assign w0 = who | slice: 0 | downcase
-    if who != blank and vowels contains w0
+    if who != blank and vowels != blank and vowels contains w0
       assign f1 = ' de ' | append: who
       assign t1 = ' d’' | append: who
       assign f2 = ' De ' | append: who
@@ -387,7 +501,36 @@
 
   assign share_href = share_text | append: ' ' | append: canonical_url | url_encode | replace: '+', '%20' | prepend: 'https://wa.me/?text='
   assign file_base = prenom | handleize | append: '-tadasong'
+  assign pdf_suffix = 'cadeau.pdf_suffix' | t | handleize
+
+  # libellés simples (boutons, titres)
+  assign tada_txt = 'cadeau.tada' | t
+  assign open_label = 'cadeau.open_label' | t
+  assign sound_hint = 'cadeau.sound_hint' | t
+  assign gifts_title = 'cadeau.gifts_title' | t
+  assign gifts_sub = 'cadeau.gifts_sub' | t
+  assign share_label = 'cadeau.share_label' | t
+  assign dl_video_label = 'cadeau.dl_video_label' | t
+  assign dl_audio_label = 'cadeau.dl_audio_label' | t
+  assign dl_pdf_label = 'cadeau.dl_pdf_label' | t
+  assign copy_label = 'cadeau.copy_label' | t
+  assign copy_done = 'cadeau.copy_done' | t
+  assign replay_label = 'cadeau.replay_label' | t
+  assign read_lyrics = 'cadeau.read_lyrics' | t
+  assign lyrics_eyebrow = 'cadeau.lyrics_eyebrow' | t
+  assign lyrics_heading = 'cadeau.lyrics_heading_html' | t
+  assign more_eyebrow = 'cadeau.more_eyebrow' | t
+  assign more_heading = 'cadeau.more_heading_html' | t
+  assign more_lead = 'cadeau.more_lead' | t
+  assign more_label = 'cadeau.more_label' | t
+  assign more_secondary_label = 'cadeau.more_secondary_label' | t
+  assign privacy = 'cadeau.privacy' | t
 -%}
+{%- if lang == 'en' %}
+<style>.gr-quote p::before { content: "“"; } .gr-quote p::after { content: "”"; }</style>
+{%- elsif lang == 'es' %}
+<style>.gr-quote p::before { content: "«"; } .gr-quote p::after { content: "»"; }</style>
+{%- endif -%}
 <div class="gr gr--{{ mode }}{% if reel %} gr--reel{% endif %}">
   <section class="hero gr-scene" aria-labelledby="gr-title" data-gr>
     <div class="hero-bg" aria-hidden="true">
@@ -430,7 +573,7 @@
       {%- endif %}
 
       <h1 class="hero-title gr-title" id="gr-title" tabindex="-1" data-gr-title>
-        <span class="w tada" style="--i:0"><em>{{ s.tada }}</em></span>
+        <span class="w tada" style="--i:0"><em>{{ tada_txt }}</em></span>
         {%- if titre != blank %}
         <span class="w gr-song" style="--i:2">{{ titre | escape }}</span>
         {%- endif %}
@@ -480,7 +623,7 @@
 
         <div class="hero-right rise" style="--d:1.95s">
           <div class="programme gr-gifts">
-            <p class="programme-title"><span>{{ s.gifts_title }}</span><span class="programme-sub">à garder</span></p>
+            <p class="programme-title"><span>{{ gifts_title }}</span><span class="programme-sub">{{ gifts_sub }}</span></p>
             <div class="gr-actions">
               {%- if de != blank and thanks_label != blank %}
                 {%- if thanks_ok %}
@@ -492,33 +635,33 @@
               <noscript><p class="gr-thanks-note">{{ thanks_demo_note | escape }}</p></noscript>
                 {%- endif %}
               {%- endif %}
-              {%- if s.share_label != blank %}
-              <a class="btn btn-glass btn-block" href="{{ share_href }}" target="_blank" rel="noopener" data-gr-share="{{ share_text | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>{{ s.share_label }}</a>
+              {%- if share_label != blank %}
+              <a class="btn btn-glass btn-block" href="{{ share_href }}" target="_blank" rel="noopener" data-gr-share="{{ share_text | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>{{ share_label }}</a>
               {%- endif %}
             </div>
             {%- if video_url != blank or audio_url != blank or pdf_url != blank %}
             <ul class="gr-files">
               {%- if video_url != blank and mode != 'audio' %}
-              <li><a href="{{ video_url | escape }}" download="{{ file_base }}.{{ video_ext | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ s.dl_video_label }}</span><span class="val">{{ video_ext | upcase | escape }}</span></a></li>
+              <li><a href="{{ video_url | escape }}" download="{{ file_base }}.{{ video_ext | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ dl_video_label }}</span><span class="val">{{ video_ext | upcase | escape }}</span></a></li>
               {%- endif %}
               {%- if audio_url != blank %}
-              <li><a href="{{ audio_url | escape }}" download="{{ file_base }}.{{ audio_ext | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ s.dl_audio_label }}</span><span class="val">{{ audio_ext | upcase | escape }}</span></a></li>
+              <li><a href="{{ audio_url | escape }}" download="{{ file_base }}.{{ audio_ext | escape }}"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ dl_audio_label }}</span><span class="val">{{ audio_ext | upcase | escape }}</span></a></li>
               {%- endif %}
               {%- if pdf_url != blank %}
-              <li><a href="{{ pdf_url | escape }}" download="{{ file_base }}-paroles.pdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ s.dl_pdf_label | default: 'Télécharger les paroles' }}</span><span class="val">PDF</span></a></li>
+              <li><a href="{{ pdf_url | escape }}" download="{{ file_base }}-{{ pdf_suffix }}.pdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="txt">{{ dl_pdf_label }}</span><span class="val">PDF</span></a></li>
               {%- endif %}
             </ul>
             {%- endif %}
             <div class="gr-tools">
-              <button class="replay gr-tool" type="button" data-gr-copy data-done="Lien copié" hidden><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span>{{ s.copy_label }}</span></button>
-              <button class="replay gr-tool" type="button" data-gr-replay hidden><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>{{ s.replay_label }}</span></button>
+              <button class="replay gr-tool" type="button" data-gr-copy data-done="{{ copy_done }}" hidden><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span>{{ copy_label }}</span></button>
+              <button class="replay gr-tool" type="button" data-gr-replay hidden><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>{{ replay_label }}</span></button>
             </div>
           </div>
         </div>
       </div>
 
       {%- if lyrics_html != blank %}
-      <a class="gr-down rise" style="--d:2.3s" href="#gr-paroles">Lire les paroles<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="gr-down rise" style="--d:2.3s" href="#gr-paroles">{{ read_lyrics }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       {%- endif %}
     </div>
 
@@ -533,9 +676,9 @@
         <svg class="gr-tag-logo" viewBox="4 6 92 92" aria-hidden="true"><use href="#sym"/></svg>
         <p class="gr-tag-kicker">{{ kicker | escape }}</p>
         <p class="gr-tag-name">{{ tag_title | escape }}</p>
-        <button class="btn btn-or btn-lg gr-open" type="button" data-gr-open><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>{{ s.open_label }}</button>
-        {%- if s.sound_hint != blank and mode != 'none' %}
-        <p class="gr-tag-hint"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg>{{ s.sound_hint }}</p>
+        <button class="btn btn-or btn-lg gr-open" type="button" data-gr-open><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>{{ open_label }}</button>
+        {%- if sound_hint != blank and mode != 'none' %}
+        <p class="gr-tag-hint"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg>{{ sound_hint }}</p>
         {%- endif %}
       </div>
     </div>
@@ -545,10 +688,10 @@
   <section class="section gr-lyrics" id="gr-paroles" aria-labelledby="gr-lyrics-title" data-gr-after>
     <div class="container gr-lyrics-grid">
       <header class="gr-lyrics-head" data-reveal>
-        {%- if s.lyrics_eyebrow != blank %}
-        <p class="eyebrow">{{ s.lyrics_eyebrow }}</p>
+        {%- if lyrics_eyebrow != blank %}
+        <p class="eyebrow">{{ lyrics_eyebrow }}</p>
         {%- endif %}
-        <h2 id="gr-lyrics-title">{{ s.lyrics_heading }}</h2>
+        <h2 id="gr-lyrics-title">{{ lyrics_heading }}</h2>
         {%- if lyrics_lead != blank %}
         <p class="lead">{{ lyrics_lead | escape }}</p>
         {%- endif %}
@@ -568,21 +711,21 @@
       <svg class="finale-beam" viewBox="14 28 72 70"><use href="#beam-path" fill="url(#g-gr-beam)"/></svg>
     </div>
     <div class="container finale-inner">
-      {%- if s.more_eyebrow != blank %}
-      <p class="eyebrow eyebrow--gold">{{ s.more_eyebrow }}</p>
+      {%- if more_eyebrow != blank %}
+      <p class="eyebrow eyebrow--gold">{{ more_eyebrow }}</p>
       {%- endif %}
-      <h2 id="gr-more-title">{{ s.more_heading }}</h2>
-      {%- if s.more_lead != blank %}
-      <p class="lead">{{ s.more_lead }}</p>
+      <h2 id="gr-more-title">{{ more_heading }}</h2>
+      {%- if more_lead != blank %}
+      <p class="lead">{{ more_lead }}</p>
       {%- endif %}
       <div class="finale-ctas">
-        <a class="btn btn-or btn-lg" href="{% render 'link-href', url: s.more_url %}">{{ s.more_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        {%- if s.more_secondary_label != blank %}
-        <a class="btn btn-glass btn-lg" href="{% render 'link-href', url: s.more_secondary_url %}"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-play"/></svg>{{ s.more_secondary_label }}</a>
+        <a class="btn btn-or btn-lg" href="{% render 'link-href', url: s.more_url %}">{{ more_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        {%- if more_secondary_label != blank %}
+        <a class="btn btn-glass btn-lg" href="{% render 'link-href', url: s.more_secondary_url %}"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-play"/></svg>{{ more_secondary_label }}</a>
         {%- endif %}
       </div>
-      {%- if s.privacy != blank %}
-      <p class="gr-privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{{ s.privacy }}</span></p>
+      {%- if privacy != blank %}
+      <p class="gr-privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>{{ privacy }}</span></p>
       {%- endif %}
     </div>
     <div class="finale-curtain" aria-hidden="true"><div class="pan pan-l"></div><div class="pan pan-r"></div></div>
@@ -594,54 +737,24 @@
   "name": "Page cadeau",
   "class": "gr-section",
   "settings": [
-    { "type": "paragraph", "content": "Page privée que la personne qui reçoit le cadeau ouvre. Dans les textes : {prenom} = son prénom, {de} = la personne qui offre, {titre} = le titre de la chanson." },
+    { "type": "paragraph", "content": "Page privée que la personne qui reçoit le cadeau ouvre. Boutons, titres et phrases : fichiers de langue du thème (cadeau.*), en français, anglais et espagnol ; {prenom} = son prénom, {de} = la personne qui offre, {titre} = le titre de la chanson." },
     { "type": "paragraph", "content": "Les réglages « Le cadeau » et « Le clip ou la chanson » servent à la démo. Une vraie page cadeau (une par commande) lit ses propres métachamps tadasong.* : prénom, signature, message, clip, paroles, email pour remercier." },
     { "type": "header", "content": "Le cadeau" },
     { "type": "text", "id": "recipient_name", "label": "Prénom de la personne qui reçoit", "default": "Adam" },
     { "type": "text", "id": "sender_name", "label": "Prénom de la personne qui offre", "info": "Vide = cadeau anonyme (le bouton « Remercier » est masqué).", "default": "Mamie Jo" },
     { "type": "text", "id": "song_title", "label": "Titre de la chanson", "default": "Adam, capitaine de l’espace" },
     { "type": "textarea", "id": "message", "label": "Message de la personne qui offre", "default": "Joyeux anniversaire, mon petit capitaine ! Je t’aime jusqu’à la lune, et retour." },
-    { "type": "header", "content": "Lever de rideau" },
-    { "type": "text", "id": "tag_kicker", "label": "Étiquette : phrase", "default": "{de} t’a envoyé un cadeau" },
-    { "type": "text", "id": "tag_title", "label": "Étiquette : titre", "default": "Pour {prenom}" },
-    { "type": "text", "id": "open_label", "label": "Bouton d'ouverture", "default": "Ouvrir mon cadeau" },
-    { "type": "text", "id": "sound_hint", "label": "Conseil sous le bouton", "default": "Monte le son avant d’ouvrir" },
-    { "type": "text", "id": "tada", "label": "Texte doré", "default": "Ta-da !" },
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Un cadeau de {de} pour {prenom}" },
     { "type": "header", "content": "Le clip ou la chanson" },
     { "type": "video", "id": "video_file", "label": "Vidéo de démo (Contenu > Fichiers)", "info": "Prioritaire. Choisir le clip complet d’Adam (40 s) une fois importé dans Fichiers." },
     { "type": "text", "id": "video", "label": "Vidéo de secours (fichier du thème ou adresse)", "info": "Utilisée si aucune vidéo n’est choisie ci-dessus. adam-30s.mp4 = extrait de 30 s." },
     { "type": "text", "id": "audio", "label": "Chanson MP3 (si pas de vidéo)", "info": "Pack Chanson : la pochette s'affiche avec un lecteur audio." },
     { "type": "text", "id": "poster", "label": "Affiche de la vidéo ou pochette", "info": "Image verticale 9:16 pour une vidéo, carrée pour une pochette." },
     { "type": "text", "id": "demo_note", "label": "Mention sous le lecteur", "info": "Ex. « Démo · personnage fictif ». Jamais affichée sur une vraie page cadeau." },
-    { "type": "header", "content": "Mot et boutons" },
-    { "type": "text", "id": "note_title", "label": "Titre du mot", "default": "Le mot de {de}" },
-    { "type": "text", "id": "gifts_title", "label": "Titre de la carte boutons", "default": "Ton cadeau" },
-    { "type": "text", "id": "thanks_label", "label": "Bouton remercier", "info": "Affiché seulement si l’acheteur a accepté d’être remercié par email (masqué si anonyme).", "default": "Remercier {de}" },
-    { "type": "text", "id": "thanks_subject", "label": "Email de remerciement : objet", "default": "Merci pour ma chanson !" },
-    { "type": "textarea", "id": "thanks_body", "label": "Email de remerciement : texte", "info": "Le prénom de la personne qui reçoit est ajouté en signature.", "default": "Merci {de} ! J’ai adoré ma chanson « {titre} »." },
-    { "type": "text", "id": "thanks_demo_note", "label": "Démo : explication du bouton remercier", "default": "Sur une vraie page cadeau, ce bouton écrit directement à la personne qui a offert la chanson." },
-    { "type": "text", "id": "share_label", "label": "Bouton WhatsApp", "info": "Vide pour masquer.", "default": "Partager sur WhatsApp" },
-    { "type": "text", "id": "share_text", "label": "Message WhatsApp (le lien est ajouté à la fin)", "default": "Regarde la chanson que {de} m’a offerte :" },
-    { "type": "text", "id": "dl_video_label", "label": "Téléchargement vidéo : texte", "default": "Télécharger le clip" },
-    { "type": "text", "id": "dl_audio_label", "label": "Téléchargement audio : texte", "default": "Télécharger la chanson" },
-    { "type": "text", "id": "dl_pdf_label", "label": "Téléchargement paroles PDF : texte", "default": "Télécharger les paroles" },
-    { "type": "text", "id": "copy_label", "label": "Bouton copier le lien", "default": "Copier le lien" },
-    { "type": "text", "id": "replay_label", "label": "Bouton rejouer", "default": "Rejouer l’ouverture" },
     { "type": "header", "content": "Paroles" },
-    { "type": "text", "id": "lyrics_eyebrow", "label": "Surtitre", "default": "Les paroles" },
-    { "type": "inline_richtext", "id": "lyrics_heading", "label": "Titre", "default": "Ta chanson, <em>mot à mot.</em>" },
-    { "type": "text", "id": "lyrics_lead", "label": "Introduction", "default": "Écrite rien que pour {prenom}, avec tout ce qu’on nous a raconté sur toi." },
     { "type": "richtext", "id": "lyrics", "label": "Paroles", "info": "Mettez les titres (Couplet, Refrain…) en gras, seuls sur leur ligne. Vide = section masquée." },
     { "type": "header", "content": "À ton tour (bas de page)" },
-    { "type": "text", "id": "more_eyebrow", "label": "Surtitre", "default": "À ton tour" },
-    { "type": "inline_richtext", "id": "more_heading", "label": "Titre", "default": "Toi aussi, <em>offre une chanson.</em>", "info": "La partie en italique s'affiche en or." },
-    { "type": "inline_richtext", "id": "more_lead", "label": "Texte", "default": "Pour un enfant, une mamie, un amoureux : une chanson originale à son prénom, et même un clip. Parce que tu viens d’en recevoir une, la tienne est à –10 %." },
-    { "type": "text", "id": "more_label", "label": "Bouton principal : texte", "default": "Crée la tienne –10 %" },
-    { "type": "text", "id": "more_url", "label": "Bouton principal : lien (code CADEAU10 requis)", "info": "Lien de réduction Shopify : le code CADEAU10 doit exister dans Réductions.", "default": "/discount/CADEAU10?redirect=/pages/creer" },
-    { "type": "text", "id": "more_secondary_label", "label": "Bouton secondaire : texte", "info": "Vide pour masquer.", "default": "Écouter les démos" },
-    { "type": "text", "id": "more_secondary_url", "label": "Bouton secondaire : lien", "default": "#demos" },
-    { "type": "text", "id": "privacy", "label": "Note confidentialité", "default": "Cette page est privée : seules les personnes qui ont le lien peuvent l’ouvrir, et elle n’apparaît pas sur Google." }
+    { "type": "text", "id": "more_url", "label": "Bouton principal : lien (code CADEAU10 requis)", "info": "Lien de réduction Shopify : le code CADEAU10 doit exister dans Réductions. Le préfixe de langue (/en, /es) est ajouté tout seul, y compris après redirect=.", "default": "/discount/CADEAU10?redirect=/pages/creer" },
+    { "type": "text", "id": "more_secondary_url", "label": "Bouton secondaire : lien", "default": "#demos" }
   ]
 }
 {% endschema %}

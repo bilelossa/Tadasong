@@ -99,9 +99,20 @@
       errBusy: 'Encore un instant : attendez quelques secondes avant une nouvelle demande.',
       errStale: 'Vos paroles ont changé entre-temps (autre onglet ?) : voici la version à jour.',
       errAction: 'Cela n’a pas fonctionné. Réessayez dans un instant, ou écrivez-nous.',
-      demoNote: 'Démo de l’éditeur de thème · paroles fictives, aucun appel au Worker'
+      demoNote: 'Démo de l’éditeur de thème · paroles fictives, aucun appel au Worker',
+      modified: 'Modifié :', sheetLabel: 'Paroles, version {n}', sameAsAbove: '(même texte que plus haut)',
+      versionTag: 'Version {n}', linesChangedOne: '{n} vers modifié.', linesChangedOther: '{n} vers modifiés.'
     };
-    function t(k) { var v = T[k]; return (typeof v === 'string' && v.trim()) ? v : (DEF[k] || ''); }
+    // Textes des fichiers de langue (config « t ») : Shopify les échappe pour le HTML ; on les remet en texte brut
+    // (ils sont insérés avec textContent). Sans effet sur les textes sans & < > " '.
+    function brut(v) {
+      return v.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    }
+    function t(k) { var v = T[k]; return (typeof v === 'string' && v.trim()) ? brut(v) : (DEF[k] || ''); }
+    // Langue de la page (fr, en, es) : dates, typographie, élision et en-tête X-Tadasong-Langue envoyé au Worker
+    var LANG = String(cfg.lang || document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+    if (LANG !== 'en' && LANG !== 'es') LANG = 'fr';
+    var FR = LANG === 'fr';
 
     var demo = root.hasAttribute('data-pl-demo');
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -142,7 +153,10 @@
       return n;
     }
     // Espaces insécables de la typographie française (« ? » ne part jamais seul à la ligne sur téléphone)
-    function nb(txt) { return String(txt).replace(/'/g, '’').replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
+    function nb(txt) {
+      if (!FR) return String(txt).replace(/'/g, '’'); // anglais, espagnol : apostrophe typographique seulement
+      return String(txt).replace(/'/g, '’').replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+    }
     // Texte avec émojis masqués aux lecteurs d'écran (« C’est parfait ✅ » se lit « C’est parfait »)
     var EMOJI;
     try { EMOJI = new RegExp('(\\p{Extended_Pictographic}\\uFE0F?)', 'u'); } catch (e) { EMOJI = /([☀-➿]️?|[\uD83C-\uDBFF][\uDC00-\uDFFF]️?)/; }
@@ -158,7 +172,7 @@
     // comme une consonne : « de Yanis », « de Yasmine ».
     var VOYELLE = /^(?:[aàâäeéèêëiîïoôöuùûühœæ]|y(?![aàâäeéèêëiîïoôöuùûüy]))/i;
     function elision(tpl, prenom) {
-      if (!prenom || !VOYELLE.test(prenom)) return tpl;
+      if (!FR || !prenom || !VOYELLE.test(prenom)) return tpl; // anglais, espagnol : jamais (« de Ana » reste « de Ana »)
       return tpl.replace(/(^|[\s(])(d|D)e \{prenom\}/g, '$1$2’{prenom}').replace(/(^|[\s(])(q|Q)ue \{prenom\}/g, '$1$2u’{prenom}');
     }
     // {prenom}, {n}, {src}, {date} ; « de Adam » → « d’Adam », « que Inès » → « qu’Inès »
@@ -170,18 +184,48 @@
         .replace(/\{src\}/g, vars.src != null ? String(vars.src) : '')
         .replace(/\{date\}/g, vars.date != null ? vars.date : '');
     }
+    // Fuseau du navigateur (ex. Europe/Paris, America/New_York) ; vide si le navigateur ne le donne pas
+    var FUSEAU = '';
+    try { FUSEAU = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { FUSEAU = ''; }
+    // Même heure affichée qu'à Paris à cet instant (Paris, Bruxelles, Genève…) ?
+    function commeParis(d) {
+      if (!FUSEAU || FUSEAU === 'Europe/Paris') return true;
+      try {
+        var o = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+        return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Europe/Paris' }, o)).format(d) ===
+          new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: FUSEAU }, o)).format(d);
+      } catch (e) { return true; }
+    }
+    // Locale du navigateur si elle est de la même langue que la page (en-GB, es-MX…), sinon la langue seule
+    function localeDates() {
+      var l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+      for (var i = 0; i < l.length; i++) { if (String(l[i] || '').slice(0, 2).toLowerCase() === LANG) return l[i]; }
+      return LANG;
+    }
+    // Français : « lundi 5 octobre à 14 h (heure de Paris) » quand le navigateur est à l'heure de Paris (rendu
+    // d'origine) ; sinon heure locale du navigateur avec le nom de son fuseau (« … à 8 h (heure d’été de l’Est) »).
+    // Anglais, espagnol : heure locale du navigateur, mise en forme par Intl avec le nom court du fuseau.
     function fmtDate(x) {
       if (x == null || x === '') return '';
       var d = new Date(x);
       if (isNaN(d.getTime())) return '';
+      if (FR) {
+        var paris = commeParis(d);
+        try {
+          var p = {};
+          var opts = { timeZone: paris ? 'Europe/Paris' : FUSEAU, weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' };
+          if (!paris) opts.timeZoneName = 'long';
+          new Intl.DateTimeFormat('fr-FR', opts)
+            .formatToParts(d).forEach(function (y) { p[y.type] = y.value; });
+          var jour = p.day === '1' ? '1er' : p.day;
+          var h = String(parseInt(p.hour, 10) % 24);
+          return p.weekday + ' ' + jour + ' ' + p.month + ' à ' + h + ' h' + (p.minute && p.minute !== '00' ? ' ' + p.minute : '') +
+            ' (' + (paris ? 'heure de Paris' : (p.timeZoneName || FUSEAU)) + ')';
+        } catch (e) { return d.toLocaleString('fr-FR'); }
+      }
       try {
-        var p = {};
-        new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
-          .formatToParts(d).forEach(function (y) { p[y.type] = y.value; });
-        var jour = p.day === '1' ? '1er' : p.day;
-        var h = String(parseInt(p.hour, 10) % 24);
-        return p.weekday + ' ' + jour + ' ' + p.month + ' à ' + h + ' h' + (p.minute && p.minute !== '00' ? ' ' + p.minute : '') + ' (heure de Paris)';
-      } catch (e) { return d.toLocaleString('fr-FR'); }
+        return new Intl.DateTimeFormat(localeDates(), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+      } catch (e) { return d.toLocaleString(); }
     }
     function announce(msg) {
       if (!live || !msg) return;
@@ -298,7 +342,7 @@
     function textes(v) { return v.secs.map(function (s) { return s.vers.filter(Boolean).map(function (x) { return x.t; }).join('\n'); }).join('\n\n'); }
     // Version reprise par un « retour » du client : écrite dans le fil (« Retour à la version 1. »), sinon même texte
     function sourceDe(v, f) {
-      var m = f && f.texte ? /version\s+(\d+)/i.exec(f.texte) : null;
+      var m = f && f.texte ? /versi[oó]n\s+(\d+)/i.exec(f.texte) : null; // « version 2 » (fr, en), « versión 2 » (es)
       var n = m ? parseInt(m[1], 10) : 0;
       if (n && n !== v.n && version(n)) return n;
       var ref = textes(v);
@@ -361,7 +405,7 @@
     // Un vers, avec les mots nouveaux surlignés (segments du Worker ; l'espace entre deux mots nouveaux l'est aussi)
     function ligne(p, v) {
       var segs = v.segs || [{ t: v.t, nouveau: v.nouveau }];
-      if (v.nouveau) p.appendChild(el('span', 'sr-only', 'Modifié : '));
+      if (v.nouveau) p.appendChild(el('span', 'sr-only', t('modified') + ' '));
       var fusion = [];
       segs.forEach(function (s, i) {
         var blanc = !s.nouveau && !/\S/.test(s.t) && i > 0 && i < segs.length - 1 && segs[i - 1].nouveau && segs[i + 1].nouveau;
@@ -381,7 +425,7 @@
     }
     function feuille(v) {
       var art = el('article', 'pl-sheet');
-      art.setAttribute('aria-label', 'Paroles, version ' + v.n);
+      art.setAttribute('aria-label', fill(t('sheetLabel'), { n: v.n }));
       var prec = precedente(v.n);
       var titreChange = !!(prec && v.titre && prec.titre && prec.titre !== v.titre);
       var nbChanges = 0;
@@ -414,7 +458,7 @@
           var p = el('p', 'pl-rappel');
           ligne(p, s.vers.filter(Boolean)[0]);
           p.appendChild(document.createTextNode(' …'));
-          p.appendChild(el('span', 'pl-sub', '(même texte que plus haut)'));
+          p.appendChild(el('span', 'pl-sub', t('sameAsAbove')));
           bloc.appendChild(p);
         } else {
           var strophe = el('div', 'pl-stanza');
@@ -507,7 +551,7 @@
         out.lancement = null;
         if (f.type === 'version' && v && !montree[v.n]) {
           montree[v.n] = true;
-          var m = msgTada('Version ' + v.n);
+          var m = msgTada(fill(t('versionTag'), { n: v.n }));
           if (v.n === premiere) {
             bulle(m, fill(t('intro')));
             if (c.questions.length) {
@@ -530,7 +574,7 @@
         } else if (f.type === 'retour' && v && !montree[v.n]) {
           montree[v.n] = true;
           log.appendChild(msgClient(f.texte || t('revertedAsk')).li);
-          var mr = msgTada('Version ' + v.n);
+          var mr = msgTada(fill(t('versionTag'), { n: v.n }));
           bulle(mr, revenuTexte(v, f));
           paroles(mr, v, out);
           log.appendChild(mr.li);
@@ -558,7 +602,7 @@
       });
       // la version retenue doit toujours être visible, même absente du fil
       if (!montree[c.cur]) {
-        var mc = msgTada('Version ' + c.cur);
+        var mc = msgTada(fill(t('versionTag'), { n: c.cur }));
         paroles(mc, version(c.cur), out);
         log.appendChild(mc.li);
         out.dernier = mc;
@@ -706,6 +750,9 @@
         }, delaiMax || 15000);
         var opts = { method: methode, mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
           headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/json' } };
+        // Langue de la page pour le Worker (il garde d'abord celle de la commande). Envoyé hors français seulement :
+        // sans cet en-tête le Worker prend « fr », et la page française reste exactement comme avant.
+        if (!FR) opts.headers['X-Tadasong-Langue'] = LANG;
         if (corps) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(corps); }
         if (ctrl) opts.signal = ctrl.signal;
         fetch(worker + chemin, opts).then(function (r) {
@@ -852,7 +899,7 @@
         var fv = null;
         c.fil.forEach(function (f) { if (f.version === v.n && f.type === 'retour') fv = f; });
         return announce((v.par === 'client' ? revenuTexte(v, fv) : fill(v.par === 'ia' ? t('newVersion') : t('teamVersion'), { n: v.n })) + ' ' +
-          (rep.nbChanges ? rep.nbChanges + (rep.nbChanges > 1 ? ' vers modifiés.' : ' vers modifié.') : '') +
+          (rep.nbChanges ? fill(t(rep.nbChanges > 1 ? 'linesChangedOther' : 'linesChangedOne'), { n: rep.nbChanges }) : '') +
           (c.restantes > 0 && c.actions.ia ? ' ' + fill(t('counter'), { n: c.restantes }) + '.' : ''));
       }
       var dern = c.fil[c.fil.length - 1];

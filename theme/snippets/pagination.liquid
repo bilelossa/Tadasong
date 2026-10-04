@@ -1,6 +1,6 @@
 {%- comment -%} Pagination simple. Paramètre : paginate (objet paginate). {%- endcomment -%}
 {%- if paginate.pages > 1 -%}
-<nav class="pagination" aria-label="Pagination">
+<nav class="pagination" aria-label="{{ 'boutique.a11y.pagination' | t }}">
   {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">←</a>{%- endif -%}
   {%- for part in paginate.parts -%}
     {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>

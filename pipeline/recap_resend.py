@@ -152,8 +152,9 @@ def construire(r, config, a_qui, now):
     contenu_html = er.rendre(er.lire_modele("recap.html"), v, True, "recap.html")
     contenu_txt = er.rendre(er.lire_modele("recap.txt"), v, False, "recap.txt")
     base = dict(v, html_contenu=contenu_html, contenu=contenu_txt.strip())
-    page = er.rendre(er.lire_modele("_base.html"), base, True, "_base.html")
-    texte = er.rendre(er.lire_modele("_base.txt"), base, False, "_base.txt")
+    # gabarit commun des emails, version française (pipeline/emails/fr/) : le récap est pour la personne, en français
+    page = er.rendre(er.lire_modele("_base.html", "fr"), base, True, "_base.html")
+    texte = er.rendre(er.lire_modele("_base.txt", "fr"), base, False, "_base.txt")
     texte = re.sub(r"\n{3,}", "\n\n", texte).strip() + "\n"
     corps = {"from": config.get("expediteur") or "", "to": [a_qui], "subject": objet, "html": page, "text": texte,
              "reply_to": config.get("repondre_a") or "", "tags": [{"name": "modele", "value": "recap"}]}

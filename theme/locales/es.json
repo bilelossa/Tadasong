@@ -1,0 +1,872 @@
+{
+  "general": {
+    "skip_to_content": "Ir al contenido",
+    "back_home": "Volver al inicio",
+    "continue": "Continuar",
+    "see_offers": "Ver los packs",
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "eyebrow": "Creación a medida",
+      "add_to_cart": "Añadir al carrito",
+      "sold_out": "No disponible",
+      "unavailable": "No disponible",
+      "choose": "Elige tu opción",
+      "price": "Precio",
+      "regular_price": "Precio habitual",
+      "sale_price": "Precio rebajado",
+      "from_price": "desde",
+      "reassurance": {
+        "lyrics": "Letra para validar antes de la creación",
+        "delivery": "Entregada en 48 h tras el pago",
+        "gift": "Página de regalo y envío programado"
+      }
+    }
+  },
+  "cart": {
+    "eyebrow": "Tu carrito",
+    "title": "Todo listo para subir el telón",
+    "empty": "Tu carrito está vacío por ahora.",
+    "empty_cta": "Descubrir los packs",
+    "product": "Creación",
+    "quantity": "Cantidad",
+    "remove": "Quitar",
+    "update": "Actualizar",
+    "subtotal": "Subtotal",
+    "taxes": "Impuestos incluidos cuando corresponda. Pago seguro en el siguiente paso.",
+    "checkout": "Ir al pago",
+    "waiver_hint": "Marca la casilla de arriba para ir al pago.",
+    "summary": "Resumen"
+  },
+  "collections": {
+    "eyebrow": "Nuestras creaciones",
+    "empty": "Todavía no hay creaciones en esta colección.",
+    "view": "Descubrir",
+    "all_title": "Todas las colecciones"
+  },
+  "search": {
+    "eyebrow": "Búsqueda",
+    "title": "¿Qué estás buscando?",
+    "placeholder": "Una canción, un pack, una ocasión…",
+    "submit": "Buscar",
+    "results": "Resultados para «{{ terms }}»",
+    "no_results": "No hay resultados para «{{ terms }}». Prueba con otra palabra."
+  },
+  "not_found": {
+    "eyebrow": "Error 404",
+    "title": "El telón ha caído sobre esta página.",
+    "text": "No existe o ha cambiado de dirección. El escenario principal te espera.",
+    "cta": "Volver al inicio"
+  },
+  "password": {
+    "eyebrow": "Muy pronto",
+    "title": "El telón se levanta muy pronto.",
+    "text": "Tadasong prepara su primera función: canciones y videoclips donde tu hijo o tu hija es la estrella.",
+    "label": "Contraseña de la tienda",
+    "submit": "Entrar",
+    "admin": "¿Administras esta tienda?",
+    "admin_link": "Inicia sesión aquí"
+  },
+  "blogs": {
+    "eyebrow": "El diario",
+    "read_more": "Leer más",
+    "back": "Volver al diario",
+    "empty": "Todavía no hay artículos."
+  },
+  "customer": {
+    "eyebrow": "Área de cliente",
+    "login": {
+      "title": "Iniciar sesión",
+      "text": "Encuentra tus pedidos y sigue su entrega.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "create": "Crear una cuenta",
+      "guest": "Continuar sin cuenta",
+      "no_account": "¿Todavía no tienes cuenta?"
+    },
+    "recover": {
+      "title": "Restablecer la contraseña",
+      "text": "Te enviamos un correo para elegir una nueva contraseña.",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "success": "Te acabamos de enviar un correo."
+    },
+    "register": {
+      "title": "Crear una cuenta",
+      "text": "Para encontrar tus pedidos y seguir su entrega.",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear mi cuenta",
+      "have_account": "¿Ya tienes cuenta?"
+    },
+    "account": {
+      "title": "Mi cuenta",
+      "hello": "Hola, {{ name }}",
+      "orders": "Mis pedidos",
+      "no_orders": "Todavía no has hecho ningún pedido.",
+      "order": "Pedido",
+      "date": "Fecha",
+      "payment": "Pago",
+      "status": "Estado",
+      "total": "Total",
+      "details": "Mis datos",
+      "addresses": "Mis direcciones ({{ number }})",
+      "logout": "Cerrar sesión"
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "date": "Realizado el {{ date }}",
+      "cancelled": "Pedido cancelado el {{ date }}",
+      "product": "Creación",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Entrega",
+      "tax": "Impuestos",
+      "discount": "Descuento",
+      "billing": "Dirección de facturación",
+      "shipping_address": "Dirección de entrega",
+      "payment_status": "Pago: {{ status }}",
+      "fulfillment_status": "Entrega: {{ status }}",
+      "back": "Volver a mi cuenta"
+    },
+    "addresses": {
+      "title": "Mis direcciones",
+      "add": "Añadir una dirección",
+      "edit": "Modificar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Eliminar esta dirección?",
+      "default": "Dirección predeterminada",
+      "set_default": "Usar como dirección predeterminada",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "company": "Empresa",
+      "address1": "Dirección",
+      "address2": "Piso, puerta, etc.",
+      "city": "Ciudad",
+      "country": "País",
+      "province": "Provincia / Región",
+      "zip": "Código postal",
+      "phone": "Teléfono",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "back": "Volver a mi cuenta"
+    },
+    "reset_password": {
+      "title": "Nueva contraseña",
+      "text": "Elige una nueva contraseña para tu cuenta.",
+      "password": "Contraseña",
+      "confirm": "Confirmar la contraseña",
+      "submit": "Guardar"
+    },
+    "activate_account": {
+      "title": "Activar mi cuenta",
+      "text": "Elige una contraseña para activar tu cuenta.",
+      "password": "Contraseña",
+      "confirm": "Confirmar la contraseña",
+      "submit": "Activar mi cuenta",
+      "decline": "Rechazar la invitación"
+    }
+  },
+  "date_formats": {
+    "short_date": "%d/%m/%Y"
+  },
+  "boutique": {
+    "seo": {
+      "page": "página {{ number }}",
+      "og_locale": "es_ES"
+    },
+    "punct": {
+      "colon_html": ":"
+    },
+    "a11y": {
+      "main_nav": "Navegación principal",
+      "menu_open": "Abrir el menú",
+      "menu_close": "Cerrar el menú",
+      "footer_nav": "Pie de página",
+      "pagination": "Paginación",
+      "anim_pause": "Pausar la animación",
+      "anim_play": "Reanudar la animación",
+      "video_pause": "Pausar",
+      "stars_5": "5 de 5 estrellas"
+    },
+    "js": {
+      "demo_pause": "Pausa",
+      "demo_resume": "Reanudar"
+    },
+    "footer": {
+      "country_label": "País y moneda",
+      "country_hint": "Los precios y el pago siguen la moneda del país elegido.",
+      "country_hint_auto": "La página se actualiza en cuanto eliges un país.",
+      "country_button": "Confirmar",
+      "language_label": "Idioma",
+      "language_hint_auto": "La página se actualiza en cuanto eliges un idioma.",
+      "both_hint_auto": "La página se actualiza en cuanto eliges un idioma o un país."
+    },
+    "illustrations": {
+      "form": {
+        "start_aria": "Empezar el cuestionario",
+        "question_html": "¿Quién es la estrella de la canción?",
+        "mode_a": "La escribimos por ti",
+        "mode_b": "Escribo mi letra",
+        "mode_b_aria": "Escribo mi letra: empezar el cuestionario",
+        "first_name": "Nombre",
+        "pronounce_html": "¿Cómo se pronuncia? <small>opcional</small>",
+        "pronounce_value": "a-dam",
+        "pronounce_hint": "«a» como en «amigo»",
+        "passions_html": "Lo que más le gusta <small>3 máx.</small>",
+        "chip_1": "El espacio",
+        "chip_2": "Su perro Pixel",
+        "chip_3": "Los cohetes",
+        "tone": "El tono",
+        "tone_1": "Tierno",
+        "tone_2": "Divertido",
+        "tone_3": "Épico"
+      },
+      "lyrics": {
+        "head_html": "Letra para Adam · versión&nbsp;2",
+        "badge": "Por validar",
+        "tag": "[Estribillo]",
+        "lines_html": "Adam, Adam, capitán del espacio<br>Nada te detiene, valiente y sin cansancio<br><mark>Con Pixel a tu lado, llegas cada vez más alto</mark><br>Adam, Adam, ¡nuestro héroe, nuestro astro!",
+        "note_html": "<strong>Tu petición</strong>«¿Puedes añadir a Pixel en el estribillo?» <em>Hecho.</em>",
+        "ask_change": "Pedir un cambio",
+        "approve": "Validar la letra"
+      },
+      "fan": {
+        "character_sheet": "Ficha del personaje",
+        "status": "En creación · música, voz, animación"
+      },
+      "deliver": {
+        "notif_title_html": "¡La canción de Adam está lista!",
+        "notif_meta": "Tadasong · ahora mismo",
+        "private_page": "Página de regalo privada",
+        "song_title": "Adam, capitán del espacio",
+        "send_day_html": "Envío el gran día"
+      }
+    },
+    "gift": {
+      "mail_from_label": "De",
+      "mail_to_label": "Para"
+    },
+    "offers": {
+      "lead_sale": "Un precio claro, que pagas una sola vez: sin suscripción. El precio tachado es nuestro precio habitual. Cada pack incluye la letra para validar antes de crear, entrega en 48 h y página de regalo."
+    },
+    "contact": {
+      "eyebrow": "¿Alguna pregunta?",
+      "lead": "¿Una idea, una pregunta, un problema con un pedido? Escríbenos.",
+      "name_label": "Tu nombre y apellidos",
+      "email_label": "Tu correo electrónico",
+      "order_label": "Número de pedido",
+      "order_help": "Por ejemplo, #1001: aparece en el correo de confirmación.",
+      "message_label": "Tu mensaje",
+      "required_note": "Campos obligatorios. Tu dirección solo sirve para responderte.",
+      "submit_label": "Enviar el mensaje",
+      "success_text": "Gracias, tu mensaje se ha enviado. Te respondemos por correo en menos de 24 h.",
+      "error_title": "El mensaje no se ha enviado. Revisa estos campos:",
+      "email_intro": "¿Prefieres el correo? Escríbenos a",
+      "delay_text": "Una persona de verdad te responde en menos de 24 h.",
+      "lyrics_text": "¿Una pregunta sobre tu letra? Responde al correo con el que te la enviamos.",
+      "optional": "(opcional)"
+    },
+    "collections": {
+      "count_one": "{{ number }} creación",
+      "count_other": "{{ number }} creaciones"
+    },
+    "page": {
+      "eyebrow": "Tadasong"
+    }
+  },
+  "cadeau": {
+    "tag_kicker": "{de} te envió un regalo",
+    "tag_title": "Para {prenom}",
+    "open_label": "Abrir mi regalo",
+    "sound_hint": "Sube el volumen antes de abrirlo",
+    "tada": "¡Ta-da!",
+    "eyebrow": "Un regalo de {de} para {prenom}",
+    "note_title": "Unas palabras de {de}",
+    "gifts_title": "Tu regalo",
+    "thanks_label": "Dar las gracias a {de}",
+    "thanks_subject": "¡Gracias por mi canción!",
+    "thanks_body": "¡Gracias, {de}! Me encantó mi canción «{titre}».",
+    "thanks_demo_note": "En una página de regalo real, este botón escribe directamente a la persona que regaló la canción.",
+    "share_label": "Compartir en WhatsApp",
+    "share_text": "Mira la canción que {de} me regaló:",
+    "dl_video_label": "Descargar el videoclip",
+    "dl_audio_label": "Descargar la canción",
+    "dl_pdf_label": "Descargar la letra",
+    "copy_label": "Copiar el enlace",
+    "replay_label": "Repetir la apertura",
+    "lyrics_eyebrow": "La letra",
+    "lyrics_lead": "Escrita solo para {prenom}, con todo lo que nos contaron de ti.",
+    "more_eyebrow": "Te toca a ti",
+    "more_lead": "Para un niño, una abuela, tu amor: una canción original con su nombre, y hasta un videoclip. Como acabas de recibir una, la tuya tiene un 10 % de descuento.",
+    "more_label": "Crea la tuya con un 10 % menos",
+    "more_secondary_label": "Escuchar las demos",
+    "privacy": "Esta página es privada: solo quien tiene el enlace puede abrirla, y no aparece en Google.",
+    "lyrics_heading_html": "Tu canción, <em>palabra por palabra.</em>",
+    "more_heading_html": "Tú también, <em>regala una canción.</em>",
+    "gifts_sub": "para guardar",
+    "read_lyrics": "Leer la letra",
+    "copy_done": "Enlace copiado",
+    "you_default": "ti",
+    "anon_eyebrow": "Un regalo para {prenom}",
+    "anon_kicker": "Alguien te envió un regalo",
+    "anon_note_title": "Unas palabras para ti",
+    "anon_share_text": "Mira la canción que me regalaron:",
+    "media_video": "El videoclip de {prenom}",
+    "media_audio": "La canción de {prenom}",
+    "media_none": "El regalo de {prenom}",
+    "media_with_title": "{label}: {titre}",
+    "nous_thanks_label": "Dar las gracias",
+    "nous_thanks_body": "¡Gracias! Me encantó mi canción «{titre}».",
+    "pdf_suffix": "letra"
+  },
+  "paroles": {
+    "title": "La letra de la canción de {prenom}",
+    "title_fallback": "La letra de tu canción",
+    "intro": "¡Hola! Aquí tienes la letra de la canción de {prenom}. Léela en voz alta si puedes: así es como se cantará.",
+    "questions_title": "Una pequeña comprobación antes de empezar",
+    "new_version": "Aquí tienes la versión {n}. Los cambios están resaltados.",
+    "team_version": "Nuestro equipo ha preparado la versión {n}. Los cambios están resaltados.",
+    "changes": "Lo que ha cambiado:",
+    "legend": "Resaltado: lo que ha cambiado",
+    "revert": "Volver a la versión anterior",
+    "pick_old": "Recuperar esta versión",
+    "old_summary": "Ver la versión {n}",
+    "reverted_ask": "Prefiero volver a una versión anterior.",
+    "reverted": "Anotado: la versión {src} ha vuelto (pasa a ser la versión {n}). Valídala si todo te gusta.",
+    "reverted_no_src": "Anotado: esta letra vuelve a ser la elegida (versión {n}).",
+    "lost_demande": "Esta petición no se ha completado. Puedes enviarla de nuevo o escribirnos.",
+    "validated_msg": "Está perfecta ✅",
+    "thanks": "¡Gracias! Ya empezamos a crear tu canción. Entrega prevista a más tardar el {date}.",
+    "thanks_no_date": "¡Gracias! Ya empezamos a crear tu canción: llegará en el plazo prometido.",
+    "thanks_sub": "Recibirás un correo «¡Ta-da!» en cuanto la canción esté lista.",
+    "locked": "Ya empezamos a crear tu canción con esta letra. ¿Alguna pregunta? Escríbenos.",
+    "locked_after": "La letra ya no se puede modificar aquí. ¿Algún comentario? Responde al correo de la letra.",
+    "locked_after_express": "¿Un error? Responde enseguida al correo de la letra: lo corregimos antes de la entrega.",
+    "human": "Nuestro equipo se encarga de tu petición y te escribe muy pronto por correo.",
+    "revoir_note": "¿Al final te gusta esta letra? Valídala tal cual para empezar la creación.",
+    "working": "Tadasong está reescribiendo tu letra…",
+    "working_sub": "Normalmente, menos de 30 segundos.",
+    "working_long": "Está tardando más de lo previsto. Tu petición está guardada: vuelve a esta página dentro de unos minutos.",
+    "poll_lost": "No conseguimos conectar con nuestro servicio. Tu petición está guardada: recarga esta página dentro de unos minutos.",
+    "counter": "Retoques restantes: {n}",
+    "counter_none": "Retoques automáticos usados",
+    "window": "Si no tenemos noticias tuyas antes del {date}, empezaremos a crear la canción con esta letra.",
+    "window_generic": "Si no tenemos noticias tuyas, la creación empieza 12 horas después del envío de tu letra.",
+    "window_past": "El plazo de revisión ha terminado: la creación empieza en el próximo turno de nuestro estudio.",
+    "express": "Pedido exprés: la creación empieza enseguida. ¿Un error? Avísanos rápido.",
+    "you": "Tú",
+    "not_sent": "No enviada",
+    "too_late": "Tu petición no se ha podido enviar aquí: ya empezamos a crear tu canción. Cópiala en una respuesta al correo de la letra: te contestamos rápido.",
+    "too_late_team": "Tu petición no se ha podido enviar aquí: nuestro equipo ya está revisando tu letra a mano. Cópiala en una respuesta al correo de la letra.",
+    "loaded": "Tu letra ya se muestra.",
+    "err_link_title": "Este enlace no funciona",
+    "err_link_text": "Está incompleto o ya no es válido. Abre el enlace del correo de la letra, o escríbenos: te contestamos rápido.",
+    "err_expired_title": "Este enlace ha caducado",
+    "err_expired_text": "Para cualquier pregunta sobre tu letra, escríbenos: te contestamos rápido.",
+    "err_network_title": "No hay conexión",
+    "err_network_text": "Comprueba tu conexión a internet y vuelve a intentarlo.",
+    "err_down_title": "Servicio no disponible por el momento",
+    "err_down_text": "Vuelve a intentarlo dentro de unos minutos, o responde al correo de la letra.",
+    "err_cancel_title": "Este pedido está cancelado",
+    "err_cancel_text": "Su letra ya no está disponible. ¿Alguna pregunta? Escríbenos.",
+    "err_short": "Escribe tu petición: bastan unas palabras.",
+    "err_placeholder": "Sustituye las palabras entre corchetes [ ] por tu idea.",
+    "err_send_lost": "Se cortó la conexión: tu petición no se ha enviado. Vuelve a intentarlo.",
+    "err_send_offline": "Conexión perdida: puede que tu petición no se haya enviado. Comprueba tu conexión y vuelve a enviarla.",
+    "err_send_unknown": "Nuestro servicio no responde en este momento: tu petición está guardada abajo. Vuelve a enviarla dentro de unos minutos, o escríbenos.",
+    "err_busy": "Un momento: espera unos segundos antes de hacer otra petición.",
+    "err_stale": "Tu letra ha cambiado mientras tanto (¿otra pestaña?): aquí tienes la versión actualizada.",
+    "err_action": "No ha funcionado. Vuelve a intentarlo en un momento, o escríbenos.",
+    "demo_note": "Demo del editor de temas · letra ficticia, sin llamadas al Worker",
+    "eyebrow": "Tu letra",
+    "lead": "¿Te gusta todo? Valida y empezamos la creación. ¿Algo que cambiar? Dínoslo aquí: la nueva versión llega en unos segundos.",
+    "validate_label": "Está perfecta ✅ — empezar la creación",
+    "change_label": "Quiero cambiar algo ✏️",
+    "form_label": "¿Qué quieres cambiar?",
+    "form_help": "Dinos dónde (estrofa, estribillo…) y qué. Sin direcciones, correos ni teléfonos.",
+    "examples_title": "Por ejemplo (toca y luego completa):",
+    "send_label": "Enviar mi petición",
+    "send_team_label": "Enviar al equipo",
+    "cancel_label": "Cancelar",
+    "form_note": "Nuestra IA reescribe tu letra en unos segundos, siguiendo nuestras reglas de escritura.",
+    "last_note": "Ya usaste tus retoques automáticos: esta petición irá a nuestro equipo, que te responderá por correo.",
+    "help_text": "¿Prefieres escribirnos?",
+    "email_label": "Responder por correo",
+    "example_1": "Añadir [el nombre del peluche] en la segunda estrofa",
+    "example_2": "El nombre se pronuncia «[así]»",
+    "example_3": "Cambiar «[esta palabra]» por «[esta otra]»",
+    "example_4": "Un estribillo más divertido",
+    "conv_title": "Tu conversación con Tadasong",
+    "loading": "Cargando tu letra…",
+    "retry": "Reintentar",
+    "nojs_title": "Tu letra necesita JavaScript",
+    "nojs_text": "Activa JavaScript para verla, o responde al correo de la letra.",
+    "modified": "Modificado:",
+    "sheet_label": "Letra, versión {n}",
+    "same_as_above": "(mismo texto que arriba)",
+    "version_tag": "Versión {n}",
+    "lines_changed_one": "{n} verso modificado.",
+    "lines_changed_other": "{n} versos modificados."
+  },
+  "quiz": {
+    "optional": "opcional",
+    "soon": "Muy pronto",
+    "add": "Añadir",
+    "noscript": "Este cuestionario necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.",
+    "admin_missing_html": "<strong>Solo visible en el editor:</strong> producto no encontrado o no publicado — {{ list }}. Se usa el identificador de variante de reserva; en la tienda, este pack o esta opción aparece como «Muy pronto» (no seleccionable) hasta que el producto esté activo en la tienda online.",
+    "progress_label": "Progreso del pedido",
+    "step_of": "Paso {{ n }} de {{ total }}",
+    "step_sr": "Paso {{ n }} de {{ total }}:",
+    "step_valuetext": "Paso {{ n }} de {{ total }}: {{ name }}",
+    "restored": "Hemos recuperado tus respuestas: sigue donde lo dejaste.",
+    "steps": {
+      "pack": "El pack",
+      "who": "Para quién",
+      "lyrics": "La letra",
+      "story": "Su historia",
+      "own": "Tu letra",
+      "music": "La música",
+      "options": "Opciones y regalo",
+      "recap": "Resumen"
+    },
+    "pack": {
+      "title_html": "¿Qué espectáculo <em>le regalas?</em>",
+      "intro": "Cada pack incluye tu letra para validar en un clic y una página de regalo.",
+      "closed_html": "Los pedidos abren muy pronto. Vuelve en unas horas: todo estará listo para crear su canción.",
+      "legend": "Elige tu pack"
+    },
+    "who": {
+      "title_html": "¿Quién es <em>la estrella?</em>",
+      "intro_html": "La canción se escribe en torno a su nombre: dinos cómo se pronuncia.",
+      "prenom": "Su nombre",
+      "pron_html": "¿Cómo se pronuncia?",
+      "pron_help_html": "Ejemplo: Joaquín = jo-a-KÍN",
+      "age": "Su edad",
+      "age_unit": "años",
+      "genre": "En la canción, decimos…",
+      "lien": "Es…",
+      "occasion": "La ocasión",
+      "occasion_autre_html": "¿Cuál?",
+      "de_la_part": "De parte de",
+      "de_la_part_help_html": "Ejemplo: papá y mamá, la abuela Jo, toda la clase de los Búhos…"
+    },
+    "genre": {
+      "il": "Él",
+      "elle": "Ella",
+      "neutre": "Neutro"
+    },
+    "lien": {
+      "mon_enfant": "Mi hijo/a",
+      "mon_petit_enfant": "Mi nieto/a",
+      "mon_neveu_ma_niece": "Mi sobrino/a",
+      "mon_filleul_ma_filleule": "Mi ahijado/a",
+      "l_enfant_d_un_e_proche": "El hijo o la hija de alguien cercano",
+      "un_e_adulte_amour_parent_ami_e": "Una persona adulta (pareja, padre o madre, amigo/a…)",
+      "autre": "Otro"
+    },
+    "occasion": {
+      "anniversaire": "Cumpleaños",
+      "noel": "Navidad",
+      "naissance": "Nacimiento",
+      "histoire_du_soir": "Cuento para dormir",
+      "juste_pour_dire_je_t_aime": "Solo para decir te quiero",
+      "autre": "Otra"
+    },
+    "mode": {
+      "title_html": "¿Quién escribe <em>la letra?</em>",
+      "intro": "En los dos casos, recibes tu letra por email para validarla en un clic.",
+      "legend": "Elige quién escribe la letra",
+      "a_title": "La escribimos por ti",
+      "badge": "Recomendado",
+      "a_desc_html": "Cuéntanos sus pasiones, sus seres queridos, una anécdota: escribimos una letra a medida, con rima y fácil de cantar.",
+      "b_title": "Escribo mi propia letra",
+      "b_desc_html": "¿Ya tienes tu texto? Le ponemos música, tal cual o adaptado para que rime."
+    },
+    "story": {
+      "title_html": "Cuéntanos <em>su mundo</em>",
+      "intro_html": "Bastan unos pocos detalles: son los que hacen sonreír a [star] desde la primera escucha.",
+      "passions": "Sus pasiones",
+      "qualites": "Sus cualidades",
+      "max": "3 como máximo",
+      "passion_add": "Añadir otra pasión",
+      "passion_placeholder": "¿Otra pasión?",
+      "qualite_add": "Añadir otra cualidad",
+      "qualite_placeholder": "¿Otra cualidad?",
+      "entourage": "Seres queridos que mencionar",
+      "entourage_help_html": "Hermano, hermana, prima «gemela», peluche, mascota… con sus nombres.",
+      "anecdotes": "Una o dos anécdotas",
+      "anecdotes_help_html": "Ejemplo: da la vuelta al jardín gritando «¡despegue!» antes de cada merienda.",
+      "message_fin": "El mensaje final",
+      "message_fin_help_html": "Ejemplo: te queremos hasta la luna.",
+      "a_eviter": "Qué evitar",
+      "a_eviter_help": "Un tema, un apodo, una palabra…"
+    },
+    "passions": {
+      "les_dinosaures": "Los dinosaurios",
+      "les_licornes": "Los unicornios",
+      "l_espace": "El espacio",
+      "le_foot": "El fútbol",
+      "la_danse": "El baile",
+      "les_animaux": "Los animales",
+      "le_dessin": "El dibujo",
+      "la_musique": "La música",
+      "les_voitures": "Los autos",
+      "la_mer": "El mar",
+      "les_chevaux": "Los caballos",
+      "les_super_heros": "Los superhéroes"
+    },
+    "qualites": {
+      "drole": {
+        "m": "Divertido",
+        "f": "Divertida",
+        "n": "Divertido/a"
+      },
+      "courageux": {
+        "m": "Valiente",
+        "f": "Valiente",
+        "n": "Valiente"
+      },
+      "curieux": {
+        "m": "Curioso",
+        "f": "Curiosa",
+        "n": "Curioso/a"
+      },
+      "genereux": {
+        "m": "Generoso",
+        "f": "Generosa",
+        "n": "Generoso/a"
+      },
+      "calin": {
+        "m": "Cariñoso",
+        "f": "Cariñosa",
+        "n": "Cariñoso/a"
+      },
+      "reveur": {
+        "m": "Soñador",
+        "f": "Soñadora",
+        "n": "Soñador/a"
+      },
+      "malin": {
+        "m": "Astuto",
+        "f": "Astuta",
+        "n": "Astuto/a"
+      },
+      "gentil": {
+        "m": "Amable",
+        "f": "Amable",
+        "n": "Amable"
+      },
+      "plein_d_energie": {
+        "m": "Lleno de energía",
+        "f": "Llena de energía",
+        "n": "Lleno/a de energía"
+      },
+      "creatif": {
+        "m": "Creativo",
+        "f": "Creativa",
+        "n": "Creativo/a"
+      },
+      "doux": {
+        "m": "Dulce",
+        "f": "Dulce",
+        "n": "Dulce"
+      },
+      "bavard": {
+        "m": "Parlanchín",
+        "f": "Parlanchina",
+        "n": "Parlanchín/a"
+      }
+    },
+    "own": {
+      "title_html": "Tu letra, <em>nuestra música</em>",
+      "intro_html": "Escribe solo el texto, sin indicaciones musicales ni partes entre paréntesis: nosotros nos encargamos de cantarlo. Para 2&nbsp;a&nbsp;3&nbsp;minutos: de 4 a 8&nbsp;líneas por estrofa, 4 en el estribillo.",
+      "couplet1": "Estrofa 1",
+      "refrain": "Estribillo",
+      "couplet2": "Estrofa 2",
+      "pont": "Puente",
+      "count_sr": "600 caracteres como máximo.",
+      "chant": "Cómo cantarla",
+      "chanter_tel": "Cantarla tal cual",
+      "chanter_rime": "Adaptarla para que rime",
+      "auteur": "Soy autor o autora de esta letra"
+    },
+    "music": {
+      "title_html": "¿Con qué <em>melodía?</em>",
+      "intro_html": "Elige el ambiente: componemos una música original en ese estilo.",
+      "style": "El estilo",
+      "voix": "La voz",
+      "ton": "El tono",
+      "langue": "El idioma de la canción"
+    },
+    "styles": {
+      "berceuse": {
+        "name": "Canción de cuna",
+        "desc": "Muy suave, para la hora de dormir"
+      },
+      "comptine": {
+        "name": "Canción infantil",
+        "desc": "Sencilla y pegadiza"
+      },
+      "pop": {
+        "name": "Pop",
+        "desc": "Luminosa y alegre"
+      },
+      "pop_rock": {
+        "name": "Pop rock",
+        "desc": "Guitarras y energía"
+      },
+      "rap_enfant": {
+        "name": "Rap infantil",
+        "desc": "Con ritmo y mucho humor"
+      },
+      "variete_francaise": {
+        "name": "Canción francesa",
+        "desc": "Una melodía para tararear"
+      },
+      "reggae_doux": {
+        "name": "Reggae suave",
+        "desc": "Relajado y soleado"
+      },
+      "electro_joyeuse": {
+        "name": "Electro alegre",
+        "desc": "Para bailar en casa"
+      }
+    },
+    "voix": {
+      "feminine": "Femenina",
+      "masculine": "Masculina"
+    },
+    "ton": {
+      "tendre": "Tierno",
+      "rigolo": "Divertido",
+      "epique": "Épico"
+    },
+    "langues": {
+      "fr": "Francés",
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "options": {
+      "title_html": "Opciones <em>y regalo</em>",
+      "intro": "Todo es opcional. Las opciones se suman a tu pack.",
+      "legend": "Las opciones",
+      "v2_detail_html": "¿Qué estilo o qué voz para la 2.ª versión?"
+    },
+    "gift": {
+      "switch_title": "Enviarlo directamente a quien lo recibe",
+      "switch_desc_html": "Un email «Abrir mi regalo» en la fecha que elijas, sin publicidad.",
+      "prenom": "Nombre de quien lo recibe",
+      "email": "Su dirección de email",
+      "email_help": "La de su padre o su madre, si es para un niño o una niña.",
+      "message": "Tu mensaje",
+      "when_html": "¿Cuándo lo enviamos?",
+      "when_ready": "En cuanto esté listo",
+      "when_date": "En una fecha concreta",
+      "date": "Fecha",
+      "time": "Hora",
+      "min_help_html": "La canción se entrega en 48&nbsp;h: el envío se puede programar como muy pronto 48&nbsp;h después del pago.",
+      "sign": "Firmado",
+      "sign_nom": "De tu parte",
+      "sign_anonyme": "Anónimo",
+      "sign_name": "De parte de",
+      "thanks_html": "Permitir que [name] me dé las gracias por email",
+      "thanks_fallback": "la persona que recibe el regalo"
+    },
+    "recap": {
+      "title_html": "Antes de <em>subir el telón</em>",
+      "intro_html": "Revisa tus respuestas: cada bloque se cambia con un clic.",
+      "total": "Total",
+      "pay_note_html": "Pago seguro en el siguiente paso: tarjeta, Apple Pay, Google Pay."
+    },
+    "nav": {
+      "back": "Atrás",
+      "next": "Continuar",
+      "reset": "Borrar mis respuestas y empezar de nuevo",
+      "reset_confirm_html": "¿Borrar todo?",
+      "reset_yes": "Sí, borrar todo",
+      "reset_no": "Cancelar"
+    },
+    "aside": {
+      "label": "Tu pedido",
+      "title": "Tu espectáculo",
+      "point1": "Tu letra para validar en un clic",
+      "point2_html": "Entrega en 48&nbsp;h, o 24&nbsp;h con exprés",
+      "point3_html": "¿Nombre mal pronunciado? Lo corregimos gratis"
+    },
+    "settings": {
+      "eyebrow": "Tu pedido",
+      "heading_html": "Vamos a crear <em>su canción</em>",
+      "note": "Tu letra para validar en un clic · Entrega en 48 h",
+      "chanson_name": "Canción",
+      "chanson_pitch": "Su canción original, con su nombre.",
+      "chanson_features": "Canción de unos 2 a 3 min (MP3)\nPortada ilustrada con su nombre\nPágina de regalo y envío programado",
+      "clip_name": "Videoclip ilustrado animado",
+      "clip_pitch": "Su canción, y su historia en imágenes.",
+      "clip_features": "Todo el pack Canción\nToda la canción en videoclip ilustrado\nEstilo libro de cuentos, letra karaoke",
+      "premium_name": "Premium animación 3D",
+      "premium_pitch": "Tu niño o niña, protagonista de su propia película.",
+      "premium_features": "Todo el pack Canción\nToda la canción en animación 3D\nTu niño o niña en avatar, a partir de una foto",
+      "premium_badge": "El más mágico",
+      "premium_photo_note": "Foto opcional: envíala respondiendo al email de tu letra. Se elimina 30 días después de la entrega.",
+      "express_title": "Exprés 24 h",
+      "express_text": "Entregada en 24 h tras el pago",
+      "version2_title_html": "2.ª versión",
+      "version2_text": "Otro estilo u otra voz",
+      "paroles_title": "Letra ilustrada",
+      "paroles_text": "Para imprimir y enmarcar",
+      "characters_notice": "No mencionamos personajes de dibujos animados ni marcas. Cuéntanos qué le encanta de ellos: lo evocaremos a nuestra manera, como «una princesa de cabellos de oro tan largos que tocan las nubes».",
+      "pronunciation_note": "Comprobamos la pronunciación del nombre antes de la entrega.",
+      "gift_notice": "No se envía nada antes de que la canción esté lista. Hasta entonces, puedes cambiar o cancelar el envío. La dirección de quien lo recibe solo se usa para este regalo.",
+      "gift_thanks_help": "En su página de regalo, un botón «Dar las gracias» le permitirá escribirte a la dirección de email de tu pedido. Esta dirección será visible para cualquier persona que tenga el enlace de la página.",
+      "lyrics_note": "Tu letra llega por email: valídala en un clic o pide un cambio. Si no sabemos nada de ti en 12 h, empezamos la creación.",
+      "lyrics_note_express": "Exprés: te enviamos tu letra por email y la creación empieza enseguida. Si hay un error, responde rápido a ese email.",
+      "waiver_label": "Solicito el suministro inmediato de este contenido digital personalizado y reconozco que pierdo mi derecho de desistimiento",
+      "submit_label": "Confirmar y pagar"
+    },
+    "product": {
+      "eyebrow": "Creación a medida",
+      "button": "Crear su canción",
+      "point_1": "Letra para validar antes de la creación",
+      "point_2": "Entregada en 48 h tras el pago",
+      "point_2_express": "Entregada en 24 h tras el pago",
+      "point_3": "Página de regalo y envío programado"
+    },
+    "cart_page": {
+      "eyebrow": "Tu carrito",
+      "heading": "Todo listo para subir el telón",
+      "waiver_label": "Solicito el suministro inmediato de este contenido digital personalizado y reconozco que pierdo mi derecho de desistimiento"
+    },
+    "js": {
+      "star": "la estrella",
+      "step_of": "Paso {n} de {total}",
+      "step_valuetext": "Paso {n} de {total}: {name}",
+      "next": "Continuar",
+      "next_recap": "Ver el resumen",
+      "back_recap": "Volver al resumen",
+      "back_recap_short": "Resumen",
+      "pay_busy": "Preparando el pago…",
+      "errors_more": "{msg} ({n} respuestas por completar)",
+      "max_passions": "3 pasiones como máximo: quita una para elegir otra.",
+      "max_qualites": "3 cualidades como máximo: quita una para elegir otra.",
+      "counter_limit": "Has llegado al límite de {max} caracteres.",
+      "delay": "la canción se entrega en 48 h",
+      "delay_express": "con la opción Exprés, la canción se entrega en 24 h",
+      "min_help": "{delay}: el envío se puede programar a partir del {moment}.",
+      "date_invalid": "Esta fecha no es válida.",
+      "date_past": "Ese momento ya pasó: elige un envío a partir del {moment}.",
+      "date_early": "Demasiado pronto: {delay}. Elige un envío a partir del {moment}.",
+      "at": "{date} a las {time}",
+      "at_one": "{date} a la {time}",
+      "err_pack": "Elige un pack para continuar.",
+      "err_pack_closed": "Los pedidos abren muy pronto: ahora mismo no hay ningún pack disponible.",
+      "err_prenom": "Escribe su nombre: ¡es la estrella de la canción!",
+      "err_age": "Escribe la edad en números (o déjalo en blanco).",
+      "err_genre": "Elige «él», «ella» o «neutro»: es para concordar la letra.",
+      "err_mode": "Elige quién escribe la letra.",
+      "err_couplet1": "Escribe la estrofa 1.",
+      "err_refrain": "Escribe el estribillo.",
+      "err_couplet2": "Escribe la estrofa 2.",
+      "err_lyrics_max": "{max} caracteres como máximo.",
+      "err_chanter": "Elige: cantarla tal cual o adaptarla para que rime.",
+      "err_auteur": "Marca esta casilla para confirmar que eres autor o autora de esta letra.",
+      "err_histoire": "Cuéntanos al menos una cosa sobre {who}: una pasión, una cualidad, sus seres queridos o una anécdota.",
+      "err_style": "Elige un estilo de música.",
+      "err_voix": "Elige una voz.",
+      "err_ton": "Elige un tono.",
+      "err_langue": "Elige el idioma de la canción.",
+      "err_gift_prenom": "Escribe el nombre de quien recibe el regalo.",
+      "err_gift_email": "Escribe el email de quien recibe el regalo.",
+      "err_gift_email_bad": "Esta dirección parece incompleta (ejemplo: nombre@ejemplo.com).",
+      "err_gift_date": "Elige la fecha de envío.",
+      "err_gift_time": "Elige la hora de envío.",
+      "err_gift_sign": "Indica quién firma el regalo o elige «Anónimo».",
+      "err_waiver": "Marca esta casilla para confirmar el pedido: es obligatoria para un contenido digital personalizado.",
+      "edit": "Cambiar",
+      "edit_aria": "Cambiar: {title}",
+      "r_pack": "Pack",
+      "r_prenom": "Nombre",
+      "r_age": "Edad",
+      "age_value": "{n} años",
+      "r_genre": "Decimos",
+      "r_lien": "Es",
+      "r_occasion": "Ocasión",
+      "other_with": "Otra: {text}",
+      "r_de_la_part": "De parte de",
+      "r_written": "Escrita por",
+      "written_you": "Tú",
+      "written_us": "Tadasong, a partir de tus respuestas",
+      "r_couplet1": "Estrofa 1",
+      "r_refrain": "Estribillo",
+      "r_couplet2": "Estrofa 2",
+      "r_pont": "Puente",
+      "r_chant": "Canto",
+      "chanter_tel": "Tal cual",
+      "chanter_rime": "Adaptada para que rime",
+      "r_passions": "Pasiones",
+      "r_qualites": "Cualidades",
+      "r_proches": "Seres queridos",
+      "r_anecdotes": "Anécdotas",
+      "r_mot_fin": "Mensaje final",
+      "r_a_eviter": "Qué evitar",
+      "r_style": "Estilo",
+      "r_voix": "Voz",
+      "r_ton": "Tono",
+      "r_langue": "Idioma de la canción",
+      "r_options": "Opciones",
+      "options_none": "Ninguna",
+      "opt_price": "{label} (+ {price})",
+      "opt_detail": "{option}: {detail}",
+      "r_envoi": "Envío directo",
+      "envoi_to": "A {prenom} ({email})",
+      "envoi_no": "No: recibes la canción y la regalas tú",
+      "r_quand": "Cuándo",
+      "when_ready": "En cuanto esté listo",
+      "r_signe": "Firmado",
+      "sign_anon": "Anónimo",
+      "sign_from": "De parte de: {name}",
+      "r_remerciement": "Agradecimiento por email",
+      "thanks_anon": "No (regalo anónimo)",
+      "thanks_yes": "Sí: el email de tu pedido será visible en su página de regalo",
+      "thanks_no": "No",
+      "r_message": "Mensaje",
+      "sub_network": "No podemos conectar con la tienda. Revisa tu conexión a internet y vuelve a intentarlo: tus respuestas están guardadas.",
+      "sub_unavailable": "Este pack o esta opción no está a la venta por el momento. Tus respuestas están guardadas: vuelve a intentarlo un poco más tarde.",
+      "sub_422": "El carrito rechazó este pedido. Tus respuestas están guardadas: vuelve a intentarlo y, si vuelve a pasar, escríbenos indicando el código de abajo.",
+      "sub_429": "Demasiados intentos seguidos. Espera unos segundos y vuelve a intentarlo.",
+      "sub_other": "Se produjo un error al preparar tu pedido. Vuelve a intentarlo: tus respuestas están guardadas.",
+      "sub_code": "Código de error: {status} · referencia {id}",
+      "pack_gone": "Este pack ya no está disponible por ahora: elige otro.",
+      "price_was_sr": "Precio habitual:",
+      "price_now_sr": "Precio rebajado:",
+      "restored_pack": "Hemos recuperado tus respuestas. Pack elegido: «{new}» (en lugar de «{old}»): puedes cambiarlo en el paso 1.",
+      "restored_last": "Las respuestas de tu último pedido ya están rellenadas: cámbialas para una nueva canción o bórralas al final de la página.",
+      "sum_name": "Nombre",
+      "sum_age": "Edad",
+      "sum_occasion": "Ocasión",
+      "sum_from": "De parte de",
+      "sum_lyrics": "Letra",
+      "lyrics_us": "La escribimos por ti",
+      "lyrics_own": "Tu propia letra ({chant})",
+      "sum_music": "Música",
+      "sum_language": "Idioma de la canción",
+      "sum_gift": "Envío del regalo",
+      "gift_to": "A {prenom} · {when}",
+      "sum_v2": "2.ª versión",
+      "sum_photo": "Foto",
+      "photo_note": "Opcional: envíala respondiendo al email de la letra",
+      "for_song": "Canción para"
+    }
+  }
+}

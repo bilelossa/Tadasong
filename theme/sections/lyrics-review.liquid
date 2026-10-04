@@ -13,7 +13,11 @@
     (paroles.js redémarre la section quand l'éditeur la recharge).
   - Un 2e lien ouvert dans le même onglet (seul #c=… change) : paroles.js recharge la page, ce script relit le jeton.
   - Moteurs de recherche : la page porte le métachamp seo.hidden = 1 (noindex/nofollow ajoutés par Shopify).
-  Textes : {prenom} = prénom de l'enfant, {titre} = titre de la chanson, {n} = nombre, {date} = date et heure.
+  Textes : fichiers de langue du thème (paroles.*), dans la langue de la page (/pages/mes-paroles en français,
+  /en/pages/mes-paroles, /es/pages/mes-paroles) ; {prenom} = prénom de l'enfant, {titre} = titre de la chanson,
+  {n} = nombre, {date} = date et heure. Seuls l'adresse du Worker et l'email de secours restent des réglages.
+  Langue : passée à paroles.js (config « lang ») pour les dates, l'élision (français seulement) et l'en-tête
+  X-Tadasong-Langue envoyé au Worker.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -26,7 +30,15 @@
   endunless
   assign email = s.contact_email | strip | default: 'bonjour@tadasong.com'
   assign email_href = email | prepend: 'mailto:'
-  assign title_fallback = s.title_fallback | strip | default: 'Les paroles de votre chanson'
+  assign title_fallback = 'paroles.title_fallback' | t
+  assign pl_lang = request.locale.iso_code | slice: 0, 2 | downcase
+  assign pl_examples = 'paroles.example_1' | t | append: '|§|'
+  assign pl_ex = 'paroles.example_2' | t
+  assign pl_examples = pl_examples | append: pl_ex | append: '|§|'
+  assign pl_ex = 'paroles.example_3' | t
+  assign pl_examples = pl_examples | append: pl_ex | append: '|§|'
+  assign pl_ex = 'paroles.example_4' | t
+  assign pl_examples = pl_examples | append: pl_ex
 -%}
 <script>
   /* Jeton du lien : lu SEULEMENT après # (#c=…), puis effacé de l'adresse avant tout le reste (ni historique ni statistiques).
@@ -58,26 +70,22 @@
       <svg class="page-hero-beam" viewBox="14 28 72 70"><defs><linearGradient id="g-pl-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98B"/><stop offset=".55" stop-color="#EDB445" stop-opacity=".7"/><stop offset="1" stop-color="#EDB445" stop-opacity=".15"/></linearGradient></defs><use href="#beam-path" fill="url(#g-pl-beam)"/></svg>
     </div>
     <div class="container page-hero-inner">
-      {%- if s.eyebrow != blank %}
-      <p class="eyebrow eyebrow--gold">{{ s.eyebrow | escape }}</p>
-      {%- endif %}
-      <h1 class="page-title pl-title" id="pl-title" data-pl-title>{{ title_fallback | escape }}</h1>
-      {%- if s.lead != blank %}
-      <p class="lead pl-lead" data-pl-lead>{{ s.lead | escape }}</p>
-      {%- endif %}
+      <p class="eyebrow eyebrow--gold">{{ 'paroles.eyebrow' | t }}</p>
+      <h1 class="page-title pl-title" id="pl-title" data-pl-title>{{ title_fallback }}</h1>
+      <p class="lead pl-lead" data-pl-lead>{{ 'paroles.lead' | t }}</p>
     </div>
   </section>
 
   <section class="pl-body" aria-labelledby="pl-conv-title">
     <div class="container pl-wrap">
-      <h2 class="sr-only" id="pl-conv-title">Votre conversation avec Tadasong</h2>
+      <h2 class="sr-only" id="pl-conv-title">{{ 'paroles.conv_title' | t }}</h2>
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-pl-live></p>
 
       <div class="pl-msg pl-msg--tada pl-loading" data-pl-loading>
         <span class="pl-avatar" aria-hidden="true"><svg viewBox="4 6 92 92"><use href="#sym"/></svg></span>
         <div class="pl-content">
           <p class="pl-who">Tadasong</p>
-          <p class="pl-bubble pl-typing"><span class="pl-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Chargement de vos paroles…</span></p>
+          <p class="pl-bubble pl-typing"><span class="pl-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>{{ 'paroles.loading' | t }}</span></p>
         </div>
       </div>
 
@@ -86,25 +94,25 @@
       <div class="pl-panel" data-pl-panel hidden>
         <div class="pl-choice" data-pl-choice>
           <div class="pl-actions">
-            <button class="btn btn-prune btn-lg" type="button" data-pl-validate><span>{{ s.validate_label | escape | replace: '✅', '<span aria-hidden="true">✅</span>' }}</span></button>
-            <button class="btn btn-ghost btn-lg" type="button" aria-expanded="false" aria-controls="pl-form" data-pl-change><span>{{ s.change_label | escape | replace: '✏️', '<span aria-hidden="true">✏️</span>' }}</span></button>
+            <button class="btn btn-prune btn-lg" type="button" data-pl-validate><span>{{ 'paroles.validate_label' | t | replace: '✅', '<span aria-hidden="true">✅</span>' }}</span></button>
+            <button class="btn btn-ghost btn-lg" type="button" aria-expanded="false" aria-controls="pl-form" data-pl-change><span>{{ 'paroles.change_label' | t | replace: '✏️', '<span aria-hidden="true">✏️</span>' }}</span></button>
           </div>
           <p class="form-message form-message--error pl-error-inline" role="alert" data-pl-choice-error hidden></p>
         </div>
 
         <form class="pl-form" id="pl-form" data-pl-form hidden novalidate>
-          <label class="pl-form-label" for="pl-demande">{{ s.form_label | escape }}</label>
-          <p class="pl-form-help" id="pl-demande-aide" data-pl-form-help>{{ s.form_help | escape }}</p>
-          <p class="pl-form-team" id="pl-demande-equipe" data-pl-form-team hidden>{{ s.last_note | escape }}</p>
-          {%- assign examples = s.examples | strip | newline_to_br | split: '<br />' -%}
+          <label class="pl-form-label" for="pl-demande">{{ 'paroles.form_label' | t }}</label>
+          <p class="pl-form-help" id="pl-demande-aide" data-pl-form-help>{{ 'paroles.form_help' | t }}</p>
+          <p class="pl-form-team" id="pl-demande-equipe" data-pl-form-team hidden>{{ 'paroles.last_note' | t }}</p>
+          {%- assign examples = pl_examples | split: '|§|' -%}
           {%- if examples.size > 0 %}
           <div class="pl-examples-wrap" data-pl-examples>
-            <p class="pl-examples-title" id="pl-exemples-titre">{{ s.examples_title | escape }}</p>
+            <p class="pl-examples-title" id="pl-exemples-titre">{{ 'paroles.examples_title' | t }}</p>
             <ul class="pl-examples" aria-labelledby="pl-exemples-titre">
               {%- for ex in examples %}
                 {%- assign ex_txt = ex | strip -%}
                 {%- if ex_txt != blank %}
-              <li><button class="pl-example" type="button" data-pl-example>{{ ex_txt | escape }}</button></li>
+              <li><button class="pl-example" type="button" data-pl-example>{{ ex_txt }}</button></li>
                 {%- endif -%}
               {%- endfor %}
             </ul>
@@ -114,10 +122,10 @@
           <p class="pl-count" id="pl-demande-compte" data-pl-count>0 / 500</p>
           <p class="form-message form-message--error pl-error-inline" role="alert" data-pl-form-error hidden></p>
           <div class="pl-form-actions">
-            <button class="btn btn-prune btn-lg" type="submit" data-pl-send data-label="{{ s.send_label | escape }}" data-label-team="{{ s.send_team_label | escape }}">{{ s.send_label | escape }}</button>
-            <button class="btn btn-ghost" type="button" data-pl-cancel>{{ s.cancel_label | default: 'Annuler' | escape }}</button>
+            <button class="btn btn-prune btn-lg" type="submit" data-pl-send data-label="{{ 'paroles.send_label' | t }}" data-label-team="{{ 'paroles.send_team_label' | t }}">{{ 'paroles.send_label' | t }}</button>
+            <button class="btn btn-ghost" type="button" data-pl-cancel>{{ 'paroles.cancel_label' | t }}</button>
           </div>
-          <p class="pl-form-note" data-pl-form-note>{{ s.form_note | escape }}</p>
+          <p class="pl-form-note" data-pl-form-note>{{ 'paroles.form_note' | t }}</p>
         </form>
 
         <div class="pl-meta">
@@ -131,54 +139,96 @@
         <h2 class="pl-error-title" data-pl-error-title></h2>
         <p class="pl-error-text" data-pl-error-text></p>
         <div class="pl-error-actions">
-          <button class="btn btn-prune" type="button" data-pl-retry hidden>Réessayer</button>
-          <a class="btn btn-ghost" href="{{ email_href | escape }}">{{ s.email_label | escape }}</a>
+          <button class="btn btn-prune" type="button" data-pl-retry hidden>{{ 'paroles.retry' | t }}</button>
+          <a class="btn btn-ghost" href="{{ email_href | escape }}">{{ 'paroles.email_label' | t }}</a>
         </div>
       </div>
 
       <noscript>
         <div class="card pl-error">
-          <h2 class="pl-error-title">Vos paroles ont besoin de JavaScript</h2>
-          <p class="pl-error-text">Activez JavaScript pour les afficher, ou répondez simplement à l’email des paroles.</p>
+          <h2 class="pl-error-title">{{ 'paroles.nojs_title' | t }}</h2>
+          <p class="pl-error-text">{{ 'paroles.nojs_text' | t }}</p>
         </div>
       </noscript>
 
       <p class="pl-help">
         <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
-        <span>{{ s.help_text | escape }} <a href="{{ email_href | escape }}">{{ s.email_label | escape }}</a> <span class="nowrap">({{ email | escape }})</span></span>
+        <span>{{ 'paroles.help_text' | t }} <a href="{{ email_href | escape }}">{{ 'paroles.email_label' | t }}</a> <span class="nowrap">({{ email | escape }})</span></span>
       </p>
     </div>
   </section>
 
-  {%- comment -%} Textes repris par paroles.js (les messages plus rares sont écrits dans paroles.js, objet DEF) {%- endcomment -%}
+  {%- comment -%} Textes repris par paroles.js, dans la langue de la page (paroles.js garde le français, objet DEF, en secours) {%- endcomment -%}
   <script type="application/json" data-pl-config>
     {
       "worker": {{ worker | json }},
       "email": {{ email | json }},
+      "lang": {{ pl_lang | json }},
       "t": {
-        "title": {{ s.title | json }},
-        "titleFallback": {{ title_fallback | json }},
-        "intro": {{ s.intro | json }},
-        "questionsTitle": {{ s.questions_title | json }},
-        "newVersion": {{ s.new_version | json }},
-        "teamVersion": {{ s.team_version | json }},
-        "revert": {{ s.revert_label | json }},
-        "validatedMsg": {{ s.validated_msg | json }},
-        "thanks": {{ s.thanks | json }},
-        "thanksNoDate": {{ s.thanks_nodate | json }},
-        "thanksSub": {{ s.thanks_sub | json }},
-        "locked": {{ s.locked_note | json }},
-        "human": {{ s.human | json }},
-        "working": {{ s.working | json }},
-        "workingSub": {{ s.working_sub | json }},
-        "counter": {{ s.counter_label | json }},
-        "window": {{ s.window_note | json }},
-        "windowGeneric": {{ s.window_generic | json }},
-        "express": {{ s.express_note | json }},
-        "errLinkTitle": {{ s.err_link_title | json }},
-        "errLinkText": {{ s.err_link_text | json }},
-        "errExpiredText": {{ s.err_expired_text | json }},
-        "errDownText": {{ s.err_down_text | json }}
+        "title": {{ 'paroles.title' | t | json }},
+        "titleFallback": {{ 'paroles.title_fallback' | t | json }},
+        "intro": {{ 'paroles.intro' | t | json }},
+        "questionsTitle": {{ 'paroles.questions_title' | t | json }},
+        "newVersion": {{ 'paroles.new_version' | t | json }},
+        "teamVersion": {{ 'paroles.team_version' | t | json }},
+        "changes": {{ 'paroles.changes' | t | json }},
+        "legend": {{ 'paroles.legend' | t | json }},
+        "revert": {{ 'paroles.revert' | t | json }},
+        "pickOld": {{ 'paroles.pick_old' | t | json }},
+        "oldSummary": {{ 'paroles.old_summary' | t | json }},
+        "revertedAsk": {{ 'paroles.reverted_ask' | t | json }},
+        "reverted": {{ 'paroles.reverted' | t | json }},
+        "revertedNoSrc": {{ 'paroles.reverted_no_src' | t | json }},
+        "lostDemande": {{ 'paroles.lost_demande' | t | json }},
+        "validatedMsg": {{ 'paroles.validated_msg' | t | json }},
+        "thanks": {{ 'paroles.thanks' | t | json }},
+        "thanksNoDate": {{ 'paroles.thanks_no_date' | t | json }},
+        "thanksSub": {{ 'paroles.thanks_sub' | t | json }},
+        "locked": {{ 'paroles.locked' | t | json }},
+        "lockedAfter": {{ 'paroles.locked_after' | t | json }},
+        "lockedAfterExpress": {{ 'paroles.locked_after_express' | t | json }},
+        "human": {{ 'paroles.human' | t | json }},
+        "revoirNote": {{ 'paroles.revoir_note' | t | json }},
+        "working": {{ 'paroles.working' | t | json }},
+        "workingSub": {{ 'paroles.working_sub' | t | json }},
+        "workingLong": {{ 'paroles.working_long' | t | json }},
+        "pollLost": {{ 'paroles.poll_lost' | t | json }},
+        "counter": {{ 'paroles.counter' | t | json }},
+        "counterNone": {{ 'paroles.counter_none' | t | json }},
+        "window": {{ 'paroles.window' | t | json }},
+        "windowGeneric": {{ 'paroles.window_generic' | t | json }},
+        "windowPast": {{ 'paroles.window_past' | t | json }},
+        "express": {{ 'paroles.express' | t | json }},
+        "you": {{ 'paroles.you' | t | json }},
+        "notSent": {{ 'paroles.not_sent' | t | json }},
+        "tooLate": {{ 'paroles.too_late' | t | json }},
+        "tooLateTeam": {{ 'paroles.too_late_team' | t | json }},
+        "loaded": {{ 'paroles.loaded' | t | json }},
+        "errLinkTitle": {{ 'paroles.err_link_title' | t | json }},
+        "errLinkText": {{ 'paroles.err_link_text' | t | json }},
+        "errExpiredTitle": {{ 'paroles.err_expired_title' | t | json }},
+        "errExpiredText": {{ 'paroles.err_expired_text' | t | json }},
+        "errNetworkTitle": {{ 'paroles.err_network_title' | t | json }},
+        "errNetworkText": {{ 'paroles.err_network_text' | t | json }},
+        "errDownTitle": {{ 'paroles.err_down_title' | t | json }},
+        "errDownText": {{ 'paroles.err_down_text' | t | json }},
+        "errCancelTitle": {{ 'paroles.err_cancel_title' | t | json }},
+        "errCancelText": {{ 'paroles.err_cancel_text' | t | json }},
+        "errShort": {{ 'paroles.err_short' | t | json }},
+        "errPlaceholder": {{ 'paroles.err_placeholder' | t | json }},
+        "errSendLost": {{ 'paroles.err_send_lost' | t | json }},
+        "errSendOffline": {{ 'paroles.err_send_offline' | t | json }},
+        "errSendUnknown": {{ 'paroles.err_send_unknown' | t | json }},
+        "errBusy": {{ 'paroles.err_busy' | t | json }},
+        "errStale": {{ 'paroles.err_stale' | t | json }},
+        "errAction": {{ 'paroles.err_action' | t | json }},
+        "demoNote": {{ 'paroles.demo_note' | t | json }},
+        "modified": {{ 'paroles.modified' | t | json }},
+        "sheetLabel": {{ 'paroles.sheet_label' | t | json }},
+        "sameAsAbove": {{ 'paroles.same_as_above' | t | json }},
+        "versionTag": {{ 'paroles.version_tag' | t | json }},
+        "linesChangedOne": {{ 'paroles.lines_changed_one' | t | json }},
+        "linesChangedOther": {{ 'paroles.lines_changed_other' | t | json }}
       }
     }
   </script>
@@ -189,53 +239,10 @@
   "name": "Espace paroles",
   "class": "pl-section",
   "settings": [
-    { "type": "paragraph", "content": "Page privée où le client relit, valide ou fait modifier ses paroles. Elles viennent du Worker : jamais dans la page. Textes : {prenom} = prénom de l’enfant, {n} = nombre, {date} = date et heure. Messages plus rares : assets/paroles.js." },
+    { "type": "paragraph", "content": "Page privée où le client relit, valide ou fait modifier ses paroles. Elles viennent du Worker : jamais dans la page. Tous les textes de la page sont dans les fichiers de langue du thème (paroles.*), en français, anglais et espagnol ({prenom} = prénom de l’enfant, {n} = nombre, {date} = date et heure)." },
     { "type": "header", "content": "Branchement" },
     { "type": "text", "id": "worker_url", "label": "Adresse du Worker (https://…workers.dev)", "info": "Donnée après le déploiement du Worker. Vide = « Service indisponible ». http://localhost seulement pour les essais avec wrangler dev." },
-    { "type": "text", "id": "contact_email", "label": "Email de secours", "default": "bonjour@tadasong.com" },
-    { "type": "header", "content": "En-tête" },
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Vos paroles" },
-    { "type": "text", "id": "title", "label": "Titre ({prenom} en or)", "default": "Les paroles de la chanson de {prenom}" },
-    { "type": "text", "id": "title_fallback", "label": "Titre avant chargement ou en cas d’erreur", "default": "Les paroles de votre chanson" },
-    { "type": "textarea", "id": "lead", "label": "Texte sous le titre", "default": "Tout vous plaît ? Validez, et la création est lancée. Un détail à changer ? Dites-le ici : la nouvelle version arrive en quelques secondes." },
-    { "type": "header", "content": "Conversation" },
-    { "type": "textarea", "id": "intro", "label": "Premier message ({prenom})", "default": "Bonjour ! Voici les paroles de la chanson de {prenom}. Lisez-les à voix haute si vous pouvez : c’est ainsi qu’elles seront chantées." },
-    { "type": "text", "id": "questions_title", "label": "Titre des questions (prononciation…)", "default": "Une petite vérification avant de commencer" },
-    { "type": "text", "id": "validate_label", "label": "Bouton valider", "info": "Les émojis ✅ et ✏️ ne sont pas lus par les lecteurs d’écran.", "default": "C’est parfait ✅ — lancer la création" },
-    { "type": "text", "id": "change_label", "label": "Bouton changer", "default": "Je voudrais changer quelque chose ✏️" },
-    { "type": "text", "id": "counter_label", "label": "Compteur ({n} = retouches restantes)", "default": "Retouches restantes : {n}" },
-    { "type": "text", "id": "window_note", "label": "Mention fenêtre de 12 h ({date})", "default": "Sans réponse de votre part avant le {date}, nous lançons la création avec ces paroles." },
-    { "type": "text", "id": "window_generic", "label": "Mention fenêtre de 12 h, sans date", "info": "Utilisée quand le Worker ne donne pas l’heure limite (fin_effective).", "default": "Sans réponse de votre part, la création démarre 12 h après l’envoi de vos paroles." },
-    { "type": "text", "id": "express_note", "label": "Mention commande express", "default": "Commande express : la création démarre tout de suite. Une erreur ? Dites-le-nous vite." },
-    { "type": "header", "content": "Demande de changement" },
-    { "type": "text", "id": "form_label", "label": "Question", "default": "Que voulez-vous changer ?" },
-    { "type": "text", "id": "form_help", "label": "Aide sous la question", "default": "Dites-nous où (couplet, refrain…) et quoi. Pas d’adresse, d’email ni de téléphone." },
-    { "type": "text", "id": "examples_title", "label": "Titre des exemples", "default": "Par exemple (touchez, puis complétez) :" },
-    { "type": "textarea", "id": "examples", "label": "Exemples (un par ligne, [ ] = à compléter)", "info": "Le texte entre crochets est sélectionné quand le client touche l’exemple ; une demande qui le contient encore n’est pas envoyée.", "default": "Ajouter [le nom du doudou] dans le 2e couplet\nLe prénom se prononce «\u00a0[comme ceci]\u00a0»\nRemplacer «\u00a0[ce mot]\u00a0» par «\u00a0[cet autre mot]\u00a0»\nUn refrain plus rigolo" },
-    { "type": "text", "id": "send_label", "label": "Bouton envoyer", "default": "Envoyer ma demande" },
-    { "type": "text", "id": "send_team_label", "label": "Bouton envoyer (plus de retouches)", "default": "Envoyer à l’équipe" },
-    { "type": "text", "id": "cancel_label", "label": "Bouton annuler", "default": "Annuler" },
-    { "type": "text", "id": "form_note", "label": "Note sous le formulaire", "default": "Notre IA réécrit vos paroles en quelques secondes, en suivant nos règles d’écriture." },
-    { "type": "text", "id": "last_note", "label": "Message quand il n’y a plus de retouches", "default": "Vos retouches automatiques sont utilisées : cette demande ira à notre équipe, qui vous répondra par email." },
-    { "type": "header", "content": "Réponses de Tadasong" },
-    { "type": "text", "id": "working", "label": "Pendant la réécriture", "default": "Tadasong réécrit vos paroles…" },
-    { "type": "text", "id": "working_sub", "label": "Pendant la réécriture : précision", "default": "En général, moins de 30 secondes." },
-    { "type": "text", "id": "new_version", "label": "Nouvelle version par l’IA ({n})", "default": "Voici la version {n}. Les changements sont surlignés." },
-    { "type": "text", "id": "team_version", "label": "Nouvelle version par l’équipe ({n})", "default": "Notre équipe a préparé la version {n}. Les changements sont surlignés." },
-    { "type": "text", "id": "revert_label", "label": "Bouton revenir", "default": "Revenir à la version précédente" },
-    { "type": "text", "id": "validated_msg", "label": "Message du client quand il valide", "default": "C’est parfait ✅" },
-    { "type": "text", "id": "thanks", "label": "Après validation ({date})", "default": "Merci ! La création est lancée. Livraison prévue au plus tard le {date}." },
-    { "type": "text", "id": "thanks_nodate", "label": "Après validation, sans date connue", "info": "Utilisé quand le Worker ne donne pas la date de livraison (livraison_effective).", "default": "Merci ! La création est lancée : votre chanson arrive dans le délai promis." },
-    { "type": "text", "id": "thanks_sub", "label": "Après validation : précision", "default": "Vous recevrez un email «\u00a0Ta-da\u00a0!\u00a0» dès que la chanson sera prête." },
-    { "type": "text", "id": "locked_note", "label": "Création déjà commencée", "default": "La création de votre chanson a commencé avec ces paroles. Une question ? Écrivez-nous." },
-    { "type": "text", "id": "human", "label": "Reprise par l’équipe", "default": "Notre équipe reprend votre demande et vous écrit très vite par email." },
-    { "type": "header", "content": "Aide et erreurs" },
-    { "type": "text", "id": "help_text", "label": "Ligne d’aide en bas", "default": "Vous préférez nous écrire ?" },
-    { "type": "text", "id": "email_label", "label": "Lien email", "default": "Répondre par email" },
-    { "type": "text", "id": "err_link_title", "label": "Lien invalide : titre", "default": "Ce lien ne fonctionne pas" },
-    { "type": "textarea", "id": "err_link_text", "label": "Lien invalide : texte", "default": "Il est incomplet ou n’est plus valable. Ouvrez le lien de l’email des paroles, ou écrivez-nous : nous vous répondons vite." },
-    { "type": "textarea", "id": "err_expired_text", "label": "Lien expiré : texte", "default": "Pour toute question sur vos paroles, écrivez-nous : nous vous répondons vite." },
-    { "type": "textarea", "id": "err_down_text", "label": "Service indisponible : texte", "default": "Réessayez dans quelques minutes, ou répondez simplement à l’email des paroles." }
+    { "type": "text", "id": "contact_email", "label": "Email de secours", "default": "bonjour@tadasong.com" }
   ]
 }
 {% endschema %}

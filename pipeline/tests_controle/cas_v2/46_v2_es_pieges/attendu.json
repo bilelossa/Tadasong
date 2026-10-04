@@ -1,0 +1,31 @@
+{
+  "description": "Espagnol, pièges : balises en espagnol ([Estrofa 1], [Coro], [Puente], [Coro final]), « 6 años » en chiffres, une « araña » alors que le client a écrit « nada de arañas », Patrulla Canina chantée, style « French » sans « native Spanish pronunciation ».",
+  "code": 1,
+  "json": {
+    "langue": "es"
+  },
+  "doit_contenir": {
+    "a_corriger": [
+      "balises.traduite",
+      "nombres",
+      "age",
+      "a_eviter",
+      "marques",
+      "style.prononciation",
+      "style.langue"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "prenom",
+      "occasion",
+      "accords",
+      "entourage"
+    ]
+  },
+  "suggestions_contiennent": [
+    "seis años",
+    "[Verse 1]",
+    "[Final Chorus]"
+  ]
+}

@@ -7,19 +7,172 @@
      ligne de la chanson) puis /cart/update.js (attributs : renonciation, cadeau), puis
      redirection vers /checkout. Le panier n'est jamais vidé : seules les lignes de CETTE
      commande (même _commande_id) sont remplacées ;
-   - redémarre tout seul quand l'éditeur de thème recharge la section. */
+   - redémarre tout seul quand l'éditeur de thème recharge la section.
+   Langues (04/10/2026) : fr (principale), en, es.
+   - textes lus dans le bloc JSON [data-quiz-i18n] rendu par le Liquid (repli : FR_TEXTS ci-dessous) ;
+   - chaque choix de liste a pour valeur un code stable (slug du libellé français), le libellé est dans data-label ;
+   - ligne de la chanson « v2 » : propriétés cachées (_v, _langue, _prenom, _style…) lues par le pipeline, plus
+     les propriétés visibles d'avant en français, ou un court résumé traduit en anglais / espagnol ;
+   - brouillon local en v2 ('tadasong:creer:v2'), avec reprise des anciennes réponses v1 (libellés français). */
 (function () {
   'use strict';
 
   // Le fichier peut être exécuté deux fois (éditeur de thème) : une seule copie du module.
   if (window.TadasongQuiz) { window.TadasongQuiz.scan(document); return; }
 
-  var STORE_KEY = 'tadasong:creer:v1';
+  var STORE_KEY = 'tadasong:creer:v2';
+  var OLD_STORE_KEY = 'tadasong:creer:v1'; // brouillons d'avant les codes (valeurs = libellés français)
   var MAX_AGE = 30 * 24 * 3600 * 1000; // réponses oubliées après 30 jours
   var TOTAL = 7;
   var MAX_CHIPS = 3;
   var LYRICS_MAX = 600;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Textes français de secours (mêmes valeurs que les clés « quiz.* » de theme-i18n/quiz.fr.json) :
+     utilisés si le bloc [data-quiz-i18n] manque, est illisible ou si une clé n'y est pas traduite. */
+  var FR_TEXTS = {
+    "steps.pack": "Le pack",
+    "steps.who": "Pour qui",
+    "steps.lyrics": "Les paroles",
+    "steps.story": "Son histoire",
+    "steps.own": "Vos paroles",
+    "steps.music": "La musique",
+    "steps.options": "Options et cadeau",
+    "steps.recap": "Récapitulatif",
+    "langues.fr": "Français",
+    "langues.en": "Anglais",
+    "langues.es": "Espagnol",
+    "js.star": "la star",
+    "js.step_of": "Étape {n} sur {total}",
+    "js.step_valuetext": "Étape {n} sur {total} : {name}",
+    "js.next": "Continuer",
+    "js.next_recap": "Voir le récapitulatif",
+    "js.back_recap": "Revenir au récapitulatif",
+    "js.back_recap_short": "Récapitulatif",
+    "js.pay_busy": "Préparation du paiement…",
+    "js.errors_more": "{msg} ({n} réponses à compléter)",
+    "js.max_passions": "3 passions maximum : retirez-en une pour en choisir une autre.",
+    "js.max_qualites": "3 qualités maximum : retirez-en une pour en choisir une autre.",
+    "js.counter_limit": "Limite de {max} caractères atteinte.",
+    "js.delay": "la chanson est livrée en 48\u00a0h",
+    "js.delay_express": "avec l’option Express, la chanson est livrée en 24\u00a0h",
+    "js.min_help": "{delay}\u00a0: l’envoi peut être programmé à partir du {moment}.",
+    "js.date_invalid": "Cette date n’est pas valide.",
+    "js.date_past": "Ce moment est déjà passé : choisissez un envoi à partir du {moment}.",
+    "js.date_early": "Trop tôt : {delay}. Choisissez un envoi à partir du {moment}.",
+    "js.at": "{date} à {time}",
+    "js.at_one": "{date} à {time}",
+    "js.err_pack": "Choisissez un pack pour continuer.",
+    "js.err_pack_closed": "Les commandes ouvrent très bientôt : aucun pack n’est disponible pour le moment.",
+    "js.err_prenom": "Indiquez son prénom : c’est la star de la chanson !",
+    "js.err_age": "Indiquez un âge en chiffres (ou laissez vide).",
+    "js.err_genre": "Choisissez « il », « elle » ou « neutre » : c’est pour accorder les paroles.",
+    "js.err_mode": "Choisissez qui écrit les paroles.",
+    "js.err_couplet1": "Écrivez le couplet 1.",
+    "js.err_refrain": "Écrivez le refrain.",
+    "js.err_couplet2": "Écrivez le couplet 2.",
+    "js.err_lyrics_max": "{max} caractères maximum.",
+    "js.err_chanter": "Choisissez : chanter tel quel, ou adapter pour la rime.",
+    "js.err_auteur": "Cochez cette case pour confirmer que vous êtes l’auteur de ces paroles.",
+    "js.err_histoire": "Dites-nous au moins une chose sur {who} : une passion, une qualité, ses proches ou une anecdote.",
+    "js.err_style": "Choisissez un style de musique.",
+    "js.err_voix": "Choisissez une voix.",
+    "js.err_ton": "Choisissez un ton.",
+    "js.err_langue": "Choisissez la langue de la chanson.",
+    "js.err_gift_prenom": "Indiquez le prénom du destinataire.",
+    "js.err_gift_email": "Indiquez l’adresse email du destinataire.",
+    "js.err_gift_email_bad": "Cette adresse semble incomplète (exemple : prenom@exemple.fr).",
+    "js.err_gift_date": "Choisissez la date d’envoi.",
+    "js.err_gift_time": "Choisissez l’heure d’envoi.",
+    "js.err_gift_sign": "Indiquez qui signe le cadeau, ou choisissez « Anonyme ».",
+    "js.err_waiver": "Cochez cette case pour valider la commande : elle est obligatoire pour un contenu numérique personnalisé.",
+    "js.edit": "Modifier",
+    "js.edit_aria": "Modifier : {title}",
+    "js.r_pack": "Pack",
+    "js.r_prenom": "Prénom",
+    "js.r_age": "Âge",
+    "js.age_value": "{n} ans",
+    "js.r_genre": "On dit",
+    "js.r_lien": "C’est",
+    "js.r_occasion": "Occasion",
+    "js.other_with": "Autre : {text}",
+    "js.r_de_la_part": "De la part de",
+    "js.r_written": "Écrites par",
+    "js.written_you": "Vous",
+    "js.written_us": "Tadasong, d’après vos réponses",
+    "js.r_couplet1": "Couplet 1",
+    "js.r_refrain": "Refrain",
+    "js.r_couplet2": "Couplet 2",
+    "js.r_pont": "Pont",
+    "js.r_chant": "Chant",
+    "js.chanter_tel": "Tel quel",
+    "js.chanter_rime": "Adapter pour la rime",
+    "js.r_passions": "Passions",
+    "js.r_qualites": "Qualités",
+    "js.r_proches": "Proches",
+    "js.r_anecdotes": "Anecdotes",
+    "js.r_mot_fin": "Mot de la fin",
+    "js.r_a_eviter": "À éviter",
+    "js.r_style": "Style",
+    "js.r_voix": "Voix",
+    "js.r_ton": "Ton",
+    "js.r_langue": "Langue de la chanson",
+    "js.r_options": "Options",
+    "js.options_none": "Aucune",
+    "js.opt_price": "{label} (+ {price})",
+    "js.opt_detail": "{option} : {detail}",
+    "js.r_envoi": "Envoi direct",
+    "js.envoi_to": "À {prenom} ({email})",
+    "js.envoi_no": "Non : vous recevez la chanson et l’offrez vous-même",
+    "js.r_quand": "Quand",
+    "js.when_ready": "Dès que c’est prêt",
+    "js.r_signe": "Signé",
+    "js.sign_anon": "Anonyme",
+    "js.sign_from": "De la part de : {name}",
+    "js.r_remerciement": "Remerciement par email",
+    "js.thanks_anon": "Non (cadeau anonyme)",
+    "js.thanks_yes": "Oui : l’email de votre commande sera visible sur sa page cadeau",
+    "js.thanks_no": "Non",
+    "js.r_message": "Message",
+    "js.sub_network": "Impossible de joindre la boutique. Vérifiez votre connexion internet, puis réessayez : vos réponses sont gardées.",
+    "js.sub_unavailable": "Ce pack ou cette option n’est pas disponible à la vente pour le moment. Vos réponses sont gardées : réessayez un peu plus tard.",
+    "js.sub_422": "Le panier a refusé cette commande. Vos réponses sont gardées : réessayez, et si cela recommence, écrivez-nous en indiquant le code ci-dessous.",
+    "js.sub_429": "Trop de tentatives d’un coup. Patientez quelques secondes, puis réessayez.",
+    "js.sub_other": "Une erreur est survenue pendant la préparation de votre commande. Réessayez : vos réponses sont gardées.",
+    "js.sub_code": "Code d’erreur : {status} · référence {id}",
+    "js.pack_gone": "Ce pack n’est plus disponible pour le moment : choisissez-en un autre.",
+    "js.price_was_sr": "Prix habituel\u00a0:",
+    "js.price_now_sr": "Prix réduit\u00a0:",
+    "js.restored_pack": "Vos réponses ont été retrouvées. Pack choisi : « {new} » (au lieu de « {old} ») : vous pouvez le changer à l’étape 1.",
+    "js.restored_last": "Les réponses de votre dernière commande sont pré-remplies : modifiez-les pour une nouvelle chanson, ou effacez-les en bas de page.",
+    "js.sum_name": "Prénom",
+    "js.sum_age": "Âge",
+    "js.sum_occasion": "Occasion",
+    "js.sum_from": "De la part de",
+    "js.sum_lyrics": "Paroles",
+    "js.lyrics_us": "On écrit pour vous",
+    "js.lyrics_own": "Vos paroles ({chant})",
+    "js.sum_music": "Musique",
+    "js.sum_language": "Langue de la chanson",
+    "js.sum_gift": "Envoi cadeau",
+    "js.gift_to": "À {prenom} · {when}",
+    "js.sum_v2": "2e version",
+    "js.sum_photo": "Photo",
+    "js.photo_note": "Facultative, à envoyer en réponse à l’email des paroles",
+    "js.for_song": "Pour la chanson de"
+  };
+
+  // code stable d'un libellé français (même règle que le pipeline) : « Un·e adulte » → « un-e-adulte »
+  function slugify(s) {
+    s = String(s || '');
+    try { s = s.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  // langue du site : fr (principale), en ou es ; toute autre langue suit le français
+  function normLang(code) {
+    var l = String(code || '').slice(0, 2).toLowerCase();
+    return l === 'en' || l === 'es' ? l : 'fr';
+  }
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -73,10 +226,47 @@
       closed: $('[data-closed]', form),
       nav: $('[data-nav]', form)
     };
-    var payDefault = ui.payLabel ? ui.payLabel.textContent : 'Valider et payer';
+    var payDefault = ui.payLabel ? ui.payLabel.textContent : '';
     var restoredTextEl = $('[data-restored-text]', form);
     var restoredDefault = restoredTextEl ? restoredTextEl.textContent : '';
     var designMode = root.getAttribute('data-design-mode') === 'true';
+
+    /* ------------------------------------------------------------------
+       Langue du site et textes
+       ------------------------------------------------------------------ */
+    var LANG = normLang(root.getAttribute('data-lang') || root.getAttribute('data-locale'));
+    var TEXTS = readTexts();
+    // dates : français de France pour le site français (rendu d'avant) ; en / es : la variante du navigateur si elle existe
+    var DATE_LOCALE = (function () {
+      if (LANG === 'fr') return 'fr-FR';
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) if (String(list[i]).slice(0, 2).toLowerCase() === LANG) return list[i];
+      return LANG === 'es' ? 'es' : 'en-US';
+    })();
+
+    // bloc JSON rendu par le Liquid (« t » échappe le HTML : on décode les entités, ex. &#39; → ')
+    function readTexts() {
+      var out = {}, el = $('script[data-quiz-i18n]', root);
+      if (!el) return out;
+      try {
+        var raw = JSON.parse(el.textContent || '{}');
+        var ta = document.createElement('textarea');
+        Object.keys(raw).forEach(function (k) {
+          var v = raw[k];
+          if (typeof v !== 'string' || !v || /^translation missing/i.test(v)) return;
+          ta.innerHTML = v;
+          out[k] = ta.value;
+        });
+      } catch (e) { /* bloc illisible : textes français */ }
+      return out;
+    }
+    // texte traduit ; variables entre accolades : tr('js.age_value', { n: 5 }) → « 5 ans »
+    function tr(key, vars) {
+      var s = Object.prototype.hasOwnProperty.call(TEXTS, key) ? TEXTS[key] : (FR_TEXTS[key] != null ? FR_TEXTS[key] : key);
+      if (!vars) return s;
+      return s.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m; });
+    }
+    function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
     var state = freshState();
     var editingFromRecap = false;
@@ -86,7 +276,8 @@
     var pendingPack = '';   // ?pack= demandé alors que le pack n'était pas (encore) disponible
 
     function freshState() {
-      return { v: 1, id: newId(), step: 1, furthest: 1, savedAt: 0, data: {}, custom: { passions: [], qualites: [] } };
+      // chantChosen : langue de la chanson changée à la main (sinon elle suit la langue du site à chaque visite)
+      return { v: 2, id: newId(), step: 1, furthest: 1, savedAt: 0, data: {}, custom: { passions: [], qualites: [] }, chantChosen: false };
     }
 
     function newId() {
@@ -111,8 +302,23 @@
     function packInput() { return $('input[name="pack"]:checked', form); }
     function optionInputs() { return $$('.q-option > input[type="checkbox"]', form); }
     function prenom() { return text('prenom'); }
-    function who() { return prenom() || 'la star'; }
+    function who() { return prenom() || tr('js.star'); }
     function genderKey() { var g = radioVal('genre'); return g === 'il' ? 'm' : (g === 'elle' ? 'f' : 'n'); }
+    // libellé affiché d'un choix (data-label, ou forme accordée d'une qualité, ou texte libre d'une puce ajoutée)
+    function labelOf(name, value) {
+      if (!value) return '';
+      var input = $$(q(name), form).filter(function (i) { return i.value === value; })[0];
+      return input ? chipLabel(input) : value;
+    }
+    function multiLabels(name) { return $$(q(name) + ':checked', form).map(chipLabel); }
+    // codes cochés (ou textes libres des puces ajoutées), séparés par « | » pour le pipeline
+    function multiCodes(name) {
+      return multi(name).map(function (v) { return String(v).replace(/\|/g, '/').replace(/\s+/g, ' ').trim(); })
+        .filter(Boolean).join('|');
+    }
+    // langue des paroles : fr / en / es (par défaut, celle du site)
+    function langueChant() { var l = radioVal('langue_chant'); return /^(fr|en|es)$/.test(l) ? l : LANG; }
+    function browserZone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
 
     /* ------------------------------------------------------------------
        Prix : même format que le filtre Liquid « money » de la boutique
@@ -123,9 +329,10 @@
       var currency = root.getAttribute('data-currency') || 'EUR';
       var m = sample.match(/\d[\d.,'\s  ]*\d/);
       if (!m) {
+        // secours (exemple Liquid illisible) : format de la langue du site, sans devise écrite en dur
         return function (cents) {
-          try { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency }).format(cents / 100); }
-          catch (e) { return (cents / 100).toFixed(2).replace('.', ',') + ' €'; }
+          try { return new Intl.NumberFormat(DATE_LOCALE, { style: 'currency', currency: currency }).format(cents / 100); }
+          catch (e) { return (cents / 100).toFixed(2) + ' ' + currency; }
         };
       }
       var num = m[0];
@@ -242,27 +449,58 @@
       clearTimeout(saveTimer);
       state.data = collect();
       state.savedAt = Date.now();
-      try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* stockage indisponible : tant pis */ }
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        window.localStorage.removeItem(OLD_STORE_KEY); // ancien brouillon v1 : repris dans le v2
+      } catch (e) { /* stockage indisponible : tant pis */ }
     }
     function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
 
-    function load() {
+    function readStore(key) {
       try {
-        var raw = window.localStorage.getItem(STORE_KEY);
+        var raw = window.localStorage.getItem(key);
         if (!raw) return null;
         var s = JSON.parse(raw);
-        if (!s || s.v !== 1 || !s.data || Date.now() - (s.savedAt || 0) > MAX_AGE) return null;
+        if (!s || !s.data || Date.now() - (s.savedAt || 0) > MAX_AGE) return null;
         return s;
       } catch (e) { return null; }
     }
-    function forget() { try { window.localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    // brouillon v2, sinon brouillon v1 converti (même identifiant de commande : pas de doublon dans le panier)
+    function load() {
+      var s = readStore(STORE_KEY);
+      if (s && s.v === 2) return s;
+      s = readStore(OLD_STORE_KEY);
+      return s && s.v === 1 ? migrate(s) : null;
+    }
+    // v1 : un choix de liste valait son libellé français (« Pop-rock ») ; v2 : son code (« pop-rock »)
+    function migrate(s) {
+      var d = s.data;
+      ['lien', 'occasion', 'style', 'voix', 'ton'].forEach(function (n) {
+        if (typeof d[n] === 'string' && d[n]) d[n] = toCode(n, d[n]);
+      });
+      ['passions', 'qualites'].forEach(function (n) {
+        if (Array.isArray(d[n])) d[n] = d[n].map(function (v) { return toCode(n, v); });
+      });
+      s.v = 2;
+      s.chantChosen = false;
+      return s;
+    }
+    function toCode(name, v) {
+      if (name === 'qualites' && v === 'energique') return 'plein-d-energie'; // ancien code de « Plein d’énergie »
+      var c = slugify(v);
+      // un texte libre (puce ajoutée) reste tel quel
+      return $$(q(name), form).some(function (i) { return i.value === c && !i.hasAttribute('data-custom'); }) ? c : v;
+    }
+    function forget() {
+      try { window.localStorage.removeItem(STORE_KEY); window.localStorage.removeItem(OLD_STORE_KEY); } catch (e) {}
+    }
 
     /* ------------------------------------------------------------------
        Puces : maximum 3, ajout libre, qualités accordées (il / elle / neutre)
        ------------------------------------------------------------------ */
     function chipLabel(input) {
       if (input.hasAttribute('data-n')) return input.getAttribute('data-' + genderKey()) || input.value;
-      return input.value;
+      return input.getAttribute('data-label') || input.value;
     }
 
     function updateGender() {
@@ -283,9 +521,7 @@
     }
 
     function maxMessage(group) {
-      return group === 'passions'
-        ? '3 passions maximum : retirez-en une pour en choisir une autre.'
-        : '3 qualités maximum : retirez-en une pour en choisir une autre.';
+      return tr(group === 'passions' ? 'js.max_passions' : 'js.max_qualites');
     }
 
     function showGroupNote(group, msg) {
@@ -367,7 +603,7 @@
       if (announce && ui.counterLive) {
         if (n >= LYRICS_MAX && !counterAnnounced[ta.name]) {
           counterAnnounced[ta.name] = true;
-          ui.counterLive.textContent = 'Limite de ' + LYRICS_MAX + ' caractères atteinte.';
+          ui.counterLive.textContent = tr('js.counter_limit', { max: LYRICS_MAX });
         } else if (n < LYRICS_MAX) counterAnnounced[ta.name] = false;
       }
     }
@@ -385,16 +621,30 @@
       return d;
     }
     // « jeudi 3 octobre à 15 h » (l'année seulement si ce n'est pas l'année en cours) ;
-    // à 0 h pile, le jour seul (« samedi 3 octobre » : toute la journée convient), ni « à 0 h » ni « minuit », ambigu
+    // à 0 h pile, le jour seul (« samedi 3 octobre » : toute la journée convient), ni « à 0 h » ni « minuit », ambigu.
+    // Toujours dans le fuseau du navigateur. en / es : format Intl de la langue (« Thursday, October 3 at 3:00 PM »).
     function humanMoment(d) {
       var o = { weekday: 'long', day: 'numeric', month: 'long' }, day;
       if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
-      try { day = d.toLocaleDateString('fr-FR', o).replace(/(^|\s)1(\s)/, '$11er$2'); } catch (e) { day = ymd(d); }
+      if (LANG === 'fr') {
+        try { day = d.toLocaleDateString('fr-FR', o).replace(/(^|\s)1(\s)/, '$11er$2'); } catch (e) { day = ymd(d); }
+        if (!d.getHours() && !d.getMinutes()) return day;
+        return tr('js.at', { date: day, time: d.getHours() + '\u00a0h' + (d.getMinutes() ? '\u00a0' + pad(d.getMinutes()) : '') });
+      }
+      try { day = d.toLocaleDateString(DATE_LOCALE, o); } catch (e) { day = ymd(d); }
       if (!d.getHours() && !d.getMinutes()) return day;
-      return day + ' à ' + d.getHours() + '\u00a0h' + (d.getMinutes() ? '\u00a0' + pad(d.getMinutes()) : '');
+      return atTime(day, d);
+    }
+    // heure dans la langue du site (« 3:00 PM », « 15:00 ») et liaison (« at », « a las », « a la 1:00 »)
+    function timeLabel(d) {
+      try { return d.toLocaleTimeString(DATE_LOCALE, { hour: 'numeric', minute: '2-digit' }); } catch (e) { return hm(d); }
+    }
+    function atTime(day, d) {
+      var t = timeLabel(d);
+      return tr(/^0?1\D/.test(t) ? 'js.at_one' : 'js.at', { date: day, time: t });
     }
     function giftDelayText() {
-      return giftDelay() === DELAY_EXPRESS_H ? 'avec l’option Express, la chanson est livrée en 24\u00a0h' : 'la chanson est livrée en 48\u00a0h';
+      return tr(giftDelay() === DELAY_EXPRESS_H ? 'js.delay_express' : 'js.delay');
     }
     // calendrier (min) et texte d'aide sous la date
     function setDateMin() {
@@ -402,21 +652,18 @@
       var d = $(q('gift_date'), form);
       if (d) d.min = ymd(min);
       var help = $('[data-gift-min-help]', form);
-      if (help) {
-        var t = giftDelayText();
-        help.textContent = t.charAt(0).toUpperCase() + t.slice(1) + '\u00a0: l’envoi peut être programmé à partir du ' + humanMoment(min) + '.';
-      }
+      if (help) help.textContent = tr('js.min_help', { delay: cap(giftDelayText()), moment: humanMoment(min) });
     }
     // date et heure choisies : message d'erreur, ou '' si le moment convient (ou s'il manque la date ou l'heure)
     function giftDateError() {
       var dt = text('gift_date'), tm = text('gift_time');
       if (!dt || !tm) return '';
       var when = new Date(dt + 'T' + tm);
-      if (isNaN(when.getTime())) return 'Cette date n’est pas valide.';
+      if (isNaN(when.getTime())) return tr('js.date_invalid');
       var min = giftMin();
       if (when.getTime() >= min.getTime()) return '';
-      if (when.getTime() < Date.now()) return 'Ce moment est déjà passé : choisissez un envoi à partir du ' + humanMoment(min) + '.';
-      return 'Trop tôt : ' + giftDelayText() + '. Choisissez un envoi à partir du ' + humanMoment(min) + '.';
+      if (when.getTime() < Date.now()) return tr('js.date_past', { moment: humanMoment(min) });
+      return tr('js.date_early', { delay: giftDelayText(), moment: humanMoment(min) });
     }
     // « À une date précise » avec date et heure vides : on propose le premier moment possible, entre 8 h et 21 h
     function proposeGiftDate() {
@@ -459,61 +706,61 @@
 
     function errorsFor(step) {
       var e = [];
-      function need(name, msg) { if (!text(name)) e.push([name, msg]); }
+      function need(name, key) { if (!text(name)) e.push([name, tr(key)]); }
       switch (step) {
         case 1:
           if (!packInput()) {
-            e.push(['pack', $('input[name="pack"]:not(:disabled)', form)
-              ? 'Choisissez un pack pour continuer.'
-              : 'Les commandes ouvrent très bientôt : aucun pack n’est disponible pour le moment.']);
+            e.push(['pack', tr($('input[name="pack"]:not(:disabled)', form) ? 'js.err_pack' : 'js.err_pack_closed')]);
           }
           break;
         case 2:
-          need('prenom', 'Indiquez son prénom : c’est la star de la chanson !');
+          need('prenom', 'js.err_prenom');
           var age = text('age');
-          if (age && !(/^\d{1,3}$/.test(age) && Number(age) <= 120)) e.push(['age', 'Indiquez un âge en chiffres (ou laissez vide).']);
-          if (!radioVal('genre')) e.push(['genre', 'Choisissez « il », « elle » ou « neutre » : c’est pour accorder les paroles.']);
+          if (age && !(/^\d{1,3}$/.test(age) && Number(age) <= 120)) e.push(['age', tr('js.err_age')]);
+          if (!radioVal('genre')) e.push(['genre', tr('js.err_genre')]);
           break;
         case 3:
-          if (!radioVal('mode')) e.push(['mode', 'Choisissez qui écrit les paroles.']);
+          if (!radioVal('mode')) e.push(['mode', tr('js.err_mode')]);
           break;
         case 4:
           if (mode() === 'b') {
-            need('couplet1', 'Écrivez le couplet 1.');
-            need('refrain', 'Écrivez le refrain.');
-            need('couplet2', 'Écrivez le couplet 2.');
+            need('couplet1', 'js.err_couplet1');
+            need('refrain', 'js.err_refrain');
+            need('couplet2', 'js.err_couplet2');
             ['couplet1', 'refrain', 'couplet2', 'pont'].forEach(function (n) {
-              if (text(n).length > LYRICS_MAX) e.push([n, LYRICS_MAX + ' caractères maximum.']);
+              if (text(n).length > LYRICS_MAX) e.push([n, tr('js.err_lyrics_max', { max: LYRICS_MAX })]);
             });
-            if (!radioVal('chanter')) e.push(['chanter', 'Choisissez : chanter tel quel, ou adapter pour la rime.']);
-            if (!isChecked('auteur')) e.push(['auteur', 'Cochez cette case pour confirmer que vous êtes l’auteur de ces paroles.']);
+            if (!radioVal('chanter')) e.push(['chanter', tr('js.err_chanter')]);
+            if (!isChecked('auteur')) e.push(['auteur', tr('js.err_auteur')]);
           } else if (!multi('passions').length && !multi('qualites').length && !text('entourage') && !text('anecdotes')) {
-            e.push(['histoire', 'Dites-nous au moins une chose sur ' + who() + ' : une passion, une qualité, ses proches ou une anecdote.']);
+            e.push(['histoire', tr('js.err_histoire', { who: who() })]);
           }
           break;
         case 5:
-          if (!radioVal('style')) e.push(['style', 'Choisissez un style de musique.']);
-          if (!radioVal('voix')) e.push(['voix', 'Choisissez une voix.']);
-          if (!radioVal('ton')) e.push(['ton', 'Choisissez un ton.']);
+          if (!radioVal('style')) e.push(['style', tr('js.err_style')]);
+          if (!radioVal('voix')) e.push(['voix', tr('js.err_voix')]);
+          if (!radioVal('ton')) e.push(['ton', tr('js.err_ton')]);
+          // langue de la chanson : cochée par défaut (langue du site) ; seulement si la question existe
+          if ($(q('langue_chant'), form) && !radioVal('langue_chant')) e.push(['langue_chant', tr('js.err_langue')]);
           break;
         case 6:
           if (isChecked('gift')) {
-            need('gift_prenom', 'Indiquez le prénom du destinataire.');
+            need('gift_prenom', 'js.err_gift_prenom');
             var mail = text('gift_email');
-            if (!mail) e.push(['gift_email', 'Indiquez l’adresse email du destinataire.']);
-            else if (!EMAIL_RE.test(mail)) e.push(['gift_email', 'Cette adresse semble incomplète (exemple : prenom@exemple.fr).']);
+            if (!mail) e.push(['gift_email', tr('js.err_gift_email')]);
+            else if (!EMAIL_RE.test(mail)) e.push(['gift_email', tr('js.err_gift_email_bad')]);
             if (radioVal('gift_when') === 'date') {
               var dt = text('gift_date'), tm = text('gift_time');
-              if (!dt) e.push(['gift_date', 'Choisissez la date d’envoi.']);
-              if (!tm) e.push(['gift_time', 'Choisissez l’heure d’envoi.']);
+              if (!dt) e.push(['gift_date', tr('js.err_gift_date')]);
+              if (!tm) e.push(['gift_time', tr('js.err_gift_time')]);
               var dateErr = giftDateError(); // pas avant maintenant + 48 h (+ 24 h avec Express)
               if (dateErr) e.push(['gift_date', dateErr]);
             }
-            if (radioVal('gift_sign') === 'nom' && !text('gift_sign_name')) e.push(['gift_sign_name', 'Indiquez qui signe le cadeau, ou choisissez « Anonyme ».']);
+            if (radioVal('gift_sign') === 'nom' && !text('gift_sign_name')) e.push(['gift_sign_name', tr('js.err_gift_sign')]);
           }
           break;
         case 7:
-          if (!isChecked('waiver')) e.push(['waiver', 'Cochez cette case pour valider la commande : elle est obligatoire pour un contenu numérique personnalisé.']);
+          if (!isChecked('waiver')) e.push(['waiver', tr('js.err_waiver')]);
           break;
       }
       return e;
@@ -552,7 +799,7 @@
         $$(q(er[0]), form).forEach(function (f) { f.setAttribute('aria-invalid', 'true'); });
       });
       if (errs.length) {
-        announce(errs.length > 1 ? errs[0][1] + ' (' + errs.length + ' réponses à compléter)' : errs[0][1]);
+        announce(errs.length > 1 ? tr('js.errors_more', { msg: errs[0][1], n: errs.length }) : errs[0][1]);
         var t = focusTarget(errs[0][0]);
         if (t) {
           try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); }
@@ -575,17 +822,17 @@
     /* ------------------------------------------------------------------
        Navigation entre les étapes
        ------------------------------------------------------------------ */
-    var STEP_NAMES = { 1: 'Le pack', 2: 'Pour qui', 3: 'Les paroles', 5: 'La musique', 6: 'Options et cadeau', 7: 'Récapitulatif' };
-    function stepName(n) { return n === 4 ? (mode() === 'b' ? 'Vos paroles' : 'Son histoire') : STEP_NAMES[n]; }
+    var STEP_NAMES = { 1: 'steps.pack', 2: 'steps.who', 3: 'steps.lyrics', 5: 'steps.music', 6: 'steps.options', 7: 'steps.recap' };
+    function stepName(n) { return tr(n === 4 ? (mode() === 'b' ? 'steps.own' : 'steps.story') : STEP_NAMES[n]); }
     function panelFor(step) { return step === 4 ? panels[mode() === 'b' ? '4b' : '4a'] : panels[String(step)]; }
 
     function updateProgress() {
       var s = state.step;
-      if (ui.count) ui.count.textContent = 'Étape ' + s + ' sur ' + TOTAL;
+      if (ui.count) ui.count.textContent = tr('js.step_of', { n: s, total: TOTAL });
       if (ui.stepName) ui.stepName.textContent = stepName(s);
       if (ui.bar) {
         ui.bar.setAttribute('aria-valuenow', s);
-        ui.bar.setAttribute('aria-valuetext', 'Étape ' + s + ' sur ' + TOTAL + ' : ' + stepName(s));
+        ui.bar.setAttribute('aria-valuetext', tr('js.step_valuetext', { n: s, total: TOTAL, name: stepName(s) }));
       }
       ui.segs.forEach(function (seg, i) {
         seg.classList.toggle('is-done', i + 1 < s);
@@ -604,8 +851,8 @@
       if (ui.back) ui.back.hidden = s === 1;
       if (ui.next) ui.next.hidden = s === TOTAL;
       var back = editingFromRecap && s < TOTAL;
-      if (ui.nextLabel) ui.nextLabel.textContent = back ? 'Revenir au récapitulatif' : (s === TOTAL - 1 ? 'Voir le récapitulatif' : 'Continuer');
-      if (ui.nextShort) ui.nextShort.textContent = back ? 'Récapitulatif' : 'Continuer';
+      if (ui.nextLabel) ui.nextLabel.textContent = tr(back ? 'js.back_recap' : (s === TOTAL - 1 ? 'js.next_recap' : 'js.next'));
+      if (ui.nextShort) ui.nextShort.textContent = tr(back ? 'js.back_recap_short' : 'js.next');
       fitNav();
     }
 
@@ -684,21 +931,30 @@
     /* ------------------------------------------------------------------
        Récapitulatif
        ------------------------------------------------------------------ */
-    var GENRE = { il: 'Il', elle: 'Elle', neutre: 'Neutre' };
-
     function occasionLabel() {
       var o = radioVal('occasion');
-      if (o === 'Autre' && text('occasion_autre')) return 'Autre : ' + text('occasion_autre');
-      return o;
+      if (o === 'autre' && text('occasion_autre')) return tr('js.other_with', { text: text('occasion_autre') });
+      return labelOf('occasion', o);
     }
     function qualitesLabels() {
       return $$('input[name="qualites"]:checked', form).map(chipLabel);
     }
     function chanterLabel() {
       var c = radioVal('chanter');
-      return c === 'tel' ? 'Tel quel' : (c === 'rime' ? 'Adapter pour la rime' : '');
+      return c === 'tel' ? tr('js.chanter_tel') : (c === 'rime' ? tr('js.chanter_rime') : '');
     }
-    function giftWhenLabel(machine) {
+    // date et heure choisies, avec le décalage horaire du navigateur : « 2026-10-05T15:00:00+02:00 » ('' si invalide)
+    function giftIso() {
+      var dt = text('gift_date'), tm = text('gift_time');
+      var d = new Date(dt + 'T' + tm);
+      if (isNaN(d.getTime())) return '';
+      var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-';
+      off = Math.abs(off);
+      return dt + 'T' + tm + ':00' + sign + pad(Math.floor(off / 60)) + ':' + pad(off % 60);
+    }
+    /* Format d'avant, toujours en français : récapitulatif français, propriétés visibles françaises et
+       attributs du panier (« Cadeau – envoi le » = « libellé (Fuseau/IANA) – ISO », lu par le pipeline). */
+    function giftWhenFr(machine) {
       if (radioVal('gift_when') !== 'date') return 'Dès que c’est prêt';
       var dt = text('gift_date'), tm = text('gift_time');
       var d = new Date(dt + 'T' + tm);
@@ -707,15 +963,27 @@
       try { human = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' à ' + tm; }
       catch (e) { human = dt + ' à ' + tm; }
       if (!machine) return human.charAt(0).toUpperCase() + human.slice(1);
-      var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-';
-      off = Math.abs(off);
-      var iso = dt + 'T' + tm + ':00' + sign + pad(Math.floor(off / 60)) + ':' + pad(off % 60);
-      var tz = '';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-      return human + (tz ? ' (' + tz + ')' : '') + ' – ' + iso;
+      var tz = browserZone();
+      return human + (tz ? ' (' + tz + ')' : '') + ' – ' + giftIso();
+    }
+    // date d'envoi affichée au client, dans sa langue et dans le fuseau du navigateur
+    function giftWhenLabel() {
+      if (LANG === 'fr') return giftWhenFr(false);
+      if (radioVal('gift_when') !== 'date') return tr('js.when_ready');
+      var dt = text('gift_date'), tm = text('gift_time');
+      var d = new Date(dt + 'T' + tm);
+      if (isNaN(d.getTime())) return dt + ' ' + tm;
+      var day;
+      try { day = d.toLocaleDateString(DATE_LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+      catch (e) { day = dt; }
+      return cap(atTime(day, d));
+    }
+    // signature : valeur française d'avant (attributs, propriétés françaises) / texte affiché
+    function giftSignFr() {
+      return radioVal('gift_sign') === 'anonyme' ? 'Anonyme' : 'De la part de : ' + text('gift_sign_name');
     }
     function giftSignLabel() {
-      return radioVal('gift_sign') === 'anonyme' ? 'Anonyme' : 'De la part de : ' + text('gift_sign_name');
+      return radioVal('gift_sign') === 'anonyme' ? tr('js.sign_anon') : tr('js.sign_from', { name: text('gift_sign_name') });
     }
     // envoi direct signé « Anonyme » (sans envoi direct, l'acheteur partage lui-même le lien : jamais anonyme)
     function giftAnonymous() { return isChecked('gift') && radioVal('gift_sign') === 'anonyme'; }
@@ -724,8 +992,8 @@
       return !giftAnonymous() && isChecked('gift_thanks');
     }
     function giftThanksLabel() {
-      if (giftAnonymous()) return 'Non (cadeau anonyme)';
-      return giftThanks() ? 'Oui : l’email de votre commande sera visible sur sa page cadeau' : 'Non';
+      if (giftAnonymous()) return tr('js.thanks_anon');
+      return tr(giftThanks() ? 'js.thanks_yes' : 'js.thanks_no');
     }
 
     function renderRecap() {
@@ -733,48 +1001,52 @@
       if (!box) return;
       box.textContent = '';
       var p = packInput();
-      block('Le pack', 1, [['Pack', p ? p.getAttribute('data-label') + ' · ' + p.getAttribute('data-price-label') : '']]);
-      block('Pour qui', 2, [
-        ['Prénom', prenom() + (text('prononciation') ? ' (' + text('prononciation') + ')' : '')],
-        ['Âge', text('age') ? text('age') + ' ans' : ''],
-        ['On dit', GENRE[radioVal('genre')] || ''],
-        ['C’est', radioVal('lien')],
-        ['Occasion', occasionLabel()],
-        ['De la part de', text('de_la_part')]
+      block(tr('steps.pack'), 1, [[tr('js.r_pack'), p ? p.getAttribute('data-label') + ' · ' + p.getAttribute('data-price-label') : '']]);
+      block(tr('steps.who'), 2, [
+        [tr('js.r_prenom'), prenom() + (text('prononciation') ? ' (' + text('prononciation') + ')' : '')],
+        [tr('js.r_age'), text('age') ? tr('js.age_value', { n: text('age') }) : ''],
+        [tr('js.r_genre'), labelOf('genre', radioVal('genre'))],
+        [tr('js.r_lien'), labelOf('lien', radioVal('lien'))],
+        [tr('js.r_occasion'), occasionLabel()],
+        [tr('js.r_de_la_part'), text('de_la_part')]
       ]);
-      block('Les paroles', 3, [['Écrites par', mode() === 'b' ? 'Vous' : 'Tadasong, d’après vos réponses']]);
+      block(tr('steps.lyrics'), 3, [[tr('js.r_written'), tr(mode() === 'b' ? 'js.written_you' : 'js.written_us')]]);
       if (mode() === 'b') {
-        block('Vos paroles', 4, [
-          ['Couplet 1', text('couplet1')], ['Refrain', text('refrain')], ['Couplet 2', text('couplet2')], ['Pont', text('pont')],
-          ['Chant', chanterLabel()]
+        block(tr('steps.own'), 4, [
+          [tr('js.r_couplet1'), text('couplet1')], [tr('js.r_refrain'), text('refrain')],
+          [tr('js.r_couplet2'), text('couplet2')], [tr('js.r_pont'), text('pont')],
+          [tr('js.r_chant'), chanterLabel()]
         ]);
       } else {
-        block('Son histoire', 4, [
-          ['Passions', multi('passions').join(', ')], ['Qualités', qualitesLabels().join(', ')],
-          ['Proches', text('entourage')], ['Anecdotes', text('anecdotes')],
-          ['Mot de la fin', text('message_fin')], ['À éviter', text('a_eviter')]
+        block(tr('steps.story'), 4, [
+          [tr('js.r_passions'), multiLabels('passions').join(', ')], [tr('js.r_qualites'), qualitesLabels().join(', ')],
+          [tr('js.r_proches'), text('entourage')], [tr('js.r_anecdotes'), text('anecdotes')],
+          [tr('js.r_mot_fin'), text('message_fin')], [tr('js.r_a_eviter'), text('a_eviter')]
         ]);
       }
-      block('La musique', 5, [['Style', radioVal('style')], ['Voix', radioVal('voix')], ['Ton', radioVal('ton')]]);
+      var music = [[tr('js.r_style'), labelOf('style', radioVal('style'))], [tr('js.r_voix'), labelOf('voix', radioVal('voix'))], [tr('js.r_ton'), labelOf('ton', radioVal('ton'))]];
+      // langue de la chanson : affichée seulement si elle diffère de celle du site
+      if (langueChant() !== LANG) music.push([tr('js.r_langue'), tr('langues.' + langueChant())]);
+      block(tr('steps.music'), 5, music);
       var opts = optionInputs().filter(function (o) { return o.checked; }).map(function (o) {
-        var l = o.getAttribute('data-label') + ' (+ ' + o.getAttribute('data-price-label') + ')';
-        if (o.name === 'opt_version2' && text('opt_version2_detail')) l += ' : ' + text('opt_version2_detail');
+        var l = tr('js.opt_price', { label: o.getAttribute('data-label'), price: o.getAttribute('data-price-label') });
+        if (o.name === 'opt_version2' && text('opt_version2_detail')) l = tr('js.opt_detail', { option: l, detail: text('opt_version2_detail') });
         return l;
       });
       var giftRows = isChecked('gift')
-        ? [['Envoi direct', 'À ' + text('gift_prenom') + ' (' + text('gift_email') + ')'], ['Quand', giftWhenLabel(false)], ['Signé', giftSignLabel()],
-           ['Remerciement par email', giftThanksLabel()], ['Message', text('gift_message')]]
-        : [['Envoi direct', 'Non : vous recevez la chanson et l’offrez vous-même'], ['Remerciement par email', giftThanksLabel()]];
-      block('Options et cadeau', 6, [['Options', opts.length ? opts.join('\n') : 'Aucune']].concat(giftRows));
+        ? [[tr('js.r_envoi'), tr('js.envoi_to', { prenom: text('gift_prenom'), email: text('gift_email') })], [tr('js.r_quand'), giftWhenLabel()], [tr('js.r_signe'), giftSignLabel()],
+           [tr('js.r_remerciement'), giftThanksLabel()], [tr('js.r_message'), text('gift_message')]]
+        : [[tr('js.r_envoi'), tr('js.envoi_no')], [tr('js.r_remerciement'), giftThanksLabel()]];
+      block(tr('steps.options'), 6, [[tr('js.r_options'), opts.length ? opts.join('\n') : tr('js.options_none')]].concat(giftRows));
 
       function block(title, step, rows) {
         var b = document.createElement('div'); b.className = 'recap-block';
         var head = document.createElement('div'); head.className = 'recap-head';
         var h = document.createElement('h3'); h.className = 'recap-title'; h.textContent = title;
         var edit = document.createElement('button');
-        edit.type = 'button'; edit.className = 'recap-edit'; edit.textContent = 'Modifier';
+        edit.type = 'button'; edit.className = 'recap-edit'; edit.textContent = tr('js.edit');
         edit.setAttribute('data-edit', step);
-        edit.setAttribute('aria-label', 'Modifier : ' + title);
+        edit.setAttribute('aria-label', tr('js.edit_aria', { title: title }));
         head.appendChild(h); head.appendChild(edit);
         var dl = document.createElement('dl'); dl.className = 'recap-list';
         rows.forEach(function (r) {
@@ -791,38 +1063,52 @@
     /* ------------------------------------------------------------------
        Commande : panier puis paiement
        ------------------------------------------------------------------ */
+    /* Propriétés de la ligne de la chanson (version 2) :
+       - cachées (clé en « _ », masquées par le panier et le paiement), toujours posées, jamais traduites :
+         seules lues par le pipeline (voir hiddenProperties) ;
+       - visibles : en français, exactement celles d'avant (le panier, le paiement et l'email ne changent pas) ;
+         en anglais / espagnol, un court résumé traduit (le pipeline ne le lit jamais). */
     function lineProperties() {
+      var props = LANG === 'fr' ? visibleFr() : visibleSummary();
+      var h = hiddenProperties();
+      Object.keys(h).forEach(function (k) { props[k] = h[k]; });
+      return props;
+    }
+
+    // propriétés visibles françaises d'avant (mêmes clés, mêmes valeurs)
+    function visibleFr() {
       var props = {};
       function add(k, v) { v = v == null ? '' : String(v).trim(); if (v) props[k] = v; }
       var pack = packInput();
       add('Prénom', prenom());
       add('Prononciation', text('prononciation'));
       add('Âge', text('age') ? text('age') + ' ans' : '');
-      add('Pour', GENRE[radioVal('genre')]);
-      add('Lien', radioVal('lien'));
+      add('Pour', labelOf('genre', radioVal('genre')));
+      add('Lien', labelOf('lien', radioVal('lien')));
       add('Occasion', occasionLabel());
       add('De la part de', text('de_la_part'));
       if (mode() === 'b') {
+        var c = radioVal('chanter');
         add('Mode', 'J’écris mes paroles');
         add('Paroles – Couplet 1', text('couplet1'));
         add('Paroles – Refrain', text('refrain'));
         add('Paroles – Couplet 2', text('couplet2'));
         add('Paroles – Pont', text('pont'));
-        add('Chanter', chanterLabel());
+        add('Chanter', c === 'tel' ? 'Tel quel' : (c === 'rime' ? 'Adapter pour la rime' : ''));
         add('Auteur des paroles', 'Oui (déclaré par le client)');
       } else {
         add('Mode', 'On écrit pour vous');
-        add('Passions', multi('passions').join(', '));
+        add('Passions', multiLabels('passions').join(', '));
         add('Qualités', qualitesLabels().join(', '));
         add('Entourage', text('entourage'));
         add('Anecdotes', text('anecdotes'));
         add('Message de fin', text('message_fin'));
         add('À éviter', text('a_eviter'));
       }
-      add('Style', radioVal('style'));
-      add('Voix', radioVal('voix'));
-      add('Ton', radioVal('ton'));
-      if (pack && pack.value === 'premium') add('Photo', 'Facultative, à envoyer en réponse à l’email des paroles');
+      add('Style', labelOf('style', radioVal('style')));
+      add('Voix', labelOf('voix', radioVal('voix')));
+      add('Ton', labelOf('ton', radioVal('ton')));
+      if (pack && pack.value === 'premium') add('Photo', PHOTO_FR);
       if (isChecked('opt_version2')) add('2e version – souhait', text('opt_version2_detail'));
       // L'envoi cadeau est aussi recopié sur la ligne de CETTE chanson : avec deux chansons dans le
       // même panier, les attributs du panier ne peuvent en décrire qu'une (la dernière validée).
@@ -833,20 +1119,93 @@
         // lien partagé par l'acheteur : l'accord « Remercier » vaut aussi pour la page de cette chanson
         add('Cadeau – remerciement par email', giftThanks() ? 'Oui' : 'Non');
       }
-      props._commande_id = state.id;
-      if (pack) props._pack = pack.value;
       return props;
+    }
+
+    // résumé visible en anglais / espagnol : 10 lignes au plus, textes longs coupés à ~80 signes
+    function visibleSummary() {
+      var props = {};
+      function cut(v) { v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); return v.length > 80 ? v.slice(0, 79).replace(/\s+$/, '') + '…' : v; }
+      function add(key, v) { v = cut(v); if (v) props[tr(key)] = v; }
+      var pack = packInput();
+      add('js.sum_name', prenom() + (text('prononciation') ? ' (' + text('prononciation') + ')' : ''));
+      add('js.sum_age', text('age') ? tr('js.age_value', { n: text('age') }) : '');
+      add('js.sum_occasion', occasionLabel());
+      add('js.sum_from', text('de_la_part'));
+      var chant = chanterLabel();
+      add('js.sum_lyrics', mode() === 'b' ? tr('js.lyrics_own', { chant: chant.charAt(0).toLowerCase() + chant.slice(1) }).replace(/\s*\(\)$/, '') : tr('js.lyrics_us'));
+      add('js.sum_music', [labelOf('style', radioVal('style')), labelOf('voix', radioVal('voix')), labelOf('ton', radioVal('ton'))].filter(Boolean).join(' · '));
+      add('js.sum_language', tr('langues.' + langueChant()));
+      if (isChecked('gift')) add('js.sum_gift', tr('js.gift_to', { prenom: text('gift_prenom'), when: giftWhenLabel() }));
+      if (isChecked('opt_version2')) add('js.sum_v2', text('opt_version2_detail'));
+      if (pack && pack.value === 'premium') add('js.sum_photo', tr('js.photo_note'));
+      return props;
+    }
+
+    var PHOTO_FR = 'Facultative, à envoyer en réponse à l’email des paroles';
+
+    // propriétés cachées v2 (contrat commun avec le pipeline) : codes stables, jamais traduites
+    function hiddenProperties() {
+      var pack = packInput(), b = mode() === 'b', gift = isChecked('gift'), anon = giftAnonymous();
+      var age = text('age'), occ = radioVal('occasion'), zone = browserZone();
+      function a(name) { return b ? '' : text(name); }
+      function p(name) { return b ? text(name) : ''; }
+      return {
+        _commande_id: state.id,
+        _pack: pack ? pack.value : '',
+        _v: '2',
+        _langue: LANG,
+        _langue_chant: langueChant(),
+        _racine: root.getAttribute('data-root') || '/',
+        _fuseau: zone,
+        _prenom: prenom(),
+        _prononciation: text('prononciation'),
+        _age: /^\d{1,3}$/.test(age) ? String(Number(age)) : '',
+        _genre: radioVal('genre'),
+        _lien: radioVal('lien'),
+        _occasion: occ,
+        _occasion_autre: occ === 'autre' ? text('occasion_autre') : '',
+        _de_la_part: text('de_la_part'),
+        _mode: b ? 'b' : 'a',
+        _passions: b ? '' : multiCodes('passions'),
+        _qualites: b ? '' : multiCodes('qualites'),
+        _entourage: a('entourage'),
+        _anecdotes: a('anecdotes'),
+        _message_fin: a('message_fin'),
+        _a_eviter: a('a_eviter'),
+        _p_couplet1: p('couplet1'),
+        _p_refrain: p('refrain'),
+        _p_couplet2: p('couplet2'),
+        _p_pont: p('pont'),
+        _chanter: b ? radioVal('chanter') : '',
+        _auteur: b && isChecked('auteur') ? 'oui' : '',
+        _style: radioVal('style'),
+        _voix: radioVal('voix'),
+        _ton: radioVal('ton'),
+        _photo: pack && pack.value === 'premium' ? PHOTO_FR : '',
+        _v2_souhait: isChecked('opt_version2') ? text('opt_version2_detail') : '',
+        _cadeau: gift ? 'oui' : 'non',
+        _cadeau_prenom: gift ? text('gift_prenom') : '',
+        _cadeau_email: gift ? text('gift_email') : '',
+        _cadeau_message: gift ? text('gift_message') : '',
+        _cadeau_quand: gift ? (radioVal('gift_when') === 'date' ? giftIso() : 'pret') : '',
+        _cadeau_fuseau: gift ? zone : '',
+        _cadeau_signe: gift ? (anon ? 'anonyme' : 'nom') : '',
+        _cadeau_de: gift && !anon ? text('gift_sign_name') : '',
+        _cadeau_merci: giftThanks() ? 'oui' : 'non'
+      };
     }
 
     var GIFT_KEYS = ['Cadeau – destinataire', 'Cadeau – email', 'Cadeau – message', 'Cadeau – envoi le', 'Cadeau – signature', 'Cadeau – remerciement par email', 'Cadeau – commande'];
 
+    // envoi cadeau au format français d'avant (propriétés visibles françaises et attributs du panier, dans toutes les langues)
     function giftFields() {
       return {
         'Cadeau – destinataire': text('gift_prenom'),
         'Cadeau – email': text('gift_email'),
         'Cadeau – message': text('gift_message'),
-        'Cadeau – envoi le': giftWhenLabel(true),
-        'Cadeau – signature': giftSignLabel(),
+        'Cadeau – envoi le': giftWhenFr(true),
+        'Cadeau – signature': giftSignFr(),
         // « Oui » : Claude mettra l'email de la commande sur la page cadeau (bouton « Remercier »)
         'Cadeau – remerciement par email': giftThanks() ? 'Oui' : 'Non'
       };
@@ -900,7 +1259,7 @@
       if (!ui.pay) return;
       ui.pay.disabled = on;
       if (on) ui.pay.setAttribute('aria-busy', 'true'); else ui.pay.removeAttribute('aria-busy');
-      if (ui.payLabel) ui.payLabel.textContent = on ? 'Préparation du paiement…' : payDefault;
+      if (ui.payLabel) ui.payLabel.textContent = on ? tr('js.pay_busy') : payDefault;
     }
 
     function showSubmitError(err) {
@@ -913,15 +1272,15 @@
       if (status) { try { window.console && console.warn('[Tadasong] panier refusé', status, detail); } catch (e) {} }
       var unavailable = status === 404 || (status === 422 && /variant|not found|introuvable|sold out|épuisé|unavailable|indisponible|not available/i.test(detail));
       var msg;
-      if (!status) msg = 'Impossible de joindre la boutique. Vérifiez votre connexion internet, puis réessayez : vos réponses sont gardées.';
-      else if (unavailable) msg = 'Ce pack ou cette option n’est pas disponible à la vente pour le moment. Vos réponses sont gardées : réessayez un peu plus tard.';
-      else if (status === 422) msg = 'Le panier a refusé cette commande. Vos réponses sont gardées : réessayez, et si cela recommence, écrivez-nous en indiquant le code ci-dessous.';
-      else if (status === 429) msg = 'Trop de tentatives d’un coup. Patientez quelques secondes, puis réessayez.';
-      else msg = 'Une erreur est survenue pendant la préparation de votre commande. Réessayez : vos réponses sont gardées.';
+      if (!status) msg = tr('js.sub_network');
+      else if (unavailable) msg = tr('js.sub_unavailable');
+      else if (status === 422) msg = tr('js.sub_422');
+      else if (status === 429) msg = tr('js.sub_429');
+      else msg = tr('js.sub_other');
       box.textContent = '';
       var p = document.createElement('span'); p.textContent = msg; box.appendChild(p);
       if (status) {
-        var s = document.createElement('small'); s.textContent = 'Code d’erreur : ' + status + ' · référence ' + state.id;
+        var s = document.createElement('small'); s.textContent = tr('js.sub_code', { status: status, id: state.id });
         box.appendChild(s);
       }
       box.hidden = false;
@@ -940,8 +1299,9 @@
       var forName = prenom();
       optionInputs().forEach(function (o) {
         if (!o.checked) return;
-        var props = { _pour: state.id };
-        if (forName) props['Pour la chanson de'] = forName;
+        // _pour : la chanson de cette option ; _option : express | version2 | paroles (jamais traduits)
+        var props = { _pour: state.id, _option: o.name.replace(/^opt_/, '') };
+        if (forName) props[LANG === 'fr' ? 'Pour la chanson de' : tr('js.for_song')] = forName;
         items.push({ id: Number(o.getAttribute('data-variant')), quantity: 1, properties: props });
       });
 
@@ -1043,6 +1403,7 @@
         }
       }
       if (n === 'genre') updateGender();
+      if (n === 'langue_chant') state.chantChosen = true;
       if (n === 'mode') { updateProgress(); }
       if (n === 'gift' && t.checked) {
         var sign = $(q('gift_sign_name'), form);
@@ -1156,9 +1517,9 @@
       if (!wasLabel) { el.textContent = prefix + label; return; }
       el.textContent = '';
       var wrap = document.createElement('span'); wrap.className = 'price-sale';
-      var sr1 = document.createElement('span'); sr1.className = 'sr-only'; sr1.textContent = 'Prix habituel\u00a0: ';
+      var sr1 = document.createElement('span'); sr1.className = 'sr-only'; sr1.textContent = tr('js.price_was_sr') + ' ';
       var s = document.createElement('s'); s.className = 'price-was'; s.textContent = prefix + wasLabel;
-      var sr2 = document.createElement('span'); sr2.className = 'sr-only'; sr2.textContent = 'Prix réduit\u00a0: ';
+      var sr2 = document.createElement('span'); sr2.className = 'sr-only'; sr2.textContent = tr('js.price_now_sr') + ' ';
       wrap.appendChild(sr1); wrap.appendChild(s); wrap.appendChild(document.createTextNode(' ')); wrap.appendChild(sr2);
       wrap.appendChild(document.createTextNode(prefix + label));
       el.appendChild(wrap);
@@ -1187,7 +1548,7 @@
         if (input.name === 'pack' && state.step > 1) {
           show(1, -1);
           var box = document.getElementById('err-pack');
-          if (box) { box.textContent = 'Ce pack n’est plus disponible pour le moment : choisissez-en un autre.'; box.hidden = false; }
+          if (box) { box.textContent = tr('js.pack_gone'); box.hidden = false; }
         }
       } else if (ok && !wasOk) {
         // redevenu disponible : on remet la réponse retrouvée ou demandée par le lien
@@ -1229,6 +1590,9 @@
       state.id = saved.id || state.id;
       state.submittedAt = saved.submittedAt || 0;
       state.custom = saved.custom && saved.custom.passions ? saved.custom : { passions: [], qualites: [] };
+      // langue de la chanson : reprise seulement si elle a été choisie à la main (sinon, celle du site)
+      state.chantChosen = !!saved.chantChosen;
+      if (!state.chantChosen) delete savedData.langue_chant;
       state.custom.passions.slice().forEach(function (l) { addChip('passions', l, false); });
       (state.custom.qualites || []).slice().forEach(function (l) { addChip('qualites', l, false); });
       applyData(savedData);
@@ -1273,7 +1637,7 @@
     show(state.step, 0, { focus: false });
     if (restored && ui.restored) {
       if (restoredTextEl && packChangedFrom) {
-        restoredTextEl.textContent = 'Vos réponses ont été retrouvées. Pack choisi : « ' + packLabel(wanted) + ' » (au lieu de « ' + packLabel(packChangedFrom) + ' ») : vous pouvez le changer à l’étape 1.';
+        restoredTextEl.textContent = tr('js.restored_pack', { 'new': packLabel(wanted), old: packLabel(packChangedFrom) });
       }
       ui.restored.hidden = false;
     }
@@ -1289,7 +1653,7 @@
         state.submittedAt = 0;
         save();
         if (restoredTextEl && ui.restored) {
-          restoredTextEl.textContent = 'Les réponses de votre dernière commande sont pré-remplies : modifiez-les pour une nouvelle chanson, ou effacez-les en bas de page.';
+          restoredTextEl.textContent = tr('js.restored_last');
           ui.restored.hidden = false;
         }
       }).catch(function () {});

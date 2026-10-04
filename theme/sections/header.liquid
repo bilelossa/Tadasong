@@ -4,7 +4,7 @@
     <a class="brand" href="{% render 'link-href', url: section.settings.logo_url %}" aria-label="{{ section.settings.logo_label | escape }}">
       <svg class="brand-logo" viewBox="0 0 1014 227" aria-hidden="true"><use href="#logo"/></svg>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
+    <nav class="nav" aria-label="{{ 'boutique.a11y.main_nav' | t }}">
       <ul>
         {%- for block in nav_links %}
         <li {{ block.shopify_attributes }}><a href="{% render 'link-href', url: block.settings.url %}">{{ block.settings.label }}</a></li>
@@ -15,7 +15,7 @@
       <a class="btn btn-sm btn-header" href="{% render 'link-href', url: section.settings.cta_url %}">{{ section.settings.cta_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
         <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
-        <span class="sr-only">Ouvrir le menu</span>
+        <span class="sr-only">{{ 'boutique.a11y.menu_open' | t }}</span>
       </button>
     </div>
   </div>

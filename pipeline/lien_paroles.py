@@ -60,6 +60,7 @@ RACINE = ICI.parent
 OUTIL_IA = RACINE / "paroles-ia" / "outils" / "espace_paroles.py"
 sys.path.insert(0, str(ICI))
 import email_resend as er  # noqa: E402  (dates en français, réglages, heure simulée TADASONG_MAINTENANT)
+import langues_emails as le  # noqa: E402  (langue de l'acheteur, _racine des liens, espace_paroles_langues)
 
 UTC = timezone.utc
 OK, E_USAGE, E_SECRET, E_RIEN, E_DEJA, E_BUG = 0, 1, 2, 3, 7, 8
@@ -297,8 +298,14 @@ def lire_jeton(jeton, secret=None, now=None):
     return charge
 
 
-def modele_lien(config):
+def modele_lien(config, brief=None):
+    """Modèle du lien de la page « Mes paroles ». Avec le brief d'une chanson : préfixe de langue de l'acheteur
+    (_racine de la commande, ex. https://tadasong.com/en/pages/mes-paroles#c={jeton}) ; français : lien d'avant."""
     m = str(config.get("espace_paroles_lien") or "")
+    if brief is not None and m:
+        racine = le.racine_acheteur(brief, config)
+        if racine:
+            m = le.localiser(m, racine)
     u = urlsplit(m.replace("{jeton}", "JETON"))
     site = urlsplit(config.get("site") or "")
     if m.count("{jeton}") != 1 or u.scheme != "https" or not u.hostname:
@@ -376,15 +383,17 @@ def court_texte(v, n=400):
 
 
 def questions(dossier, brief):
-    """Les questions en tête de l’email E2 (même ordre), pour la page « Mes paroles »."""
+    """Les questions en tête de l’email E2 (même ordre), pour la page « Mes paroles » (langue de l’acheteur)."""
+    langue = le.langue_acheteur(brief) or "fr"
+    og, fg = ("« ", " »") if langue == "fr" else ("“", "”")
     q, chantes = [], []
     if brief.get("prenom_suno"):
         chantes.append(court_texte(brief["prenom_suno"], 60))
     chantes += [court_texte(k, 60) for k in (brief.get("remplacements_pdf") or {}) if k not in chantes]
     if chantes:
-        q.append(("Le prénom sera chanté " if len(chantes) == 1 else "Les prénoms seront chantés ")
-                 + ", ".join(f"« {c} »" for c in chantes)
-                 + (". C’est bien ça ?" if len(chantes) == 1 else ". C’est bien ainsi qu’on les prononce ?"))
+        n = "1" if len(chantes) == 1 else "n"
+        q.append(le.texte("prononciation_debut_" + n, langue) + ", ".join(f"{og}{c}{fg}" for c in chantes)
+                 + le.texte("prononciation_fin_" + n, langue))
     f = dossier / "questions.txt"
     if f.exists():
         q += [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
@@ -525,8 +534,13 @@ def journaliser(etat, lignes):
     etat["journal"] = f"{JOURNAL_ENTETE}\n{corps}"
 
 
-def espace_actif(config):
-    return bool(config.get("espace_paroles"))
+def espace_actif(config, brief=None):
+    """Espace paroles allumé (config.json → espace_paroles) ; avec le brief d’une chanson : aussi prévu pour la langue
+    de l’acheteur (config.json → espace_paroles_langues)."""
+    if brief is None:
+        return bool(config.get("espace_paroles"))
+    langue = le.langue_acheteur(brief)
+    return langue is not None and le.espace_paroles_actif(config, langue)
 
 
 def retouches_config(config):
@@ -682,7 +696,7 @@ def assurer_lien(dossier, brief, config, now, nouveau=False):
         try:
             ch = lire_jeton(jeton_du_lien(ancien), secret, now)
             if ch["o"] == o and ch["c"] == c and ch["e"] > (now + timedelta(days=7)).timestamp() \
-                    and ancien.startswith(modele_lien(config).split("{jeton}")[0]) \
+                    and ancien.startswith(modele_lien(config, brief).split("{jeton}")[0]) \
                     and ch["e"] >= int(ep.get("lien_min_e") or 0):
                 return ancien, False
         except Arret:
@@ -692,7 +706,7 @@ def assurer_lien(dossier, brief, config, now, nouveau=False):
         raise Arret(E_USAGE, "espace_paroles_jours : entre 1 et 45 (le Worker refuse un lien de plus de 45 jours)")
     jeton = appel_ia(outil_ia().fabriquer_jeton, secret, o, c, jours, int(now.timestamp()))
     e = lire_jeton(jeton)["e"]
-    lien = modele_lien(config).replace("{jeton}", jeton)
+    lien = modele_lien(config, brief).replace("{jeton}", jeton)
     ecrire_brief(dossier, {"espace_paroles": {"lien": lien, "cree_le": iso(now),
                                               "expire_le": iso(datetime.fromtimestamp(e, UTC))}})
     return lien, True
@@ -713,6 +727,10 @@ def cmd_lien(a, config):
         return revoquer_lien(a, config, now, dossier, brief)
     if a.lu:
         raise Arret(E_USAGE, "--lu ne sert qu’avec --revoquer")
+    if config.get("espace_paroles") and not espace_actif(config, brief):
+        raise Arret(E_RIEN, f"Espace paroles pas prévu pour la langue de l’acheteur ({le.valeur_brute(brief, 'langue')}) "
+                            f"(pipeline/emails/config.json → espace_paroles_langues) : pas de lien. L’email part sans "
+                            f"bouton (« répondez OK ») ; ni « publier » ni EnregistrerParoles.")
     if not espace_actif(config):
         raise Arret(E_RIEN, "Espace paroles DÉSACTIVÉ (pipeline/emails/config.json → espace_paroles = false) : pas de lien. "
                             "L’email part sans bouton (« répondez OK ») ; ni « publier » ni EnregistrerParoles "
@@ -867,7 +885,11 @@ def cmd_publier(a, config):
     for dossier, brief in zip(dossiers, briefs):
         c = ident_chanson(brief, dossier)
         ch = avant["chansons"].get(c)
-        if ch is None and not espace_actif(config):
+        if le.langue_acheteur(brief) is None or le.langue_chanson(brief) is None:
+            raise Arret(E_USAGE, f"{dossier.name} : langue non prise en charge (brief.json → langue « "
+                                 f"{le.valeur_brute(brief, 'langue')} », langue_chant « {le.valeur_brute(brief, 'langue_chant')} ») : "
+                                 f"fr, en ou es. Rien n’est publié.")
+        if ch is None and not espace_actif(config, brief):
             resume.append(f"{dossier.name} : espace paroles DÉSACTIVÉ (config.json) : rien à publier, l’email part sans bouton")
             continue
         assurer_lien(dossier, brief, config, now)
@@ -970,6 +992,13 @@ def cmd_publier(a, config):
             ch.pop("verrou", None)
         ch.update({"dossier": dossier.name, "express": x, "fin_fenetre": iso(fin), "questions": questions(dossier, brief),
                    "livraison_max": livraison_max(brief, fin, x, n, now)})
+        la, lc = le.langue_acheteur(brief), le.langue_chanson(brief)
+        if (la, lc) != ("fr", "fr"):
+            # contrat : le Worker lit d’abord la langue ici (langue_client = page et messages, brief_ia.langue = paroles) ;
+            # rien n’est ajouté pour une chanson française (métachamp identique à avant, le Worker suppose « fr »)
+            ch.setdefault("langue_client", la)          # déjà posé par l’outil du Worker s’il le fait : il prime
+            if isinstance(ch.get("brief_ia"), dict):
+                ch["brief_ia"].setdefault("langue", lc)
         if x:
             ch["retouches_max"] = 0      # express : la création démarre tout de suite, jamais d’appel à l’IA
         elif nouvelle:

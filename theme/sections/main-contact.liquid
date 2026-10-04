@@ -3,9 +3,12 @@
   formulaire de contact natif de Shopify (le message part à l'adresse de contact de la boutique),
   adresse email écrite en clair et délai de réponse.
   Après l'envoi, Shopify recharge la page sur #ContactForm : message de réussite ou liste des erreurs en tête du formulaire.
+  Textes : fichiers de langue du thème (boutique.contact.*) ; seul l'email affiché reste un réglage.
 {%- endcomment -%}
-{%- capture contact_lead -%}{{ section.settings.lead }}{%- endcapture -%}
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: page.title, lead: contact_lead %}
+{%- capture contact_lead -%}{{ 'boutique.contact.lead' | t }}{%- endcapture -%}
+{%- assign contact_eyebrow = 'boutique.contact.eyebrow' | t -%}
+{%- assign contact_order_help = 'boutique.contact.order_help' | t -%}
+{% render 'page-hero', eyebrow: contact_eyebrow, title: page.title, lead: contact_lead %}
 
 <section class="page-body">
   <div class="container page-narrow">
@@ -16,42 +19,42 @@
     <div class="card contact-card">
       {%- form 'contact', id: 'ContactForm', class: 'form contact-form' %}
         {%- if form.posted_successfully? %}
-        <p class="form-message form-message--success" role="status" tabindex="-1">{{ section.settings.success_text }}</p>
+        <p class="form-message form-message--success" role="status" tabindex="-1">{{ 'boutique.contact.success_text' | t }}</p>
         {%- elsif form.errors %}
         <div class="form-message form-message--error" role="alert" tabindex="-1">
-          <p class="contact-error-title">{{ section.settings.error_title }}</p>
+          <p class="contact-error-title">{{ 'boutique.contact.error_title' | t }}</p>
           {{ form.errors | default_errors }}
         </div>
         {%- endif %}
 
         <div class="form-grid form-grid--2">
           <div class="field">
-            <label class="field-label" for="ContactForm-name">{{ section.settings.name_label }}</label>
+            <label class="field-label" for="ContactForm-name">{{ 'boutique.contact.name_label' | t }}</label>
             <input class="input" type="text" id="ContactForm-name" name="contact[name]" autocomplete="name" maxlength="120" value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}">
           </div>
           <div class="field">
-            <label class="field-label" for="ContactForm-email">{{ section.settings.email_label }} <span class="field-req" aria-hidden="true">*</span></label>
+            <label class="field-label" for="ContactForm-email">{{ 'boutique.contact.email_label' | t }} <span class="field-req" aria-hidden="true">*</span></label>
             <input class="input" type="email" id="ContactForm-email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required
               value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
           </div>
         </div>
 
         <div class="field">
-          <label class="field-label" for="ContactForm-order">{{ section.settings.order_label }} <span class="field-opt">(facultatif)</span></label>
-          <input class="input" type="text" id="ContactForm-order" name="contact[Numéro de commande]" maxlength="40" autocomplete="off"{% if section.settings.order_help != blank %} aria-describedby="ContactForm-order-help"{% endif %}>
-          {%- if section.settings.order_help != blank %}
-          <p class="field-help" id="ContactForm-order-help">{{ section.settings.order_help }}</p>
+          <label class="field-label" for="ContactForm-order">{{ 'boutique.contact.order_label' | t }} <span class="field-opt">{{ 'boutique.contact.optional' | t }}</span></label>
+          <input class="input" type="text" id="ContactForm-order" name="contact[Numéro de commande]" maxlength="40" autocomplete="off"{% if contact_order_help != blank %} aria-describedby="ContactForm-order-help"{% endif %}>
+          {%- if contact_order_help != blank %}
+          <p class="field-help" id="ContactForm-order-help">{{ contact_order_help }}</p>
           {%- endif %}
         </div>
 
         <div class="field">
-          <label class="field-label" for="ContactForm-body">{{ section.settings.message_label }} <span class="field-req" aria-hidden="true">*</span></label>
+          <label class="field-label" for="ContactForm-body">{{ 'boutique.contact.message_label' | t }} <span class="field-req" aria-hidden="true">*</span></label>
           <textarea class="textarea" id="ContactForm-body" name="contact[body]" rows="6" maxlength="4000" required{% if form.errors contains 'body' %} aria-invalid="true"{% endif %}>{{ form.body | escape }}</textarea>
         </div>
 
-        <p class="field-help"><span aria-hidden="true">*</span> {{ section.settings.required_note }}</p>
+        <p class="field-help"><span aria-hidden="true">*</span> {{ 'boutique.contact.required_note' | t }}</p>
 
-        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ section.settings.submit_label }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-prune btn-lg btn-block" type="submit">{{ 'boutique.contact.submit_label' | t }}<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       {%- endform %}
       <script>
         /* Après l'envoi : le message (réussite ou erreurs) reçoit le focus pour être lu tout de suite.
@@ -76,14 +79,10 @@
 
       <div class="contact-aside">
         {%- if section.settings.email != blank %}
-        <p>{{ section.settings.email_intro }} <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email }}</a></p>
+        <p>{{ 'boutique.contact.email_intro' | t }} <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email }}</a></p>
         {%- endif %}
-        {%- if section.settings.delay_text != blank %}
-        <p>{{ section.settings.delay_text }}</p>
-        {%- endif %}
-        {%- if section.settings.lyrics_text != blank %}
-        <p>{{ section.settings.lyrics_text }}</p>
-        {%- endif %}
+        <p>{{ 'boutique.contact.delay_text' | t }}</p>
+        <p>{{ 'boutique.contact.lyrics_text' | t }}</p>
       </div>
     </div>
   </div>
@@ -96,23 +95,8 @@
   "enabled_on": { "templates": ["page"] },
   "settings": [
     { "type": "paragraph", "content": "Les messages arrivent à l’adresse de contact de la boutique (Paramètres > Coordonnées de la boutique). Le texte de la page Shopify, s’il y en a un, s’affiche au-dessus du formulaire." },
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Une question ?" },
-    { "type": "text", "id": "lead", "label": "Introduction", "default": "Une idée, une question, un souci avec une commande : écrivez-nous." },
-    { "type": "header", "content": "Formulaire" },
-    { "type": "text", "id": "name_label", "label": "Champ nom", "default": "Votre prénom et nom" },
-    { "type": "text", "id": "email_label", "label": "Champ email", "default": "Votre adresse email" },
-    { "type": "text", "id": "order_label", "label": "Champ numéro de commande", "default": "Numéro de commande" },
-    { "type": "text", "id": "order_help", "label": "Aide sous le numéro de commande", "default": "Par exemple #1001 : il figure dans l’email de confirmation." },
-    { "type": "text", "id": "message_label", "label": "Champ message", "default": "Votre message" },
-    { "type": "text", "id": "required_note", "label": "Note sur les champs obligatoires", "default": "Champs obligatoires. Votre adresse sert uniquement à vous répondre." },
-    { "type": "text", "id": "submit_label", "label": "Bouton", "default": "Envoyer le message" },
-    { "type": "text", "id": "success_text", "label": "Message après l’envoi", "default": "Merci, votre message est bien parti. Nous vous répondons par email sous 24 h." },
-    { "type": "text", "id": "error_title", "label": "Titre des erreurs", "default": "Le message n’est pas parti. Vérifiez ces champs :" },
-    { "type": "header", "content": "Sous le formulaire" },
-    { "type": "text", "id": "email_intro", "label": "Texte avant l’adresse email", "default": "Vous préférez l’email ? Écrivez-nous à" },
-    { "type": "text", "id": "email", "label": "Adresse email affichée", "default": "bonjour@tadasong.com" },
-    { "type": "text", "id": "delay_text", "label": "Délai de réponse (vide = masqué)", "default": "Une vraie personne vous répond sous 24 h." },
-    { "type": "text", "id": "lyrics_text", "label": "Rappel sur les paroles (vide = masqué)", "default": "Une question sur vos paroles ? Répondez simplement à l’email qui vous les a envoyées." }
+    { "type": "paragraph", "content": "Textes du formulaire et des aides : fichiers de langue du thème (boutique.contact.*), en français, anglais et espagnol." },
+    { "type": "text", "id": "email", "label": "Adresse email affichée", "default": "bonjour@tadasong.com" }
   ],
   "presets": [
     { "name": "Contact" }

@@ -11,6 +11,14 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var hasIO = 'IntersectionObserver' in window;
+  // Textes dans la langue de la page (window.TADA_T, rempli par layout/theme.liquid) ; le français reste en secours.
+  // Shopify échappe les textes des fichiers de langue pour le HTML : on les remet en texte brut.
+  var T = window.TADA_T || {};
+  function tx(k, fr) {
+    var v = T[k];
+    if (typeof v !== 'string' || !v) return fr;
+    return v.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
 
   function playSafe(v) {
     try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
@@ -143,7 +151,7 @@
     toggle.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     header.classList.toggle('menu-open', open);
-    $('.sr-only', toggle).textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
+    $('.sr-only', toggle).textContent = open ? tx('menuClose', 'Fermer le menu') : tx('menuOpen', 'Ouvrir le menu');
   }
   if (toggle && menu) {
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
@@ -194,7 +202,7 @@
     v.addEventListener('click', toggleVideo);
     v.addEventListener('play', function () {
       wrap.classList.add('is-playing', 'has-played');
-      btn.setAttribute('aria-label', 'Mettre en pause');
+      btn.setAttribute('aria-label', tx('videoPause', 'Mettre en pause'));
     });
     v.addEventListener('pause', function () {
       wrap.classList.remove('is-playing');
@@ -215,6 +223,7 @@
     var full = $('.stage-full', stage);
     var soundBtn = $('[data-stage-sound]', stage);
     var soundLabel = $('[data-label]', soundBtn);
+    var soundLabelStart = soundLabel ? soundLabel.textContent : '';
     var pauseBtn = $('[data-stage-pause]', stage);
     var sbar = $('[data-stage-progress]', stage);
     var userPaused = false;
@@ -222,7 +231,7 @@
 
     function setLoopPaused(paused) {
       stage.classList.toggle('loop-paused', paused);
-      pauseBtn.setAttribute('aria-label', paused ? 'Relancer l’animation' : 'Mettre l’animation en pause');
+      pauseBtn.setAttribute('aria-label', paused ? tx('animPlay', 'Relancer l’animation') : tx('animPause', 'Mettre l’animation en pause'));
       if (paused) loop.pause(); else playSafe(loop);
     }
     if (noAnim()) { loop.removeAttribute('autoplay'); setLoopPaused(true); }
@@ -245,14 +254,15 @@
       else if (full.paused) { pauseOthers(full); playSafe(full); }
       else full.pause();
     });
-    full.addEventListener('play', function () { soundLabel.textContent = 'Pause'; });
-    full.addEventListener('pause', function () { if (!full.ended) soundLabel.textContent = 'Reprendre'; });
+    full.addEventListener('play', function () { soundLabel.textContent = tx('demoPause', 'Pause'); });
+    full.addEventListener('pause', function () { if (!full.ended) soundLabel.textContent = tx('demoResume', 'Reprendre'); });
     full.addEventListener('timeupdate', function () {
       if (full.duration) sbar.style.transform = 'scaleX(' + (full.currentTime / full.duration) + ')';
     });
     full.addEventListener('ended', function () {
       stage.classList.remove('is-full');
-      soundLabel.textContent = 'Écouter la démo';
+      // le libellé de départ (réglage de la section, traduit) revient
+      soundLabel.textContent = soundLabelStart || 'Écouter la démo';
       sbar.style.transform = 'scaleX(0)';
       setTimeout(function () { full.hidden = true; full.load(); }, 400);
       if (!stage.classList.contains('loop-paused')) playSafe(loop);

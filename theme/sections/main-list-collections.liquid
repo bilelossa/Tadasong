@@ -1,4 +1,8 @@
-{% render 'page-hero', eyebrow: section.settings.eyebrow, title: section.settings.heading %}
+{%- assign lc_eyebrow = 'collections.eyebrow' | t -%}
+{%- assign lc_title = 'collections.all_title' | t -%}
+{%- comment -%} Nombre de créations : « 1 création », « 2 créations » ; 0 au singulier en français seulement (« 0 création ») {%- endcomment -%}
+{%- assign lc_lang = request.locale.iso_code | slice: 0, 2 -%}
+{% render 'page-hero', eyebrow: lc_eyebrow, title: lc_title %}
 
 <section class="page-body">
   <div class="container">
@@ -12,7 +16,7 @@
         </div>
         <div class="p-card-body">
           <h2 class="p-card-title">{{ collection.title }}</h2>
-          <p class="p-card-text">{{ collection.products_count }} création{% if collection.products_count > 1 %}s{% endif %}</p>
+          <p class="p-card-text">{% if collection.products_count == 1 or lc_lang == 'fr' and collection.products_count == 0 %}{{ 'boutique.collections.count_one' | t: number: collection.products_count }}{% else %}{{ 'boutique.collections.count_other' | t: number: collection.products_count }}{% endif %}</p>
         </div>
       </a>
       {%- endfor %}
@@ -24,8 +28,7 @@
 {
   "name": "Liste des collections",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Nos créations" },
-    { "type": "text", "id": "heading", "label": "Titre", "default": "Toutes les collections" }
+    { "type": "paragraph", "content": "Surtitre et titre : fichiers de langue du thème (collections.eyebrow, collections.all_title)." }
   ]
 }
 {% endschema %}

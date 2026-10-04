@@ -17,12 +17,13 @@ const DECISIONS = new Set(SCHEMA_REPONSE.properties.decision.enum);
 // Pannes passagères : la demande n’est pas comptée au client, il peut réessayer ou valider.
 export const PASSAGERES = new Set(["delai", "reseau", "surcharge", "panne"]);
 
-export function construireRequete(env, message) {
+/** systeme : invite de la langue de la chanson (invite.js inviteSysteme) ; par défaut l’invite française d’origine. */
+export function construireRequete(env, message, systeme = INVITE_SYSTEME) {
   const model = env.MODELE_IA || MODELE_DEFAUT;
   const req = {
     model,
     max_tokens: Number(env.IA_MAX_TOKENS) || MAX_TOKENS_DEFAUT,
-    system: INVITE_SYSTEME,
+    system: systeme || INVITE_SYSTEME,
     messages: [{ role: "user", content: message }],
     output_config: { format: { type: "json_schema", schema: SCHEMA_REPONSE } },
   };
@@ -62,9 +63,9 @@ function client(env) {
  *   | { type: "refus" | "invalide", …, facturable: true } | { type: "indisponible", categorie, facturable }
  * facturable : l’appel a pu coûter (réponse reçue, ou délai dépassé alors qu’Anthropic travaillait peut-être).
  */
-export async function appelerIA(env, message, delaiMs) {
+export async function appelerIA(env, message, delaiMs, systeme = INVITE_SYSTEME) {
   if (!env.ANTHROPIC_API_KEY) return { type: "indisponible", categorie: "cle_absente", facturable: false };
-  const { req, repli } = construireRequete(env, message);
+  const { req, repli } = construireRequete(env, message, systeme);
   const options = { timeout: Math.max(1000, Number(delaiMs) || Number(env.IA_DELAI_MS) || 25000), maxRetries: 0 };
   let rep;
   try {

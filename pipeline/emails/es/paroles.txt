@@ -1,0 +1,30 @@
+{# E2, version texte brut. #}La letra de la canción {{ de_prenom }} está lista
+
+Hola{% if client_prenom %} {{ client_prenom }}{% endif %},
+
+{% if express %}Aquí tienes la letra de “{{ titre }}”. Elegiste la opción exprés: la creación de la canción ya empezó, para que esté lista en 24 h.
+
+¿Un error en un nombre, un ser querido, un detalle? Responde a este email lo antes posible: haremos todo lo posible para corregirlo antes de la entrega.{% else %}Aquí tienes la letra de “{{ titre }}”. Léela con calma, en voz alta si puedes: así es como mejor se escucha.
+
+>> Valida tu letra (o responde OK a este email) para empezar la creación enseguida, o dinos qué cambiar.{% endif %}
+{% if lien_paroles %}
+>> Leer y validar mi letra: {{ lien_paroles }}
+{% endif %}{% if not express %}
+Si no sabemos nada de ti antes del {{ limite }}, empezamos la creación para cumplir el plazo de 48 h.
+{% endif %}{% if questions_texte %}
+{{ questions_texte }}
+{% endif %}
+------------------------------------------------------------
+{{ paroles_texte }}
+------------------------------------------------------------
+
+{% if express %}Tu canción llega en las 24 h siguientes a tu pedido, con su página privada.{% else %}¿Te gusta todo? {% if lien_paroles %}Un clic en “Está perfecta” en la página de tu letra, o una respuesta “OK” a este email, y la creación empieza en las horas siguientes.{% else %}Responde simplemente “OK” a este email: la creación empieza en las horas siguientes.{% endif %}
+
+¿Una palabra que cambiar, un detalle que añadir? {% if lien_paroles %}Dínoslo en la página (la nueva versión aparece en unos segundos), o responde a este email diciéndonos qué modificar.{% else %}Responde simplemente a este email diciéndonos qué modificar. Incluye dos rondas de cambios.{% endif %}
+
+{% if livraison %}Tu canción llegará a más tardar el {{ livraison }}.{% else %}Tu canción llegará a más tardar 48 h después de tu pedido.{% endif %} Si pides un cambio, este plazo vuelve a empezar desde la nueva versión.{% endif %}
+
+Los nombres están escritos de forma normal en esta letra; al grabar, cuidamos mucho su pronunciación.
+
+¡Hasta muy pronto!
+El equipo de Tadasong

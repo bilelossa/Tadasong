@@ -1,0 +1,50 @@
+{# Gabarit commun à tous les emails Tadasong.
+   Règles : tableaux + CSS en ligne (Gmail, Outlook, Apple Mail), 600 px de large au maximum, aucune police téléchargée
+   (Bodoni Moda / Figtree si installées, sinon Georgia / Arial), aucun pixel ni lien de suivi, texte ≥ 15 px,
+   titres en serif ≥ 24 px, contrastes ≥ 4,5. L'or (#EDB445) ne sert jamais de couleur de texte sur fond clair. #}<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{ objet }}</title>
+<style>
+  body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
+  a { color:#45185A; }
+  @media only screen and (max-width:620px) {
+    .tds-pad { padding-left:20px !important; padding-right:20px !important; }
+    .tds-cadre { padding:12px 8px !important; }
+    .tds-h1 { font-size:26px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#FBF5EC;">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#FBF5EC;">{{ apercu }}&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FBF5EC;">
+  <tr>
+    <td class="tds-cadre" align="center" style="padding:24px 12px;">
+      <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFCF7;border:1px solid #E4DAF2;border-radius:18px;">
+        <tr>
+          <td align="center" bgcolor="#1B1640" style="background:#1B1640;border-radius:17px 17px 0 0;padding:26px 24px 22px;">
+            {% if logo_url %}<a href="{{ site }}" style="text-decoration:none;"><img src="{{ logo_url }}" width="180" height="40" alt="Tadasong" style="display:block;width:180px;max-width:100%;height:auto;border:0;outline:none;margin:0 auto;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:40px;color:#FBF5EC;"></a>{% else %}<div style="font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1;color:#EDB445;">&#9733;</div>
+            <div style="padding-top:8px;font-family:'Bodoni Moda',Georgia,'Times New Roman',Times,serif;font-size:28px;line-height:1.1;letter-spacing:0.5px;color:#FBF5EC;">Tadasong</div>{% endif %}
+          </td>
+        </tr>
+{{{ html_contenu }}}
+        <tr>
+          <td class="tds-pad" style="padding:20px 32px 26px;border-top:1px solid #EFEAFB;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#6B5A78;">
+            {% if pour_acheteur %}<p style="margin:0 0 8px;">You’re receiving this email about your order{% if commande %} {{ commande }}{% endif %} on {{ site_affiche }}. Any questions? Just reply to this email.</p>{% endif %}
+            <p style="margin:0;"><a href="{{ confidentialite_url }}" style="color:#45185A;text-decoration:underline;">Privacy</a> · Tadasong · <a href="{{ site }}" style="color:#45185A;text-decoration:underline;">{{ site_affiche }}</a></p>
+          </td>
+        </tr>
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>
+</body>
+</html>

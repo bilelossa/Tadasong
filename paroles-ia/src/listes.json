@@ -207,7 +207,7 @@
    "[Whispered]"
   ]
  ],
- "controle_empreinte": "7b499e79a022c990",
+ "controle_empreinte": "375149f4ea0381c4",
  "controle_version": 2,
  "crochets_exotiques": [
   "【〔［〖〘〚⟦⦋⦍⦏⁅〈⟨",
@@ -481,6 +481,6229 @@
   "titre.absent"
  ],
  "impersonnel": "\\bil (y a|y avait|y aura|est temps|etait une fois|faut|fallait|fait|faisait|pleut|neige|suffit|reste|parait|vaut mieux|s'agit|se peut|manque|etait|sera une fois)\\b",
+ "langues": {
+  "en": {
+   "abreviations": "(?<![\\w-])(Mr|Mrs|Ms|Mx|Dr|St|Jr|Sr|Prof|Capt|Sgt|Mt|Ave|Rd|vs|etc|e\\.g|i\\.e|approx|ft|lb|lbs|oz|km|kg|cm|mm|min|sec|hr|hrs)\\.",
+   "adj_relation": [
+    "baby",
+    "beloved",
+    "best",
+    "big",
+    "dear",
+    "half",
+    "little",
+    "new",
+    "old",
+    "older",
+    "oldest",
+    "step",
+    "sweet",
+    "younger",
+    "youngest"
+   ],
+   "artistes": [
+    "Ariana Grande",
+    "Bad Bunny",
+    "Harry Styles",
+    "J Balvin",
+    "Justin Bieber",
+    "Karol G",
+    "Maluma",
+    "Olivia Rodrigo",
+    "Rosalía",
+    "Selena Gomez",
+    "Shakira"
+   ],
+   "avant_age": [
+    "turning",
+    "turn",
+    "turns",
+    "turned",
+    "age",
+    "aged"
+   ],
+   "balises": [],
+   "det_simples": [
+    "a",
+    "an",
+    "her",
+    "his",
+    "its",
+    "my",
+    "our",
+    "the",
+    "their",
+    "your"
+   ],
+   "determinants": [
+    "a",
+    "also",
+    "an",
+    "and",
+    "are",
+    "five",
+    "four",
+    "has",
+    "have",
+    "her",
+    "his",
+    "is",
+    "its",
+    "my",
+    "our",
+    "the",
+    "their",
+    "three",
+    "two",
+    "who",
+    "with",
+    "your"
+   ],
+   "entete_sans_crochets": "(verse|chorus|bridge|outro|intro|pre-?\\s?chorus|final chorus|hook|refrain)\\s*\\d*",
+   "familles": {
+    "ami": [
+     "friend",
+     "buddy",
+     "pal",
+     "bestie",
+     "classmate"
+    ],
+    "bebe": [
+     "baby"
+    ],
+    "chat": [
+     "cat",
+     "kitty",
+     "kitten"
+    ],
+    "cheval": [
+     "horse",
+     "pony"
+    ],
+    "chien": [
+     "dog",
+     "puppy",
+     "pup",
+     "doggy",
+     "doggie"
+    ],
+    "cochondinde": [
+     "guinea pig"
+    ],
+    "cousin": [
+     "cousin"
+    ],
+    "doudou": [
+     "teddy",
+     "plushie",
+     "stuffie",
+     "blankie"
+    ],
+    "filleul": [
+     "godson",
+     "goddaughter",
+     "godchild"
+    ],
+    "frere": [
+     "brother",
+     "bro",
+     "half-brother",
+     "stepbrother"
+    ],
+    "furet": [
+     "ferret"
+    ],
+    "grandmere": [
+     "grandma",
+     "grandmother",
+     "granny",
+     "gran",
+     "nana",
+     "nan",
+     "nanna",
+     "grammy",
+     "gram",
+     "gramma",
+     "granma",
+     "grandmom",
+     "mamaw",
+     "meemaw"
+    ],
+    "grandpere": [
+     "grandpa",
+     "grandfather",
+     "granddad",
+     "grandad",
+     "gramps",
+     "grampa",
+     "granpa",
+     "poppy",
+     "pop-pop",
+     "papaw",
+     "pawpaw"
+    ],
+    "grandsparents": [
+     "grandparents"
+    ],
+    "hamster": [
+     "hamster"
+    ],
+    "jumeau": [
+     "twin",
+     "twins"
+    ],
+    "lapin": [
+     "rabbit",
+     "bunny"
+    ],
+    "maitre": [
+     "teacher"
+    ],
+    "marraine": [
+     "godmother"
+    ],
+    "mere": [
+     "mom",
+     "mommy",
+     "mum",
+     "mummy",
+     "mother",
+     "mama",
+     "momma",
+     "mam"
+    ],
+    "neveu": [
+     "nephew",
+     "niece"
+    ],
+    "nounou": [
+     "nanny",
+     "babysitter",
+     "sitter"
+    ],
+    "oiseau": [
+     "bird",
+     "parrot",
+     "budgie",
+     "canary"
+    ],
+    "oncle": [
+     "uncle"
+    ],
+    "parents": [
+     "parents"
+    ],
+    "parrain": [
+     "godfather"
+    ],
+    "pere": [
+     "dad",
+     "daddy",
+     "father",
+     "papa",
+     "pops"
+    ],
+    "poisson": [
+     "fish",
+     "goldfish"
+    ],
+    "soeur": [
+     "sister",
+     "sis",
+     "half-sister",
+     "stepsister"
+    ],
+    "souris": [
+     "mouse"
+    ],
+    "tante": [
+     "aunt",
+     "auntie",
+     "aunty"
+    ],
+    "tortue": [
+     "turtle",
+     "tortoise"
+    ],
+    "voisin": [
+     "neighbor",
+     "neighbour"
+    ]
+   },
+   "figees_eviter": [
+    [
+     "father",
+     "christmas"
+    ],
+    [
+     "mother",
+     "earth"
+    ],
+    [
+     "mother",
+     "goose"
+    ],
+    [
+     "mother",
+     "nature"
+    ]
+   ],
+   "genre_rel": {
+    "goddaughter": "f",
+    "godson": "m",
+    "nephew": "m",
+    "niece": "f"
+   },
+   "indications": "\\b(chorus|choir|all|everyone|together|whisper\\w*|spoken|softly|loud|slow\\w*|fast|echo|solo|music|instrumental|pause|silence|clap\\w*|laugh\\w*|repeat|again|x2|end)\\b",
+   "marques": [
+    [
+     "Patrulla Canina",
+     [
+      "Paw Patrol"
+     ],
+     false
+    ],
+    [
+     "Bob Esponja",
+     [],
+     false
+    ],
+    [
+     "Pocoyó",
+     [
+      "Pocoyo"
+     ],
+     false
+    ],
+    [
+     "El Rey León",
+     [
+      "Lion King"
+     ],
+     false
+    ],
+    [
+     "La Sirenita",
+     [
+      "Little Mermaid"
+     ],
+     false
+    ],
+    [
+     "La Bella y la Bestia",
+     [
+      "Beauty and the Beast"
+     ],
+     false
+    ],
+    [
+     "Blancanieves",
+     [
+      "Snow White"
+     ],
+     false
+    ],
+    [
+     "Cenicienta",
+     [
+      "Cinderella"
+     ],
+     false
+    ],
+    [
+     "Campanita",
+     [
+      "Tinker Bell",
+      "Tinkerbell"
+     ],
+     false
+    ],
+    [
+     "Winnie the Pooh",
+     [
+      "Winnie Pooh"
+     ],
+     false
+    ],
+    [
+     "Mickey Mouse",
+     [],
+     false
+    ],
+    [
+     "Minnie Mouse",
+     [],
+     false
+    ],
+    [
+     "Lightning McQueen",
+     [
+      "Rayo McQueen"
+     ],
+     false
+    ],
+    [
+     "Cocomelon",
+     [],
+     false
+    ],
+    [
+     "Blippi",
+     [],
+     false
+    ],
+    [
+     "Baby Shark",
+     [],
+     false
+    ],
+    [
+     "Daniel Tiger",
+     [],
+     false
+    ],
+    [
+     "Sesame Street",
+     [
+      "Plaza Sésamo",
+      "Barrio Sésamo"
+     ],
+     false
+    ],
+    [
+     "Elmo",
+     [],
+     true
+    ],
+    [
+     "Barney",
+     [],
+     true
+    ],
+    [
+     "Teletubbies",
+     [],
+     false
+    ],
+    [
+     "Thomas the Tank Engine",
+     [],
+     false
+    ],
+    [
+     "Spidey",
+     [],
+     false
+    ],
+    [
+     "Super Wings",
+     [],
+     false
+    ],
+    [
+     "Gabby’s Dollhouse",
+     [
+      "La casa de muñecas de Gabby"
+     ],
+     false
+    ],
+    [
+     "Rudolph",
+     [],
+     true
+    ],
+    [
+     "Grinch",
+     [],
+     false
+    ],
+    [
+     "Frosty",
+     [],
+     false
+    ],
+    [
+     "Olaf",
+     [],
+     true
+    ],
+    [
+     "La Granja de Zenón",
+     [],
+     false
+    ],
+    [
+     "Cantajuego",
+     [
+      "CantaJuego"
+     ],
+     false
+    ],
+    [
+     "Plim Plim",
+     [],
+     false
+    ],
+    [
+     "El Chavo del 8",
+     [
+      "Chavo del Ocho"
+     ],
+     false
+    ],
+    [
+     "Luli Pampín",
+     [],
+     false
+    ],
+    [
+     "Bad Bunny",
+     [],
+     false
+    ],
+    [
+     "Shakira",
+     [],
+     false
+    ],
+    [
+     "Karol G",
+     [],
+     false
+    ],
+    [
+     "J Balvin",
+     [],
+     false
+    ],
+    [
+     "Rosalía",
+     [
+      "Rosalia"
+     ],
+     false
+    ],
+    [
+     "Maluma",
+     [],
+     false
+    ],
+    [
+     "Selena Gomez",
+     [],
+     false
+    ],
+    [
+     "Olivia Rodrigo",
+     [],
+     false
+    ],
+    [
+     "Ariana Grande",
+     [],
+     false
+    ],
+    [
+     "Justin Bieber",
+     [],
+     false
+    ],
+    [
+     "Harry Styles",
+     [],
+     false
+    ],
+    [
+     "Boca Juniors",
+     [],
+     false
+    ],
+    [
+     "River Plate",
+     [],
+     false
+    ],
+    [
+     "Club América",
+     [],
+     false
+    ],
+    [
+     "Chivas",
+     [],
+     false
+    ],
+    [
+     "Atlético de Madrid",
+     [
+      "Atletico de Madrid"
+     ],
+     false
+    ],
+    [
+     "FC Barcelona",
+     [],
+     false
+    ],
+    [
+     "Manchester United",
+     [],
+     false
+    ],
+    [
+     "Manchester City",
+     [],
+     false
+    ],
+    [
+     "Lakers",
+     [],
+     false
+    ],
+    [
+     "Yankees",
+     [],
+     false
+    ],
+    [
+     "Dodgers",
+     [],
+     false
+    ],
+    [
+     "Super Bowl",
+     [],
+     false
+    ],
+    [
+     "Encanto",
+     [],
+     false
+    ],
+    [
+     "Coco",
+     [],
+     true
+    ]
+   ],
+   "marques_ambigus": [
+    "Among Us",
+    "Coco",
+    "Encanto",
+    "Kinder",
+    "Marvel",
+    "Miraculous",
+    "Pluto",
+    "Reine des neiges",
+    "Sonic",
+    "Stitch"
+   ],
+   "marques_mots_courants": [
+    "Baby Shark",
+    "Campanita",
+    "Captain America",
+    "Coco",
+    "El Rey León",
+    "Frosty",
+    "Grinch",
+    "Hot Wheels",
+    "Iron Man",
+    "La Bella y la Bestia",
+    "La Sirenita",
+    "Reine des neiges",
+    "Toy Story",
+    "Wonder Woman"
+   ],
+   "mot_langue_style": "english",
+   "mots_non_noms": [
+    "a",
+    "about",
+    "adore",
+    "adores",
+    "all",
+    "also",
+    "always",
+    "am",
+    "an",
+    "and",
+    "any",
+    "april",
+    "are",
+    "as",
+    "at",
+    "august",
+    "be",
+    "been",
+    "being",
+    "best",
+    "big",
+    "but",
+    "by",
+    "can",
+    "christmas",
+    "could",
+    "d",
+    "dear",
+    "december",
+    "did",
+    "do",
+    "does",
+    "done",
+    "down",
+    "each",
+    "easter",
+    "even",
+    "ever",
+    "every",
+    "everybody",
+    "everyone",
+    "february",
+    "for",
+    "friday",
+    "from",
+    "had",
+    "halloween",
+    "hanukkah",
+    "has",
+    "have",
+    "he",
+    "her",
+    "here",
+    "hers",
+    "him",
+    "his",
+    "how",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "january",
+    "july",
+    "june",
+    "just",
+    "la",
+    "let",
+    "lets",
+    "like",
+    "likes",
+    "little",
+    "live",
+    "lives",
+    "ll",
+    "love",
+    "loves",
+    "m",
+    "march",
+    "may",
+    "me",
+    "might",
+    "mine",
+    "monday",
+    "must",
+    "my",
+    "myself",
+    "never",
+    "new",
+    "no",
+    "nor",
+    "not",
+    "nothing",
+    "november",
+    "now",
+    "october",
+    "of",
+    "off",
+    "often",
+    "oh",
+    "on",
+    "only",
+    "onto",
+    "ooh",
+    "or",
+    "our",
+    "ours",
+    "out",
+    "over",
+    "play",
+    "plays",
+    "re",
+    "s",
+    "saturday",
+    "september",
+    "shall",
+    "she",
+    "should",
+    "so",
+    "some",
+    "someone",
+    "sometimes",
+    "still",
+    "sunday",
+    "t",
+    "than",
+    "thanksgiving",
+    "that",
+    "the",
+    "their",
+    "theirs",
+    "them",
+    "then",
+    "there",
+    "these",
+    "they",
+    "this",
+    "those",
+    "thursday",
+    "to",
+    "today",
+    "tomorrow",
+    "too",
+    "tuesday",
+    "under",
+    "up",
+    "us",
+    "ve",
+    "very",
+    "was",
+    "we",
+    "wednesday",
+    "were",
+    "what",
+    "when",
+    "where",
+    "which",
+    "who",
+    "whom",
+    "whose",
+    "why",
+    "will",
+    "with",
+    "would",
+    "yeah",
+    "year",
+    "yes",
+    "yesterday",
+    "you",
+    "your",
+    "yours"
+   ],
+   "nombres": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "twenty-one",
+    "twenty-two",
+    "twenty-three",
+    "twenty-four",
+    "twenty-five",
+    "twenty-six",
+    "twenty-seven",
+    "twenty-eight",
+    "twenty-nine",
+    "thirty",
+    "thirty-one",
+    "thirty-two",
+    "thirty-three",
+    "thirty-four",
+    "thirty-five",
+    "thirty-six",
+    "thirty-seven",
+    "thirty-eight",
+    "thirty-nine",
+    "forty",
+    "forty-one",
+    "forty-two",
+    "forty-three",
+    "forty-four",
+    "forty-five",
+    "forty-six",
+    "forty-seven",
+    "forty-eight",
+    "forty-nine",
+    "fifty",
+    "fifty-one",
+    "fifty-two",
+    "fifty-three",
+    "fifty-four",
+    "fifty-five",
+    "fifty-six",
+    "fifty-seven",
+    "fifty-eight",
+    "fifty-nine",
+    "sixty",
+    "sixty-one",
+    "sixty-two",
+    "sixty-three",
+    "sixty-four",
+    "sixty-five",
+    "sixty-six",
+    "sixty-seven",
+    "sixty-eight",
+    "sixty-nine",
+    "seventy",
+    "seventy-one",
+    "seventy-two",
+    "seventy-three",
+    "seventy-four",
+    "seventy-five",
+    "seventy-six",
+    "seventy-seven",
+    "seventy-eight",
+    "seventy-nine",
+    "eighty",
+    "eighty-one",
+    "eighty-two",
+    "eighty-three",
+    "eighty-four",
+    "eighty-five",
+    "eighty-six",
+    "eighty-seven",
+    "eighty-eight",
+    "eighty-nine",
+    "ninety",
+    "ninety-one",
+    "ninety-two",
+    "ninety-three",
+    "ninety-four",
+    "ninety-five",
+    "ninety-six",
+    "ninety-seven",
+    "ninety-eight",
+    "ninety-nine",
+    "one hundred",
+    "one hundred one",
+    "one hundred two",
+    "one hundred three",
+    "one hundred four",
+    "one hundred five",
+    "one hundred six",
+    "one hundred seven",
+    "one hundred eight",
+    "one hundred nine",
+    "one hundred ten",
+    "one hundred eleven",
+    "one hundred twelve",
+    "one hundred thirteen",
+    "one hundred fourteen",
+    "one hundred fifteen",
+    "one hundred sixteen",
+    "one hundred seventeen",
+    "one hundred eighteen",
+    "one hundred nineteen",
+    "one hundred twenty"
+   ],
+   "nombres_apocope": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "twenty-one",
+    "twenty-two",
+    "twenty-three",
+    "twenty-four",
+    "twenty-five",
+    "twenty-six",
+    "twenty-seven",
+    "twenty-eight",
+    "twenty-nine",
+    "thirty",
+    "thirty-one",
+    "thirty-two",
+    "thirty-three",
+    "thirty-four",
+    "thirty-five",
+    "thirty-six",
+    "thirty-seven",
+    "thirty-eight",
+    "thirty-nine",
+    "forty",
+    "forty-one",
+    "forty-two",
+    "forty-three",
+    "forty-four",
+    "forty-five",
+    "forty-six",
+    "forty-seven",
+    "forty-eight",
+    "forty-nine",
+    "fifty",
+    "fifty-one",
+    "fifty-two",
+    "fifty-three",
+    "fifty-four",
+    "fifty-five",
+    "fifty-six",
+    "fifty-seven",
+    "fifty-eight",
+    "fifty-nine",
+    "sixty",
+    "sixty-one",
+    "sixty-two",
+    "sixty-three",
+    "sixty-four",
+    "sixty-five",
+    "sixty-six",
+    "sixty-seven",
+    "sixty-eight",
+    "sixty-nine",
+    "seventy",
+    "seventy-one",
+    "seventy-two",
+    "seventy-three",
+    "seventy-four",
+    "seventy-five",
+    "seventy-six",
+    "seventy-seven",
+    "seventy-eight",
+    "seventy-nine",
+    "eighty",
+    "eighty-one",
+    "eighty-two",
+    "eighty-three",
+    "eighty-four",
+    "eighty-five",
+    "eighty-six",
+    "eighty-seven",
+    "eighty-eight",
+    "eighty-nine",
+    "ninety",
+    "ninety-one",
+    "ninety-two",
+    "ninety-three",
+    "ninety-four",
+    "ninety-five",
+    "ninety-six",
+    "ninety-seven",
+    "ninety-eight",
+    "ninety-nine",
+    "one hundred",
+    "one hundred one",
+    "one hundred two",
+    "one hundred three",
+    "one hundred four",
+    "one hundred five",
+    "one hundred six",
+    "one hundred seven",
+    "one hundred eight",
+    "one hundred nine",
+    "one hundred ten",
+    "one hundred eleven",
+    "one hundred twelve",
+    "one hundred thirteen",
+    "one hundred fourteen",
+    "one hundred fifteen",
+    "one hundred sixteen",
+    "one hundred seventeen",
+    "one hundred eighteen",
+    "one hundred nineteen",
+    "one hundred twenty"
+   ],
+   "occasions": {
+    "anniversaire": [
+     "birthday",
+     "candle",
+     "cake",
+     "party",
+     "happy birthday",
+     "blow out",
+     "make a wish"
+    ],
+    "histoire du soir": [
+     "night",
+     "sleep",
+     "dream",
+     "star",
+     "moon",
+     "goodnight",
+     "good night",
+     "pillow",
+     "bed",
+     "lullaby",
+     "close your eyes",
+     "sleepy",
+     "tuck"
+    ],
+    "juste pour dire je t'aime": [
+     "love",
+     "heart",
+     "I love you",
+     "hug",
+     "adore"
+    ],
+    "naissance": [
+     "born",
+     "birth",
+     "welcome",
+     "newborn",
+     "cradle",
+     "arrived",
+     "arrival",
+     "new baby",
+     "baby",
+     "first cry",
+     "came into the world"
+    ],
+    "noel": [
+     "Christmas",
+     "Santa",
+     "sleigh",
+     "reindeer",
+     "snowflake",
+     "snow",
+     "Christmas tree",
+     "December",
+     "elf",
+     "jingle",
+     "mistletoe",
+     "stocking",
+     "holiday"
+    ]
+   },
+   "ordinaux": [
+    "",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth",
+    "fourteenth",
+    "fifteenth",
+    "sixteenth",
+    "seventeenth",
+    "eighteenth",
+    "nineteenth",
+    "twentieth",
+    "twenty-first",
+    "twenty-second",
+    "twenty-third",
+    "twenty-fourth",
+    "twenty-fifth",
+    "twenty-sixth",
+    "twenty-seventh",
+    "twenty-eighth",
+    "twenty-ninth",
+    "thirtieth",
+    "thirty-first",
+    "thirty-second",
+    "thirty-third",
+    "thirty-fourth",
+    "thirty-fifth",
+    "thirty-sixth",
+    "thirty-seventh",
+    "thirty-eighth",
+    "thirty-ninth",
+    "fortieth",
+    "forty-first",
+    "forty-second",
+    "forty-third",
+    "forty-fourth",
+    "forty-fifth",
+    "forty-sixth",
+    "forty-seventh",
+    "forty-eighth",
+    "forty-ninth",
+    "fiftieth",
+    "fifty-first",
+    "fifty-second",
+    "fifty-third",
+    "fifty-fourth",
+    "fifty-fifth",
+    "fifty-sixth",
+    "fifty-seventh",
+    "fifty-eighth",
+    "fifty-ninth",
+    "sixtieth",
+    "sixty-first",
+    "sixty-second",
+    "sixty-third",
+    "sixty-fourth",
+    "sixty-fifth",
+    "sixty-sixth",
+    "sixty-seventh",
+    "sixty-eighth",
+    "sixty-ninth",
+    "seventieth",
+    "seventy-first",
+    "seventy-second",
+    "seventy-third",
+    "seventy-fourth",
+    "seventy-fifth",
+    "seventy-sixth",
+    "seventy-seventh",
+    "seventy-eighth",
+    "seventy-ninth",
+    "eightieth",
+    "eighty-first",
+    "eighty-second",
+    "eighty-third",
+    "eighty-fourth",
+    "eighty-fifth",
+    "eighty-sixth",
+    "eighty-seventh",
+    "eighty-eighth",
+    "eighty-ninth",
+    "ninetieth",
+    "ninety-first",
+    "ninety-second",
+    "ninety-third",
+    "ninety-fourth",
+    "ninety-fifth",
+    "ninety-sixth",
+    "ninety-seventh",
+    "ninety-eighth",
+    "ninety-ninth",
+    "one hundredth",
+    "one hundred first",
+    "one hundred second",
+    "one hundred third",
+    "one hundred fourth",
+    "one hundred fifth",
+    "one hundred sixth",
+    "one hundred seventh",
+    "one hundred eighth",
+    "one hundred ninth",
+    "one hundred tenth",
+    "one hundred eleventh",
+    "one hundred twelfth",
+    "one hundred thirteenth",
+    "one hundred fourteenth",
+    "one hundred fifteenth",
+    "one hundred sixteenth",
+    "one hundred seventeenth",
+    "one hundred eighteenth",
+    "one hundred nineteenth",
+    "one hundred twentieth"
+   ],
+   "ordinaux_apocope": [
+    "",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth",
+    "fourteenth",
+    "fifteenth",
+    "sixteenth",
+    "seventeenth",
+    "eighteenth",
+    "nineteenth",
+    "twentieth",
+    "twenty-first",
+    "twenty-second",
+    "twenty-third",
+    "twenty-fourth",
+    "twenty-fifth",
+    "twenty-sixth",
+    "twenty-seventh",
+    "twenty-eighth",
+    "twenty-ninth",
+    "thirtieth",
+    "thirty-first",
+    "thirty-second",
+    "thirty-third",
+    "thirty-fourth",
+    "thirty-fifth",
+    "thirty-sixth",
+    "thirty-seventh",
+    "thirty-eighth",
+    "thirty-ninth",
+    "fortieth",
+    "forty-first",
+    "forty-second",
+    "forty-third",
+    "forty-fourth",
+    "forty-fifth",
+    "forty-sixth",
+    "forty-seventh",
+    "forty-eighth",
+    "forty-ninth",
+    "fiftieth",
+    "fifty-first",
+    "fifty-second",
+    "fifty-third",
+    "fifty-fourth",
+    "fifty-fifth",
+    "fifty-sixth",
+    "fifty-seventh",
+    "fifty-eighth",
+    "fifty-ninth",
+    "sixtieth",
+    "sixty-first",
+    "sixty-second",
+    "sixty-third",
+    "sixty-fourth",
+    "sixty-fifth",
+    "sixty-sixth",
+    "sixty-seventh",
+    "sixty-eighth",
+    "sixty-ninth",
+    "seventieth",
+    "seventy-first",
+    "seventy-second",
+    "seventy-third",
+    "seventy-fourth",
+    "seventy-fifth",
+    "seventy-sixth",
+    "seventy-seventh",
+    "seventy-eighth",
+    "seventy-ninth",
+    "eightieth",
+    "eighty-first",
+    "eighty-second",
+    "eighty-third",
+    "eighty-fourth",
+    "eighty-fifth",
+    "eighty-sixth",
+    "eighty-seventh",
+    "eighty-eighth",
+    "eighty-ninth",
+    "ninetieth",
+    "ninety-first",
+    "ninety-second",
+    "ninety-third",
+    "ninety-fourth",
+    "ninety-fifth",
+    "ninety-sixth",
+    "ninety-seventh",
+    "ninety-eighth",
+    "ninety-ninth",
+    "one hundredth",
+    "one hundred first",
+    "one hundred second",
+    "one hundred third",
+    "one hundred fourth",
+    "one hundred fifth",
+    "one hundred sixth",
+    "one hundred seventh",
+    "one hundred eighth",
+    "one hundred ninth",
+    "one hundred tenth",
+    "one hundred eleventh",
+    "one hundred twelfth",
+    "one hundred thirteenth",
+    "one hundred fourteenth",
+    "one hundred fifteenth",
+    "one hundred sixteenth",
+    "one hundred seventeenth",
+    "one hundred eighteenth",
+    "one hundred nineteenth",
+    "one hundred twentieth"
+   ],
+   "parents_mots": [
+    "dad",
+    "mom",
+    "mum",
+    "father",
+    "mother",
+    "daddy",
+    "mommy",
+    "mummy"
+   ],
+   "passion_mots": {
+    "animaux": [
+     "animal",
+     "animals",
+     "dog",
+     "cat",
+     "bunny",
+     "rabbit",
+     "lion",
+     "elephant",
+     "giraffe",
+     "bird",
+     "zoo",
+     "farm",
+     "pony",
+     "horse",
+     "monkey"
+    ],
+    "astronaute": [
+     "astronaut",
+     "rocket",
+     "helmet",
+     "liftoff",
+     "space",
+     "spacesuit",
+     "zero gravity"
+    ],
+    "cheval": [
+     "horse",
+     "pony",
+     "gallop",
+     "mane",
+     "rider",
+     "hoof",
+     "stable",
+     "trot",
+     "saddle"
+    ],
+    "danse": [
+     "dance",
+     "dancing",
+     "dancer",
+     "ballerina",
+     "ballet",
+     "twirl",
+     "pirouette",
+     "tutu",
+     "spin"
+    ],
+    "dessin": [
+     "draw",
+     "drawing",
+     "pencil",
+     "crayon",
+     "marker",
+     "color",
+     "colour",
+     "paint",
+     "painting",
+     "brush"
+    ],
+    "dinosaure": [
+     "dino",
+     "dinosaur",
+     "t-rex",
+     "trex",
+     "tyrannosaurus",
+     "triceratops",
+     "raptor",
+     "fossil",
+     "jurassic",
+     "roar"
+    ],
+    "espace": [
+     "space",
+     "star",
+     "planet",
+     "rocket",
+     "moon",
+     "comet",
+     "galaxy",
+     "astronaut",
+     "milky way",
+     "cosmos",
+     "liftoff",
+     "orbit",
+     "spaceship",
+     "universe"
+    ],
+    "foot": [
+     "soccer",
+     "football",
+     "ball",
+     "goal",
+     "match",
+     "jersey",
+     "cleats",
+     "goalie",
+     "stadium",
+     "dribble",
+     "penalty",
+     "champion",
+     "kick"
+    ],
+    "licorne": [
+     "unicorn",
+     "rainbow",
+     "mane",
+     "sparkle",
+     "glitter"
+    ],
+    "mer": [
+     "sea",
+     "wave",
+     "ocean",
+     "beach",
+     "sand",
+     "fish",
+     "boat",
+     "seashell",
+     "shell",
+     "dolphin",
+     "whale",
+     "sailor"
+    ],
+    "musique": [
+     "music",
+     "sing",
+     "song",
+     "guitar",
+     "piano",
+     "drum",
+     "note",
+     "melody",
+     "microphone",
+     "violin"
+    ],
+    "superheros": [
+     "hero",
+     "super",
+     "cape",
+     "power",
+     "superpower",
+     "mask",
+     "save",
+     "fly",
+     "flying"
+    ],
+    "voiture": [
+     "car",
+     "engine",
+     "race",
+     "racing",
+     "vroom",
+     "driver",
+     "track",
+     "wheel",
+     "truck",
+     "honk"
+    ]
+   },
+   "prefixes_eviter": "^(?:(?:do not|don't|dont|never|please don't|please do not|no need to) (?:say|mention|talk about|use|include|name|bring up)|nothing about|no mention of|avoid mentioning|avoid|no|not|without|never|the word|the words|the topic|the subject|please|thanks|thank you|anything about|any|about|the|a|an|his|her|their|our|my|your|word|topic|subject)(?:\\s+|$)",
+   "prononciation_style": [
+    "native English pronunciation",
+    "clear vocals"
+   ],
+   "qualite_mots": {
+    "bavard": [
+     "chatty",
+     "talk",
+     "chatter",
+     "story",
+     "stories"
+    ],
+    "calin": [
+     "cuddle",
+     "cuddly",
+     "hug",
+     "kiss",
+     "snuggle"
+    ],
+    "courag": [
+     "brave",
+     "courage",
+     "fearless",
+     "bold",
+     "daring"
+    ],
+    "creati": [
+     "creative",
+     "invent",
+     "imagine",
+     "build",
+     "make",
+     "create"
+    ],
+    "curieu": [
+     "curious",
+     "question",
+     "why",
+     "discover",
+     "explore",
+     "wonder"
+    ],
+    "dou": [
+     "gentle",
+     "soft",
+     "sweet",
+     "tender",
+     "calm"
+    ],
+    "drole": [
+     "funny",
+     "laugh",
+     "giggle",
+     "joke",
+     "silly",
+     "goofy",
+     "smile"
+    ],
+    "genereu": [
+     "generous",
+     "share",
+     "sharing",
+     "give",
+     "giving",
+     "kind"
+    ],
+    "gentil": [
+     "kind",
+     "sweet",
+     "nice",
+     "gentle",
+     "big heart"
+    ],
+    "malin": [
+     "clever",
+     "smart",
+     "bright",
+     "idea",
+     "sharp"
+    ],
+    "plein": [
+     "energy",
+     "bounce",
+     "jump",
+     "zoom",
+     "run",
+     "whirlwind"
+    ],
+    "reveu": [
+     "dream",
+     "dreamer",
+     "dreamy",
+     "imagine",
+     "cloud"
+    ]
+   },
+   "sep_entourage": "[,;/+]|\\s+(?i:and)\\s+|\\s+&\\s+|\\s+(?i:with)\\s+|\\.\\s+",
+   "separateurs_eviter": "\\s+and\\s+|\\s+or\\s+|\\s+nor\\s+",
+   "stop": [
+    "a",
+    "about",
+    "all",
+    "also",
+    "always",
+    "am",
+    "an",
+    "and",
+    "any",
+    "are",
+    "as",
+    "at",
+    "be",
+    "been",
+    "being",
+    "but",
+    "by",
+    "can",
+    "could",
+    "d",
+    "did",
+    "do",
+    "does",
+    "done",
+    "down",
+    "each",
+    "even",
+    "ever",
+    "every",
+    "for",
+    "from",
+    "had",
+    "has",
+    "have",
+    "he",
+    "her",
+    "here",
+    "hers",
+    "him",
+    "his",
+    "how",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "just",
+    "la",
+    "let",
+    "lets",
+    "ll",
+    "m",
+    "may",
+    "me",
+    "might",
+    "mine",
+    "must",
+    "my",
+    "never",
+    "no",
+    "nor",
+    "not",
+    "of",
+    "off",
+    "oh",
+    "on",
+    "only",
+    "onto",
+    "ooh",
+    "or",
+    "our",
+    "ours",
+    "out",
+    "over",
+    "re",
+    "s",
+    "shall",
+    "she",
+    "should",
+    "so",
+    "some",
+    "still",
+    "t",
+    "than",
+    "that",
+    "the",
+    "their",
+    "theirs",
+    "them",
+    "then",
+    "there",
+    "these",
+    "they",
+    "this",
+    "those",
+    "to",
+    "too",
+    "under",
+    "up",
+    "us",
+    "ve",
+    "very",
+    "was",
+    "we",
+    "were",
+    "what",
+    "when",
+    "where",
+    "which",
+    "who",
+    "whom",
+    "whose",
+    "why",
+    "will",
+    "with",
+    "would",
+    "yeah",
+    "yes",
+    "you",
+    "your",
+    "yours"
+   ],
+   "suffixes": [
+    "ingly",
+    "edly",
+    "ness",
+    "ings",
+    "ing",
+    "ies",
+    "ied",
+    "ers",
+    "est",
+    "ful",
+    "er",
+    "ly",
+    "ed",
+    "es",
+    "s"
+   ],
+   "synonymes_eviter": {
+    "araignee": [
+     "spider",
+     "tarantula",
+     "arachnid"
+    ],
+    "dinosaure": [
+     "dinosaur",
+     "dino",
+     "t-rex",
+     "trex",
+     "tyrannosaurus",
+     "triceratops",
+     "diplodocus",
+     "raptor",
+     "velociraptor",
+     "brachiosaurus",
+     "stegosaurus",
+     "pterodactyl",
+     "pteranodon",
+     "jurassic"
+    ],
+    "divorce": [
+     "divorce",
+     "divorced",
+     "separated",
+     "separation"
+    ],
+    "fantome": [
+     "ghost",
+     "phantom",
+     "spook",
+     "spooky",
+     "haunted"
+    ],
+    "hopital": [
+     "hospital",
+     "sick",
+     "ill"
+    ],
+    "loup": [
+     "wolf",
+     "wolves",
+     "werewolf"
+    ],
+    "maladie": [
+     "illness",
+     "ill",
+     "sick",
+     "sickness",
+     "disease",
+     "hospital"
+    ],
+    "monstre": [
+     "monster",
+     "monstrous"
+    ],
+    "mort": [
+     "death",
+     "die",
+     "dies",
+     "died",
+     "dying",
+     "dead",
+     "deceased",
+     "funeral",
+     "grave"
+    ],
+    "noir": [
+     "dark",
+     "darkness"
+    ],
+    "requin": [
+     "shark"
+    ],
+    "serpent": [
+     "snake",
+     "serpent",
+     "viper",
+     "cobra",
+     "boa",
+     "python",
+     "rattlesnake",
+     "adder"
+    ],
+    "sorciere": [
+     "witch",
+     "warlock",
+     "witchcraft"
+    ]
+   },
+   "titres_civilite": [
+    "dr",
+    "madam",
+    "miss",
+    "mister",
+    "mr",
+    "mrs",
+    "ms",
+    "mx",
+    "sir"
+   ],
+   "unites_age": [
+    "year",
+    "years",
+    "candle",
+    "candles",
+    "birthday",
+    "birthdays",
+    "today"
+   ]
+  },
+  "es": {
+   "abreviations": "(?<![\\w-])(Sr|Sra|Srta|Sres|Dr|Dra|Dña|Dn|Ud|Uds|Lic|Prof|Av|Avda|Pza|etc|pág|aprox|núm|km|kg|cm|mm|min|seg|hr|hrs)\\.",
+   "adj_relation": [
+    "gran",
+    "grande",
+    "grandes",
+    "mayor",
+    "mejor",
+    "menor",
+    "nueva",
+    "nuevo",
+    "peque",
+    "pequena",
+    "pequenas",
+    "pequeno",
+    "pequenos",
+    "querida",
+    "queridas",
+    "querido",
+    "queridos",
+    "vieja",
+    "viejo"
+   ],
+   "artistes": [
+    "Ariana Grande",
+    "Bad Bunny",
+    "Harry Styles",
+    "J Balvin",
+    "Justin Bieber",
+    "Karol G",
+    "Maluma",
+    "Olivia Rodrigo",
+    "Rosalía",
+    "Selena Gomez",
+    "Shakira"
+   ],
+   "avant_age": [
+    "cumples",
+    "cumple",
+    "cumpliste",
+    "cumplira",
+    "cumpliras",
+    "cumplir",
+    "celebras",
+    "festejas"
+   ],
+   "balises": [
+    [
+     "(estrofa|verso)(\\s*\\d+)?",
+     "verse",
+     "[Verse {n}]"
+    ],
+    [
+     "pre-?\\s?(coro|estribillo)",
+     "prechorus",
+     "[Pre-Chorus]"
+    ],
+    [
+     "((coro|estribillo) final|ultimo (coro|estribillo))",
+     "finalchorus",
+     "[Final Chorus]"
+    ],
+    [
+     "(coro|estribillo)(\\s*\\d+)?",
+     "chorus",
+     "[Chorus]"
+    ],
+    [
+     "puente",
+     "bridge",
+     "[Bridge]"
+    ],
+    [
+     "(cierre|despedida|final de la cancion)",
+     "outro",
+     "[Outro]"
+    ],
+    [
+     "(introduccion|entrada)",
+     "intro",
+     "[Intro]"
+    ],
+    [
+     "(susurr\\w*|hablad[oa]|en voz baja)",
+     "modif",
+     "[Whispered]"
+    ]
+   ],
+   "det_simples": [
+    "el",
+    "la",
+    "las",
+    "los",
+    "mi",
+    "mis",
+    "nuestra",
+    "nuestras",
+    "nuestro",
+    "nuestros",
+    "su",
+    "sus",
+    "tu",
+    "tus",
+    "un",
+    "una",
+    "unas",
+    "unos"
+   ],
+   "determinants": [
+    "cinco",
+    "con",
+    "cuatro",
+    "dos",
+    "e",
+    "el",
+    "es",
+    "la",
+    "las",
+    "los",
+    "mi",
+    "mis",
+    "nuestra",
+    "nuestras",
+    "nuestro",
+    "nuestros",
+    "que",
+    "son",
+    "su",
+    "sus",
+    "tambien",
+    "tiene",
+    "tienen",
+    "tres",
+    "tu",
+    "tus",
+    "un",
+    "una",
+    "unas",
+    "unos",
+    "y"
+   ],
+   "entete_sans_crochets": "(estrofa|verso|estribillo|coro|puente|pre-?\\s?coro|pre-?\\s?estribillo|estribillo final|verse|chorus|bridge|outro|intro|pre-?\\s?chorus|final chorus)\\s*\\d*",
+   "familles": {
+    "ami": [
+     "amigo",
+     "amiga",
+     "amiguito",
+     "amiguita",
+     "companero",
+     "companera"
+    ],
+    "bebe": [
+     "bebe"
+    ],
+    "chat": [
+     "gato",
+     "gata",
+     "gatito",
+     "gatita",
+     "michi"
+    ],
+    "cheval": [
+     "caballo",
+     "yegua",
+     "poni",
+     "pony"
+    ],
+    "chien": [
+     "perro",
+     "perra",
+     "perrito",
+     "perrita",
+     "cachorro"
+    ],
+    "cochondinde": [
+     "cobaya",
+     "cobayo",
+     "cuy"
+    ],
+    "cousin": [
+     "primo",
+     "prima"
+    ],
+    "doudou": [
+     "peluche",
+     "muneco",
+     "muneca"
+    ],
+    "filleul": [
+     "ahijado",
+     "ahijada"
+    ],
+    "frere": [
+     "hermano",
+     "hermanito"
+    ],
+    "furet": [
+     "huron"
+    ],
+    "grandmere": [
+     "abuela",
+     "abuelita",
+     "yaya",
+     "lita"
+    ],
+    "grandpere": [
+     "abuelo",
+     "abuelito",
+     "yayo",
+     "lito"
+    ],
+    "grandsparents": [
+     "abuelos",
+     "abuelitos",
+     "abu",
+     "abue"
+    ],
+    "hamster": [
+     "hamster"
+    ],
+    "jumeau": [
+     "gemelo",
+     "gemela",
+     "mellizo",
+     "melliza"
+    ],
+    "lapin": [
+     "conejo",
+     "coneja",
+     "conejito"
+    ],
+    "maitre": [
+     "maestro",
+     "maestra",
+     "profe",
+     "profesor",
+     "profesora"
+    ],
+    "marraine": [
+     "madrina"
+    ],
+    "mere": [
+     "mama",
+     "madre",
+     "mami",
+     "mamita"
+    ],
+    "neveu": [
+     "sobrino",
+     "sobrina"
+    ],
+    "nounou": [
+     "ninera"
+    ],
+    "oiseau": [
+     "pajaro",
+     "pajarito",
+     "loro",
+     "periquito",
+     "canario"
+    ],
+    "oncle": [
+     "tio",
+     "tito"
+    ],
+    "parents": [
+     "padres",
+     "papas"
+    ],
+    "parrain": [
+     "padrino"
+    ],
+    "pere": [
+     "papa",
+     "padre",
+     "papi",
+     "papito"
+    ],
+    "poisson": [
+     "pez",
+     "pececito"
+    ],
+    "soeur": [
+     "hermana",
+     "hermanita"
+    ],
+    "souris": [
+     "raton",
+     "ratoncito"
+    ],
+    "tante": [
+     "tia",
+     "tita"
+    ],
+    "tortue": [
+     "tortuga"
+    ],
+    "voisin": [
+     "vecino",
+     "vecina"
+    ]
+   },
+   "figees_eviter": [
+    [
+     "madre",
+     "naturaleza"
+    ],
+    [
+     "madre",
+     "tierra"
+    ],
+    [
+     "padre",
+     "nuestro"
+    ],
+    [
+     "papa",
+     "noel"
+    ]
+   ],
+   "genre_rel": {
+    "ahijada": "f",
+    "ahijado": "m",
+    "amiga": "f",
+    "amigo": "m",
+    "amiguita": "f",
+    "amiguito": "m",
+    "companera": "f",
+    "companero": "m",
+    "coneja": "f",
+    "conejo": "m",
+    "gata": "f",
+    "gatita": "f",
+    "gatito": "m",
+    "gato": "m",
+    "gemela": "f",
+    "gemelo": "m",
+    "maestra": "f",
+    "maestro": "m",
+    "melliza": "f",
+    "mellizo": "m",
+    "perra": "f",
+    "perrita": "f",
+    "perrito": "m",
+    "perro": "m",
+    "prima": "f",
+    "primo": "m",
+    "profesor": "m",
+    "profesora": "f",
+    "sobrina": "f",
+    "sobrino": "m",
+    "vecina": "f",
+    "vecino": "m"
+   },
+   "indications": "\\b(coro|todos|juntos|susurr\\w*|hablado|suave\\w*|fuerte|lento|despacio|rapido|eco|solo|musica|instrumental|pausa|silencio|aplaus\\w*|risas?|repetir|otra vez|bis|fin)\\b",
+   "marques": [
+    [
+     "Patrulla Canina",
+     [
+      "Paw Patrol"
+     ],
+     false
+    ],
+    [
+     "Bob Esponja",
+     [],
+     false
+    ],
+    [
+     "Pocoyó",
+     [
+      "Pocoyo"
+     ],
+     false
+    ],
+    [
+     "El Rey León",
+     [
+      "Lion King"
+     ],
+     false
+    ],
+    [
+     "La Sirenita",
+     [
+      "Little Mermaid"
+     ],
+     false
+    ],
+    [
+     "La Bella y la Bestia",
+     [
+      "Beauty and the Beast"
+     ],
+     false
+    ],
+    [
+     "Blancanieves",
+     [
+      "Snow White"
+     ],
+     false
+    ],
+    [
+     "Cenicienta",
+     [
+      "Cinderella"
+     ],
+     false
+    ],
+    [
+     "Campanita",
+     [
+      "Tinker Bell",
+      "Tinkerbell"
+     ],
+     false
+    ],
+    [
+     "Winnie the Pooh",
+     [
+      "Winnie Pooh"
+     ],
+     false
+    ],
+    [
+     "Mickey Mouse",
+     [],
+     false
+    ],
+    [
+     "Minnie Mouse",
+     [],
+     false
+    ],
+    [
+     "Lightning McQueen",
+     [
+      "Rayo McQueen"
+     ],
+     false
+    ],
+    [
+     "Cocomelon",
+     [],
+     false
+    ],
+    [
+     "Blippi",
+     [],
+     false
+    ],
+    [
+     "Baby Shark",
+     [],
+     false
+    ],
+    [
+     "Daniel Tiger",
+     [],
+     false
+    ],
+    [
+     "Sesame Street",
+     [
+      "Plaza Sésamo",
+      "Barrio Sésamo"
+     ],
+     false
+    ],
+    [
+     "Elmo",
+     [],
+     true
+    ],
+    [
+     "Barney",
+     [],
+     true
+    ],
+    [
+     "Teletubbies",
+     [],
+     false
+    ],
+    [
+     "Thomas the Tank Engine",
+     [],
+     false
+    ],
+    [
+     "Spidey",
+     [],
+     false
+    ],
+    [
+     "Super Wings",
+     [],
+     false
+    ],
+    [
+     "Gabby’s Dollhouse",
+     [
+      "La casa de muñecas de Gabby"
+     ],
+     false
+    ],
+    [
+     "Rudolph",
+     [],
+     true
+    ],
+    [
+     "Grinch",
+     [],
+     false
+    ],
+    [
+     "Frosty",
+     [],
+     false
+    ],
+    [
+     "Olaf",
+     [],
+     true
+    ],
+    [
+     "La Granja de Zenón",
+     [],
+     false
+    ],
+    [
+     "Cantajuego",
+     [
+      "CantaJuego"
+     ],
+     false
+    ],
+    [
+     "Plim Plim",
+     [],
+     false
+    ],
+    [
+     "El Chavo del 8",
+     [
+      "Chavo del Ocho"
+     ],
+     false
+    ],
+    [
+     "Luli Pampín",
+     [],
+     false
+    ],
+    [
+     "Bad Bunny",
+     [],
+     false
+    ],
+    [
+     "Shakira",
+     [],
+     false
+    ],
+    [
+     "Karol G",
+     [],
+     false
+    ],
+    [
+     "J Balvin",
+     [],
+     false
+    ],
+    [
+     "Rosalía",
+     [
+      "Rosalia"
+     ],
+     false
+    ],
+    [
+     "Maluma",
+     [],
+     false
+    ],
+    [
+     "Selena Gomez",
+     [],
+     false
+    ],
+    [
+     "Olivia Rodrigo",
+     [],
+     false
+    ],
+    [
+     "Ariana Grande",
+     [],
+     false
+    ],
+    [
+     "Justin Bieber",
+     [],
+     false
+    ],
+    [
+     "Harry Styles",
+     [],
+     false
+    ],
+    [
+     "Boca Juniors",
+     [],
+     false
+    ],
+    [
+     "River Plate",
+     [],
+     false
+    ],
+    [
+     "Club América",
+     [],
+     false
+    ],
+    [
+     "Chivas",
+     [],
+     false
+    ],
+    [
+     "Atlético de Madrid",
+     [
+      "Atletico de Madrid"
+     ],
+     false
+    ],
+    [
+     "FC Barcelona",
+     [],
+     false
+    ],
+    [
+     "Manchester United",
+     [],
+     false
+    ],
+    [
+     "Manchester City",
+     [],
+     false
+    ],
+    [
+     "Lakers",
+     [],
+     false
+    ],
+    [
+     "Yankees",
+     [],
+     false
+    ],
+    [
+     "Dodgers",
+     [],
+     false
+    ],
+    [
+     "Super Bowl",
+     [],
+     false
+    ],
+    [
+     "Encanto",
+     [],
+     false
+    ],
+    [
+     "Coco",
+     [],
+     true
+    ]
+   ],
+   "marques_ambigus": [
+    "Among Us",
+    "Coco",
+    "Encanto",
+    "Kinder",
+    "Marvel",
+    "Miraculous",
+    "Pluto",
+    "Reine des neiges",
+    "Sonic",
+    "Stitch"
+   ],
+   "marques_mots_courants": [
+    "Baby Shark",
+    "Campanita",
+    "Captain America",
+    "Coco",
+    "El Rey León",
+    "Frosty",
+    "Grinch",
+    "Hot Wheels",
+    "Iron Man",
+    "La Bella y la Bestia",
+    "La Sirenita",
+    "Reine des neiges",
+    "Toy Story",
+    "Wonder Woman"
+   ],
+   "mot_langue_style": "spanish",
+   "mots_non_noms": [
+    "a",
+    "abril",
+    "adora",
+    "adoran",
+    "agosto",
+    "ahi",
+    "ahora",
+    "al",
+    "alguien",
+    "alli",
+    "ama",
+    "aman",
+    "aqui",
+    "asi",
+    "ayer",
+    "cada",
+    "como",
+    "con",
+    "cual",
+    "cuales",
+    "cuando",
+    "de",
+    "del",
+    "desde",
+    "diciembre",
+    "domingo",
+    "donde",
+    "e",
+    "el",
+    "ella",
+    "ellas",
+    "ellos",
+    "en",
+    "enero",
+    "entre",
+    "era",
+    "eran",
+    "es",
+    "esa",
+    "esas",
+    "ese",
+    "eso",
+    "esos",
+    "esta",
+    "estan",
+    "estar",
+    "estas",
+    "este",
+    "esto",
+    "estoy",
+    "febrero",
+    "feliz",
+    "fue",
+    "gusta",
+    "halloween",
+    "hasta",
+    "hay",
+    "hoy",
+    "juega",
+    "juegan",
+    "jueves",
+    "julio",
+    "junio",
+    "la",
+    "las",
+    "le",
+    "les",
+    "lo",
+    "los",
+    "lunes",
+    "manana",
+    "martes",
+    "marzo",
+    "mas",
+    "mayo",
+    "me",
+    "mi",
+    "miercoles",
+    "mis",
+    "muy",
+    "nada",
+    "navidad",
+    "ni",
+    "no",
+    "nochebuena",
+    "nos",
+    "nosotras",
+    "nosotros",
+    "noviembre",
+    "nuestra",
+    "nuestras",
+    "nuestro",
+    "nuestros",
+    "nunca",
+    "o",
+    "octubre",
+    "oh",
+    "otra",
+    "otro",
+    "para",
+    "pascua",
+    "pero",
+    "por",
+    "porque",
+    "pues",
+    "que",
+    "querida",
+    "querido",
+    "quien",
+    "quienes",
+    "reyes",
+    "sabado",
+    "se",
+    "septiembre",
+    "ser",
+    "si",
+    "siempre",
+    "sin",
+    "sobre",
+    "son",
+    "su",
+    "sus",
+    "tambien",
+    "tan",
+    "tanto",
+    "te",
+    "tiene",
+    "tienen",
+    "toda",
+    "todas",
+    "todo",
+    "todos",
+    "tu",
+    "tus",
+    "u",
+    "un",
+    "una",
+    "unas",
+    "unos",
+    "viernes",
+    "vive",
+    "viven",
+    "y",
+    "ya",
+    "yo"
+   ],
+   "nombres": [
+    "cero",
+    "uno",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho",
+    "nueve",
+    "diez",
+    "once",
+    "doce",
+    "trece",
+    "catorce",
+    "quince",
+    "dieciséis",
+    "diecisiete",
+    "dieciocho",
+    "diecinueve",
+    "veinte",
+    "veintiuno",
+    "veintidós",
+    "veintitrés",
+    "veinticuatro",
+    "veinticinco",
+    "veintiséis",
+    "veintisiete",
+    "veintiocho",
+    "veintinueve",
+    "treinta",
+    "treinta y uno",
+    "treinta y dos",
+    "treinta y tres",
+    "treinta y cuatro",
+    "treinta y cinco",
+    "treinta y seis",
+    "treinta y siete",
+    "treinta y ocho",
+    "treinta y nueve",
+    "cuarenta",
+    "cuarenta y uno",
+    "cuarenta y dos",
+    "cuarenta y tres",
+    "cuarenta y cuatro",
+    "cuarenta y cinco",
+    "cuarenta y seis",
+    "cuarenta y siete",
+    "cuarenta y ocho",
+    "cuarenta y nueve",
+    "cincuenta",
+    "cincuenta y uno",
+    "cincuenta y dos",
+    "cincuenta y tres",
+    "cincuenta y cuatro",
+    "cincuenta y cinco",
+    "cincuenta y seis",
+    "cincuenta y siete",
+    "cincuenta y ocho",
+    "cincuenta y nueve",
+    "sesenta",
+    "sesenta y uno",
+    "sesenta y dos",
+    "sesenta y tres",
+    "sesenta y cuatro",
+    "sesenta y cinco",
+    "sesenta y seis",
+    "sesenta y siete",
+    "sesenta y ocho",
+    "sesenta y nueve",
+    "setenta",
+    "setenta y uno",
+    "setenta y dos",
+    "setenta y tres",
+    "setenta y cuatro",
+    "setenta y cinco",
+    "setenta y seis",
+    "setenta y siete",
+    "setenta y ocho",
+    "setenta y nueve",
+    "ochenta",
+    "ochenta y uno",
+    "ochenta y dos",
+    "ochenta y tres",
+    "ochenta y cuatro",
+    "ochenta y cinco",
+    "ochenta y seis",
+    "ochenta y siete",
+    "ochenta y ocho",
+    "ochenta y nueve",
+    "noventa",
+    "noventa y uno",
+    "noventa y dos",
+    "noventa y tres",
+    "noventa y cuatro",
+    "noventa y cinco",
+    "noventa y seis",
+    "noventa y siete",
+    "noventa y ocho",
+    "noventa y nueve",
+    "cien",
+    "ciento uno",
+    "ciento dos",
+    "ciento tres",
+    "ciento cuatro",
+    "ciento cinco",
+    "ciento seis",
+    "ciento siete",
+    "ciento ocho",
+    "ciento nueve",
+    "ciento diez",
+    "ciento once",
+    "ciento doce",
+    "ciento trece",
+    "ciento catorce",
+    "ciento quince",
+    "ciento dieciséis",
+    "ciento diecisiete",
+    "ciento dieciocho",
+    "ciento diecinueve",
+    "ciento veinte"
+   ],
+   "nombres_apocope": [
+    "cero",
+    "un",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho",
+    "nueve",
+    "diez",
+    "once",
+    "doce",
+    "trece",
+    "catorce",
+    "quince",
+    "dieciséis",
+    "diecisiete",
+    "dieciocho",
+    "diecinueve",
+    "veinte",
+    "veintiún",
+    "veintidós",
+    "veintitrés",
+    "veinticuatro",
+    "veinticinco",
+    "veintiséis",
+    "veintisiete",
+    "veintiocho",
+    "veintinueve",
+    "treinta",
+    "treinta y un",
+    "treinta y dos",
+    "treinta y tres",
+    "treinta y cuatro",
+    "treinta y cinco",
+    "treinta y seis",
+    "treinta y siete",
+    "treinta y ocho",
+    "treinta y nueve",
+    "cuarenta",
+    "cuarenta y un",
+    "cuarenta y dos",
+    "cuarenta y tres",
+    "cuarenta y cuatro",
+    "cuarenta y cinco",
+    "cuarenta y seis",
+    "cuarenta y siete",
+    "cuarenta y ocho",
+    "cuarenta y nueve",
+    "cincuenta",
+    "cincuenta y un",
+    "cincuenta y dos",
+    "cincuenta y tres",
+    "cincuenta y cuatro",
+    "cincuenta y cinco",
+    "cincuenta y seis",
+    "cincuenta y siete",
+    "cincuenta y ocho",
+    "cincuenta y nueve",
+    "sesenta",
+    "sesenta y un",
+    "sesenta y dos",
+    "sesenta y tres",
+    "sesenta y cuatro",
+    "sesenta y cinco",
+    "sesenta y seis",
+    "sesenta y siete",
+    "sesenta y ocho",
+    "sesenta y nueve",
+    "setenta",
+    "setenta y un",
+    "setenta y dos",
+    "setenta y tres",
+    "setenta y cuatro",
+    "setenta y cinco",
+    "setenta y seis",
+    "setenta y siete",
+    "setenta y ocho",
+    "setenta y nueve",
+    "ochenta",
+    "ochenta y un",
+    "ochenta y dos",
+    "ochenta y tres",
+    "ochenta y cuatro",
+    "ochenta y cinco",
+    "ochenta y seis",
+    "ochenta y siete",
+    "ochenta y ocho",
+    "ochenta y nueve",
+    "noventa",
+    "noventa y un",
+    "noventa y dos",
+    "noventa y tres",
+    "noventa y cuatro",
+    "noventa y cinco",
+    "noventa y seis",
+    "noventa y siete",
+    "noventa y ocho",
+    "noventa y nueve",
+    "cien",
+    "ciento un",
+    "ciento dos",
+    "ciento tres",
+    "ciento cuatro",
+    "ciento cinco",
+    "ciento seis",
+    "ciento siete",
+    "ciento ocho",
+    "ciento nueve",
+    "ciento diez",
+    "ciento once",
+    "ciento doce",
+    "ciento trece",
+    "ciento catorce",
+    "ciento quince",
+    "ciento dieciséis",
+    "ciento diecisiete",
+    "ciento dieciocho",
+    "ciento diecinueve",
+    "ciento veinte"
+   ],
+   "occasions": {
+    "anniversaire": [
+     "cumpleaños",
+     "vela",
+     "pastel",
+     "tarta",
+     "torta",
+     "fiesta",
+     "feliz cumpleaños",
+     "soplar",
+     "sopla",
+     "pide un deseo"
+    ],
+    "histoire du soir": [
+     "noche",
+     "dormir",
+     "duerme",
+     "duérmete",
+     "sueño",
+     "sueña",
+     "estrella",
+     "luna",
+     "buenas noches",
+     "almohada",
+     "cama",
+     "arrullo",
+     "nana",
+     "cierra los ojos"
+    ],
+    "juste pour dire je t'aime": [
+     "amor",
+     "quiero",
+     "corazón",
+     "te quiero",
+     "te amo",
+     "cariño",
+     "abrazo"
+    ],
+    "naissance": [
+     "nacimiento",
+     "nació",
+     "naciste",
+     "nacer",
+     "bienvenido",
+     "bienvenida",
+     "cuna",
+     "recién nacido",
+     "recién nacida",
+     "llegada",
+     "llegaste",
+     "bebé",
+     "viniste al mundo"
+    ],
+    "noel": [
+     "Navidad",
+     "Papá Noel",
+     "Santa",
+     "trineo",
+     "reno",
+     "copo",
+     "nieve",
+     "árbol de Navidad",
+     "diciembre",
+     "Nochebuena",
+     "Reyes",
+     "villancico",
+     "duende"
+    ]
+   },
+   "ordinaux": [
+    "",
+    "primero",
+    "segundo",
+    "tercero",
+    "cuarto",
+    "quinto",
+    "sexto",
+    "séptimo",
+    "octavo",
+    "noveno",
+    "décimo",
+    "undécimo",
+    "duodécimo",
+    "decimotercero",
+    "decimocuarto",
+    "decimoquinto",
+    "decimosexto",
+    "decimoséptimo",
+    "decimoctavo",
+    "decimonoveno",
+    "vigésimo",
+    "vigésimo primero",
+    "vigésimo segundo",
+    "vigésimo tercero",
+    "vigésimo cuarto",
+    "vigésimo quinto",
+    "vigésimo sexto",
+    "vigésimo séptimo",
+    "vigésimo octavo",
+    "vigésimo noveno",
+    "trigésimo",
+    "trigésimo primero",
+    "trigésimo segundo",
+    "trigésimo tercero",
+    "trigésimo cuarto",
+    "trigésimo quinto",
+    "trigésimo sexto",
+    "trigésimo séptimo",
+    "trigésimo octavo",
+    "trigésimo noveno",
+    "cuadragésimo",
+    "cuadragésimo primero",
+    "cuadragésimo segundo",
+    "cuadragésimo tercero",
+    "cuadragésimo cuarto",
+    "cuadragésimo quinto",
+    "cuadragésimo sexto",
+    "cuadragésimo séptimo",
+    "cuadragésimo octavo",
+    "cuadragésimo noveno",
+    "quincuagésimo",
+    "quincuagésimo primero",
+    "quincuagésimo segundo",
+    "quincuagésimo tercero",
+    "quincuagésimo cuarto",
+    "quincuagésimo quinto",
+    "quincuagésimo sexto",
+    "quincuagésimo séptimo",
+    "quincuagésimo octavo",
+    "quincuagésimo noveno",
+    "sexagésimo",
+    "sexagésimo primero",
+    "sexagésimo segundo",
+    "sexagésimo tercero",
+    "sexagésimo cuarto",
+    "sexagésimo quinto",
+    "sexagésimo sexto",
+    "sexagésimo séptimo",
+    "sexagésimo octavo",
+    "sexagésimo noveno",
+    "septuagésimo",
+    "septuagésimo primero",
+    "septuagésimo segundo",
+    "septuagésimo tercero",
+    "septuagésimo cuarto",
+    "septuagésimo quinto",
+    "septuagésimo sexto",
+    "septuagésimo séptimo",
+    "septuagésimo octavo",
+    "septuagésimo noveno",
+    "octogésimo",
+    "octogésimo primero",
+    "octogésimo segundo",
+    "octogésimo tercero",
+    "octogésimo cuarto",
+    "octogésimo quinto",
+    "octogésimo sexto",
+    "octogésimo séptimo",
+    "octogésimo octavo",
+    "octogésimo noveno",
+    "nonagésimo",
+    "nonagésimo primero",
+    "nonagésimo segundo",
+    "nonagésimo tercero",
+    "nonagésimo cuarto",
+    "nonagésimo quinto",
+    "nonagésimo sexto",
+    "nonagésimo séptimo",
+    "nonagésimo octavo",
+    "nonagésimo noveno",
+    "centésimo",
+    "centésimo primero",
+    "centésimo segundo",
+    "centésimo tercero",
+    "centésimo cuarto",
+    "centésimo quinto",
+    "centésimo sexto",
+    "centésimo séptimo",
+    "centésimo octavo",
+    "centésimo noveno",
+    "centésimo décimo",
+    "centésimo undécimo",
+    "centésimo duodécimo",
+    "centésimo decimotercero",
+    "centésimo decimocuarto",
+    "centésimo decimoquinto",
+    "centésimo decimosexto",
+    "centésimo decimoséptimo",
+    "centésimo decimoctavo",
+    "centésimo decimonoveno",
+    "centésimo vigésimo"
+   ],
+   "ordinaux_apocope": [
+    "",
+    "primer",
+    "segundo",
+    "tercer",
+    "cuarto",
+    "quinto",
+    "sexto",
+    "séptimo",
+    "octavo",
+    "noveno",
+    "décimo",
+    "undécimo",
+    "duodécimo",
+    "decimotercer",
+    "decimocuarto",
+    "decimoquinto",
+    "decimosexto",
+    "decimoséptimo",
+    "decimoctavo",
+    "decimonoveno",
+    "vigésimo",
+    "vigésimo primer",
+    "vigésimo segundo",
+    "vigésimo tercer",
+    "vigésimo cuarto",
+    "vigésimo quinto",
+    "vigésimo sexto",
+    "vigésimo séptimo",
+    "vigésimo octavo",
+    "vigésimo noveno",
+    "trigésimo",
+    "trigésimo primer",
+    "trigésimo segundo",
+    "trigésimo tercer",
+    "trigésimo cuarto",
+    "trigésimo quinto",
+    "trigésimo sexto",
+    "trigésimo séptimo",
+    "trigésimo octavo",
+    "trigésimo noveno",
+    "cuadragésimo",
+    "cuadragésimo primer",
+    "cuadragésimo segundo",
+    "cuadragésimo tercer",
+    "cuadragésimo cuarto",
+    "cuadragésimo quinto",
+    "cuadragésimo sexto",
+    "cuadragésimo séptimo",
+    "cuadragésimo octavo",
+    "cuadragésimo noveno",
+    "quincuagésimo",
+    "quincuagésimo primer",
+    "quincuagésimo segundo",
+    "quincuagésimo tercer",
+    "quincuagésimo cuarto",
+    "quincuagésimo quinto",
+    "quincuagésimo sexto",
+    "quincuagésimo séptimo",
+    "quincuagésimo octavo",
+    "quincuagésimo noveno",
+    "sexagésimo",
+    "sexagésimo primer",
+    "sexagésimo segundo",
+    "sexagésimo tercer",
+    "sexagésimo cuarto",
+    "sexagésimo quinto",
+    "sexagésimo sexto",
+    "sexagésimo séptimo",
+    "sexagésimo octavo",
+    "sexagésimo noveno",
+    "septuagésimo",
+    "septuagésimo primer",
+    "septuagésimo segundo",
+    "septuagésimo tercer",
+    "septuagésimo cuarto",
+    "septuagésimo quinto",
+    "septuagésimo sexto",
+    "septuagésimo séptimo",
+    "septuagésimo octavo",
+    "septuagésimo noveno",
+    "octogésimo",
+    "octogésimo primer",
+    "octogésimo segundo",
+    "octogésimo tercer",
+    "octogésimo cuarto",
+    "octogésimo quinto",
+    "octogésimo sexto",
+    "octogésimo séptimo",
+    "octogésimo octavo",
+    "octogésimo noveno",
+    "nonagésimo",
+    "nonagésimo primer",
+    "nonagésimo segundo",
+    "nonagésimo tercer",
+    "nonagésimo cuarto",
+    "nonagésimo quinto",
+    "nonagésimo sexto",
+    "nonagésimo séptimo",
+    "nonagésimo octavo",
+    "nonagésimo noveno",
+    "centésimo",
+    "centésimo primer",
+    "centésimo segundo",
+    "centésimo tercer",
+    "centésimo cuarto",
+    "centésimo quinto",
+    "centésimo sexto",
+    "centésimo séptimo",
+    "centésimo octavo",
+    "centésimo noveno",
+    "centésimo décimo",
+    "centésimo undécimo",
+    "centésimo duodécimo",
+    "centésimo decimotercer",
+    "centésimo decimocuarto",
+    "centésimo decimoquinto",
+    "centésimo decimosexto",
+    "centésimo decimoséptimo",
+    "centésimo decimoctavo",
+    "centésimo decimonoveno",
+    "centésimo vigésimo"
+   ],
+   "parents_mots": [
+    "papa",
+    "mama",
+    "padre",
+    "madre",
+    "papi",
+    "mami"
+   ],
+   "passion_mots": {
+    "animaux": [
+     "animal",
+     "animales",
+     "perro",
+     "gato",
+     "conejo",
+     "león",
+     "elefante",
+     "jirafa",
+     "pájaro",
+     "zoo",
+     "zoológico",
+     "granja",
+     "poni",
+     "caballo",
+     "mono"
+    ],
+    "astronaute": [
+     "astronauta",
+     "cohete",
+     "casco",
+     "despegue",
+     "espacio",
+     "traje espacial",
+     "gravedad"
+    ],
+    "cheval": [
+     "caballo",
+     "poni",
+     "galope",
+     "galopa",
+     "crin",
+     "jinete",
+     "herradura",
+     "establo",
+     "trote",
+     "montura"
+    ],
+    "danse": [
+     "baile",
+     "bailar",
+     "baila",
+     "bailarín",
+     "bailarina",
+     "ballet",
+     "piruetas",
+     "pirueta",
+     "tutú",
+     "gira"
+    ],
+    "dessin": [
+     "dibujo",
+     "dibujar",
+     "dibuja",
+     "lápiz",
+     "crayón",
+     "crayola",
+     "rotulador",
+     "color",
+     "colores",
+     "pintura",
+     "pintar",
+     "pincel"
+    ],
+    "dinosaure": [
+     "dino",
+     "dinosaurio",
+     "tiranosaurio",
+     "t-rex",
+     "trex",
+     "triceratops",
+     "fósil",
+     "jurásico",
+     "rugido"
+    ],
+    "espace": [
+     "espacio",
+     "estrella",
+     "planeta",
+     "cohete",
+     "luna",
+     "cometa",
+     "galaxia",
+     "astronauta",
+     "vía láctea",
+     "cosmos",
+     "despegue",
+     "órbita",
+     "nave",
+     "universo"
+    ],
+    "foot": [
+     "fútbol",
+     "futbol",
+     "balón",
+     "pelota",
+     "gol",
+     "partido",
+     "camiseta",
+     "botines",
+     "portero",
+     "arquero",
+     "estadio",
+     "regate",
+     "penal",
+     "campeón"
+    ],
+    "licorne": [
+     "unicornio",
+     "arcoíris",
+     "crin",
+     "brillo",
+     "purpurina",
+     "brillantina"
+    ],
+    "mer": [
+     "mar",
+     "ola",
+     "océano",
+     "playa",
+     "arena",
+     "pez",
+     "peces",
+     "barco",
+     "concha",
+     "caracola",
+     "delfín",
+     "ballena",
+     "marinero"
+    ],
+    "musique": [
+     "música",
+     "canta",
+     "cantar",
+     "canción",
+     "guitarra",
+     "piano",
+     "tambor",
+     "nota",
+     "melodía",
+     "micrófono",
+     "violín"
+    ],
+    "superheros": [
+     "héroe",
+     "heroína",
+     "súper",
+     "capa",
+     "poder",
+     "superpoder",
+     "máscara",
+     "salva",
+     "volar",
+     "vuela"
+    ],
+    "voiture": [
+     "coche",
+     "carro",
+     "auto",
+     "motor",
+     "carrera",
+     "piloto",
+     "pista",
+     "rueda",
+     "camión",
+     "bocina"
+    ]
+   },
+   "prefixes_eviter": "^(?:(?:no|nunca|por favor no) (?:decir|digas|mencionar|menciones|hablar de|hables de|usar|uses|nombrar|nombres|incluir|incluyas)|nada de|nada sobre|sin|no|evitar|evita|ninguna|ninguno|ningun|nunca|la palabra|las palabras|el tema|los temas|por favor|gracias|el|la|los|las|un|una|su|sus|mi|mis|tu|tus|de|del|palabra|tema)(?:\\s+|$)",
+   "prononciation_style": [
+    "native Spanish pronunciation"
+   ],
+   "qualite_mots": {
+    "bavard": [
+     "parlanchín",
+     "parlanchina",
+     "habla",
+     "charla",
+     "cuenta"
+    ],
+    "calin": [
+     "cariñoso",
+     "cariñosa",
+     "abrazo",
+     "beso",
+     "mimos",
+     "mimoso",
+     "mimosa"
+    ],
+    "courag": [
+     "valiente",
+     "valor",
+     "coraje",
+     "atrevido",
+     "atrevida",
+     "sin miedo"
+    ],
+    "creati": [
+     "creativo",
+     "creativa",
+     "inventa",
+     "imagina",
+     "construye",
+     "crea"
+    ],
+    "curieu": [
+     "curioso",
+     "curiosa",
+     "pregunta",
+     "por qué",
+     "descubre",
+     "explora"
+    ],
+    "dou": [
+     "dulce",
+     "suave",
+     "tierno",
+     "tierna",
+     "calma"
+    ],
+    "drole": [
+     "gracioso",
+     "graciosa",
+     "divertido",
+     "divertida",
+     "risa",
+     "ríe",
+     "chiste",
+     "broma"
+    ],
+    "genereu": [
+     "generoso",
+     "generosa",
+     "comparte",
+     "compartir",
+     "regala",
+     "da"
+    ],
+    "gentil": [
+     "bueno",
+     "buena",
+     "amable",
+     "dulce",
+     "gran corazón"
+    ],
+    "malin": [
+     "listo",
+     "lista",
+     "pillo",
+     "pilla",
+     "astuto",
+     "astuta",
+     "idea",
+     "ingenio"
+    ],
+    "plein": [
+     "energía",
+     "salta",
+     "corre",
+     "brinca",
+     "torbellino"
+    ],
+    "reveu": [
+     "soñador",
+     "soñadora",
+     "sueña",
+     "sueño",
+     "imagina",
+     "nube"
+    ]
+   },
+   "sep_entourage": "[,;/+]|\\s+(?i:y|e)\\s+|\\s+&\\s+|\\s+(?i:con)\\s+|\\.\\s+",
+   "separateurs_eviter": "\\s+y\\s+|\\s+e\\s+|\\s+o\\s+|\\s+u\\s+|\\s+ni\\s+",
+   "stop": [
+    "a",
+    "ahi",
+    "al",
+    "alli",
+    "aqui",
+    "asi",
+    "cada",
+    "como",
+    "con",
+    "cual",
+    "cuales",
+    "cuando",
+    "de",
+    "del",
+    "desde",
+    "donde",
+    "e",
+    "el",
+    "ella",
+    "ellas",
+    "ellos",
+    "en",
+    "entre",
+    "era",
+    "eran",
+    "es",
+    "esa",
+    "esas",
+    "ese",
+    "eso",
+    "esos",
+    "esta",
+    "estan",
+    "estar",
+    "estas",
+    "este",
+    "esto",
+    "estoy",
+    "fue",
+    "hasta",
+    "hay",
+    "la",
+    "las",
+    "le",
+    "les",
+    "lo",
+    "los",
+    "mas",
+    "me",
+    "mi",
+    "mis",
+    "muy",
+    "ni",
+    "no",
+    "nos",
+    "nosotras",
+    "nosotros",
+    "nuestra",
+    "nuestras",
+    "nuestro",
+    "nuestros",
+    "o",
+    "oh",
+    "otra",
+    "otro",
+    "para",
+    "pero",
+    "por",
+    "porque",
+    "pues",
+    "que",
+    "quien",
+    "quienes",
+    "se",
+    "ser",
+    "si",
+    "sin",
+    "sobre",
+    "son",
+    "su",
+    "sus",
+    "tambien",
+    "tan",
+    "tanto",
+    "te",
+    "toda",
+    "todas",
+    "todo",
+    "todos",
+    "tu",
+    "tus",
+    "u",
+    "un",
+    "una",
+    "unas",
+    "unos",
+    "y",
+    "ya",
+    "yo"
+   ],
+   "suffixes": [
+    "amientos",
+    "imientos",
+    "amiento",
+    "imiento",
+    "aciones",
+    "iciones",
+    "acion",
+    "icion",
+    "mente",
+    "adores",
+    "adoras",
+    "ador",
+    "adora",
+    "ando",
+    "iendo",
+    "ados",
+    "adas",
+    "idos",
+    "idas",
+    "ado",
+    "ada",
+    "ido",
+    "ida",
+    "itos",
+    "itas",
+    "ito",
+    "ita",
+    "illos",
+    "illas",
+    "illo",
+    "illa",
+    "osos",
+    "osas",
+    "oso",
+    "osa",
+    "es",
+    "os",
+    "as",
+    "s",
+    "o",
+    "a",
+    "e"
+   ],
+   "synonymes_eviter": {
+    "araignee": [
+     "araña",
+     "tarántula",
+     "arácnido"
+    ],
+    "dinosaure": [
+     "dinosaurio",
+     "dino",
+     "tiranosaurio",
+     "t-rex",
+     "trex",
+     "triceratops",
+     "diplodocus",
+     "raptor",
+     "velociraptor",
+     "braquiosaurio",
+     "estegosaurio",
+     "pterodáctilo",
+     "pteranodon",
+     "jurásico"
+    ],
+    "divorce": [
+     "divorcio",
+     "divorciado",
+     "divorciada",
+     "divorciados",
+     "separación",
+     "separados"
+    ],
+    "fantome": [
+     "fantasma",
+     "espectro",
+     "aparecido"
+    ],
+    "hopital": [
+     "hospital",
+     "enfermo",
+     "enferma"
+    ],
+    "loup": [
+     "lobo",
+     "loba",
+     "lobito",
+     "lobezno"
+    ],
+    "maladie": [
+     "enfermedad",
+     "enfermo",
+     "enferma",
+     "hospital"
+    ],
+    "monstre": [
+     "monstruo",
+     "monstruoso",
+     "monstruosa"
+    ],
+    "mort": [
+     "muerte",
+     "morir",
+     "muere",
+     "mueren",
+     "murió",
+     "muerto",
+     "muerta",
+     "fallecer",
+     "falleció",
+     "fallecido",
+     "fallecida",
+     "difunto",
+     "difunta",
+     "entierro",
+     "funeral"
+    ],
+    "noir": [
+     "oscuridad",
+     "oscuro",
+     "oscura"
+    ],
+    "requin": [
+     "tiburón"
+    ],
+    "serpent": [
+     "serpiente",
+     "víbora",
+     "cobra",
+     "boa",
+     "pitón",
+     "culebra"
+    ],
+    "sorciere": [
+     "bruja",
+     "brujo",
+     "brujita",
+     "brujería",
+     "hechicera",
+     "hechicero"
+    ]
+   },
+   "titres_civilite": [
+    "don",
+    "dona",
+    "dr",
+    "dra",
+    "senor",
+    "senora",
+    "senorita",
+    "sr",
+    "sra",
+    "srta"
+   ],
+   "unites_age": [
+    "ano",
+    "anos",
+    "anito",
+    "anitos",
+    "vela",
+    "velas",
+    "velitas",
+    "primaveras",
+    "abriles"
+   ]
+  },
+  "fr": {
+   "abreviations": "(?<![\\w-])(M|Mme|Mlle|Dr|Pr|St|Ste|etc|cf|ex|env|km|kg|cm|min|sec|bd|av)\\.",
+   "adj_relation": [
+    "adore",
+    "adoree",
+    "cher",
+    "chere",
+    "demi",
+    "grand",
+    "grande",
+    "grandes",
+    "grands",
+    "meilleur",
+    "meilleure",
+    "nouveau",
+    "nouvelle",
+    "petit",
+    "petite",
+    "petites",
+    "petits",
+    "tout",
+    "toute",
+    "vieille",
+    "vieux"
+   ],
+   "artistes": [
+    "Adele",
+    "Aldebert",
+    "Aya Nakamura",
+    "Beyoncé",
+    "Billie Eilish",
+    "Bob Marley",
+    "Bruno Mars",
+    "Chantal Goya",
+    "Coldplay",
+    "Céline Dion",
+    "Daft Punk",
+    "Disney",
+    "DreamWorks",
+    "Ed Sheeran",
+    "Gims",
+    "Griezmann",
+    "Henri Dès",
+    "Imagine Dragons",
+    "Indila",
+    "Johnny Hallyday",
+    "Kendji",
+    "Mbappé",
+    "Messi",
+    "Michael Jackson",
+    "Neymar",
+    "Pixar",
+    "Ronaldo",
+    "Squeezie",
+    "Stromae",
+    "Taylor Swift",
+    "Zidane"
+   ],
+   "avant_age": [],
+   "balises": [],
+   "det_simples": [
+    "l",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "ma",
+    "mes",
+    "mon",
+    "nos",
+    "notre",
+    "sa",
+    "ses",
+    "son",
+    "ta",
+    "tes",
+    "ton",
+    "un",
+    "une",
+    "vos",
+    "votre"
+   ],
+   "determinants": [
+    "a",
+    "au",
+    "aussi",
+    "aux",
+    "avec",
+    "cinq",
+    "d",
+    "de",
+    "des",
+    "deux",
+    "du",
+    "en",
+    "est",
+    "et",
+    "l",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "ma",
+    "mes",
+    "mon",
+    "nos",
+    "notre",
+    "ont",
+    "quatre",
+    "qui",
+    "sa",
+    "ses",
+    "son",
+    "sont",
+    "ta",
+    "tes",
+    "ton",
+    "trois",
+    "un",
+    "une",
+    "vos",
+    "votre"
+   ],
+   "entete_sans_crochets": "(couplet|refrain|pont|verse|chorus|bridge|outro|intro|pre-?\\s?chorus|pre-?\\s?refrain|refrain final|final chorus|dernier refrain)\\s*\\d*",
+   "familles": {
+    "ami": [
+     "ami",
+     "amie",
+     "copain",
+     "copine",
+     "pote",
+     "camarade"
+    ],
+    "bebe": [
+     "bebe"
+    ],
+    "chat": [
+     "chat",
+     "chatte",
+     "chaton",
+     "minou"
+    ],
+    "cheval": [
+     "cheval",
+     "jument",
+     "poney"
+    ],
+    "chien": [
+     "chien",
+     "chienne",
+     "chiot",
+     "toutou"
+    ],
+    "cochondinde": [
+     "cochon d'inde",
+     "cobaye"
+    ],
+    "cousin": [
+     "cousin",
+     "cousine"
+    ],
+    "doudou": [
+     "doudou",
+     "peluche"
+    ],
+    "filleul": [
+     "filleul",
+     "filleule"
+    ],
+    "frere": [
+     "frere",
+     "demi-frere",
+     "frerot",
+     "frangin"
+    ],
+    "furet": [
+     "furet"
+    ],
+    "grandmere": [
+     "grand-mere",
+     "grand-maman"
+    ],
+    "grandpere": [
+     "grand-pere",
+     "grand-papa"
+    ],
+    "grandsparents": [
+     "grands-parents",
+     "grand-parents"
+    ],
+    "hamster": [
+     "hamster"
+    ],
+    "jumeau": [
+     "jumeau",
+     "jumelle",
+     "jumeaux",
+     "jumelles"
+    ],
+    "lapin": [
+     "lapin",
+     "lapine"
+    ],
+    "maitre": [
+     "maitre",
+     "maitresse"
+    ],
+    "marraine": [
+     "marraine"
+    ],
+    "mere": [
+     "maman",
+     "mere"
+    ],
+    "neveu": [
+     "neveu",
+     "niece"
+    ],
+    "nounou": [
+     "nounou",
+     "nourrice"
+    ],
+    "oiseau": [
+     "oiseau",
+     "perruche",
+     "perroquet",
+     "canari"
+    ],
+    "oncle": [
+     "oncle",
+     "tonton"
+    ],
+    "parents": [
+     "parents"
+    ],
+    "parrain": [
+     "parrain"
+    ],
+    "pere": [
+     "papa",
+     "pere"
+    ],
+    "poisson": [
+     "poisson"
+    ],
+    "soeur": [
+     "soeur",
+     "demi-soeur",
+     "soeurette",
+     "frangine"
+    ],
+    "souris": [
+     "souris"
+    ],
+    "tante": [
+     "tante",
+     "tata",
+     "tatie",
+     "tati",
+     "taty"
+    ],
+    "tortue": [
+     "tortue"
+    ],
+    "voisin": [
+     "voisin",
+     "voisine"
+    ]
+   },
+   "figees_eviter": [
+    [
+     "mere",
+     "noel"
+    ],
+    [
+     "papa",
+     "noel"
+    ],
+    [
+     "pere",
+     "fouettard"
+    ],
+    [
+     "pere",
+     "noel"
+    ]
+   ],
+   "genre_rel": {
+    "ami": "m",
+    "amie": "f",
+    "chat": "m",
+    "chatte": "f",
+    "chien": "m",
+    "chienne": "f",
+    "copain": "m",
+    "copine": "f",
+    "cousin": "m",
+    "cousine": "f",
+    "filleul": "m",
+    "filleule": "f",
+    "jumeau": "m",
+    "jumelle": "f",
+    "lapin": "m",
+    "lapine": "f",
+    "maitre": "m",
+    "maitresse": "f",
+    "neveu": "m",
+    "niece": "f",
+    "voisin": "m",
+    "voisine": "f"
+   },
+   "indications": "\\b(choeur|choeurs|tous|ensemble|chuchot\\w*|murmur\\w*|parle|parlee?|voix|refrain|couplet|fort|doucement|lent|lentement|vite|rapide|echo|solo|musique|instrumental|pause|silence|applaudi\\w*|rires?|repeter|reprise|fin)\\b",
+   "marques": [
+    [
+     "Pat’Patrouille",
+     [
+      "Pat Patrouille",
+      "Patpatrouille",
+      "Paw Patrol"
+     ],
+     false
+    ],
+    [
+     "Pyjamasques",
+     [
+      "PJ Masks"
+     ],
+     false
+    ],
+    [
+     "Peppa Pig",
+     [
+      "Peppa"
+     ],
+     false
+    ],
+    [
+     "Bluey",
+     [],
+     false
+    ],
+    [
+     "T’choupi",
+     [
+      "Tchoupi"
+     ],
+     false
+    ],
+    [
+     "Petit Ours Brun",
+     [],
+     false
+    ],
+    [
+     "Trotro",
+     [],
+     false
+    ],
+    [
+     "Simba",
+     [],
+     true
+    ],
+    [
+     "Mufasa",
+     [],
+     false
+    ],
+    [
+     "Roi Lion",
+     [],
+     false
+    ],
+    [
+     "Elsa",
+     [],
+     true
+    ],
+    [
+     "Anna",
+     [],
+     true
+    ],
+    [
+     "Olaf",
+     [],
+     true
+    ],
+    [
+     "Reine des neiges",
+     [
+      "Frozen"
+     ],
+     false
+    ],
+    [
+     "Raiponce",
+     [
+      "Rapunzel"
+     ],
+     false
+    ],
+    [
+     "Cendrillon",
+     [],
+     false
+    ],
+    [
+     "Blanche-Neige",
+     [],
+     false
+    ],
+    [
+     "Ariel",
+     [],
+     true
+    ],
+    [
+     "Petite Sirène",
+     [],
+     false
+    ],
+    [
+     "Vaiana",
+     [
+      "Moana"
+     ],
+     true
+    ],
+    [
+     "Mulan",
+     [],
+     false
+    ],
+    [
+     "Pocahontas",
+     [],
+     false
+    ],
+    [
+     "Jasmine",
+     [],
+     true
+    ],
+    [
+     "Aladdin",
+     [],
+     false
+    ],
+    [
+     "La Belle et la Bête",
+     [],
+     false
+    ],
+    [
+     "Mickey",
+     [],
+     false
+    ],
+    [
+     "Minnie",
+     [],
+     false
+    ],
+    [
+     "Donald Duck",
+     [],
+     false
+    ],
+    [
+     "Pluto",
+     [],
+     false
+    ],
+    [
+     "Winnie l’ourson",
+     [
+      "Winnie"
+     ],
+     true
+    ],
+    [
+     "Tigrou",
+     [],
+     false
+    ],
+    [
+     "Bourriquet",
+     [],
+     false
+    ],
+    [
+     "Porcinet",
+     [],
+     false
+    ],
+    [
+     "Stitch",
+     [],
+     false
+    ],
+    [
+     "Nemo",
+     [],
+     true
+    ],
+    [
+     "Buzz l’Éclair",
+     [
+      "Buzz Lightyear"
+     ],
+     false
+    ],
+    [
+     "Toy Story",
+     [],
+     false
+    ],
+    [
+     "Flash McQueen",
+     [
+      "McQueen"
+     ],
+     false
+    ],
+    [
+     "Shrek",
+     [],
+     false
+    ],
+    [
+     "Minions",
+     [
+      "Minion"
+     ],
+     false
+    ],
+    [
+     "Kung Fu Panda",
+     [],
+     false
+    ],
+    [
+     "Spider-Man",
+     [
+      "Spiderman"
+     ],
+     false
+    ],
+    [
+     "Batman",
+     [],
+     false
+    ],
+    [
+     "Superman",
+     [],
+     false
+    ],
+    [
+     "Iron Man",
+     [],
+     false
+    ],
+    [
+     "Hulk",
+     [],
+     false
+    ],
+    [
+     "Captain America",
+     [],
+     false
+    ],
+    [
+     "Avengers",
+     [],
+     false
+    ],
+    [
+     "Marvel",
+     [],
+     false
+    ],
+    [
+     "Wonder Woman",
+     [],
+     false
+    ],
+    [
+     "Barbie",
+     [],
+     false
+    ],
+    [
+     "Polly Pocket",
+     [],
+     false
+    ],
+    [
+     "Playmobil",
+     [],
+     false
+    ],
+    [
+     "Lego",
+     [
+      "Duplo"
+     ],
+     false
+    ],
+    [
+     "Pokémon",
+     [
+      "Pokemon"
+     ],
+     false
+    ],
+    [
+     "Pikachu",
+     [],
+     false
+    ],
+    [
+     "Super Mario",
+     [
+      "Mario"
+     ],
+     true
+    ],
+    [
+     "Luigi",
+     [],
+     true
+    ],
+    [
+     "Sonic",
+     [],
+     false
+    ],
+    [
+     "Zelda",
+     [],
+     true
+    ],
+    [
+     "Minecraft",
+     [],
+     false
+    ],
+    [
+     "Fortnite",
+     [],
+     false
+    ],
+    [
+     "Roblox",
+     [],
+     false
+    ],
+    [
+     "Among Us",
+     [],
+     false
+    ],
+    [
+     "Nintendo",
+     [],
+     false
+    ],
+    [
+     "PlayStation",
+     [],
+     false
+    ],
+    [
+     "Xbox",
+     [],
+     false
+    ],
+    [
+     "YouTube",
+     [],
+     false
+    ],
+    [
+     "TikTok",
+     [],
+     false
+    ],
+    [
+     "Disney",
+     [],
+     false
+    ],
+    [
+     "Pixar",
+     [],
+     false
+    ],
+    [
+     "DreamWorks",
+     [],
+     false
+    ],
+    [
+     "Hello Kitty",
+     [],
+     false
+    ],
+    [
+     "Barbapapa",
+     [],
+     false
+    ],
+    [
+     "Babar",
+     [],
+     false
+    ],
+    [
+     "Tintin",
+     [],
+     false
+    ],
+    [
+     "Astérix",
+     [
+      "Asterix"
+     ],
+     false
+    ],
+    [
+     "Obélix",
+     [
+      "Obelix"
+     ],
+     false
+    ],
+    [
+     "Schtroumpf",
+     [
+      "Smurf"
+     ],
+     false
+    ],
+    [
+     "Sophie la girafe",
+     [],
+     false
+    ],
+    [
+     "Kinder",
+     [],
+     false
+    ],
+    [
+     "Nutella",
+     [],
+     false
+    ],
+    [
+     "Haribo",
+     [],
+     false
+    ],
+    [
+     "Coca-Cola",
+     [
+      "Coca"
+     ],
+     false
+    ],
+    [
+     "McDonald’s",
+     [
+      "McDo",
+      "Happy Meal"
+     ],
+     false
+    ],
+    [
+     "Nike",
+     [],
+     false
+    ],
+    [
+     "Adidas",
+     [],
+     false
+    ],
+    [
+     "PSG",
+     [
+      "Paris Saint-Germain"
+     ],
+     false
+    ],
+    [
+     "Real Madrid",
+     [],
+     false
+    ],
+    [
+     "Barça",
+     [],
+     false
+    ],
+    [
+     "Mbappé",
+     [
+      "Mbappe"
+     ],
+     false
+    ],
+    [
+     "Messi",
+     [],
+     false
+    ],
+    [
+     "Ronaldo",
+     [],
+     false
+    ],
+    [
+     "Neymar",
+     [],
+     false
+    ],
+    [
+     "Griezmann",
+     [],
+     false
+    ],
+    [
+     "Zidane",
+     [],
+     false
+    ],
+    [
+     "Harry Potter",
+     [],
+     false
+    ],
+    [
+     "Hermione",
+     [],
+     true
+    ],
+    [
+     "Poudlard",
+     [
+      "Hogwarts"
+     ],
+     false
+    ],
+    [
+     "Star Wars",
+     [],
+     false
+    ],
+    [
+     "Dark Vador",
+     [
+      "Darth Vader"
+     ],
+     false
+    ],
+    [
+     "Yoda",
+     [],
+     false
+    ],
+    [
+     "Jedi",
+     [],
+     false
+    ],
+    [
+     "Totoro",
+     [],
+     false
+    ],
+    [
+     "Miraculous",
+     [
+      "Ladybug"
+     ],
+     false
+    ],
+    [
+     "Gabby",
+     [
+      "Gabby’s Dollhouse"
+     ],
+     true
+    ],
+    [
+     "Encanto",
+     [],
+     false
+    ],
+    [
+     "Bambi",
+     [],
+     false
+    ],
+    [
+     "Dumbo",
+     [],
+     false
+    ],
+    [
+     "Peter Pan",
+     [],
+     false
+    ],
+    [
+     "Fée Clochette",
+     [],
+     false
+    ],
+    [
+     "Pinocchio",
+     [],
+     false
+    ],
+    [
+     "Bob l’éponge",
+     [
+      "SpongeBob"
+     ],
+     false
+    ],
+    [
+     "Dora",
+     [],
+     true
+    ],
+    [
+     "Oui-Oui",
+     [],
+     false
+    ],
+    [
+     "Masha et Michka",
+     [],
+     false
+    ],
+    [
+     "Maya l’abeille",
+     [],
+     false
+    ],
+    [
+     "Titeuf",
+     [],
+     false
+    ],
+    [
+     "Sam le pompier",
+     [],
+     false
+    ],
+    [
+     "Thomas le petit train",
+     [],
+     false
+    ],
+    [
+     "Robocar Poli",
+     [],
+     false
+    ],
+    [
+     "Power Rangers",
+     [],
+     false
+    ],
+    [
+     "Transformers",
+     [],
+     false
+    ],
+    [
+     "Hot Wheels",
+     [],
+     false
+    ],
+    [
+     "Monster High",
+     [],
+     false
+    ],
+    [
+     "LOL Surprise",
+     [],
+     false
+    ],
+    [
+     "Squishmallows",
+     [
+      "Squishmallow"
+     ],
+     false
+    ],
+    [
+     "Taylor Swift",
+     [],
+     false
+    ],
+    [
+     "Stromae",
+     [],
+     false
+    ],
+    [
+     "Aya Nakamura",
+     [],
+     false
+    ],
+    [
+     "Michael Jackson",
+     [],
+     false
+    ],
+    [
+     "Beyoncé",
+     [
+      "Beyonce"
+     ],
+     false
+    ],
+    [
+     "Céline Dion",
+     [],
+     false
+    ],
+    [
+     "Johnny Hallyday",
+     [],
+     false
+    ],
+    [
+     "Kendji",
+     [],
+     false
+    ],
+    [
+     "Squeezie",
+     [],
+     false
+    ],
+    [
+     "Gims",
+     [],
+     false
+    ],
+    [
+     "Indila",
+     [],
+     false
+    ],
+    [
+     "Chantal Goya",
+     [],
+     false
+    ],
+    [
+     "Henri Dès",
+     [],
+     false
+    ],
+    [
+     "Aldebert",
+     [],
+     false
+    ],
+    [
+     "Ed Sheeran",
+     [],
+     false
+    ],
+    [
+     "Billie Eilish",
+     [],
+     false
+    ],
+    [
+     "Bruno Mars",
+     [],
+     false
+    ],
+    [
+     "Coldplay",
+     [],
+     false
+    ],
+    [
+     "Imagine Dragons",
+     [],
+     false
+    ],
+    [
+     "Daft Punk",
+     [],
+     false
+    ],
+    [
+     "Bob Marley",
+     [],
+     false
+    ],
+    [
+     "Adele",
+     [],
+     true
+    ]
+   ],
+   "marques_ambigus": [],
+   "marques_mots_courants": [
+    "Fée Clochette",
+    "La Belle et la Bête",
+    "Petit Ours Brun",
+    "Petite Sirène",
+    "Reine des neiges",
+    "Roi Lion"
+   ],
+   "mot_langue_style": "french",
+   "mots_non_noms": [
+    "a",
+    "adore",
+    "adorent",
+    "ai",
+    "aime",
+    "aiment",
+    "alors",
+    "aout",
+    "apres",
+    "as",
+    "au",
+    "aussi",
+    "autre",
+    "autres",
+    "aux",
+    "avant",
+    "avec",
+    "avoir",
+    "avril",
+    "beaucoup",
+    "bien",
+    "c",
+    "ca",
+    "car",
+    "ce",
+    "ceci",
+    "cela",
+    "celle",
+    "celles",
+    "celui",
+    "certains",
+    "ces",
+    "cet",
+    "cette",
+    "ceux",
+    "chaque",
+    "chez",
+    "comme",
+    "d",
+    "dans",
+    "de",
+    "decembre",
+    "deja",
+    "depuis",
+    "des",
+    "dimanche",
+    "disent",
+    "dit",
+    "donc",
+    "dont",
+    "du",
+    "elle",
+    "elles",
+    "en",
+    "encore",
+    "enfin",
+    "ensuite",
+    "entre",
+    "es",
+    "est",
+    "et",
+    "etait",
+    "etre",
+    "eu",
+    "eux",
+    "fait",
+    "fevrier",
+    "font",
+    "habite",
+    "habitent",
+    "halloween",
+    "ici",
+    "il",
+    "ils",
+    "j",
+    "janvier",
+    "je",
+    "jeudi",
+    "joue",
+    "jouent",
+    "juillet",
+    "juin",
+    "jusqu",
+    "jusque",
+    "l",
+    "la",
+    "la-bas",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "lorsque",
+    "lui",
+    "lundi",
+    "m",
+    "ma",
+    "mai",
+    "mais",
+    "mardi",
+    "mars",
+    "me",
+    "meme",
+    "mercredi",
+    "mes",
+    "moi",
+    "mon",
+    "n",
+    "ne",
+    "ni",
+    "noel",
+    "non",
+    "nos",
+    "notre",
+    "nous",
+    "novembre",
+    "octobre",
+    "on",
+    "ont",
+    "or",
+    "ou",
+    "oui",
+    "paques",
+    "par",
+    "parfois",
+    "pas",
+    "pendant",
+    "personne",
+    "peu",
+    "plus",
+    "plusieurs",
+    "pour",
+    "puis",
+    "qu",
+    "quand",
+    "que",
+    "qui",
+    "quoi",
+    "rien",
+    "s",
+    "sa",
+    "samedi",
+    "sans",
+    "se",
+    "septembre",
+    "sera",
+    "ses",
+    "si",
+    "son",
+    "sont",
+    "sous",
+    "souvent",
+    "sur",
+    "surtout",
+    "t",
+    "ta",
+    "te",
+    "tes",
+    "toi",
+    "ton",
+    "toujours",
+    "tous",
+    "tout",
+    "toute",
+    "toutes",
+    "tres",
+    "tu",
+    "un",
+    "une",
+    "va",
+    "vendredi",
+    "vers",
+    "vit",
+    "vivent",
+    "voici",
+    "voila",
+    "vont",
+    "vos",
+    "votre",
+    "vous",
+    "y"
+   ],
+   "nombres": [
+    "zéro",
+    "un",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf",
+    "dix",
+    "onze",
+    "douze",
+    "treize",
+    "quatorze",
+    "quinze",
+    "seize",
+    "dix-sept",
+    "dix-huit",
+    "dix-neuf",
+    "vingt",
+    "vingt et un",
+    "vingt-deux",
+    "vingt-trois",
+    "vingt-quatre",
+    "vingt-cinq",
+    "vingt-six",
+    "vingt-sept",
+    "vingt-huit",
+    "vingt-neuf",
+    "trente",
+    "trente et un",
+    "trente-deux",
+    "trente-trois",
+    "trente-quatre",
+    "trente-cinq",
+    "trente-six",
+    "trente-sept",
+    "trente-huit",
+    "trente-neuf",
+    "quarante",
+    "quarante et un",
+    "quarante-deux",
+    "quarante-trois",
+    "quarante-quatre",
+    "quarante-cinq",
+    "quarante-six",
+    "quarante-sept",
+    "quarante-huit",
+    "quarante-neuf",
+    "cinquante",
+    "cinquante et un",
+    "cinquante-deux",
+    "cinquante-trois",
+    "cinquante-quatre",
+    "cinquante-cinq",
+    "cinquante-six",
+    "cinquante-sept",
+    "cinquante-huit",
+    "cinquante-neuf",
+    "soixante",
+    "soixante et un",
+    "soixante-deux",
+    "soixante-trois",
+    "soixante-quatre",
+    "soixante-cinq",
+    "soixante-six",
+    "soixante-sept",
+    "soixante-huit",
+    "soixante-neuf",
+    "soixante-dix",
+    "soixante et onze",
+    "soixante-douze",
+    "soixante-treize",
+    "soixante-quatorze",
+    "soixante-quinze",
+    "soixante-seize",
+    "soixante-dix-sept",
+    "soixante-dix-huit",
+    "soixante-dix-neuf",
+    "quatre-vingts",
+    "quatre-vingt-un",
+    "quatre-vingt-deux",
+    "quatre-vingt-trois",
+    "quatre-vingt-quatre",
+    "quatre-vingt-cinq",
+    "quatre-vingt-six",
+    "quatre-vingt-sept",
+    "quatre-vingt-huit",
+    "quatre-vingt-neuf",
+    "quatre-vingt-dix",
+    "quatre-vingt-onze",
+    "quatre-vingt-douze",
+    "quatre-vingt-treize",
+    "quatre-vingt-quatorze",
+    "quatre-vingt-quinze",
+    "quatre-vingt-seize",
+    "quatre-vingt-dix-sept",
+    "quatre-vingt-dix-huit",
+    "quatre-vingt-dix-neuf",
+    "cent",
+    "cent un",
+    "cent deux",
+    "cent trois",
+    "cent quatre",
+    "cent cinq",
+    "cent six",
+    "cent sept",
+    "cent huit",
+    "cent neuf",
+    "cent dix",
+    "cent onze",
+    "cent douze",
+    "cent treize",
+    "cent quatorze",
+    "cent quinze",
+    "cent seize",
+    "cent dix-sept",
+    "cent dix-huit",
+    "cent dix-neuf",
+    "cent vingt"
+   ],
+   "nombres_apocope": [
+    "zéro",
+    "un",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf",
+    "dix",
+    "onze",
+    "douze",
+    "treize",
+    "quatorze",
+    "quinze",
+    "seize",
+    "dix-sept",
+    "dix-huit",
+    "dix-neuf",
+    "vingt",
+    "vingt et un",
+    "vingt-deux",
+    "vingt-trois",
+    "vingt-quatre",
+    "vingt-cinq",
+    "vingt-six",
+    "vingt-sept",
+    "vingt-huit",
+    "vingt-neuf",
+    "trente",
+    "trente et un",
+    "trente-deux",
+    "trente-trois",
+    "trente-quatre",
+    "trente-cinq",
+    "trente-six",
+    "trente-sept",
+    "trente-huit",
+    "trente-neuf",
+    "quarante",
+    "quarante et un",
+    "quarante-deux",
+    "quarante-trois",
+    "quarante-quatre",
+    "quarante-cinq",
+    "quarante-six",
+    "quarante-sept",
+    "quarante-huit",
+    "quarante-neuf",
+    "cinquante",
+    "cinquante et un",
+    "cinquante-deux",
+    "cinquante-trois",
+    "cinquante-quatre",
+    "cinquante-cinq",
+    "cinquante-six",
+    "cinquante-sept",
+    "cinquante-huit",
+    "cinquante-neuf",
+    "soixante",
+    "soixante et un",
+    "soixante-deux",
+    "soixante-trois",
+    "soixante-quatre",
+    "soixante-cinq",
+    "soixante-six",
+    "soixante-sept",
+    "soixante-huit",
+    "soixante-neuf",
+    "soixante-dix",
+    "soixante et onze",
+    "soixante-douze",
+    "soixante-treize",
+    "soixante-quatorze",
+    "soixante-quinze",
+    "soixante-seize",
+    "soixante-dix-sept",
+    "soixante-dix-huit",
+    "soixante-dix-neuf",
+    "quatre-vingts",
+    "quatre-vingt-un",
+    "quatre-vingt-deux",
+    "quatre-vingt-trois",
+    "quatre-vingt-quatre",
+    "quatre-vingt-cinq",
+    "quatre-vingt-six",
+    "quatre-vingt-sept",
+    "quatre-vingt-huit",
+    "quatre-vingt-neuf",
+    "quatre-vingt-dix",
+    "quatre-vingt-onze",
+    "quatre-vingt-douze",
+    "quatre-vingt-treize",
+    "quatre-vingt-quatorze",
+    "quatre-vingt-quinze",
+    "quatre-vingt-seize",
+    "quatre-vingt-dix-sept",
+    "quatre-vingt-dix-huit",
+    "quatre-vingt-dix-neuf",
+    "cent",
+    "cent un",
+    "cent deux",
+    "cent trois",
+    "cent quatre",
+    "cent cinq",
+    "cent six",
+    "cent sept",
+    "cent huit",
+    "cent neuf",
+    "cent dix",
+    "cent onze",
+    "cent douze",
+    "cent treize",
+    "cent quatorze",
+    "cent quinze",
+    "cent seize",
+    "cent dix-sept",
+    "cent dix-huit",
+    "cent dix-neuf",
+    "cent vingt"
+   ],
+   "occasions": {
+    "anniversaire": [
+     "anniversaire",
+     "bougie",
+     "gâteau",
+     "souffle",
+     "fête",
+     "happy birthday"
+    ],
+    "histoire du soir": [
+     "nuit",
+     "dodo",
+     "dors",
+     "dormir",
+     "endors",
+     "endort",
+     "rêve",
+     "étoile",
+     "lune",
+     "bonne nuit",
+     "oreiller",
+     "couette",
+     "berce",
+     "sommeil"
+    ],
+    "juste pour dire je t'aime": [
+     "aime",
+     "amour",
+     "cœur",
+     "je t'aime",
+     "tendresse"
+    ],
+    "naissance": [
+     "naissance",
+     "née",
+     "tu es né",
+     "il est né",
+     "naître",
+     "bienvenue",
+     "berceau",
+     "nouveau-né",
+     "arrivée",
+     "arrivé",
+     "premier cri",
+     "venu au monde",
+     "venue au monde"
+    ],
+    "noel": [
+     "Noël",
+     "sapin",
+     "réveillon",
+     "guirlande",
+     "lutin",
+     "traîneau",
+     "renne",
+     "décembre",
+     "flocon",
+     "neige",
+     "Père Noël"
+    ]
+   },
+   "ordinaux": [
+    "",
+    "premier",
+    "deuxième",
+    "troisième",
+    "quatrième",
+    "cinquième",
+    "sixième",
+    "septième",
+    "huitième",
+    "neuvième",
+    "dixième",
+    "onzième",
+    "douzième",
+    "treizième",
+    "quatorzième",
+    "quinzième",
+    "seizième",
+    "dix-septième",
+    "dix-huitième",
+    "dix-neuvième",
+    "vingtième",
+    "vingt et unième",
+    "vingt-deuxième",
+    "vingt-troisième",
+    "vingt-quatrième",
+    "vingt-cinquième",
+    "vingt-sixième",
+    "vingt-septième",
+    "vingt-huitième",
+    "vingt-neuvième",
+    "trentième",
+    "trente et unième",
+    "trente-deuxième",
+    "trente-troisième",
+    "trente-quatrième",
+    "trente-cinquième",
+    "trente-sixième",
+    "trente-septième",
+    "trente-huitième",
+    "trente-neuvième",
+    "quarantième",
+    "quarante et unième",
+    "quarante-deuxième",
+    "quarante-troisième",
+    "quarante-quatrième",
+    "quarante-cinquième",
+    "quarante-sixième",
+    "quarante-septième",
+    "quarante-huitième",
+    "quarante-neuvième",
+    "cinquantième",
+    "cinquante et unième",
+    "cinquante-deuxième",
+    "cinquante-troisième",
+    "cinquante-quatrième",
+    "cinquante-cinquième",
+    "cinquante-sixième",
+    "cinquante-septième",
+    "cinquante-huitième",
+    "cinquante-neuvième",
+    "soixantième",
+    "soixante et unième",
+    "soixante-deuxième",
+    "soixante-troisième",
+    "soixante-quatrième",
+    "soixante-cinquième",
+    "soixante-sixième",
+    "soixante-septième",
+    "soixante-huitième",
+    "soixante-neuvième",
+    "soixante-dixième",
+    "soixante et onzième",
+    "soixante-douzième",
+    "soixante-treizième",
+    "soixante-quatorzième",
+    "soixante-quinzième",
+    "soixante-seizième",
+    "soixante-dix-septième",
+    "soixante-dix-huitième",
+    "soixante-dix-neuvième",
+    "quatre-vingtième",
+    "quatre-vingt-unième",
+    "quatre-vingt-deuxième",
+    "quatre-vingt-troisième",
+    "quatre-vingt-quatrième",
+    "quatre-vingt-cinquième",
+    "quatre-vingt-sixième",
+    "quatre-vingt-septième",
+    "quatre-vingt-huitième",
+    "quatre-vingt-neuvième",
+    "quatre-vingt-dixième",
+    "quatre-vingt-onzième",
+    "quatre-vingt-douzième",
+    "quatre-vingt-treizième",
+    "quatre-vingt-quatorzième",
+    "quatre-vingt-quinzième",
+    "quatre-vingt-seizième",
+    "quatre-vingt-dix-septième",
+    "quatre-vingt-dix-huitième",
+    "quatre-vingt-dix-neuvième",
+    "centième",
+    "cent unième",
+    "cent deuxième",
+    "cent troisième",
+    "cent quatrième",
+    "cent cinquième",
+    "cent sixième",
+    "cent septième",
+    "cent huitième",
+    "cent neuvième",
+    "cent dixième",
+    "cent onzième",
+    "cent douzième",
+    "cent treizième",
+    "cent quatorzième",
+    "cent quinzième",
+    "cent seizième",
+    "cent dix-septième",
+    "cent dix-huitième",
+    "cent dix-neuvième",
+    "cent vingtième"
+   ],
+   "ordinaux_apocope": [
+    "",
+    "premier",
+    "deuxième",
+    "troisième",
+    "quatrième",
+    "cinquième",
+    "sixième",
+    "septième",
+    "huitième",
+    "neuvième",
+    "dixième",
+    "onzième",
+    "douzième",
+    "treizième",
+    "quatorzième",
+    "quinzième",
+    "seizième",
+    "dix-septième",
+    "dix-huitième",
+    "dix-neuvième",
+    "vingtième",
+    "vingt et unième",
+    "vingt-deuxième",
+    "vingt-troisième",
+    "vingt-quatrième",
+    "vingt-cinquième",
+    "vingt-sixième",
+    "vingt-septième",
+    "vingt-huitième",
+    "vingt-neuvième",
+    "trentième",
+    "trente et unième",
+    "trente-deuxième",
+    "trente-troisième",
+    "trente-quatrième",
+    "trente-cinquième",
+    "trente-sixième",
+    "trente-septième",
+    "trente-huitième",
+    "trente-neuvième",
+    "quarantième",
+    "quarante et unième",
+    "quarante-deuxième",
+    "quarante-troisième",
+    "quarante-quatrième",
+    "quarante-cinquième",
+    "quarante-sixième",
+    "quarante-septième",
+    "quarante-huitième",
+    "quarante-neuvième",
+    "cinquantième",
+    "cinquante et unième",
+    "cinquante-deuxième",
+    "cinquante-troisième",
+    "cinquante-quatrième",
+    "cinquante-cinquième",
+    "cinquante-sixième",
+    "cinquante-septième",
+    "cinquante-huitième",
+    "cinquante-neuvième",
+    "soixantième",
+    "soixante et unième",
+    "soixante-deuxième",
+    "soixante-troisième",
+    "soixante-quatrième",
+    "soixante-cinquième",
+    "soixante-sixième",
+    "soixante-septième",
+    "soixante-huitième",
+    "soixante-neuvième",
+    "soixante-dixième",
+    "soixante et onzième",
+    "soixante-douzième",
+    "soixante-treizième",
+    "soixante-quatorzième",
+    "soixante-quinzième",
+    "soixante-seizième",
+    "soixante-dix-septième",
+    "soixante-dix-huitième",
+    "soixante-dix-neuvième",
+    "quatre-vingtième",
+    "quatre-vingt-unième",
+    "quatre-vingt-deuxième",
+    "quatre-vingt-troisième",
+    "quatre-vingt-quatrième",
+    "quatre-vingt-cinquième",
+    "quatre-vingt-sixième",
+    "quatre-vingt-septième",
+    "quatre-vingt-huitième",
+    "quatre-vingt-neuvième",
+    "quatre-vingt-dixième",
+    "quatre-vingt-onzième",
+    "quatre-vingt-douzième",
+    "quatre-vingt-treizième",
+    "quatre-vingt-quatorzième",
+    "quatre-vingt-quinzième",
+    "quatre-vingt-seizième",
+    "quatre-vingt-dix-septième",
+    "quatre-vingt-dix-huitième",
+    "quatre-vingt-dix-neuvième",
+    "centième",
+    "cent unième",
+    "cent deuxième",
+    "cent troisième",
+    "cent quatrième",
+    "cent cinquième",
+    "cent sixième",
+    "cent septième",
+    "cent huitième",
+    "cent neuvième",
+    "cent dixième",
+    "cent onzième",
+    "cent douzième",
+    "cent treizième",
+    "cent quatorzième",
+    "cent quinzième",
+    "cent seizième",
+    "cent dix-septième",
+    "cent dix-huitième",
+    "cent dix-neuvième",
+    "cent vingtième"
+   ],
+   "parents_mots": [
+    "papa",
+    "maman",
+    "pere",
+    "mere"
+   ],
+   "passion_mots": {
+    "animaux": [
+     "animaux",
+     "animal",
+     "chien",
+     "chat",
+     "lapin",
+     "lion",
+     "elephant",
+     "girafe",
+     "oiseau",
+     "zoo",
+     "ferme",
+     "poney",
+     "cheval",
+     "singe"
+    ],
+    "astronaute": [
+     "astronaute",
+     "cosmonaute",
+     "fusee",
+     "casque",
+     "decollage",
+     "espace",
+     "combinaison",
+     "apesanteur"
+    ],
+    "cheval": [
+     "cheval",
+     "chevaux",
+     "poney",
+     "galop",
+     "criniere",
+     "cavalier",
+     "cavaliere",
+     "sabot",
+     "ecurie",
+     "trot"
+    ],
+    "danse": [
+     "danse",
+     "danser",
+     "danseur",
+     "danseuse",
+     "ballerine",
+     "pirouette",
+     "tutu",
+     "choregraphie",
+     "entrechat"
+    ],
+    "dessin": [
+     "dessin",
+     "dessine",
+     "crayon",
+     "feutre",
+     "colorie",
+     "couleur",
+     "peinture",
+     "peindre",
+     "pinceau"
+    ],
+    "dinosaure": [
+     "dino",
+     "dinosaure",
+     "t-rex",
+     "trex",
+     "tyrannosaure",
+     "triceratops",
+     "diplodocus",
+     "diplo",
+     "raptor",
+     "velociraptor",
+     "brachiosaure",
+     "stegosaure",
+     "pterodactyle",
+     "fossile",
+     "jurassique"
+    ],
+    "espace": [
+     "espace",
+     "etoile",
+     "planete",
+     "fusee",
+     "lune",
+     "comete",
+     "galaxie",
+     "astronaute",
+     "voie lactee",
+     "cosmos",
+     "decollage",
+     "orbite",
+     "navette",
+     "cosmonaute",
+     "univers"
+    ],
+    "foot": [
+     "foot",
+     "football",
+     "ballon",
+     "but",
+     "buts",
+     "match",
+     "maillot",
+     "crampon",
+     "gardien",
+     "stade",
+     "dribble",
+     "penalty",
+     "champion"
+    ],
+    "licorne": [
+     "licorne",
+     "arc-en-ciel",
+     "criniere",
+     "paillette"
+    ],
+    "mer": [
+     "mer",
+     "vague",
+     "ocean",
+     "plage",
+     "sable",
+     "poisson",
+     "bateau",
+     "coquillage",
+     "dauphin",
+     "baleine",
+     "marin"
+    ],
+    "musique": [
+     "musique",
+     "chante",
+     "chanson",
+     "guitare",
+     "piano",
+     "tambour",
+     "note",
+     "melodie",
+     "batterie",
+     "micro",
+     "violon"
+    ],
+    "superheros": [
+     "heros",
+     "super",
+     "cape",
+     "pouvoir",
+     "heroine",
+     "masque",
+     "sauve",
+     "voler"
+    ],
+    "voiture": [
+     "voiture",
+     "auto",
+     "moteur",
+     "course",
+     "vroum",
+     "bolide",
+     "pilote",
+     "circuit",
+     "roue",
+     "camion",
+     "klaxon"
+    ]
+   },
+   "prefixes_eviter": "^(?:(?:ne pas|ne jamais|surtout pas|pas) (?:dire|parler de|mettre|utiliser|citer|evoquer|mentionner)|pas de|pas le|pas la|pas les|pas|eviter|evitez|aucun|aucune|jamais|sans|surtout pas|le mot|les mots|le surnom|les surnoms|le sujet|les sujets|le theme|parler de|mention de|la mention|de|du|des|le|la|les|un|une|son|sa|ses|mot|surnom|sujet|svp|merci)(?:\\s+|$)|^(?:pas d'|d'|l'|qu')\\s*",
+   "prononciation_style": [
+    "native French pronunciation"
+   ],
+   "qualite_mots": {
+    "bavard": [
+     "bavard",
+     "parle",
+     "papote",
+     "raconte",
+     "jacasse"
+    ],
+    "calin": [
+     "calin",
+     "bisou",
+     "serre",
+     "tendresse"
+    ],
+    "courag": [
+     "courag",
+     "brave",
+     "audace",
+     "audacieu",
+     "peur de rien",
+     "intrepide"
+    ],
+    "creati": [
+     "creati",
+     "invente",
+     "imagin",
+     "construi",
+     "fabrique"
+    ],
+    "curieu": [
+     "curieu",
+     "question",
+     "pourquoi",
+     "decouvr",
+     "explor"
+    ],
+    "dou": [
+     "doux",
+     "douce",
+     "douceur",
+     "tendre"
+    ],
+    "drole": [
+     "drole",
+     "rire",
+     "rigolo",
+     "blague",
+     "farceur",
+     "rigole",
+     "fou rire",
+     "grimace"
+    ],
+    "genereu": [
+     "genereu",
+     "partage",
+     "donne",
+     "prete",
+     "offre"
+    ],
+    "gentil": [
+     "gentil",
+     "adorable",
+     "grand coeur",
+     "gros coeur"
+    ],
+    "malin": [
+     "malin",
+     "maligne",
+     "astuce",
+     "ruse",
+     "fute",
+     "idee"
+    ],
+    "plein": [
+     "energie",
+     "bondi",
+     "saute",
+     "tourbillon",
+     "file",
+     "fonce",
+     "court partout"
+    ],
+    "reveu": [
+     "reve",
+     "reveu",
+     "songe",
+     "imagin",
+     "nuage"
+    ]
+   },
+   "sep_entourage": "[,;/+]|\\s+et\\s+|\\s+&\\s+|\\s+avec\\s+|\\.\\s+",
+   "separateurs_eviter": "\\s+et\\s+|\\s+ou\\s+|\\s+ni\\s+",
+   "stop": [
+    "a",
+    "ai",
+    "as",
+    "au",
+    "aussi",
+    "aux",
+    "avec",
+    "avoir",
+    "bien",
+    "c",
+    "ca",
+    "ce",
+    "ces",
+    "cet",
+    "cette",
+    "chez",
+    "comme",
+    "d",
+    "dans",
+    "de",
+    "des",
+    "du",
+    "elle",
+    "elles",
+    "en",
+    "es",
+    "est",
+    "et",
+    "etre",
+    "eu",
+    "il",
+    "ils",
+    "j",
+    "je",
+    "jusqu",
+    "jusque",
+    "l",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "lui",
+    "m",
+    "ma",
+    "mais",
+    "me",
+    "mes",
+    "moi",
+    "mon",
+    "n",
+    "ne",
+    "ni",
+    "nos",
+    "notre",
+    "nous",
+    "on",
+    "ont",
+    "ou",
+    "par",
+    "pas",
+    "plus",
+    "pour",
+    "qu",
+    "que",
+    "qui",
+    "s",
+    "sa",
+    "se",
+    "ses",
+    "si",
+    "son",
+    "sont",
+    "sur",
+    "t",
+    "ta",
+    "te",
+    "tes",
+    "toi",
+    "ton",
+    "tous",
+    "tout",
+    "toute",
+    "toutes",
+    "tres",
+    "tu",
+    "un",
+    "une",
+    "vos",
+    "votre",
+    "vous",
+    "y"
+   ],
+   "suffixes": [
+    "issements",
+    "issement",
+    "ements",
+    "ement",
+    "ations",
+    "ation",
+    "euses",
+    "euse",
+    "eurs",
+    "eur",
+    "eux",
+    "ances",
+    "ance",
+    "ences",
+    "ence",
+    "ites",
+    "ite",
+    "ives",
+    "ive",
+    "ifs",
+    "if",
+    "ions",
+    "ons",
+    "ent",
+    "ez",
+    "ais",
+    "ait",
+    "ant",
+    "er",
+    "es",
+    "e",
+    "s",
+    "x"
+   ],
+   "synonymes_eviter": {
+    "araignee": [
+     "mygale",
+     "tarentule"
+    ],
+    "dinosaure": [
+     "dino",
+     "t-rex",
+     "trex",
+     "tyrannosaure",
+     "triceratops",
+     "diplodocus",
+     "diplo",
+     "raptor",
+     "velociraptor",
+     "brachiosaure",
+     "stegosaure",
+     "pterodactyle",
+     "pteranodon",
+     "jurassique"
+    ],
+    "divorce": [
+     "separation",
+     "separes",
+     "divorces"
+    ],
+    "fantome": [
+     "spectre",
+     "revenant"
+    ],
+    "hopital": [
+     "malade"
+    ],
+    "loup": [
+     "louve",
+     "louveteau"
+    ],
+    "maladie": [
+     "malade",
+     "hopital"
+    ],
+    "monstre": [
+     "monstrueux",
+     "monstrueuse"
+    ],
+    "mort": [
+     "mourir",
+     "meurt",
+     "meurent",
+     "mourra",
+     "mourront",
+     "mourrait",
+     "decede",
+     "decedee",
+     "deces",
+     "defunt",
+     "defunte"
+    ],
+    "noir": [
+     "obscurite"
+    ],
+    "requin": [],
+    "serpent": [
+     "vipere",
+     "cobra",
+     "boa",
+     "python",
+     "couleuvre",
+     "crotale"
+    ],
+    "sorciere": [
+     "sorcier"
+    ]
+   },
+   "titres_civilite": [
+    "docteur",
+    "dr",
+    "m",
+    "madame",
+    "mademoiselle",
+    "mlle",
+    "mlles",
+    "mme",
+    "mmes",
+    "monsieur",
+    "mr",
+    "mrs",
+    "pr"
+   ],
+   "unites_age": [
+    "an",
+    "ans",
+    "bougie",
+    "bougies",
+    "printemps",
+    "hivers",
+    "etes"
+   ]
+  }
+ },
  "lexique": {
   "acteur": [
    "m",

@@ -12,7 +12,10 @@
 //   écrits par la routine (pipeline/lien_paroles.py) : express, fin_fenetre, questions, livraison_max,
 //   production_le, validation (client | tacite | email | express)
 // }
+//   langues (commandes du questionnaire v2, écrites par outils/espace_paroles.py) : langue_client (messages au
+//   client) et brief_ia.langue (paroles) ; absentes = français (src/i18n.js).
 // Horodatages : heure de Paris avec décalage (« 2026-10-12T09:05:00+02:00 »).
+import { texte, LIBELLES_SECTIONS, langueClient, langueParoles, normaliserLangue } from "./i18n.js";
 
 export const STATUTS = ["en_attente", "modif_en_cours", "validees", "a_revoir"];
 export const ETIQ_VALIDEES = "paroles-validees";
@@ -57,31 +60,44 @@ export function cloner(x) {
 }
 
 // ------------------------------------------------------------------------------------------------ affichage
-// Comme pipeline/paroles_pdf.py (lire_sections + typo) : libellés français, prénoms sans tiret, typographie.
+// Comme pipeline/paroles_pdf.py (lire_sections + typo) et pipeline/langues.py (typo, SECTIONS_PDF) : libellés dans la
+// langue du client (Couplet / Verse / Estrofa), prénoms sans tiret, typographie de la langue des paroles.
+// [motif, rang du libellé dans LIBELLES_SECTIONS, refrain]
 const SECTIONS = [
-  [/^(pre[- ]?chorus|pr[ée][- ]?refrain)\s*\d*$/, "Pré-refrain", false],
-  [/^(post[- ]?chorus|post[- ]?refrain)\s*\d*$/, "Refrain", true],
-  [/^(final|last|dernier) (chorus|refrain)\s*\d*$/, "Dernier refrain", true],
-  [/^(chorus|refrain|hook)\s*\d*$/, "Refrain", true],
-  [/^(verse|couplet)\s*\d*$/, "Couplet", false],
-  [/^(bridge|pont)\s*\d*$/, "Pont", false],
-  [/^(outro|final|fin|ending)\s*\d*$/, "Final", false],
-  [/^intro\s*\d*$/, "Intro", false],
+  [/^(pre[- ]?chorus|pr[ée][- ]?refrain)\s*\d*$/, 0, false],
+  [/^(post[- ]?chorus|post[- ]?refrain)\s*\d*$/, 1, true],
+  [/^(final|last|dernier) (chorus|refrain)\s*\d*$/, 2, true],
+  [/^(chorus|refrain|hook)\s*\d*$/, 3, true],
+  [/^(verse|couplet)\s*\d*$/, 4, false],
+  [/^(bridge|pont)\s*\d*$/, 5, false],
+  [/^(outro|final|fin|ending)\s*\d*$/, 6, false],
+  [/^intro\s*\d*$/, 7, false],
 ];
+const COUPLET = 4;
 const VOIX_BASSE = /^(whisper(ed)?|spoken|chuchot[ée]e?|murmur[ée]e?|parl[ée]e?|soft spoken)$/;
 
-export function typo(t, remplacements = {}) {
+/** fr : espaces avant ! ? ; et dans « » (inchangé). en, es : guillemets “ ”, aucune espace avant la ponctuation,
+ *  « ¡ » et « ¿ » collés au mot qui suit (pipeline/langues.py typo). */
+export function typo(t, remplacements = {}, langue = "fr") {
   for (const [a, b] of Object.entries(remplacements).sort((x, y) => y[0].length - x[0].length)) {
     const esc = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     t = t.replace(new RegExp(`(?<![\\p{L}\\p{N}_-])${esc}(?![\\p{L}\\p{N}_-])`, "gu"), b);
   }
   t = t.replaceAll("(", "").replaceAll(")", "").replaceAll("...", "…").replaceAll("'", "’");
-  t = t.replace(/«\s*/g, "« ").replace(/\s*»/g, " »").replace(/\s+([!?;:])/g, " $1").replace(/(?<=[\p{L}\p{N}_])([!?;])/gu, " $1");
+  const l = normaliserLangue(langue);
+  if (l === "fr") {
+    t = t.replace(/«\s*/g, "« ").replace(/\s*»/g, " »").replace(/\s+([!?;:])/g, " $1").replace(/(?<=[\p{L}\p{N}_])([!?;])/gu, " $1");
+    return t.replace(/\s{2,}/g, " ").trim();
+  }
+  t = t.replace(/«\s*/g, "“").replace(/\s*»/g, "”").replace(/\s+([!?;:])/g, "$1");
+  if (l === "es") t = t.replace(/([¡¿])\s+/g, "$1");
   return t.replace(/\s{2,}/g, " ").trim();
 }
 
-/** → [{ titre, refrain, vers: [{ t, italique } | null (saut de strophe)] }] */
-export function sectionsAffichage(paroles, remplacements) {
+/** → [{ titre, refrain, vers: [{ t, italique } | null (saut de strophe)] }]
+ *  langue : typographie (langue des paroles) ; libelles : langue des titres de section (langue du client). */
+export function sectionsAffichage(paroles, remplacements, langue = "fr", libelles = langue) {
+  const noms = LIBELLES_SECTIONS[normaliserLangue(libelles)];
   const sections = [];
   let cur = null, nCouplet = 0, italique = false;
   const nouvelle = (titre, refrain) => { cur = { titre, refrain, vers: [] }; sections.push(cur); italique = false; };
@@ -93,11 +109,11 @@ export function sectionsAffichage(paroles, remplacements) {
       if (VOIX_BASSE.test(tag)) { italique = true; continue; }
       const s = SECTIONS.find(([re]) => re.test(tag));
       if (s) {
-        let titre = s[1];
-        if (titre === "Couplet") {
+        let titre = noms[s[1]];
+        if (s[1] === COUPLET) {
           const num = /\d+/.exec(tag);
           nCouplet = num ? parseInt(num[0], 10) : nCouplet + 1;
-          titre = `Couplet ${nCouplet}`;
+          titre = `${titre} ${nCouplet}`;
         }
         nouvelle(titre, s[2]);
       }
@@ -105,7 +121,7 @@ export function sectionsAffichage(paroles, remplacements) {
     }
     if (!cur) { if (!ligne) continue; nouvelle("", false); }
     if (!ligne) { if (cur.vers.length && cur.vers.at(-1) !== null) cur.vers.push(null); continue; }
-    cur.vers.push({ t: typo(ligne, remplacements), italique });
+    cur.vers.push({ t: typo(ligne, remplacements, langue), italique });
   }
   for (const s of sections) while (s.vers.length && s.vers.at(-1) === null) s.vers.pop();
   return sections.filter((s) => s.vers.length);
@@ -156,46 +172,32 @@ export function marquerChangements(avant, apres) {
 }
 
 // ------------------------------------------------------------------------------------------------ vue client
-const MESSAGES = {
-  en_attente: "Lisez vos paroles. Si tout vous plaît, validez-les : la création de la chanson démarre au prochain passage de notre équipe. Sinon, dites-nous quoi changer.",
-  modif_en_cours: "Nous réécrivons vos paroles… cela prend quelques secondes.",
-  validees: "Merci ! Vos paroles sont validées : la création de votre chanson démarre au prochain passage de notre équipe (9 h ou 19 h).",
-  a_revoir: "Votre demande a bien été transmise à notre équipe. Nous reprenons vos paroles à la main et vous écrivons par email très vite.",
-  fermee: "La création de votre chanson a commencé : les paroles ne peuvent plus être modifiées ici. Une remarque ? Répondez simplement à l’email des paroles.",
-  ferme: "La création de votre chanson a commencé : les paroles ne peuvent plus être modifiées ici. Une remarque ? Répondez simplement à l’email des paroles.",
-  ferme_express: "Commande express : la création de votre chanson est déjà lancée. Une erreur ? Répondez tout de suite à l’email des paroles : nous corrigeons avant la livraison.",
-};
-
-const LANCEMENT = {
-  tacite: (n) => `Sans nouvelles de votre part, la création de votre chanson a commencé avec la version ${n}, comme annoncé dans l’email.`,
-  email: (n) => `Merci pour votre réponse par email : la création de votre chanson a commencé avec la version ${n}.`,
-  express: (n) => `Commande express : la création de votre chanson a commencé avec la version ${n}.`,
-};
+// Textes au client (messages d’état, lancement, fil) : src/i18n.js, dans la langue du client (fr inchangé).
 
 /** Validation faite par le client sur la page (et non création lancée par l’équipe). */
 export function valideParClient(ch) {
   return !!ch.valide_le && (!ch.validation || ch.validation === "client");
 }
 
-function fil(ch, statut) {
+function fil(ch, statut, lc = "fr") {
   const f = [];
   for (const v of ch.versions) {
-    if (v.par === "tadasong") f.push({ de: "tadasong", type: "version", version: v.n, le: v.le, texte: "Voici les paroles de votre chanson." });
-    else if (v.par === "humain") f.push({ de: "tadasong", type: "version", version: v.n, le: v.le, texte: "Notre équipe a préparé une nouvelle version de vos paroles." });
-    else if (v.par === "client") f.push({ de: "client", type: "retour", version: v.n, le: v.le, texte: `Retour à la version ${v.source}.` });
+    if (v.par === "tadasong") f.push({ de: "tadasong", type: "version", version: v.n, le: v.le, texte: texte(lc, "fil.tadasong") });
+    else if (v.par === "humain") f.push({ de: "tadasong", type: "version", version: v.n, le: v.le, texte: texte(lc, "fil.humain") });
+    else if (v.par === "client") f.push({ de: "client", type: "retour", version: v.n, le: v.le, texte: texte(lc, "fil.retour", v.source) });
   }
   for (const d of ch.demandes || []) {
     f.push({ de: "client", type: "demande", le: d.le, texte: d.texte });
-    if (d.issue === "version") f.push({ de: "ia", type: "version", version: d.version, le: d.repondu_le || d.le, texte: d.reponse || "Voici la nouvelle version." });
+    if (d.issue === "version") f.push({ de: "ia", type: "version", version: d.version, le: d.repondu_le || d.le, texte: d.reponse || texte(lc, "fil.ia_defaut") });
     else if (d.issue === "question" || d.issue === "aucun_changement") f.push({ de: "ia", type: "message", le: d.repondu_le || d.le, texte: d.reponse });
     else if (["a_revoir", "hors_sujet", "limite", "ia_indisponible", "ia_temporaire"].includes(d.issue)) f.push({ de: "tadasong", type: "message", le: d.repondu_le || d.le, texte: d.reponse });
-    else if (d.issue === "en_cours" && statut !== "modif_en_cours") f.push({ de: "tadasong", type: "message", le: d.le, texte: "Cette demande a été interrompue. Vous pouvez la renvoyer." });
+    else if (d.issue === "en_cours" && statut !== "modif_en_cours") f.push({ de: "tadasong", type: "message", le: d.le, texte: texte(lc, "fil.interrompue") });
   }
   if (ch.valide_le) {
     // création lancée sans clic du client (sans réponse dans les 12 h, réponse par email, express) : on ne lui fait
     // pas dire qu’il a validé sur la page
-    if (valideParClient(ch)) f.push({ de: "client", type: "validation", version: ch.valide_version, le: ch.valide_le, texte: `Paroles validées (version ${ch.valide_version}).` });
-    else f.push({ de: "tadasong", type: "message", version: ch.valide_version, le: ch.valide_le, texte: LANCEMENT[ch.validation] ? LANCEMENT[ch.validation](ch.valide_version) : LANCEMENT.tacite(ch.valide_version) });
+    if (valideParClient(ch)) f.push({ de: "client", type: "validation", version: ch.valide_version, le: ch.valide_le, texte: texte(lc, "fil.validation", ch.valide_version) });
+    else f.push({ de: "tadasong", type: "message", version: ch.valide_version, le: ch.valide_le, texte: texte(lc, ["tacite", "email", "express"].includes(ch.validation) ? `lancement.${ch.validation}` : "lancement.tacite", ch.valide_version) });
   }
   return f.sort((a, b) => (a.le < b.le ? -1 : a.le > b.le ? 1 : 0));
 }
@@ -242,14 +244,16 @@ export function livraisonEffective(ch, fin = finEffective(ch)) {
 /** Date écrite par la routine si elle n’a pas bougé (même texte), sinon la nouvelle date à l’heure de Paris. */
 const isoDe = (ms, origine) => (ms == null ? null : origine && Date.parse(origine) === ms ? origine : heureParis(ms));
 
-export function vueClient(commande, ch, idChanson, maintenant = Date.now()) {
+/** entete : langue envoyée par la page (X-Tadasong-Langue), utilisée seulement si la commande n’a pas de langue. */
+export function vueClient(commande, ch, idChanson, maintenant = Date.now(), entete = null) {
   const statut = statutEffectif(ch, maintenant);
+  const lc = langueClient(ch, entete), lp = langueParoles(ch);
   // création lancée par l’équipe (tacite, email, express) : la page est fermée, comme avec l’étiquette en-production
   const lancee = statut === "validees" && !valideParClient(ch);
   const ferme = commandeFermee(commande) || lancee;
   const vues = ch.versions.map((v) => ({
-    n: v.n, par: v.par, le: v.le, titre: typo(v.titre || "", v.remplacements || {}), resume: v.resume || null,
-    sections: sectionsAffichage(v.paroles, v.remplacements || {}),
+    n: v.n, par: v.par, le: v.le, titre: typo(v.titre || "", v.remplacements || {}, lp), resume: v.resume || null,
+    sections: sectionsAffichage(v.paroles, v.remplacements || {}, lp, lc),
   }));
   // surlignage de chaque version par rapport à la précédente
   for (let i = 1; i < vues.length; i++) vues[i].vers_changes = marquerChangements(vues[i - 1].sections, vues[i].sections);
@@ -264,10 +268,10 @@ export function vueClient(commande, ch, idChanson, maintenant = Date.now()) {
     chanson: idChanson,
     prenom: ch.prenom,
     statut: ferme && (statut !== "validees" || lancee) ? "fermee" : statut,
-    message: ferme ? (express ? MESSAGES.ferme_express : MESSAGES.ferme) : MESSAGES[statut],
+    message: texte(lc, `vue.${ferme ? (express ? "ferme_express" : "ferme") : statut}`),
     version_courante: ch.version_courante,
     versions: vues,
-    fil: fil(ch, statut),
+    fil: fil(ch, statut, lc),
     retouches_max: ch.retouches_max ?? 3,
     retouches_restantes: retouchesRestantes,
     actions: {

@@ -1,0 +1,38 @@
+{
+  "description": "Anglais, pièges : balise espagnole [Estribillo], « 6th » en chiffres, « Mr. », Cocomelon chanté, une araignée alors que le client a écrit « No spiders please », style « French children’s pop » sans « clear vocals ». « Pluto » (planète ou personnage) seulement à vérifier. Paw Patrol cité par le client : information en anglais.",
+  "code": 1,
+  "json": {
+    "langue": "en"
+  },
+  "email_e2_sans_francais": true,
+  "doit_contenir": {
+    "a_corriger": [
+      "balises.traduite",
+      "nombres",
+      "abreviations",
+      "marques",
+      "a_eviter",
+      "style.prononciation",
+      "style.langue"
+    ],
+    "a_verifier": [
+      "marques.evocation"
+    ]
+  },
+  "ne_doit_pas_contenir": {
+    "a_corriger": [
+      "prenom.tiret",
+      "age",
+      "occasion",
+      "accords",
+      "entourage"
+    ]
+  },
+  "suggestions_contiennent": [
+    "sixth",
+    "[Chorus]"
+  ],
+  "informations_contiennent": [
+    "We never name characters or brands: “Paw Patrol”"
+  ]
+}

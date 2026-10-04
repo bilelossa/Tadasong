@@ -1,0 +1,8 @@
+{%- comment -%}
+  Texte d'un réglage de section selon la langue du site (questionnaire, panier, fiche produit).
+  - fr (langue principale) : la valeur du réglage saisie dans l'éditeur du thème (rendu inchangé) ;
+  - en / es : la clé de langue (key), car les réglages de l'éditeur ne sont qu'en français.
+  Paramètres : lang ('fr' | 'en' | 'es'), value (réglage de la section), key (clé de langue).
+  Exemple : {% render 'quiz-setting', lang: lang, value: section.settings.note, key: 'quiz.settings.note' %}
+{%- endcomment -%}
+{%- if lang == 'fr' -%}{{ value }}{%- else -%}{{ key | t }}{%- endif -%}

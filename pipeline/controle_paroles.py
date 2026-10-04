@@ -6,6 +6,17 @@ Usage :
   python3 pipeline/controle_paroles.py commandes/1001 --json     JSON seul sur la sortie standard (aucun fichier écrit)
   python3 pipeline/controle_paroles.py commandes/1001 --version-courte   (paroles courtes voulues, ex. démo ; jamais pour un Premium : toute la chanson est animée)
   python3 pipeline/controle_paroles.py --brief b.json --paroles p.txt [--style s.txt] [--proprietes props.json]
+  … [--langue fr|en|es] [--langue-client fr|en|es]   (défaut : brief.json → langue_chant / langue, sinon « fr »)
+
+Langues (pipeline/langues.py) : une commande française (sans langue, ou fr / fr) est contrôlée EXACTEMENT comme avant.
+Paroles en anglais ou en espagnol : contrôle allégé. Gardé tel quel : Unicode, balises, parenthèses, chiffres, symboles,
+prénom présent et bien écrit, fréquence, refrain, longueur, titre, mode « tel quel ». Listes par langue : À éviter (les
+familles des 3 langues, pour un acheteur qui écrit dans une autre langue), marques (+ liste internationale), balises
+traduites ([Coro] → à corriger). Dans la langue : âge (six years old, seis años), occasion, message de fin, style
+(native English pronunciation + clear vocals / native Spanish pronunciation). Non contrôlé (« à vérifier ») : accords,
+surnoms familiaux, syllabes, prénoms courants et tiret du prénom. email_e2 est écrit dans la langue de l’acheteur ; les
+messages pour la personne restent en français. Propriétés du questionnaire v2 (« _v ») : lues par
+pipeline/lire_commande.py (codes → libellés français canoniques, brief identique pour une commande française).
 
 Entrées (dans le dossier de la commande) :
   brief.json        format de commandes/_exemple/brief.json (facultatif si proprietes.json est là)
@@ -38,6 +49,10 @@ import sys
 import unicodedata
 from collections import Counter, OrderedDict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import langues  # noqa: E402  (anglais / espagnol : listes et phrases au client ; le français reste ici, inchangé)
+import lire_commande  # noqa: E402  (questionnaire v2 : propriétés cachées et codes de choix)
 
 VERSION = 2
 
@@ -152,8 +167,8 @@ par pas plus pour qu que qui s sa se ses si son sont sur t ta te tes toi ton tou
 votre vous y tres bien aussi si""".split())
 
 
-def mots_contenu(texte, min_len=3):
-    return [m for m in mots(texte) if len(cle(m)) >= min_len and fold(m) not in STOP]
+def mots_contenu(texte, min_len=3, stop=STOP):
+    return [m for m in mots(texte) if len(cle(m)) >= min_len and fold(m) not in stop]
 
 
 # Mots qui ne sont jamais des prénoms, même avec une majuscule (début de phrase de l’Entourage, titres).
@@ -391,6 +406,11 @@ ARTISTES = {"Taylor Swift", "Stromae", "Aya Nakamura", "Michael Jackson", "Beyon
 
 PASSIONS_QUIZ = {cle(x) for x in ["Les dinosaures", "Les licornes", "L’espace", "Le foot", "La danse", "Les animaux",
                                   "Le dessin", "La musique", "Les voitures", "La mer", "Les chevaux", "Les super-héros"]}
+# Libellé du questionnaire → clé de PASSION_MOTS (pour retrouver les mots de la passion dans une autre langue)
+PASSION_DE_LIBELLE = {cle(x): k for x, k in [
+    ("Les dinosaures", "dinosaure"), ("Les licornes", "licorne"), ("L’espace", "espace"), ("Le foot", "foot"),
+    ("La danse", "danse"), ("Les animaux", "animaux"), ("Le dessin", "dessin"), ("La musique", "musique"),
+    ("Les voitures", "voiture"), ("La mer", "mer"), ("Les chevaux", "cheval"), ("Les super-héros", "superheros")]}
 # Mots qui montrent qu’une passion est évoquée (pliés, sans accents).
 PASSION_MOTS = {
     "dinosaure": ["dino", "dinosaure", "t-rex", "trex", "tyrannosaure", "triceratops", "diplodocus", "diplo", "raptor",
@@ -605,6 +625,17 @@ OCCASIONS = {  # mots affichés avec accents ; la comparaison se fait sans accen
     "juste pour dire je t'aime": ["aime", "amour", "cœur", "je t'aime", "tendresse"],
 }
 
+# Découpage de l’Entourage et des consignes « À éviter » (motifs d’avant, inchangés ; exportés pour le Worker)
+SEP_ENTOURAGE = re.compile(r"[,;/+]|\s+et\s+|\s+&\s+|\s+avec\s+|\.\s+")
+SEP_EVITER = r"\s+et\s+|\s+ou\s+|\s+ni\s+"
+PREFIXES_EVITER = re.compile(
+    r"^(?:(?:ne pas|ne jamais|surtout pas|pas) (?:dire|parler de|mettre|utiliser|citer|evoquer|mentionner)|"
+    r"pas de|pas le|pas la|pas les|pas|eviter|evitez|aucun|aucune|jamais|sans|surtout pas|le mot|les mots|"
+    r"le surnom|les surnoms|le sujet|les sujets|le theme|parler de|mention de|la mention|de|du|des|le|la|"
+    r"les|un|une|son|sa|ses|mot|surnom|sujet|svp|merci)(?:\s+|$)|^(?:pas d'|d'|l'|qu')\s*")
+POLITESSE_FIN_RE = re.compile(r"\s+(?:please|thanks|thank you|por favor|gracias|svp|merci|s'il vous plait)$")
+ABREVIATIONS_FR = re.compile(r"(?<![\w-])(M|Mme|Mlle|Dr|Pr|St|Ste|etc|cf|ex|env|km|kg|cm|min|sec|bd|av)\.")
+
 IMPERSONNEL_RE = re.compile(r"\bil (y a|y avait|y aura|est temps|etait une fois|faut|fallait|fait|faisait|pleut|"
                             r"neige|suffit|reste|parait|vaut mieux|s'agit|se peut|manque|etait|sera une fois)\b")
 
@@ -682,7 +713,14 @@ def lire_json(p):
 
 
 def _reconnues(d):
-    return any(cle_prop(k) in CLES_QUIZ for k in d)
+    return any(cle_prop(k) in CLES_QUIZ for k in d) or lire_commande.version(d) >= 2
+
+
+def _ligne_chanson(d):
+    """Ligne de la chanson : « Prénom » (v1) ou, en v2, _commande_id sans _pour (contrat ; « Prénom » peut être
+    traduit dans le résumé visible)."""
+    return any(cle_prop(k) == "prenom" for k in d) or (lire_commande.version(d) >= 2
+                                                        and lire_commande.est_ligne_chanson(d))
 
 
 def _choisir_ligne(lignes, commande_id):
@@ -711,7 +749,7 @@ def proprietes_en_dict(data, commande_id=None):
                 d = proprietes_en_dict(n)
             except EntreeInvalide:
                 continue
-            if any(cle_prop(k) == "prenom" for k in d):
+            if _ligne_chanson(d):
                 lignes.append(d)
         if lignes:
             return _choisir_ligne(lignes, commande_id)
@@ -747,11 +785,19 @@ def proprietes_en_dict(data, commande_id=None):
     if len(trouves) == 1:
         return trouves[0]
     if trouves:
-        return _choisir_ligne([d for d in trouves if any(cle_prop(k) == "prenom" for k in d)], commande_id)
+        return _choisir_ligne([d for d in trouves if _ligne_chanson(d)], commande_id)
     raise EntreeInvalide("propriétés : format non reconnu (aucune clé du questionnaire : « Prénom », « À éviter »…)")
 
 
-def brief_depuis_proprietes(props):
+def brief_depuis_proprietes(props, avertissements=None):
+    """Propriétés d’une ligne → champs de brief.json. v1 (clés françaises) : lecture d’avant, inchangée. v2 (« _v ») :
+    lire_commande les traduit en propriétés v1 équivalentes (codes → libellés français canoniques), lues ici par le
+    même code (brief identique pour une commande française), puis ajoute langue, langue_chant, racine, fuseau,
+    cadeau_fuseau. avertissements : liste de (code, message) complétée si un code est inconnu."""
+    if lire_commande.version(props) >= 2:
+        b = brief_depuis_proprietes(lire_commande.proprietes_v1_equivalentes(props, avertissements))
+        b.update(lire_commande.champs_langue(props, avertissements))
+        return b
     b = {"paroles_client": {}}
     for k, v in props.items():
         champ = CLES_QUIZ.get(cle_prop(k))
@@ -821,8 +867,9 @@ class Section:
         self.tag, self.type, self.num, self.lignes = tag, type_, num, []
 
 
-def classer_balise(contenu):
-    """→ ("en", type) | ("fr", type, suggestion) | ("inconnue",)"""
+def classer_balise(contenu, traduites=()):
+    """→ ("en", type) | ("fr", type, suggestion) | ("traduite", type, suggestion) | ("inconnue",)
+    traduites : balises d’une autre langue à refuser aussi (pipeline/langues.py → BALISES_TRADUITES, ex. [Coro])."""
     t = re.split(r"[:|]| - ", fold(contenu))[0].strip()
     for motif, type_ in BALISES_EN:
         if re.fullmatch(motif, t):
@@ -834,10 +881,14 @@ def classer_balise(contenu):
         if m:
             num = re.search(r"\d+", t)
             return ("fr", type_, sugg.format(n=num.group() if num else "1"))
+    for motif, type_, sugg in traduites:
+        if re.fullmatch(motif, t):
+            num = re.search(r"\d+", t)
+            return ("traduite", type_, sugg.format(n=num.group() if num else "1"))
     return ("inconnue",)
 
 
-def lire_paroles(texte):
+def lire_paroles(texte, traduites=()):
     lignes, sections, cur = [], [], None
     for i, brut in enumerate(texte.splitlines(), 1):
         t = canon(brut).strip()
@@ -848,8 +899,8 @@ def lire_paroles(texte):
         if m:
             L = Ligne(i, brut, t, "balise")
             lignes.append(L)
-            kind = classer_balise(m.group(1))
-            type_ = kind[1] if kind[0] in ("en", "fr") else "autre"
+            kind = classer_balise(m.group(1), traduites)
+            type_ = kind[1] if kind[0] in ("en", "fr", "traduite") else "autre"
             if type_ not in ("modif", "autre"):
                 cur = Section(m.group(1).strip(), type_, i)
                 sections.append(cur)
@@ -930,9 +981,114 @@ IGNORABLES = {
 }
 
 
+FORMES_LANGUE = {"fr": formes_proches, "en": lambda k: langues.formes_proches(k, "en"),
+                 "es": lambda k: langues.formes_proches(k, "es")}
+RACINE_LANGUE = {"fr": racine, "en": lambda m: langues.racine(m, "en"), "es": lambda m: langues.racine(m, "es")}
+_FAMILLES_EVITER = {}
+
+
+def familles_eviter_langues():
+    """{concept: {langue: [mots pliés]}} : familles « À éviter » des 3 langues (le français = SYNONYMES_EVITER)."""
+    if not _FAMILLES_EVITER:
+        for concept, lst in SYNONYMES_EVITER.items():
+            _FAMILLES_EVITER[concept] = {"fr": [concept] + list(lst)}
+            for lg in ("en", "es"):
+                _FAMILLES_EVITER[concept][lg] = [fold(m) for m in langues.SYNONYMES_EVITER[lg].get(concept, [])]
+    return _FAMILLES_EVITER
+
+
+class Profil:
+    """Listes et fonctions du contrôle pour la langue des paroles. fr : EXACTEMENT les listes de ce fichier (aucun
+    changement de comportement) ; en, es : listes de pipeline/langues.py (contrôle allégé, voir Controle)."""
+
+    def __init__(self, langue, langue_client=None):
+        self.langue = langue
+        self.langue_client = langue_client or langue
+        if langue == "fr":
+            self.stop, self.mots_non_noms, self.titres = STOP, MOTS_NON_NOMS, TITRES_CIVILITE
+            self.familles, self.famille_de, self.genre_rel = FAMILLES, FAMILLE_DE, GENRE_REL
+            self.det, self.det_simples, self.adj_rel = DETERMINANTS, DET_SIMPLES, ADJ_RELATION
+            self.appellations, self.parente_appel, self.groupe_appel = APPELLATIONS, PARENTE_APPEL, groupe_appel
+            self.parents_mots = ["papa", "maman", "pere", "mere"]
+            self.sep_entourage, self.sep_eviter, self.prefixes_eviter = SEP_ENTOURAGE, SEP_EVITER, [PREFIXES_EVITER]
+            self.occasions, self.synonymes, self.figees = OCCASIONS, SYNONYMES_EVITER, FIGEES_EVITER
+            self.garde_figee = ("noel", "fouettard")
+            self.passion_mots, self.qualite_mots = PASSION_MOTS, QUALITE_MOTS
+            self.marques, self.artistes = MARQUES, ARTISTES
+            self.mots_courants, self.ambigus = MARQUES_MOTS_COURANTS, set()
+            self.racine, self.formes = racine, formes_proches
+            self.abreviations, self.indications = ABREVIATIONS_FR, INDICATION_RE
+            self.nombre_re, self.suggestion = NOMBRE_RE, suggestion_nombre
+            self.balises_traduites, self.entete = [], ENTETE_SANS_CROCHETS
+            if self.langue_client != "fr":
+                self._textes_client_en(self.langue_client)
+            return
+        L = langues
+        self.stop, self.mots_non_noms, self.titres = L.STOP[langue], L.MOTS_NON_NOMS[langue], L.TITRES_CIVILITE[langue]
+        self.familles, self.genre_rel = L.FAMILLES[langue], L.GENRE_REL[langue]
+        self.famille_de = {x: fam for fam, lst in self.familles.items() for x in lst}
+        self.det, self.det_simples, self.adj_rel = L.DETERMINANTS[langue], L.DET_SIMPLES[langue], L.ADJ_RELATION[langue]
+        self.appellations, self.parente_appel = {}, {}
+        self.groupe_appel = lambda mot: None   # surnoms (Grandma, Nana…) : rangés dans les relations, non contrôlés
+        self.parents_mots = L.PARENTS_MOTS[langue]
+        self.sep_entourage = L.SEPARATEURS_ENTOURAGE[langue]
+        # « À éviter » peut être écrit dans la langue de l’acheteur, différente de celle des paroles : les 3 langues
+        self.sep_eviter = "|".join([SEP_EVITER] + list(L.SEPARATEURS_EVITER.values()))
+        self.prefixes_eviter = [PREFIXES_EVITER] + list(L.PREFIXES_EVITER.values())
+        self.occasions, self.synonymes = L.OCCASIONS[langue], L.SYNONYMES_EVITER[langue]
+        self.figees = set(FIGEES_EVITER) | L.FIGEES_EVITER["en"] | L.FIGEES_EVITER["es"]
+        self.garde_figee = tuple(sorted({b_ for _, b_ in self.figees}))
+        self.passion_mots, self.qualite_mots = L.PASSION_MOTS[langue], L.QUALITE_MOTS[langue]
+        self.marques = list(MARQUES) + L.MARQUES_INTERNATIONALES
+        self.artistes = set(ARTISTES) | L.ARTISTES_INTERNATIONAUX
+        self.mots_courants = set(MARQUES_MOTS_COURANTS) | L.MOTS_COURANTS_INTERNATIONAUX
+        self.ambigus = L.AMBIGUS_INTERNATIONAUX
+        self.racine = lambda m: L.racine(m, langue)
+        self.formes = lambda k: L.formes_proches(k, langue)
+        self.abreviations, self.indications = L.ABREVIATIONS_RE[langue], L.INDICATIONS_RE[langue]
+        self.nombre_re = L.NOMBRE_RE[langue]
+        self.suggestion = lambda t: L.suggestion_nombre(t, langue)
+        self.balises_traduites = [x for lst in L.BALISES_TRADUITES.values() for x in lst]   # [Coro], [Estrofa]…
+        self.entete = L.ENTETE_SANS_CROCHETS[langue]
+        if self.langue_client != langue:
+            self._textes_client_en(self.langue_client)
+
+    def _textes_client_en(self, lc):
+        """Acheteur dans une autre langue que les paroles : ses réponses (Entourage, À éviter…) sont lues avec les
+        mots des DEUX langues (pronoms, liens de parenté, déterminants). Jamais utilisé pour une commande 100 %
+        française."""
+        if lc == "fr":
+            mnn, tit, fam, det, dets, adj, sep = (MOTS_NON_NOMS, TITRES_CIVILITE, FAMILLE_DE, DETERMINANTS, DET_SIMPLES,
+                                                  ADJ_RELATION, SEP_ENTOURAGE)
+            stop = STOP
+        else:
+            L = langues
+            mnn, tit, det, dets, adj = (L.MOTS_NON_NOMS[lc], L.TITRES_CIVILITE[lc], L.DETERMINANTS[lc],
+                                        L.DET_SIMPLES[lc], L.ADJ_RELATION[lc])
+            fam = {x: f for f, lst in L.FAMILLES[lc].items() for x in lst}
+            sep, stop = L.SEPARATEURS_ENTOURAGE[lc], L.STOP[lc]
+        self.mots_non_noms = set(self.mots_non_noms) | set(mnn)
+        self.titres = set(self.titres) | set(tit)
+        self.famille_de = {**fam, **self.famille_de}
+        self.det, self.det_simples = set(self.det) | set(det), set(self.det_simples) | set(dets)
+        self.adj_rel = set(self.adj_rel) | set(adj)
+        self.stop = set(self.stop) | set(stop)
+        self.sep_entourage = re.compile(self.sep_entourage.pattern + "|" + sep.pattern)
+        self.sep_eviter = "|".join([SEP_EVITER] + list(langues.SEPARATEURS_EVITER.values()))
+        self.prefixes_eviter = [PREFIXES_EVITER] + list(langues.PREFIXES_EVITER.values())
+
+
+PROFIL_FR = Profil("fr")
+
+
 class Controle:
     def __init__(self, brief, props, paroles_txt, style_txt, version_courte=False, extra_marques=(),
-                 avertissements=()):
+                 avertissements=(), langue=None, langue_client=None):
+        """langue : langue des PAROLES (fr|en|es ; défaut brief.json → langue_chant, puis langue, puis « fr »).
+        langue_client : langue de l’acheteur, celle des phrases de email_e2 (défaut brief.json → langue, puis la
+        langue des paroles). En anglais et en espagnol, contrôle allégé : tout ce qui ne dépend pas de la langue est
+        gardé, les garde-fous (À éviter, marques, balises) ont des listes par langue, âge / occasion / message / style
+        suivent la langue ; accords, surnoms, syllabes et prénoms courants → « non contrôlé » (à vérifier)."""
         self.constats = []
         self.questions, self.informations = [], []
         self.ligne_prononciation = None
@@ -952,10 +1108,14 @@ class Controle:
         self.version_courte = bool(version_courte or self.brief.get("version_courte"))
         self.paroles_brut = paroles_txt
         self.style_brut = style_txt
-        self.lignes, self.sections = lire_paroles(paroles_txt)
+        avert_v2 = []
+        self.b = self._fusionner(avert_v2)
+        for code, msg in avert_v2:
+            self.add(VERIFIER, code, msg)
+        self._choisir_langues(langue, langue_client)
+        self.lignes, self.sections = lire_paroles(paroles_txt, self.L.balises_traduites)
         self.chant = [L for L in self.lignes if L.type == "chant"]
-        self.marques = list(MARQUES) + [(m, [], False) for m in extra_marques if m.strip()]
-        self.b = self._fusionner()
+        self.marques = list(self.L.marques) + [(m, [], False) for m in extra_marques if m.strip()]
         for champ in ("passions", "qualites"):  # « Les dinosaures, Le foot » saisi en texte → liste
             if isinstance(self.b.get(champ), str):
                 self.b[champ] = [x.strip() for x in canon(self.b[champ]).split(",") if x.strip()]
@@ -1019,19 +1179,49 @@ class Controle:
     def a(self, niveau):
         return [c for c in self.constats if c["niveau"] == niveau]
 
+    def _choisir_langues(self, langue, langue_client):
+        brut = texte_champ(langue or self.b.get("langue_chant") or self.b.get("langue") or "fr")
+        self.langue = langues.langue_ou_none(brut)
+        if self.langue is None:
+            self.add(CORRIGER, "langue.inconnue", f"Langue des paroles « {extrait(brut, 20)} » non prise en charge "
+                     f"(fr, en, es) : à trancher par la personne. Contrôle fait en français en attendant.")
+            self.langue = "fr"
+        brut_c = texte_champ(langue_client or self.b.get("langue") or self.langue)
+        self.lc = langues.langue_ou_none(brut_c)
+        if self.lc is None:
+            self.add(CORRIGER, "langue.inconnue", f"Langue de l’acheteur « {extrait(brut_c, 20)} » non prise en "
+                     f"charge (fr, en, es) : à trancher par la personne (phrases au client mises dans la langue des "
+                     f"paroles en attendant).")
+            self.lc = self.langue
+        self.L = PROFIL_FR if (self.langue, self.lc) == ("fr", "fr") else Profil(self.langue, self.lc)
+        self.nom_langue = langues.NOMS_LANGUES[self.langue]
+
+    def txt(self, code, **valeurs):
+        """Phrase au client (email E2) dans la langue de l’acheteur (pipeline/langues.py → TEXTES_CLIENT)."""
+        return langues.texte_client(code, self.lc, **valeurs)
+
+    def citer(self, x):
+        return langues.citer(x, self.lc)
+
+    def non_controle(self, code, quoi):
+        """Contrôle allégé (anglais, espagnol) : ce point n’est pas vérifié automatiquement, à relire."""
+        self.add(VERIFIER, code, f"Non contrôlé en {self.nom_langue} (contrôle allégé) : {quoi}. À relire à la main.")
+
     def nom_affiche(self):
         return self.P or "l’enfant"
 
     # ------------------------------------------------------------------ 0. entrées
-    def _fusionner(self):
+    def _fusionner(self, avertissements=None):
         b = dict(self.brief)
         if not self.props:
             return b
-        r = brief_depuis_proprietes(self.props)
+        r = brief_depuis_proprietes(self.props, avertissements)
         if not self.brief_existe:
             b.update(r)
             return b
-        graves = {"prenom", "a_eviter", "entourage", "message_fin", "mode", "chanter", "pour"}
+        # « langue » et « langue_chant » n’existent que pour une commande v2 (questionnaire traduit)
+        graves = {"prenom", "a_eviter", "entourage", "message_fin", "mode", "chanter", "pour", "langue",
+                  "langue_chant"}
         for champ, v in r.items():
             if champ == "paroles_client":
                 for part, txt in v.items():
@@ -1043,6 +1233,9 @@ class Controle:
                 b["paroles_client"] = dict(v)
                 continue
             if champ not in b or b.get(champ) in (None, "", [], {}):
+                if champ in ("langue", "langue_chant") and v == "fr":   # français = valeur par défaut, rien à dire
+                    b[champ] = v
+                    continue
                 if champ in graves and v not in ("", [], {}):
                     self.add(CORRIGER, "entrees." + champ, f"brief.json → « {champ} » est vide mais la commande dit "
                              f"« {extrait(texte_champ(v), 50)} » : la commande fait foi, corriger brief.json.")
@@ -1089,7 +1282,7 @@ class Controle:
 
     # ------------------------------------------------------------------ 2. balises
     def c_balises(self):
-        n_ok, francais, inconnues, inline, entetes, repet = [], [], [], [], [], []
+        n_ok, francais, inconnues, inline, entetes, repet, traduites = [], [], [], [], [], [], []
         exotiques = [L for L in self.lignes if any(crochet_exotique(c) for c in L.brut)]
         for L in exotiques:
             car = "".join(dict.fromkeys(c for c in L.brut if crochet_exotique(c)))
@@ -1098,24 +1291,29 @@ class Controle:
         for L in self.lignes:
             if L.type == "balise":
                 contenu = L.texte[1:-1]
-                k = classer_balise(contenu)
+                k = classer_balise(contenu, self.L.balises_traduites)
                 if k[0] == "en":
                     n_ok.append(L.texte)
                 elif k[0] == "fr":
                     francais.append((L.num, L.texte, k[2]))
+                elif k[0] == "traduite":
+                    traduites.append((L.num, L.texte, k[2]))
                 else:
                     inconnues.append((L.num, L.texte))
             elif L.type == "chant":
                 if "[" in L.texte or "]" in L.texte:
                     inline.append(L.num)
                 nu = fold(L.texte).strip(" *#_(){}<>:-.=")
-                if ENTETE_SANS_CROCHETS.fullmatch(nu):
+                if ENTETE_SANS_CROCHETS.fullmatch(nu) or self.L.entete.fullmatch(nu):
                     entetes.append((L.num, L.texte))
                 if re.search(r"\((bis|ter|x\s?\d)\)|(^|\s)(x|×)\s?\d\b|\bbis\b|\bter\b", fold(L.texte)):
                     repet.append(L.num)
         for num, t, sugg in francais:
             self.add(CORRIGER, "balises.francais", f"Balise en français {t} : Suno comprend les balises anglaises "
                      f"(SKILL §4). Écrire {sugg}.", [num], sugg)
+        for num, t, sugg in traduites:
+            self.add(CORRIGER, "balises.traduite", f"Balise traduite {t} : Suno comprend seulement les balises "
+                     f"anglaises et chanterait celle-ci. Écrire {sugg}.", [num], sugg)
         for num, t in inconnues:
             self.add(VERIFIER, "balises.inconnue", f"Balise inconnue {t} : Suno peut l’ignorer ou la mal comprendre.",
                      [num])
@@ -1137,7 +1335,7 @@ class Controle:
         vides = [s for s in self.sections if s.type != "aucune" and not s.lignes]
         for s in vides:
             self.add(VERIFIER, "balises.section_vide", f"Section [{s.tag}] sans aucun vers.", [s.num])
-        if n_ok and not (francais or inline or entetes or repet or exotiques):
+        if n_ok and not (francais or inline or entetes or repet or exotiques or traduites):
             self.add(OK, "balises", f"Balises Suno entre crochets, en anglais ({len(n_ok)}).")
 
     # ------------------------------------------------------------------ 3. parenthèses
@@ -1157,9 +1355,9 @@ class Controle:
     def c_nombres(self):
         trouve = False
         for L in self.chant:
-            for m in NOMBRE_RE.finditer(L.texte):
+            for m in self.L.nombre_re.finditer(L.texte):
                 trouve = True
-                s = suggestion_nombre(m.group(0))
+                s = self.L.suggestion(m.group(0))
                 self.add(CORRIGER, "nombres", f"Nombre en chiffres « {m.group(0).strip()} » : l’écrire en lettres "
                          f"(Suno lit mal les chiffres)." + (f" → « {s} »" if s else ""), [L.num], s)
             symb = [c for c in L.texte if c in "%&+=@#*_/\\|<>{}~^$€£°§·•" or unicodedata.category(c) == "So"]
@@ -1173,6 +1371,8 @@ class Controle:
                 if n:
                     romains.append(w)
                     sugg = ordinal(n) if re.search(r"[a-zè]$", w) else en_lettres(n)
+                    if self.langue != "fr":
+                        sugg = langues.nombre_en_lettres(n, self.langue)
                     self.add(CORRIGER, "nombres", f"Chiffre romain « {w} » : l’écrire en lettres (Suno l’épelle)."
                              + (f" → « {sugg} »" if sugg else ""), [L.num], sugg)
             autres = [c for c in L.texte if unicodedata.category(c) == "No"]
@@ -1187,7 +1387,7 @@ class Controle:
                 trouve = True
                 self.add(CORRIGER, "sigles", f"Sigle ou mot en capitales ({', '.join(sig)}) : Suno risque de "
                          f"l’épeler. L’écrire en minuscules ou en toutes lettres.", [L.num])
-            ab = re.findall(r"(?<![\w-])(M|Mme|Mlle|Dr|Pr|St|Ste|etc|cf|ex|env|km|kg|cm|min|sec|bd|av)\.", L.texte)
+            ab = self.L.abreviations.findall(L.texte)
             if ab:
                 trouve = True
                 self.add(CORRIGER, "abreviations", f"Abréviation ({', '.join(a + '.' for a in ab)}) : écrire le mot "
@@ -1316,8 +1516,16 @@ class Controle:
         if total and not any(c["controle"].startswith("prenom.") and c["niveau"] == CORRIGER for c in self.constats):
             self.add(OK, "prenom", f"Prénom : « {P} » saisi, chanté « {S} » ({total} fois), écrit pareil partout.")
         # 5e. email E2 : ligne de prononciation + questions
-        self.ligne_prononciation = f"Le prénom sera chanté : « {S} ». C’est bien ça ?"
-        self._questions_prenom(P, S, pron)
+        self.ligne_prononciation = self.txt("ligne_prononciation", S=S)
+        if self.langue == "fr" and self.lc == "fr":
+            self._questions_prenom(P, S, pron)
+        elif self.langue == "fr":
+            self.add(VERIFIER, "prenom.non_controle", f"Acheteur en {langues.NOMS_LANGUES[self.lc]} : les questions "
+                     f"automatiques sur le prénom (accent oublié, prénom rare) ne sont pas posées. Les poser à la "
+                     f"main si besoin.")
+        else:
+            self.non_controle("prenom.non_controle", "prénoms courants, accent oublié à la saisie, prénom rare (la "
+                              "ligne « Le prénom sera chanté… » reste posée au client)")
 
     def _valider_forme(self, P, S, pron):
         if re.search(r"[^\w\- ]", S) or re.search(r"\d|_", S):
@@ -1343,6 +1551,9 @@ class Controle:
         else:
             self.add(CORRIGER, "prenom.forme", f"Forme chantée « {S} » ne correspond pas au prénom saisi « {P} »"
                      + (f" ni à sa prononciation « {pron} »." if pron else "."))
+        if self.langue != "fr":
+            self._valider_forme_langue(S, pron)
+            return
         if "-" not in S and syllabes_mot(P) >= 2:
             self.add(CORRIGER, "prenom.tiret", f"« {S} » sans tiret : TADASONG §8.1 demande le prénom découpé avec "
                      f"un tiret pour la prononciation française (ex. Té-o, A-dam, I-nès).")
@@ -1360,6 +1571,12 @@ class Controle:
             self.add(VERIFIER, "prenom.anglais", f"« {P} » risque d’être chanté à l’anglaise : écouter le prénom dans "
                      f"Suno ; si besoin, essayer sans tiret ou avec une voix féminine (SKILL §4).")
 
+    def _valider_forme_langue(self, S, pron):
+        """Anglais, espagnol : pas de tiret exigé (la règle du tiret vaut pour la prononciation française)."""
+        if pron:
+            self.add(VERIFIER, "prenom.prononciation", f"Prononciation donnée « {pron} » : vérifier à la main que "
+                     f"« {S} » la respecte (non contrôlé en {self.nom_langue}).")
+
     def _questions_prenom(self, P, S, pron):
         connus = PRENOMS_PLIES.get(cle(P), set())
         if connus and P not in connus and not any(P.casefold() == c.casefold() for c in connus):
@@ -1367,16 +1584,15 @@ class Controle:
                                  and c[1:].casefold() != P[1:].casefold())
             if avec_accent and not any(unicodedata.decomposition(ch) for ch in P):
                 prop = " ou ".join(f"« {c} »" for c in avec_accent)
-                self.question("prenom.accent_saisi", f"Vous avez écrit « {P} » sans accent : faut-il l’écrire {prop} ? "
-                              f"Pour l’instant, nous l’écrivons exactement comme vous : « {P} ».")
+                self.question("prenom.accent_saisi", self.txt("prenom.accent_saisi", P=P, prop=prop))
         if not pron and not connus:
             fin = fold(P)[-1:] if P else ""
-            q = f"{P} est un prénom que nous voulons chanter parfaitement : "
+            q = self.txt("prenom.rare.debut", P=P)
             if fin in ("s", "t", "x", "z", "d"):
-                q += f"le « {fin} » final se prononce-t-il ? Et si « {S} » "
+                q += self.txt("prenom.rare.final", fin=fin, S=S)
             else:
-                q += f"si « {S} » "
-            q += "ne se dit pas ainsi, écrivez-nous comment il se prononce (par exemple « ma-èl » pour Maël)."
+                q += self.txt("prenom.rare.si", S=S)
+            q += self.txt("prenom.rare.fin")
             self.question("prenom.rare", q)
 
     # ------------------------------------------------------------------ 6. entourage
@@ -1390,7 +1606,7 @@ class Controle:
         for phrase in re.split(r"(?<=[.!?…])\s+|\n+", texte):
             premier = True
             morceaux = []
-            for ch in re.split(r"[,;/+]|\s+et\s+|\s+&\s+|\s+avec\s+|\.\s+", phrase):
+            for ch in self.L.sep_entourage.split(phrase):
                 ch = ch.strip(" .!?:-«»\"“”()")
                 if not ch:
                     continue
@@ -1400,11 +1616,11 @@ class Controle:
                     debut, premier = premier, False
                     f = fold(t)
                     fs = f[:-1] if f.endswith("s") and len(f) > 3 else f
-                    if f in MOTS_NON_NOMS or f in TITRES_CIVILITE or f in ADJ_RELATION:
+                    if f in self.L.mots_non_noms or f in self.L.titres or f in self.L.adj_rel:
                         continue
-                    if groupe_appel(t):
+                    if self.L.groupe_appel(t):
                         appels.append(t)
-                    elif f in FAMILLE_DE or fs in FAMILLE_DE or f in PARENTE_APPEL:
+                    elif f in self.L.famille_de or fs in self.L.famille_de or f in self.L.parente_appel:
                         rels.append(t)
                     elif t[0].isupper() and len(cle(t)) >= 2:
                         noms.append(t)
@@ -1418,7 +1634,7 @@ class Controle:
             fus = []
             for mc in morceaux:
                 prec = fus[-1] if fus else None
-                det = fold((WORD_RE.findall(mc["texte"]) or [""])[0]) in DETERMINANTS
+                det = fold((WORD_RE.findall(mc["texte"]) or [""])[0]) in self.L.det
                 if prec and not prec["noms"] and prec["relations"] and not prec["appellations"] \
                         and mc["noms"] and not mc["relations"] and not mc["appellations"]:
                     pass
@@ -1441,23 +1657,23 @@ class Controle:
         res = set()
         toks = WORD_RE.findall(canon(texte))
         for i, t in enumerate(toks):
-            if not t[:1].isupper() or fold(t) in MOTS_NON_NOMS or len(cle(t)) < 2:
+            if not t[:1].isupper() or fold(t) in self.L.mots_non_noms or len(cle(t)) < 2:
                 continue
             voisins = []
             j = i - 1
-            while j >= 0 and fold(toks[j]) in ADJ_RELATION:
+            while j >= 0 and fold(toks[j]) in self.L.adj_rel:
                 j -= 1
             if j >= 0:
                 voisins.append(toks[j])
             j = i + 1
-            while j < len(toks) and (fold(toks[j]) in DET_SIMPLES or fold(toks[j]) in ADJ_RELATION) and j < i + 3:
+            while j < len(toks) and (fold(toks[j]) in self.L.det_simples or fold(toks[j]) in self.L.adj_rel) and j < i + 3:
                 j += 1
             if j < len(toks):
                 voisins.append(toks[j])
             for v in voisins:
                 fv = fold(v)
-                if groupe_appel(v) or fv in FAMILLE_DE or (fv.endswith("s") and fv[:-1] in FAMILLE_DE) \
-                        or fv in PARENTE_APPEL:
+                if self.L.groupe_appel(v) or fv in self.L.famille_de or (fv.endswith("s") and fv[:-1] in self.L.famille_de) \
+                        or fv in self.L.parente_appel:
                     res.add(cle(t))
         return res
 
@@ -1465,17 +1681,17 @@ class Controle:
         ent = texte_champ(self.b.get("entourage"))
         for champ in ("de_la_part_de", "anecdotes", "message_fin"):
             for m in WORD_RE.findall(canon(texte_champ(self.b.get(champ)))):
-                if m[0].isupper() and fold(m) not in MOTS_NON_NOMS:
+                if m[0].isupper() and fold(m) not in self.L.mots_non_noms:
                     self.noms_brief.add(cle(m))
         for m in WORD_RE.findall(canon(self.texte_client_paroles)):  # mode B : noms écrits par le client
-            if m[0].isupper() and fold(m) not in MOTS_NON_NOMS:
+            if m[0].isupper() and fold(m) not in self.L.mots_non_noms:
                 self.noms_brief.add(cle(m))
         # Noms réels, exemptés du contrôle des marques (un chien « Simba », une sœur « Elsa ») :
         # forts = prénom, « De la part de », tout nom collé à un lien ; faibles = autres noms de l’Entourage.
         # Un nom cité seulement dans les anecdotes ou le message (« il chante Elsa ») n’est PAS exempté.
         self.exempts_forts = {cle(self.P)} if self.P else set()
         for m in WORD_RE.findall(canon(texte_champ(self.b.get("de_la_part_de")))):
-            if m[0].isupper() and fold(m) not in MOTS_NON_NOMS and not groupe_appel(m):
+            if m[0].isupper() and fold(m) not in self.L.mots_non_noms and not self.L.groupe_appel(m):
                 self.exempts_forts.add(cle(m))
         for champ in ("entourage", "anecdotes", "message_fin", "de_la_part_de"):
             self.exempts_forts |= self.noms_avec_lien(texte_champ(self.b.get(champ)))
@@ -1495,7 +1711,7 @@ class Controle:
             for n in mc["noms"]:
                 self.noms_brief.add(cle(n))
         for mc in morceaux:
-            rels_client = {FAMILLE_DE.get(fold(r), FAMILLE_DE.get(fold(r)[:-1])) for r in mc["relations"]}
+            rels_client = {self.L.famille_de.get(fold(r), self.L.famille_de.get(fold(r)[:-1])) for r in mc["relations"]}
             rels_client.discard(None)
             for n in mc["noms"]:
                 occ = self.formes_trouvees([n], max(1, len(n.split())))
@@ -1529,16 +1745,16 @@ class Controle:
                 cles_ = []
                 for w in cherche:
                     f = fold(w)
-                    fam = FAMILLE_DE.get(f) or FAMILLE_DE.get(f[:-1])
-                    g = groupe_appel(w)
+                    fam = self.L.famille_de.get(f) or self.L.famille_de.get(f[:-1])
+                    g = self.L.groupe_appel(w)
                     if g:
-                        cles_ += APPELLATIONS[g]
+                        cles_ += self.L.appellations[g]
                     if fam:
-                        cles_ += FAMILLES[fam]
-                    for g2 in PARENTE_APPEL.get(f, ()):
-                        cles_ += APPELLATIONS[g2]
+                        cles_ += self.L.familles[fam]
+                    for g2 in self.L.parente_appel.get(f, ()):
+                        cles_ += self.L.appellations[g2]
                     if fam == "parents":
-                        cles_ += ["papa", "maman", "pere", "mere"]
+                        cles_ += self.L.parents_mots
                     cles_.append(f)
                 if correspond(self.plies_chant, self.texte_chant_plie, cles_):
                     cites.append(extrait(mc["texte"], 30))
@@ -1552,8 +1768,8 @@ class Controle:
                     self.add(VERIFIER, "entourage.guillemets", f"Détail entre guillemets « {g} » "
                              f"({extrait(mc['texte'], 40)}) non repris.")
             if mc["appellations"] and mc["noms"]:
-                groupes = {groupe_appel(a) for a in mc["appellations"]}
-                if not any(groupe_appel(m.group(0)) in groupes for _, m in self.tokens_chant):
+                groupes = {self.L.groupe_appel(a) for a in mc["appellations"]}
+                if not any(self.L.groupe_appel(m.group(0)) in groupes for _, m in self.tokens_chant):
                     self.add(VERIFIER, "entourage.appellation", f"Le client dit « {extrait(mc['texte'], 40)} » : "
                              f"l’appellation n’est pas reprise dans les paroles.")
         if cites:
@@ -1568,32 +1784,37 @@ class Controle:
             if idx is None:
                 continue
             j = idx - 1
-            while j >= 0 and fold(toks[j].group(0)) in ADJ_RELATION:
+            while j >= 0 and fold(toks[j].group(0)) in self.L.adj_rel:
                 j -= 1
             if j < 0:
                 continue
             w = fold(toks[j].group(0))
-            fam = FAMILLE_DE.get(w) or FAMILLE_DE.get(w[:-1] if w.endswith("s") else w)
-            if not fam or groupe_appel(toks[j].group(0)):
+            fam = self.L.famille_de.get(w) or self.L.famille_de.get(w[:-1] if w.endswith("s") else w)
+            if not fam or self.L.groupe_appel(toks[j].group(0)):
                 continue
-            debut = j - 1 if j >= 1 and fold(toks[j - 1].group(0)) in DETERMINANTS else j
+            debut = j - 1 if j >= 1 and fold(toks[j - 1].group(0)) in self.L.det else j
             phrase = L.texte[toks[debut].start():toks[idx - 1].end()]
             if rels_client:
                 if fam not in rels_client and not (fam in ("grandpere", "grandmere") and "grandsparents" in rels_client):
                     self.add(CORRIGER, "entourage.lien", f"« {phrase} » : le client a écrit « {extrait(mc['texte'], 40)} » "
                              f"(lien différent).", [num])
                 else:
-                    gp = GENRE_REL.get(w.rstrip("s"))
-                    gc = {GENRE_REL.get(fold(r).rstrip("s")) for r in mc["relations"]} - {None}
+                    gp = self.L.genre_rel.get(w.rstrip("s"))
+                    gc = {self.L.genre_rel.get(fold(r).rstrip("s")) for r in mc["relations"]} - {None}
                     if gp and gc and gp not in gc:
                         self.add(CORRIGER, "entourage.lien", f"« {phrase} » : le client a écrit "
                                  f"« {extrait(mc['texte'], 40)} » (masculin / féminin différent).", [num])
             elif not mc["appellations"]:
-                self.question("entourage.lien", f"Nous avons présenté {nom} comme « {phrase} » : est-ce bien ça ?", [num])
+                self.question("entourage.lien", self.txt("entourage.lien", nom=nom, phrase=phrase), [num])
             return
 
     # ------------------------------------------------------------------ 7. appellations (Papi / Papy…)
     def c_appellations(self):
+        if self.langue != "fr":
+            exemples = {"en": "Grandma / Granny / Nana", "es": "Abuela / Abuelita / Yaya"}.get(self.langue, "")
+            self.non_controle("appellation.non_controle", f"surnoms familiaux ({exemples}…) et prénoms ajoutés qui ne "
+                              f"viennent pas des réponses du client")
+            return
         champs = ["entourage", "de_la_part_de", "anecdotes", "message_fin"]
         client_txt = " \n ".join(texte_champ(self.b.get(c)) for c in champs)
         client_txt += " \n " + texte_champ(self.b.get("paroles_client"))
@@ -1622,9 +1843,13 @@ class Controle:
                     attendu = " / ".join(sorted({x.capitalize() for x in orth_client[g]}))
                     self.add(CORRIGER, "appellation.orthographe", f"« {', '.join(ecrit)} » : le client écrit « {attendu} ». "
                              f"Garder son orthographe.", [n for n, _ in mauvais], attendu)
+            elif g in parente and self.lc != "fr":
+                self.add(VERIFIER, "appellation.surnom", f"Nous avons écrit « {lst[0][2]} » : surnom à confirmer avec "
+                         f"l’acheteur (question non posée automatiquement : acheteur en "
+                         f"{langues.NOMS_LANGUES[self.lc]}).", [lst[0][0]])
             elif g in parente:
-                self.question("appellation.surnom", f"Nous avons écrit « {lst[0][2]} » : est-ce bien ainsi que "
-                              f"{self.nom_affiche()} l’appelle ?", [lst[0][0]])
+                self.question("appellation.surnom", self.txt("appellation.surnom", appel=lst[0][2],
+                                                             nom=self.nom_affiche()), [lst[0][0]])
             else:
                 self.add(VERIFIER, "appellation.ajout", f"« {lst[0][2]} » n’apparaît pas dans les réponses du client : "
                          f"personne ajoutée ? (ne jamais inventer un proche)", [n for n, _, _ in lst])
@@ -1646,25 +1871,28 @@ class Controle:
     def termes_a_eviter(self):
         txt = canon(texte_champ(self.b.get("a_eviter")))
         termes = []
-        prefixes = re.compile(
-            r"^(?:(?:ne pas|ne jamais|surtout pas|pas) (?:dire|parler de|mettre|utiliser|citer|evoquer|mentionner)|"
-            r"pas de|pas le|pas la|pas les|pas|eviter|evitez|aucun|aucune|jamais|sans|surtout pas|le mot|les mots|"
-            r"le surnom|les surnoms|le sujet|les sujets|le theme|parler de|mention de|la mention|de|du|des|le|la|"
-            r"les|un|une|son|sa|ses|mot|surnom|sujet|svp|merci)(?:\s+|$)|^(?:pas d'|d'|l'|qu')\s*")
-        for morceau in re.split(r"[,;\n]|\s+et\s+|\s+ou\s+|\s+ni\s+|\.\s+", txt):
+        for morceau in re.split(r"[,;\n]|" + self.L.sep_eviter + r"|\.\s+", txt):
             m = morceau.strip(" .!:-«»\"“”'")
             avant = None
             while avant != m:
                 avant = m
-                mm = prefixes.match(fold(m))
-                if mm and mm.end() > 0:
-                    m = m[mm.end():].strip(" .!:-«»\"“”'")
+                for prefixes in self.L.prefixes_eviter:
+                    mm = prefixes.match(fold(m))
+                    if mm and mm.end() > 0:
+                        m = m[mm.end():].strip(" .!:-«»\"“”'")
+                        break
+                if self.L is not PROFIL_FR:   # « no spiders please », « nada de arañas, por favor »
+                    mm = POLITESSE_FIN_RE.search(fold(m))
+                    if mm:
+                        m = m[:mm.start()].strip(" .!:-«»\"“”'")
             if len(cle(m)) >= 3:
                 termes.append(m)
         return termes
 
     def _famille_eviter(self, k):
         """Mots stricts (même famille) et mots d’ambiance (thème) liés au mot plié k."""
+        if self.L is not PROFIL_FR:
+            return self._famille_eviter_langues(k)
         ks = {k} | ({k[:-1]} if len(k) > 3 and k[-1] in "sx" else set())
         stricts, theme = set(), set()
         for cle_s, lst in SYNONYMES_EVITER.items():
@@ -1685,15 +1913,44 @@ class Controle:
         stricts.discard(k)
         return stricts, theme - stricts
 
+    def _famille_eviter_langues(self, k):
+        """Anglais, espagnol, ou acheteur dans une autre langue que les paroles : familles « À éviter » des 3 langues
+        (même concept : mort / death / muerte), reconnues sur le mot du client, cherchées dans les paroles."""
+        ks = {k} | ({k[:-1]} if len(k) > 3 and k[-1] in "sx" else set())
+        stricts, theme = set(), set()
+        for concept, par_langue in familles_eviter_langues().items():
+            for lg, membres in par_langue.items():
+                f, r = FORMES_LANGUE[lg], RACINE_LANGUE[lg]
+                if any(ks & f(m) or (len(k) >= 5 and r(k) == r(m)) for m in membres):
+                    stricts |= {m for lst in par_langue.values() for m in lst}
+                    break
+        for x in ks:
+            fam = self.L.famille_de.get(x)
+            if fam:
+                stricts |= {fold(m) for m in self.L.familles.get(fam, [])}
+            g = self.L.groupe_appel(x)
+            if g:
+                stricts |= {fold(m) for m in self.L.appellations[g]}
+        for cle_p, lst in PASSION_MOTS.items():
+            proche = racine(cle_p) == racine(k) or cle(k).startswith(cle(cle_p)) \
+                or any(k == fold(m) for m in self.L.passion_mots.get(cle_p, []))
+            if proche:
+                theme |= {fold(m) for m in self.L.passion_mots.get(cle_p, lst)}
+        stricts.discard(k)
+        return stricts, theme - stricts
+
     def _mot_dans(self, k, toks, avec_famille=True):
         """Le mot plié k (ou une forme proche, ou un mot de sa famille) est-il dans toks [(brut, plié)] ?
         → (mot tel qu’écrit, strict)."""
-        formes = formes_proches(k)
+        if self.L is PROFIL_FR:
+            formes = formes_proches(k)
+        else:   # le mot du client peut être dans sa langue ou dans celle des paroles
+            formes = set().union(*(FORMES_LANGUE[lg](k) for lg in {self.langue, self.lc}))
         stricts, theme = self._famille_eviter(k) if avec_famille else (set(), set())
-        f_stricts = set().union(*(formes_proches(x) for x in stricts)) if stricts else set()
+        f_stricts = set().union(*(self.L.formes(x) for x in stricts)) if stricts else set()
         for brut, t in toks:
             tt = t.replace("-", "")
-            if tt in formes or (len(k) >= 5 and racine(tt) == racine(k)) or tt in f_stricts:
+            if tt in formes or (len(k) >= 5 and self.L.racine(tt) == self.L.racine(k)) or tt in f_stricts:
                 return brut, True
         for brut, t in toks:
             tt = t.replace("-", "")
@@ -1714,9 +1971,9 @@ class Controle:
         cibles = [(L.num, L.texte) for L in self.chant] + ([(0, titre)] if titre else [])
         alerte = False
         for t in termes:
-            mots_t = [w for w in mots(t) if fold(w) not in STOP]
+            mots_t = [w for w in mots(t) if fold(w) not in self.L.stop]
             phrase = ligne_pliee(t).strip()
-            garde_figee = any(x in phrase.split() for x in ("noel", "fouettard"))
+            garde_figee = any(x in phrase.split() for x in self.L.garde_figee)
             touches, partiels, vus, vus_p = [], [], [], []
             for num, texte in cibles:
                 lp = ligne_pliee(texte)
@@ -1724,7 +1981,7 @@ class Controle:
                 if not garde_figee:  # « le Père Noël » ne compte pas pour « son père »
                     sauter = set()
                     for i in range(len(toks) - 1):
-                        if (toks[i][1], toks[i + 1][1]) in FIGEES_EVITER:
+                        if (toks[i][1], toks[i + 1][1]) in self.L.figees:
                             sauter |= {i, i + 1}
                     toks = [x for i, x in enumerate(toks) if i not in sauter]
                 if " " + phrase + " " in lp and (garde_figee or len(mots_t) > 1):
@@ -1764,6 +2021,10 @@ class Controle:
                 alerte = True
                 self.add(VERIFIER, "a_eviter", f"« À éviter » dit « {t} » : {vus_p_txt} apparaît, vérifier que le "
                          f"sujet n’est pas évoqué.", [n for n in partiels if n])
+        if self.lc != self.langue:
+            self.add(VERIFIER, "a_eviter.langue", f"« À éviter » écrit en {langues.NOMS_LANGUES[self.lc]}, paroles en "
+                     f"{self.nom_langue} : seules les familles connues (mort, araignée, serpent, loup…) sont traduites "
+                     f"automatiquement. Relire le sens de chaque consigne.")
         if not alerte:
             self.add(OK, "a_eviter", "« À éviter » : " + ", ".join(f"« {t} »" for t in termes) + " absent(s) des "
                      "paroles et du titre (mot, pluriel, féminin, mots de la même famille). Le sens reste à relire.")
@@ -1798,7 +2059,7 @@ class Controle:
                             if nom in MARQUES_FORME_EXACTE and span != canon(v):
                                 break
                             maj = any(m.group(0)[:1].isupper() for m in toks[i:j + 1])
-                            if artistes_seulement_sans_maj and not maj and nom not in ARTISTES:
+                            if artistes_seulement_sans_maj and not maj and nom not in self.L.artistes:
                                 break
                             trouve = maj
                             break
@@ -1827,7 +2088,7 @@ class Controle:
         trouve = False
         for L in self.chant:
             for nom, pp, v, maj in self.marques_dans(L.texte):
-                if nom in MARQUES_MOTS_COURANTS and not maj:
+                if (nom in self.L.mots_courants and not maj) or nom in self.L.ambigus:
                     self.add(VERIFIER, "marques.evocation", f"« {extrait(v, 30).lower()} » rappelle « {nom} » : vérifier "
                              f"que ce n’est pas le personnage (sinon, l’évoquer autrement).", [L.num])
                     continue
@@ -1841,16 +2102,14 @@ class Controle:
                 if statut == "client_b":
                     self.add(VERIFIER, "marques.prenom", f"« {v} » (écrit dans les paroles du client) : vrai prénom "
                              f"ou personnage ? Question posée au client.", [L.num])
-                    self.question("marques.client_b", f"Dans vos paroles, « {v} » est-il le prénom d’un proche ? "
-                                  f"S’il s’agit du personnage, nous l’évoquerons à notre façon : nous ne citons ni "
-                                  f"personnages ni marques.", [L.num])
+                    self.question("marques.client_b", self.txt("marques.client_b", v=v), [L.num])
                     continue
                 trouve = True
                 self.add(CORRIGER, "marques", f"« {nom} » : personnage, marque, club ou célébrité. L’évoquer à notre façon "
                          f"(TADASONG §6.1) ; Suno bloque souvent ces noms.", [L.num])
         titre = texte_champ(self.b.get("titre"))
         for nom, pp, v, maj in self.marques_dans(titre):
-            if nom in MARQUES_MOTS_COURANTS and not maj:
+            if (nom in self.L.mots_courants and not maj) or nom in self.L.ambigus:
                 continue
             if self._statut_nom(v, pp) not in ("fort", "faible"):
                 trouve = True
@@ -1858,24 +2117,23 @@ class Controle:
         # ce que le client a écrit (champs du questionnaire)
         champs = ["passions", "anecdotes", "entourage", "message_fin", "de_la_part_de", "qualites", "paroles_client",
                   "version2_souhait"]
-        cites_client = []
+        cites_client = {}   # nom de la liste → forme reconnue chez le client (« Paw Patrol »)
         for c in champs:
             for nom, pp, v, maj in self.marques_dans(texte_champ(self.b.get(c))):
-                if nom in MARQUES_MOTS_COURANTS and not maj:
+                if (nom in self.L.mots_courants and not maj) or nom in self.L.ambigus:
                     continue
                 if self._statut_nom(v, pp) in ("fort", "faible"):
                     continue
-                cites_client.append(nom)
-        for nom in dict.fromkeys(cites_client):
+                cites_client.setdefault(nom, v)
+        for nom, v in cites_client.items():
             dans_paroles = any(nom == n for L in self.chant for n, _, _, _ in self.marques_dans(L.texte))
-            if not dans_paroles:
-                self.info("marques.client", f"Nous ne citons ni personnages ni marques : « {nom} » est évoqué à notre "
-                          f"façon dans la chanson.")
+            if not dans_paroles:   # acheteur non francophone : sa forme à lui, pas le titre français
+                self.info("marques.client", self.txt("marques.client", nom=nom if self.lc == "fr" else v))
         # passions ajoutées à la main par le client, recopiées telles quelles
         for p in self.b.get("passions") or []:
             if isinstance(p, str) and cle(p) not in PASSIONS_QUIZ and not self.marques_dans(p):
-                contenu = [w for w in mots(p) if fold(w) not in STOP and w[0].isupper() and len(cle(w)) >= 4
-                           and fold(w) not in FAMILLE_DE]
+                contenu = [w for w in mots(p) if fold(w) not in self.L.stop and w[0].isupper() and len(cle(w)) >= 4
+                           and fold(w) not in self.L.famille_de]
                 for w in contenu:
                     nums = [L.num for L in self.chant if w in WORD_RE.findall(L.texte)]
                     if nums:
@@ -1894,6 +2152,15 @@ class Controle:
                     or f in PARENTE_APPEL or tok[:1].isupper())
 
     def c_accords(self):
+        if self.langue != "fr":
+            if any("·" in L.texte for L in self.chant):
+                self.add(CORRIGER, "accords.point_median", "Point médian (·) : imprononçable. Choisir un mot épicène.",
+                         [L.num for L in self.chant if "·" in L.texte])
+            pour = texte_champ(self.b.get("pour")) or "?"
+            self.non_controle("accords.non_controle", f"accords avec Pour = {pour} (" + {
+                "en": "he / she / they, his / her / their", "es": "él / ella, pequeño / pequeña, -o / -a, niño / niña"
+            }.get(self.langue, "") + ")")
+            return
         g = self.genre
         if not g:
             self.add(VERIFIER, "accords.pour", f"Champ « Pour » vide ou inconnu (« {texte_champ(self.b.get('pour'))} ») : "
@@ -2009,13 +2276,14 @@ class Controle:
                 if self.tel_quel and fold(w) in self.mots_client_plies:
                     # « Chanter tel quel » : on ne change pas le mot du client, on lui pose la question
                     if g == "neutre":
-                        q = (f"Vous avez écrit « {w} », qui est au masculin ou au féminin, alors que vous avez choisi "
-                             f"« Neutre » : souhaitez-vous le garder, ou préférez-vous un mot qui convient à tous "
-                             f"(par exemple magique, drôle, formidable) ? Comme demandé, nous chantons votre texte "
-                             f"tel quel.")
+                        q = self.txt("accords.client.neutre", w=w)
                     else:
-                        q = (f"Vous avez écrit « {w} » alors que vous avez choisi « {g.capitalize()} » : faut-il "
-                             f"chanter « {autre} » ? Comme demandé, nous chantons votre texte tel quel.")
+                        q = self.txt("accords.client.genre", w=w, g=g.capitalize(), autre=autre)
+                    if self.lc != "fr":   # acheteur non francophone : la question française n’est pas posée
+                        self.add(VERIFIER, "accords.client", f"« {w} » (texte du client, « tel quel ») ne s’accorde pas "
+                                 f"avec Pour = {g.capitalize()} : question à poser à la main en "
+                                 f"{langues.NOMS_LANGUES[self.lc]}, mot gardé.", [L.num])
+                        continue
                     self.add(VERIFIER, "accords.client", f"« {w} » (texte du client, « tel quel ») ne s’accorde pas "
                              f"avec Pour = {g.capitalize()} : question posée au client, mot gardé.", [L.num])
                     self.question("accords.client", q, [L.num])
@@ -2075,6 +2343,9 @@ class Controle:
     def c_age_occasion_message(self):
         if self.mode_b:
             return
+        if self.langue != "fr":
+            self._age_occasion_message_langue()
+            return
         age = re.search(r"\d+", texte_champ(self.b.get("age")))
         occ_txt = texte_champ(self.b.get("occasion"))
         occ_f = fold(occ_txt)
@@ -2130,9 +2401,72 @@ class Controle:
             else:
                 self.add(CORRIGER, "message_fin", f"Message de fin du client absent : « {extrait(msg, 60)} ».")
 
+    def _age_occasion_message_langue(self):
+        """Anglais, espagnol : âge en lettres (six years old, cumples seis…), mots de l’occasion et message de fin
+        dans la langue des paroles (pipeline/langues.py)."""
+        lg, rl = self.langue, self.L.racine
+        age = re.search(r"\d+", texte_champ(self.b.get("age")))
+        occ_txt = texte_champ(self.b.get("occasion"))
+        occ_f = fold(occ_txt)
+        if age:
+            n = int(age.group())
+            sugg = langues.age_en_lettres(n, lg)
+            en_chiffres = [L.num for L in self.chant if re.search(rf"(?<!\d){n}(?!\d)", L.texte)]
+            if langues.age_present(n, self.texte_chant_plie, lg):
+                self.add(OK, "age", f"Âge présent en lettres (« {langues.nombre_en_lettres(n, lg)} »).")
+            elif en_chiffres:
+                self.add(CORRIGER, "age", f"Âge écrit en chiffres : écrire « {sugg} ».", en_chiffres, sugg)
+            elif n > 0:
+                niveau = CORRIGER if ("anniversaire" in occ_f or not self.adulte) else VERIFIER
+                self.add(niveau, "age", f"Âge donné ({n} ans) mais « {sugg} » n’apparaît pas (formes acceptées : "
+                         + {"en": "« six years », « turning six », « sixth birthday »",
+                            "es": "« seis años », « cumples seis », « sexto cumpleaños »"}.get(lg, "") + ").")
+        if occ_txt.strip():
+            cle_occ = next((k for k in OCCASIONS if occ_f.startswith(fold(k))), None)
+            if cle_occ:
+                kws = self.L.occasions.get(cle_occ, [])
+                kw = correspond(self.plies_chant, self.texte_chant_plie, kws)
+                if kw:
+                    self.add(OK, "occasion", f"Occasion « {occ_txt} » évoquée (« {kw} »).")
+                else:
+                    self.add(CORRIGER, "occasion", f"L’occasion « {occ_txt} » n’est pas évoquée (aucun mot comme "
+                             f"{', '.join(kws[:4])}…).")
+            else:
+                detail = occ_txt.split(":", 1)[-1]
+                contenu = [rl(w) for w in mots_contenu(detail, 4, self.L.stop)]
+                if contenu and any(r in {rl(t) for t in self.plies_chant} for r in contenu):
+                    self.add(OK, "occasion", f"Occasion « {occ_txt} » évoquée.")
+                else:
+                    self.add(VERIFIER, "occasion", f"Occasion « {occ_txt} » : rien de reconnu dans les paroles, "
+                             f"vérifier qu’elle est évoquée.")
+        msg = texte_champ(self.b.get("message_fin"))
+        if msg.strip():
+            contenu = [rl(w) for w in mots_contenu(msg, 3, self.L.stop)]
+            if not contenu:
+                return
+            outro = [L for s in self.sections if s.type == "outro" for L in s.lignes] or \
+                    (self.sections[-1].lignes if self.sections else [])
+            r_outro = {rl(w) for L in outro for w in WORD_RE.findall(L.texte)}
+            r_tout = {rl(t) for t in self.plies_chant}
+            part_outro = sum(r in r_outro for r in contenu) / len(contenu)
+            part_tout = sum(r in r_tout for r in contenu) / len(contenu)
+            if part_outro >= 0.6:
+                self.add(OK, "message_fin", f"Message de fin repris dans l’Outro (« {extrait(msg, 40)} »).")
+            elif part_tout >= 0.6:
+                self.add(VERIFIER, "message_fin", "Message de fin présent, mais pas dans l’Outro (SKILL §4).")
+            elif self.lc != self.langue:
+                self.add(VERIFIER, "message_fin", f"Message de fin écrit en {langues.NOMS_LANGUES[self.lc]}, paroles "
+                         f"en {self.nom_langue} : vérifier qu’il est repris (traduit) dans l’Outro : "
+                         f"« {extrait(msg, 60)} ».")
+            else:
+                self.add(CORRIGER, "message_fin", f"Message de fin du client absent : « {extrait(msg, 60)} ».")
+
     # ------------------------------------------------------------------ 12. passions, qualités, anecdotes
     def c_contenu(self):
         if self.mode_b:
+            return
+        if self.langue != "fr":
+            self._contenu_langue()
             return
         racines = {racine(t) for t in self.plies_chant}
         manquantes = []
@@ -2172,6 +2506,51 @@ class Controle:
         if not manquantes and not q_manq and (self.b.get("passions") or self.b.get("qualites")):
             self.add(OK, "contenu", "Passions et qualités évoquées.")
 
+    def _contenu_langue(self):
+        """Anglais, espagnol : passions et qualités (libellés français canoniques ou texte libre) cherchées avec les
+        mots de la langue des paroles. Seulement « à vérifier », comme en français."""
+        stop, rl = set(self.L.stop) | STOP, self.L.racine
+        racines = {rl(t) for t in self.plies_chant}
+        manquantes = []
+        for p in self.b.get("passions") or []:
+            p = texte_champ(p)
+            if self.marques_dans(p):
+                continue
+            kws = list(self.L.passion_mots.get(PASSION_DE_LIBELLE.get(cle(p)), []))
+            for w in mots_contenu(p, 3, stop):
+                kws.append(fold(w))
+                for k in PASSION_MOTS:
+                    if racine(k) == racine(w) or cle(k) == cle(w) or cle(w).startswith(cle(k)):
+                        kws += self.L.passion_mots.get(k, [])
+                for lst in self.L.passion_mots.values():
+                    if fold(w) in {fold(x) for x in lst} or rl(w) in {rl(x) for x in lst}:
+                        kws += lst
+            if not (correspond(self.plies_chant, self.texte_chant_plie, kws)
+                    or any(rl(w) in racines for w in mots_contenu(p, 4, stop))):
+                manquantes.append(p)
+        for p in manquantes:
+            self.add(VERIFIER, "contenu.passion", f"Passion « {p} » non reconnue mot pour mot (peut être évoquée "
+                     f"autrement : à relire).")
+        q_manq = []
+        for q in self.b.get("qualites") or []:
+            q = texte_champ(q)
+            kws = [fold(w) for w in mots_contenu(q, 3, stop)]
+            for k, lst in self.L.qualite_mots.items():
+                if cle(q).startswith(k) or any(cle(w).startswith(k) for w in mots(q)) \
+                        or any(fold(w) in {fold(x) for x in lst} for w in mots(q)):
+                    kws += lst
+            if not correspond(self.plies_chant, self.texte_chant_plie, kws):
+                q_manq.append(q)
+        for q in q_manq:
+            self.add(VERIFIER, "contenu.qualite", f"Qualité « {q} » non reconnue dans les paroles.")
+        anec = texte_champ(self.b.get("anecdotes"))
+        if anec.strip():
+            contenu = [rl(w) for w in mots_contenu(anec, 5, stop) if cle(w) != cle(self.P)]
+            if contenu and not any(r in racines for r in contenu):
+                self.add(VERIFIER, "contenu.anecdote", f"Anecdote non reprise ? « {extrait(anec, 60)} »")
+        if not manquantes and not q_manq and (self.b.get("passions") or self.b.get("qualites")):
+            self.add(OK, "contenu", "Passions et qualités évoquées.")
+
     # ------------------------------------------------------------------ 13. longueur et structure
     def c_longueur(self):
         n = len(self.chant)
@@ -2182,13 +2561,24 @@ class Controle:
             if s.lignes and not lo <= len(s.lignes) <= hi:
                 self.add(VERIFIER, "longueur.section", f"[{s.tag}] : {len(s.lignes)} vers (attendu {lo} à {hi}).",
                          [s.num])
-        longues = [L.num for L in self.chant if syllabes_ligne(L.texte) > 20 or len(L.texte) > 110]
-        courtes = [L.num for L in self.chant if syllabes_ligne(L.texte) < 3 and s_type(L) not in ("outro", "intro")]
+        if self.langue == "fr":
+            longues = [L.num for L in self.chant if syllabes_ligne(L.texte) > 20 or len(L.texte) > 110]
+            courtes = [L.num for L in self.chant if syllabes_ligne(L.texte) < 3 and s_type(L) not in ("outro", "intro")]
+            m_long, m_court = ("Vers très long (> 20 syllabes environ) : difficile à chanter (viser 8 à 13).",
+                               "Vers très court (< 3 syllabes).")
+        else:   # syllabes non comptées en anglais / espagnol : mots et signes seulement
+            longues = [L.num for L in self.chant if len(WORD_RE.findall(L.texte)) > 16 or len(L.texte) > 110]
+            courtes = [L.num for L in self.chant if len(WORD_RE.findall(L.texte)) < 2
+                       and s_type(L) not in ("outro", "intro")]
+            m_long, m_court = ("Vers très long (plus de 16 mots ou 110 signes) : difficile à chanter.",
+                               "Vers très court (un seul mot).")
+            self.non_controle("longueur.non_controle", "syllabes des vers (" + {
+                "en": "viser 6 à 10 syllabes, rimes AABB ou ABCB", "es": "viser environ 8 syllabes, rime assonante "
+                "acceptée"}.get(self.langue, "") + ")")
         if longues:
-            self.add(VERIFIER, "longueur.vers", "Vers très long (> 20 syllabes environ) : difficile à chanter "
-                     "(viser 8 à 13).", longues)
+            self.add(VERIFIER, "longueur.vers", m_long, longues)
         if courtes and not self.tel_quel:
-            self.add(VERIFIER, "longueur.vers", "Vers très court (< 3 syllabes).", courtes)
+            self.add(VERIFIER, "longueur.vers", m_court, courtes)
         if not self.version_courte and not self.tel_quel:
             if n < 18:
                 self.add(VERIFIER if self.mode_b else CORRIGER, "longueur.total", f"{n} vers chantés : trop court pour une chanson de 2 min à "
@@ -2247,7 +2637,7 @@ class Controle:
             return out
 
         def tokeniser(t):
-            t = NOMBRE_RE.sub(lambda m: " " + (suggestion_nombre(m.group(0)) or m.group(0)) + " ", t)
+            t = self.L.nombre_re.sub(lambda m: " " + (self.L.suggestion(m.group(0)) or m.group(0)) + " ", t)
             return [w.lower() for w in WORD_RE.findall(t)]
 
         def mots_client(texte):
@@ -2273,7 +2663,9 @@ class Controle:
                 d = len(words)
                 words += tokeniser(m.group(1))
                 if len(words) > d:
-                    groupes.append((d, len(words), m.group(1).strip(), bool(INDICATION_RE.search(fold(m.group(1))))))
+                    ind = fold(m.group(1))
+                    groupes.append((d, len(words), m.group(1).strip(),
+                                    bool(INDICATION_RE.search(ind) or self.L.indications.search(ind))))
                 pos = m.end()
             words += tokeniser(t[pos:])
             return words, groupes
@@ -2323,8 +2715,7 @@ class Controle:
                     self.questions_parentheses[gtxt] = True
                     self.add(VERIFIER, "mode_b.parentheses", f"{nom} : « {gtxt} » était entre parenthèses chez le "
                              f"client et n’est pas chanté : question posée au client.", [sec.num])
-                    self.question("mode_b.parentheses", f"Dans vos paroles, « {gtxt} » était entre parenthèses : "
-                                  f"faut-il le chanter ? Pour l’instant, nous ne le chantons pas.", [sec.num])
+                    self.question("mode_b.parentheses", self.txt("mode_b.parentheses", g=gtxt), [sec.num])
             for op, i1, i2, j1, j2 in sm.get_opcodes():
                 if op == "equal":
                     continue
@@ -2334,9 +2725,8 @@ class Controle:
                 seg_a, seg_b = " ".join(a_words[i] for i in ia), " ".join(b_words[j1:j2])
                 noms = [n for n, _, _, _ in self.marques_dans(seg_a)] if seg_a else []
                 if noms:
-                    if not all(any(f"« {n} »" in i for i in self.informations) for n in noms):
-                        self.info("mode_b.marque", f"Nous ne citons ni personnages ni marques : « {', '.join(noms)} » "
-                                  f"a été remplacé par « {seg_b} ».")
+                    if not all(any(self.citer(n) in i for i in self.informations) for n in noms):
+                        self.info("mode_b.marque", self.txt("mode_b.marque", noms=", ".join(noms), seg_b=seg_b))
                     continue
                 nums = [pa[j][1] for j in range(j1, j2)] or ([pa[j1 - 1][1]] if j1 > 0 and pa else [sec.num])
                 nb_diff += 1
@@ -2368,8 +2758,7 @@ class Controle:
             else:
                 self.add(OK, "mode_b", f"« Adapter pour la rime » : ressemblance avec le texte du client "
                          f"{round(ratio * 100)} %.")
-            self.info("mode_b.adaptation", "Comme demandé, nous avons adapté vos paroles pour la rime et le rythme, "
-                      "en gardant votre idée et vos phrases clés : relisez-les tranquillement.")
+            self.info("mode_b.adaptation", self.txt("mode_b.adaptation"))
 
     # ------------------------------------------------------------------ 15. style Suno
     def c_style(self):
@@ -2390,7 +2779,9 @@ class Controle:
         if len(s) > 200:
             fautes += 1
             self.add(CORRIGER, "style.longueur", f"style.txt : {len(s)} signes (200 maximum, SKILL §5).")
-        if "native french pronunciation" not in f:
+        if self.langue != "fr":
+            fautes += self._style_langue(f)
+        elif "native french pronunciation" not in f:
             fautes += 1
             if "french pronunciation" in f:
                 self.add(VERIFIER, "style.prononciation", "style.txt : « … French pronunciation » sans « native » "
@@ -2433,8 +2824,34 @@ class Controle:
             self.add(VERIFIER, "style.ton", f"Ton « {texte_champ(self.b.get('ton'))} » : le style ne contient pas "
                      f"{' / '.join(TONS[cle_ton])}.")
         if not fautes:
-            self.add(OK, "style", f"style.txt conforme ({len(s)} signes, prononciation française, voix et ton "
+            pron = {"fr": "française", "en": "anglaise", "es": "espagnole"}[self.langue]
+            self.add(OK, "style", f"style.txt conforme ({len(s)} signes, prononciation {pron}, voix et ton "
                      f"cohérents).")
+
+    def _style_langue(self, f):
+        """Anglais / espagnol : mentions exigées (pipeline/langues.py → PRONONCIATION_STYLE), et pas de « French »."""
+        fautes = 0
+        for x in langues.PRONONCIATION_STYLE[self.langue]:
+            if fold(x) in f:
+                continue
+            fautes += 1
+            sans_native = fold(x).replace("native ", "")
+            if x.startswith("native") and sans_native in f:
+                self.add(VERIFIER, "style.prononciation", f"style.txt : « {x.replace('native ', '…')} » sans « native » : "
+                         f"préférer « {x} ».")
+            else:
+                self.add(CORRIGER, "style.prononciation", f"style.txt : ajouter « {x} » (chanson en {self.nom_langue}).")
+        if re.search(r"\bfrench\b", f):
+            fautes += 1
+            self.add(CORRIGER, "style.langue", f"style.txt : « French » pour une chanson en {self.nom_langue} : Suno "
+                     f"chanterait avec un accent français. Retirer « French » (et toute autre langue).")
+        autres = [m for lg, m in langues.MOT_LANGUE_STYLE.items() if lg not in ("fr", self.langue)
+                  and re.search(rf"\b{m}\b", f)]
+        if autres:
+            fautes += 1
+            self.add(CORRIGER, "style.langue", f"style.txt : « {autres[0].capitalize()} » pour une chanson en "
+                     f"{self.nom_langue} : à retirer.")
+        return fautes
 
     # ------------------------------------------------------------------ 16. titre
     def c_titre(self):
@@ -2481,7 +2898,7 @@ class Controle:
     def resultat(self, source=""):
         n = Counter(c["niveau"] for c in self.constats)
         code = 1 if n[CORRIGER] else 0
-        return OrderedDict([
+        res = OrderedDict([
             ("version", VERSION),
             ("dossier", source),
             ("commande", texte_champ(self.b.get("commande"))),
@@ -2496,6 +2913,9 @@ class Controle:
                                       ("questions", self.questions), ("informations", self.informations)])),
             ("constats", self.constats),
         ])
+        if (self.langue, self.lc) != ("fr", "fr"):   # commande 100 % française : JSON inchangé
+            res["langue"], res["langue_client"] = self.langue, self.lc
+        return res
 
 
 def s_type(L):
@@ -2512,8 +2932,15 @@ def rapport(res, ctrl):
     mode = "J’écris mes paroles" + (" · tel quel" if ctrl.tel_quel else " · adapter pour la rime" if ctrl.rime else "") \
         if ctrl.mode_b else "On écrit pour vous"
     cmd = texte_champ(b.get("commande")) or "commande ?"
+    langue = ""
+    if (ctrl.langue, ctrl.lc) != ("fr", "fr"):
+        langue = f" · paroles en {ctrl.nom_langue}"
+        if ctrl.lc != ctrl.langue:
+            langue += f", acheteur en {langues.NOMS_LANGUES[ctrl.lc]}"
+        if ctrl.langue != "fr":
+            langue += " (contrôle allégé)"
     out.append(f"Contrôle des paroles · {cmd} · {ctrl.P or '?'} (chanté « {ctrl.S or '?'} ») · {pack} · {mode}"
-               + (" · express" if ctrl.express else ""))
+               + (" · express" if ctrl.express else "") + langue)
     r = res["resume"]
     etat = "À CORRIGER" if res["code_sortie"] else "PRÊT pour l’email E2"
     out.append(f"Résultat : {etat} — {r['a_corriger']} à corriger · {r['a_verifier']} à vérifier · "
@@ -2563,6 +2990,10 @@ def main(argv=None):
     ap.add_argument("--commande-id", help="_commande_id de la chanson si la commande en contient plusieurs")
     ap.add_argument("--version-courte", action="store_true", help="paroles courtes voulues (pas de contrôle de durée)")
     ap.add_argument("--marques-extra", help="fichier texte : une marque ou un personnage de plus par ligne")
+    ap.add_argument("--langue", choices=langues.LANGUES,
+                    help="langue des paroles (défaut : brief.json → langue_chant, puis langue, puis fr)")
+    ap.add_argument("--langue-client", choices=langues.LANGUES,
+                    help="langue de l’acheteur pour email_e2 (défaut : brief.json → langue, puis langue des paroles)")
     ap.add_argument("--json", action="store_true", help="JSON seul sur la sortie standard (aucun fichier écrit)")
     ap.add_argument("--sortie-json", help="où écrire le JSON (défaut : <dossier>/controle_paroles.json)")
     ap.add_argument("--pas-de-fichier", action="store_true", help="n’écrit pas le JSON à côté des paroles")
@@ -2608,7 +3039,7 @@ def main(argv=None):
         print(f"Erreur : {e}", file=sys.stderr)
         return 2
 
-    ctrl = Controle(brief, props, paroles, style, a.version_courte, extra, avert).lancer()
+    ctrl = Controle(brief, props, paroles, style, a.version_courte, extra, avert, a.langue, a.langue_client).lancer()
     source = dossier.name if dossier else p_paroles.parent.name
     res = ctrl.resultat(source)
     if a.json:

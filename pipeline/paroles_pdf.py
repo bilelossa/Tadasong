@@ -7,6 +7,9 @@ Le texte Suno (paroles.txt) est mis au propre pour la lecture :
     balises purement musicales ([Instrumental], [Break]…) ignorées ;
   - prénoms à tiret remis d'aplomb (A-dam -> Adam) grâce à brief.json ;
   - typographie française (apostrophes courbes, espaces fines avant ! ? ; :, points de suspension).
+Langue (brief.json → langue_chant, sinon langue, sinon français ; ou --langue fr|en|es) : titres des strophes
+(Verse, Chorus… / Estrofa, Estribillo…), typographie (guillemets “ ”, rien avant ! ?) et mentions du PDF en anglais ou
+en espagnol (pipeline/langues.py, pipeline/langues_emails.py). Une langue non prise en charge arrête tout (code 1).
 Un refrain identique à un précédent est imprimé en rappel (1er vers + « … ») ; --complet pour tout imprimer.
 Mise en page automatique : 1 ou 2 colonnes, taille du texte ajustée pour tenir sur une page ;
 au-delà, le PDF passe sur plusieurs pages.
@@ -16,6 +19,7 @@ Usage :
   python3 pipeline/paroles_pdf.py commandes/1001 --apercu     -> + paroles_p1.png (aperçu de la page 1)
   Options : --paroles fichier.txt  --titre "…"  --prenom "…"  --illustration image.png  --sortie fichier.pdf
             --exiger-polices (routine cloud : code 1, aucun PDF, si Bodoni Moda ou Figtree manquent)
+            --langue fr|en|es (défaut : brief.json → langue_chant, sinon langue, sinon fr)
   Aperçu : Quick Look (qlmanage) sur le Mac, sinon pdftoppm (poppler-utils, cloud).
 
 Dans le dossier : paroles.txt (texte Suno) et brief.json avec au moins
@@ -39,6 +43,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import langues  # noqa: E402
+import langues_emails  # noqa: E402
+
 # --------------------------------------------------------------------------
 # Lecture des paroles Suno
 # --------------------------------------------------------------------------
@@ -56,8 +64,11 @@ VOIX_BASSE = r"(whisper(ed)?|spoken|chuchot[ée]e?|murmur[ée]e?|parl[ée]e?|sof
 MUSICAL = r"(instrumental|break|interlude|solo|drop|fade ?out|end|beat|build ?up|silence|applause|applaudissements)"
 
 
-def lire_sections(texte):
-    """Découpe le texte Suno en sections [{label, refrain, vers: [(texte, italique)|None]}]."""
+def lire_sections(texte, langue="fr"):
+    """Découpe le texte Suno en sections [{label, refrain, vers: [(texte, italique)|None]}].
+    langue : titres des strophes (« Couplet 1 » en français, « Verse 1 » en anglais, « Estrofa 1 » en espagnol)."""
+    table = SECTIONS if langue == "fr" else langues.SECTIONS_PDF[langue]
+    couplet = table[4][1]                       # « Couplet » / « Verse » / « Estrofa »
     sections, cur, n_couplet = [], None, 0
     italique = False
 
@@ -75,12 +86,12 @@ def lire_sections(texte):
             if re.fullmatch(VOIX_BASSE, tag):
                 italique = True
                 continue
-            for motif, label, refrain in SECTIONS:
+            for motif, label, refrain in table:
                 if re.fullmatch(motif + r"\s*\d*", tag):
-                    if label == "Couplet":
+                    if label == couplet:
                         num = re.search(r"\d+", tag)
                         n_couplet = int(num.group()) if num else n_couplet + 1
-                        label = f"Couplet {n_couplet}"
+                        label = f"{couplet} {n_couplet}"
                     nouvelle(label, refrain)
                     break
             else:
@@ -248,8 +259,9 @@ body.flux footer { position: fixed; left: 17mm; right: 17mm; bottom: 9mm; backgr
 """
 
 
-def construire_html(titre, prenom, sections, dedicace="", illustration=None):
+def construire_html(titre, prenom, sections, dedicace="", illustration=None, langue="fr"):
     e = html.escape
+    surtitre, sous_titre = langues_emails.texte("pdf_surtitre", langue), langues_emails.texte("pdf_sous_titre", langue)
     blocs = []
     for s in sections:
         lignes = []
@@ -276,15 +288,15 @@ def construire_html(titre, prenom, sections, dedicace="", illustration=None):
     titre_html = " ".join(
         f'<span class="insecable">{"<span class=tiret>-</span>".join(e(x) for x in mot.split("-"))}</span>' if "-" in mot else e(mot)
         for mot in titre.split(" "))
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{e(titre)}</title>
+    return f"""<!doctype html><html lang="{langue}"><head><meta charset="utf-8"><title>{e(titre)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:ital,wght@0,400..800;1,400..800&display=block">
 <style>{CSS}</style></head><body class="cols-1"><div class="page">
 {lambrequin()}
 <div class="scene"><div class="vide vide-haut"></div>
-<header>{illus}<p class="surtitre">Une chanson Tadasong</p>
+<header>{illus}<p class="surtitre">{e(surtitre)}</p>
 <h1>{titre_html}</h1>
-<p class="sous-titre">Chanson personnalisée pour <strong>{e(prenom)}</strong></p>{ded}
+<p class="sous-titre">{e(sous_titre)} <strong>{e(prenom)}</strong></p>{ded}
 <div class="ornement"><i></i>{ETOILE}<i></i></div></header>
 <main><div class="paroles">{"".join(blocs)}</div></main>
 <div class="vide vide-bas"></div></div>
@@ -411,6 +423,7 @@ def main():
     ap.add_argument("--complet", action="store_true", help="imprime chaque refrain en entier (sinon rappel du 1er vers)")
     ap.add_argument("--exiger-polices", action="store_true",
                     help="code 1 et aucun PDF si Bodoni Moda ou Figtree ne sont pas chargées (routine cloud)")
+    ap.add_argument("--langue", help="fr | en | es (défaut : brief.json → langue_chant, sinon langue, sinon fr)")
     a = ap.parse_args()
 
     dossier = Path(a.dossier).resolve()
@@ -419,6 +432,14 @@ def main():
     paroles_path = Path(a.paroles) if a.paroles else dossier / "paroles.txt"
     if not paroles_path.exists():
         raise SystemExit(f"Paroles introuvables : {paroles_path}")
+    langue = langues.langue_ou_none(a.langue) if a.langue else langues_emails.langue_chanson(brief)
+    if langue is None:
+        raise SystemExit(f"Langue non prise en charge ({a.langue or brief.get('langue_chant') or brief.get('langue')}) : "
+                         "fr, en ou es. Aucun PDF écrit.")
+
+    def typo_l(t, rem):
+        return typo(t, rem) if langue == "fr" else langues.typo(t, rem, langue)
+
     prenom = a.prenom or brief.get("prenom")
     titre = a.titre or brief.get("titre")
     if not prenom or not titre:
@@ -427,14 +448,14 @@ def main():
     remplacements = dict(brief.get("remplacements_pdf") or {})
     if brief.get("prenom_suno") and brief["prenom_suno"] != prenom:
         remplacements.setdefault(brief["prenom_suno"], prenom)
-    sections = lire_sections(paroles_path.read_text(encoding="utf-8"))
+    sections = lire_sections(paroles_path.read_text(encoding="utf-8"), langue)
     if not sections:
         raise SystemExit("Aucune parole lue dans " + str(paroles_path))
     textes = [titre] + [v[0] for s in sections for v in s["vers"] if v]
     for mot in suspects(textes, remplacements):
         print(f"  ! « {mot} » : si c'est un prénom écrit avec tiret pour Suno, ajoute-le à remplacements_pdf dans brief.json", file=sys.stderr)
     for s in sections:
-        s["vers"] = [None if v is None else (typo(v[0], remplacements), v[1]) for v in s["vers"]]
+        s["vers"] = [None if v is None else (typo_l(v[0], remplacements), v[1]) for v in s["vers"]]
     if not (a.complet or brief.get("pdf_complet")):
         marquer_reprises(sections)
 
@@ -447,8 +468,8 @@ def main():
             raise SystemExit(f"Illustration introuvable : {illustration}")
 
     sortie = Path(a.sortie) if a.sortie else dossier / "paroles.pdf"
-    page_html = construire_html(typo(titre, remplacements), prenom, sections,
-                                typo(a.dedicace or brief.get("dedicace", ""), {}), illustration)
+    page_html = construire_html(typo_l(titre, remplacements), prenom, sections,
+                                typo_l(a.dedicace or brief.get("dedicace", ""), {}), illustration, langue)
     mise = rendre_pdf(page_html, sortie, exiger_polices=a.exiger_polices)
     pages = "1 page" if mise["pages"] == 1 else "plusieurs pages (paroles très longues)"
     coupes = f", {mise['coupes']} vers sur 2 lignes" if mise.get("coupes") else ""

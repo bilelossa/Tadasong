@@ -1,0 +1,1303 @@
+[
+ {
+  "constats": [
+   {
+    "zone": "Shopify : langues et adresses",
+    "fichiers": [
+     "Shopify : shopLocales (lu le 04/10)",
+     "Shopify : MarketWebPresence gid://shopify/MarketWebPresence/86794207623 (tadasong.com)"
+    ],
+    "quoi": "Une seule langue est activée : fr (langue principale, publiée). Le domaine tadasong.com n'a aucune langue de plus (alternateLocales vide). translationsRegister refuse toute langue absente de shopLocales : on ne peut donc encore rien enregistrer en en ou es.",
+    "solution": "shopLocaleEnable pour en et es, sans les publier : Shopify crée seul les sous-dossiers tadasong.com/en et tadasong.com/es. On traduit, on vérifie l'aperçu avec le sélecteur de langue de l'éditeur de thème, puis shopLocaleUpdate (published: true) sur la présence web de tadasong.com. Les 2 marchés (Europe EUR et Suisse CHF) n'ont pas de présence web à eux : ils héritent automatiquement des 3 langues.",
+    "effort": "S",
+    "risque": "Publier une langue avant d'avoir tout traduit = des pages /en et /es à moitié en français, que Google peut indexer. Toujours activer sans publier d'abord."
+   },
+   {
+    "zone": "Shopify : pays qui peuvent acheter",
+    "fichiers": [
+     "Shopify : marché « Europe (EUR) » gid://shopify/Market/123879719303 (FR, BE, LU, MC)",
+     "Shopify : marché « Suisse (CHF) » gid://shopify/Market/123885388167 (CH, LI)"
+    ],
+    "quoi": "Seuls 6 pays appartiennent à un marché actif. Pour Shopify, la langue et le pays sont deux choses indépendantes. Un visiteur d'Espagne, du Royaume-Uni, des États-Unis ou du Mexique pourra donc lire /en ou /es, mais il n'est dans aucun marché : il ne pourra pas acheter, ou pas aux prix fixés.",
+    "solution": "Choisir les pays (voir les décisions). Solution la plus simple : ajouter l'Espagne et l'Irlande au marché Europe (EUR) existant, avec les mêmes prix fixes et aucun travail sur les prix. Pour les US, le Royaume-Uni ou le Mexique : nouveaux marchés avec leur devise et des prix fixes. Ensuite, adapter snippets/price.liquid aux devises ajoutées.",
+    "effort": "M",
+    "risque": "Un marché ajouté sans prix fixes affiche des prix convertis non arrondis (ex. « 30,17 £ »)."
+   },
+   {
+    "zone": "Thème : liens écrits en dur sans préfixe de langue",
+    "fichiers": [
+     "theme/snippets/link-href.liquid l.6-12",
+     "theme/snippets/act-visual-form.liquid l.30, l.33",
+     "theme/sections/gift-reveal.liquid l.641 (more_url /discount/CADEAU10?redirect=/pages/creer)",
+     "theme/templates/index.json l.312, l.330, l.349 (/pages/creer?pack=…)",
+     "theme/sections/footer-group.json l.28, l.35 (/account, /pages/contact, /policies/privacy-policy, /pages/cookies)"
+    ],
+    "quoi": "link-href ne corrige que les ancres (#offres) : une adresse qui commence par « / » sort telle quelle. Sur tadasong.com/en, ces liens renverraient en français : « Choisir Chanson » (/pages/creer?pack=chanson), Contact, Confidentialité, Cookies et le bouton –10 % de la page cadeau. La doc Shopify le confirme : un lien en dur ramène à la langue par défaut du domaine.",
+    "solution": "Dans link-href : toute adresse qui commence par « / » (sauf « // » et sauf si elle porte déjà le préfixe) reçoit routes.root_url devant (sans la barre finale). Même traitement pour le paramètre redirect= du lien de réduction. Faire passer act-visual-form par link-href. Avantage : les adresses restent les mêmes dans les 3 langues, pas besoin de les traduire.",
+    "effort": "S",
+    "risque": "Double préfixe (/en/en/…) si une traduction contient déjà /en : tester ce cas."
+   },
+   {
+    "zone": "Thème : langue déclarée et éléments communs",
+    "fichiers": [
+     "theme/layout/theme.liquid l.2 (lang=\"fr\"), l.93 (« Aller au contenu » écrit en dur), l.29-61 (méta)",
+     "theme/layout/password.liquid l.2"
+    ],
+    "quoi": "L'attribut lang est bloqué sur fr : lecteurs d'écran, Google et traduction automatique de Chrome se trompent de langue. Le lien « Aller au contenu » est écrit en dur, alors que la clé general.skip_to_content existe déjà et n'est pas utilisée. Il n'y a pas de og:locale. Les balises hreflang sont normalement ajoutées par Shopify dans content_for_header dès qu'une 2e langue est publiée (à vérifier dans le code source de la page à ce moment-là).",
+    "solution": "lang=\"{{ request.locale.iso_code }}\", {{ 'general.skip_to_content' | t }}, ajout de og:locale. Dans theme.liquid, ajouter un petit dictionnaire pour le JavaScript (window.TADA_T rempli avec des clés | t | json), utilisé par main.js, gift.js et paroles.js.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Thème : fichiers de langue",
+    "fichiers": [
+     "theme/locales/fr.default.json (139 clés)",
+     "à créer : theme/locales/en.json et theme/locales/es.json"
+    ],
+    "quoi": "Seul fr.default.json existe. Ses 139 clés (panier, compte client, recherche, 404, mot de passe) passent déjà par {{ 't' }} : il suffit de les traduire. Beaucoup d'autres textes d'interface sont encore hors de ce fichier (voir les constats suivants). Il faudra y ajouter environ 250 clés : page cadeau ≈ 45, espace paroles ≈ 95, sections système ≈ 45, illustrations ≈ 30, JS ≈ 10, aria ≈ 10, plus les formats de date.",
+    "solution": "Créer en.json et es.json avec exactement les mêmes clés que fr.default.json, et ajouter date_formats dans chacun. Ces fichiers font partie du code : ils sont dans git et suivent les copies de thème. Ces clés ne doivent jamais être traduites aussi par l'API (sinon deux sources pour le même texte).",
+    "effort": "L",
+    "risque": "Une clé absente de en.json affiche « translation missing » sur le site. Prévoir un petit test qui compare les clés des 3 fichiers avant chaque envoi."
+   },
+   {
+    "zone": "Thème : textes qui n'existent que comme valeur par défaut du schéma (impossibles à traduire par l'API)",
+    "fichiers": [
+     "theme/templates/page.paroles.json (2 réglages stockés sur 39)",
+     "theme/templates/page.cadeau.json (8 réglages stockés sur 34)",
+     "theme/templates/cart.json, page.contact.json, product.json, 404.json, password.json, page.json, collection.json, list-collections.json, blog.json (\"settings\": {})",
+     "theme/sections/lyrics-review.liquid l.187-240",
+     "theme/sections/gift-reveal.liquid l.592-646",
+     "theme/sections/main-cart.liquid l.103-109",
+     "theme/sections/main-contact.liquid l.40 (« (facultatif) » en dur), l.98-115",
+     "theme/sections/main-product.liquid l.92-99",
+     "theme/sections/main-404.liquid l.7-10",
+     "theme/sections/main-password.liquid l.32-34",
+     "theme/sections/main-collection.liquid l.28, main-list-collections.liquid l.27-28, main-blog.liquid l.33, main-page.liquid l.13"
+    ],
+    "quoi": "Ces textes ne sont écrits dans aucun modèle JSON : Shopify affiche la valeur « default » du schéma, qui n'existe qu'en français. L'API ne propose à la traduction que ce qui est stocké dans les modèles. Vérifié avec translatableResources sur le thème 211053478279 : page.paroles.json n'expose que worker_url et contact_email, page.cadeau.json 8 clés, les sections système aucune.",
+    "solution": "Remplacer ces réglages de libellés par des clés de langue (ex. {{ 'paroles.validate_label' | t }}) et retirer les « default » français du schéma. Ne garder en réglages que le technique : worker_url, email, médias. Si la personne veut pouvoir modifier ces libellés dans l'éditeur : réglage vide = on prend la clé de langue, ce qui impose aussi de retirer le default du schéma.",
+    "effort": "M",
+    "risque": "Une valeur déjà enregistrée dans l'éditeur du thème en ligne passerait avant la clé de langue : relire les JSON de la copie avant l'envoi."
+   },
+   {
+    "zone": "Accueil : contenu des sections, en-tête, pied de page, référencement",
+    "fichiers": [
+     "theme/templates/index.json (237 clés traduisibles, ≈ 1 830 mots : hero 155, démos 247, comment ça marche 248, offres 264, offrir 227, avis 142 (section masquée), FAQ 515, finale 36)",
+     "theme/sections/header-group.json (15 clés)",
+     "theme/sections/footer-group.json (9 clés, dont les zones de liens « Texte | lien »)",
+     "theme/config/settings_data.json + settings_schema.json l.10-29 (catégorie « Référencement » : home_title, home_description)"
+    ],
+    "quoi": "Ces textes marketing sont stockés dans les JSON, donc traduisibles avec translationsRegister. Ressources concernées : ONLINE_STORE_THEME_JSON_TEMPLATE index, ONLINE_STORE_THEME_SECTION_GROUP header-group et footer-group, ONLINE_STORE_THEME_SETTINGS_CATEGORY Référencement. Les réglages qui contiennent un nom de fichier (loop_video, full_video, video, poster, image_1…) sont eux aussi des textes traduisibles : on peut afficher une démo différente par langue sans toucher au code. Il faut adapter, pas traduire mot à mot : « Mamie Jo », « Maël = ma-èl », mention de Bancontact, liste des occasions, prénoms des démos.",
+    "solution": "Écrire les ≈ 210 textes en anglais et en espagnol dans des fichiers sources versionnés (ex. boutique/traductions/en.json et es.json : clé Shopify → traduction + copie du français d'origine). Procédure : translatableResources (pour lire les digests) → translationsRegister par lots, sur la COPIE du thème avant publication. La rejouer à chaque changement du texte français (la traduction passe alors « outdated »). L'option marketId permet une phrase propre à un marché (ex. Bancontact seulement pour le marché Europe).",
+    "effort": "L",
+    "risque": "Les traductions de contenu de thème sont liées à un thème précis (resourceId …?theme_id=211053478279). À tester sur une copie : themeDuplicate les recopie-t-il ? Sinon, il faudra les réenregistrer sur chaque nouvelle copie avant publication."
+   },
+   {
+    "zone": "Accueil : textes écrits en dur dans les sections et les illustrations",
+    "fichiers": [
+     "theme/sections/header.liquid l.7 (« Navigation principale »), l.18 (« Ouvrir le menu »)",
+     "theme/sections/footer.liquid l.72 (« Pied de page »)",
+     "theme/sections/hero.liquid l.88 (« Mettre l’animation en pause »)",
+     "theme/sections/reviews.liquid l.25 (« 5 étoiles sur 5 »), l.38",
+     "theme/sections/faq.liquid l.6 et theme/sections/offers.liquid l.53-54, theme/snippets/price.liquid l.115 (« &nbsp;: » de la typographie française)",
+     "theme/snippets/act-visual-form.liquid l.30-39 (≈ 15 textes de la fausse fiche : « Qui est la star de la chanson ? », « Prénom », « Le ton »…)",
+     "theme/snippets/act-visual-lyrics.liquid l.4-8 (paroles d'Adam en français, « À valider »…)",
+     "theme/snippets/act-visual-fan.liquid l.3, l.7",
+     "theme/snippets/act-visual-deliver.liquid l.5, l.10-15"
+    ],
+    "quoi": "Environ 40 textes visibles, ou lus par les lecteurs d'écran, ne sont ni dans un réglage ni dans un fichier de langue.",
+    "solution": "Les passer en {{ 'cle' | t }}, par exemple une section illustrations.* dans les fichiers de langue. Les fausses paroles d'Adam sont réécrites en anglais et en espagnol, pas traduites mot à mot. Les deux-points vont dans la clé de langue.",
+    "effort": "M",
+    "risque": "La maquette impose un rendu identique : les textes anglais et surtout espagnols (≈ +20 %) sont plus longs dans la fausse fiche, la navigation et les boutons. Contrôle visuel sur mobile et ordinateur."
+   },
+   {
+    "zone": "JavaScript : messages et dates",
+    "fichiers": [
+     "theme/assets/main.js l.146, l.197, l.225, l.248-249, l.255",
+     "theme/assets/gift.js l.143",
+     "theme/assets/paroles.js l.56-102 (objet DEF, ≈ 55 messages), l.159 (nb : espaces insécables à la française), l.165-171 (élision), l.175-185 (fmtDate : 'fr-FR', « 1er », « à », « h », « (heure de Paris) »), l.384, l.417, l.510/533/561 (« Version »), l.855 (« vers modifiés »), l.976-1012 (démo de l'éditeur)"
+    ],
+    "quoi": "Les messages et les dates du JavaScript sont en français. Piège : la fonction elision() transformerait un texte espagnol « de {prenom} » en « d’Ana ».",
+    "solution": "Lire les textes dans le JSON de configuration de lyrics-review.liquid (l.154-184), en y mettant toutes les clés de DEF via {{ 'paroles.x' | t | json }}, ou dans window.TADA_T. fmtDate : se baser sur document.documentElement.lang, avec un modèle de date par langue (garder l'heure de Paris, avec la mention traduite). elision() et nb() seulement quand la langue est fr.",
+    "effort": "L",
+    "risque": "Régression sur l'espace paroles en ligne : étendre les tests de paroles-ia/tests aux 3 langues."
+   },
+   {
+    "zone": "Page cadeau : moteur de grammaire française",
+    "fichiers": [
+     "theme/sections/gift-reveal.liquid l.43 (retire « De la part de »), l.65 (« anonyme »), l.68-136 (pluriel, articles, mots de famille, ta/ton → ma/mon), l.208-214, l.233 (titres de strophes), l.315-328, l.335, l.338-347 (t’a → t’ont, de les → des), l.348-365 (élision d’/qu’), l.483, l.508, l.513 (« Lien copié »), l.521, l.592-646 (34 libellés par défaut)",
+     "theme/assets/gift.css l.51-52 (« » écrits dans le CSS)",
+     "theme/templates/page.cadeau.json (démo d'Adam : message, paroles et vidéo en français)"
+    ],
+    "quoi": "Toute la page est construite pour le français : accord du verbe selon la signature, élision, articles. Appliquée à l'espagnol, elle produirait des erreurs : « {de} a » deviendrait « {de} ont », « de Ana » deviendrait « d’Ana ».",
+    "solution": "Se baser sur request.locale.iso_code. fr : garder le moteur actuel. en : phrases sans accord (« {de} sent you a gift »). es : petit accord singulier/pluriel (te ha / te han), détecté avec « y », « & », la virgule et les mots de famille. Libellés dans les fichiers de langue ; titres de strophes en espagnol (estrofa, estribillo, coro, puente) ; guillemets par :lang() ; lien –10 % avec le préfixe de langue ; démo propre à chaque langue grâce à la traduction de page.cadeau.json. La langue de la page dépend du préfixe de son adresse : le pipeline (page_cadeau.py, hors zone) devra écrire /en/pages/cadeau-… d'après Order.customerLocale.",
+    "effort": "L",
+    "risque": "C'est la page la plus émotionnelle : la faire relire par une personne native. Cas à tester : anonyme, « Nous », « Mamie & Papi », « Grandma and Grandpa », « Los abuelos »."
+   },
+   {
+    "zone": "Espace paroles (page « Mes paroles »)",
+    "fichiers": [
+     "theme/sections/lyrics-review.liquid l.29, l.73, l.80, l.118, l.134, l.141-142, l.187-240 (39 réglages, dont 37 non stockés)",
+     "theme/templates/page.paroles.json",
+     "Shopify : page gid://shopify/Page/762766066055 (titre « Mes paroles », meta_title, meta_description)"
+    ],
+    "quoi": "Toute l'interface de conversation est en français ; seuls worker_url et contact_email sont stockés. Les paroles, les questions et les réponses de l'IA viennent du Worker (paroles-ia, hors zone) : elles resteront en français tant que le Worker ne connaît pas la langue de la commande.",
+    "solution": "Libellés → clés paroles.* ; page Shopify (titre et méta) traduite avec translationsRegister. Le lien de l'email des paroles (E2) doit pointer vers /en/pages/mes-paroles#c=… (hors zone : email_resend.py). Pour le Worker, les sous-dossiers /en et /es sont sur le même domaine : la règle CORS « tadasong.com » ne change pas.",
+    "effort": "M",
+    "risque": "Interface en anglais avec des paroles en français si le Worker n'est pas adapté en même temps."
+   },
+   {
+    "zone": "Prix : format français quelle que soit la langue",
+    "fichiers": [
+     "theme/snippets/price.liquid l.29-36, l.61-91",
+     "theme/snippets/price-text.liquid l.17-19 ([prix_retouche] = 990 quelle que soit la devise ; prix de secours en € seulement)",
+     "theme/templates/index.json l.169, 188, 207, 309-310, 327-328, 346-347, 365, 375, 385 (prix de secours « 34,90 € »)"
+    ],
+    "quoi": "Le prix est mis en forme à la main : « 34,90 € » ou « 34,90 CHF » dans toutes les langues. C'est juste en français et en espagnol, mais en anglais on attend « €34.90 » et « CHF 34.90 ». Les autres devises passent par les filtres money de Shopify (correct). La retouche à 9,90 n'est pas un produit : 990 donnerait « $9.90 », ou « 9,90 » dans une devise comme le peso mexicain.",
+    "solution": "Séparateur décimal, place du symbole et espace selon request.locale.iso_code (en : point et symbole devant ; fr et es : virgule et symbole derrière). [prix_retouche] : une valeur par devise, ou un vrai produit « Retouche ». Les prix de secours n'ont pas besoin de traduction.",
+    "effort": "M",
+    "risque": "Un prix mal affiché peut créer un litige : tester chaque combinaison de langue (fr, en, es) et de devise (EUR, CHF et les nouvelles)."
+   },
+   {
+    "zone": "Panier : case de renonciation et propriétés du questionnaire",
+    "fichiers": [
+     "theme/sections/main-cart.liquid l.18-23 (affiche tels quels les noms des propriétés de ligne), l.60-63, l.103-109 (waiver_label ; attribute_name « Fourniture immédiate et renonciation au droit de rétractation » ; attribute_value « Acceptée »)",
+     "boutique/NOTIFICATIONS.md (lit cet attribut)"
+    ],
+    "quoi": "Le panier montre à un client anglais ou espagnol les noms français écrits par le questionnaire (ce sont aussi ceux que lit le pipeline). La case de renonciation est un texte légal, en français.",
+    "solution": "Ne JAMAIS traduire attribute_name, attribute_value ni les noms des propriétés : le pipeline et l'email les lisent. Traduire seulement l'affichage : libellé de la case par une clé de langue, et une table cart.property_labels.<nom> pour afficher les propriétés traduites. Texte légal de la case en anglais et en espagnol : à fournir par la personne.",
+    "effort": "M",
+    "risque": "Traduire ces noms casserait la lecture des commandes par le pipeline et par l'email de confirmation."
+   },
+   {
+    "zone": "Produits",
+    "fichiers": [
+     "Shopify : 6 produits (gid://shopify/Product/16603055489415, 16603055915399, 16603055948167, 16603055980935, 16603056013703, 16603056046471)",
+     "pipeline/controle_paroles.py l.729-731",
+     "theme/snippets/price-text.liquid l.18",
+     "theme/sections/main-product.liquid l.61"
+    ],
+    "quoi": "Champs traduisibles : title, body_html (≈ 250 mots au total), handle, product_type ; meta_title et meta_description sont vides. Le pipeline reconnaît le pack par l'ID de variante : traduire les titres ne casse rien. En revanche, les handles sont utilisés par le thème (all_products dans price-text, test « express » dans main-product, réglages pack_* de page.creer.json).",
+    "solution": "translationsRegister de title et body_html (et des méta si voulu) en en et es. NE PAS traduire les handles : une adresse /en/products/chanson-personnalisee est acceptable. product_type n'est pas affiché.",
+    "effort": "S",
+    "risque": "Si un handle est traduit, all_products['chanson-personnalisee'] et le test « express » sont à revérifier."
+   },
+   {
+    "zone": "Pages, menus et référencement de la boutique",
+    "fichiers": [
+     "Shopify : pages Contact (gid://shopify/Page/762725269895), Créer sa chanson (…762727760263), Cookies (…762727793031), Mes paroles (…762766066055)",
+     "Shopify : 3 menus et 6 liens par défaut (Accueil, Catalogue, Contact, Rechercher, Commandes, Profil)",
+     "Shopify : SHOP meta_title et meta_description vides ; collection frontpage",
+     "theme/layout/theme.liquid l.47"
+    ],
+    "quoi": "À traduire : 4 titres de pages, 3 champs méta et les liens du menu du compte client. Problème déjà présent en français : la page /pages/creer n'a pas de méta-description, Shopify utilise donc son corps « Le questionnaire de commande arrive très bientôt. » comme description dans Google (theme.liquid l.47).",
+    "solution": "translationsRegister : pour les pages title, meta_title, meta_description ; pour les liens title. Corriger d'abord la méta de « creer » en français. Le texte de la page Cookies est à fournir par la personne, dans les 3 langues.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Politiques et textes légaux",
+    "fichiers": [
+     "Shopify : SHOP_POLICY gid://shopify/ShopPolicy/69261656455 (confidentialité, seule politique existante)",
+     "Shopify : page Cookies",
+     "theme/templates/index.json l.574-576 (FAQ question_7, rétractation)",
+     "theme/sections/main-cart.liquid l.107",
+     "theme/sections/footer.liquid l.139 (liens CGV et mentions légales masqués)"
+    ],
+    "quoi": "Les textes légaux n'existent qu'en français, et les CGV et mentions légales n'existent pas encore.",
+    "solution": "Textes en anglais et en espagnol : à fournir par la personne. Claude les enregistre ensuite : body de la politique par translationsRegister, case du panier par clé de langue, FAQ par la traduction de index.json.",
+    "effort": "S",
+    "risque": "Tant que rien n'est fourni, les pages /en et /es affichent la politique en français."
+   },
+   {
+    "zone": "Médias de démonstration avec du texte français incrusté",
+    "fichiers": [
+     "theme/assets/theo-30s.mp4, ines-30s.mp4, adam-30s.mp4, adam-loop-muet.mp4 (sous-titres karaoké français incrustés, vérifié sur des images extraites)",
+     "theme/assets/theo-poster.jpg, ines-poster.jpg, adam-poster.jpg, adam-loop-poster.jpg (sous-titres incrustés)",
+     "theme/assets/theo-cover.png (« Le roi des dinos », « Chanson personnalisée pour Théo »)",
+     "vidéo de démo de la page cadeau (Fichiers Shopify, page.cadeau.json l.9)",
+     "theme/assets/hero-adam.jpg : sans texte, réutilisable"
+    ],
+    "quoi": "Les démos sont chantées et sous-titrées en français, y compris la boucle muette du hero. Un visiteur anglais ou espagnol verrait des sous-titres français.",
+    "solution": "Pour chaque langue : 3 chansons de démo (Suno, clic de la personne), sous-titres karaoké refaits avec ffmpeg (gratuit), affiches et pochette refaites. Réutiliser si possible les images et animations existantes, sans nouveaux crédits Higgsfield. Les nouveaux fichiers se branchent en traduisant les réglages video, poster et image_1 (aucun code). En attendant : au minimum une version de la boucle du hero sans sous-titres.",
+    "effort": "XL",
+    "risque": "Annoncer le coût en crédits avant toute génération. Ne jamais utiliser le contenu de assets/tests-lylia."
+   },
+   {
+    "zone": "Sélecteur de langue",
+    "fichiers": [
+     "theme/sections/footer.liquid l.55-70 (formulaire localization : pays seulement)",
+     "theme/assets/country-selector.js l.9 (ne gère que select[name=\"country_code\"])",
+     "theme/sections/header.liquid"
+    ],
+    "quoi": "Le site ne permet pas de changer de langue.",
+    "solution": "Ajouter dans le même formulaire du pied de page une 2e liste language_code (localization.available_languages, avec les noms dans leur propre langue : English, Español). Étendre country-selector.js aux deux listes. Dans l'en-tête, seulement si la personne l'accepte (la maquette doit rester identique).",
+    "effort": "M",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Format des dates",
+    "fichiers": [
+     "theme/templates/customers/account.liquid l.26",
+     "theme/templates/customers/order.liquid l.3, l.11",
+     "theme/sections/main-article.liquid l.6"
+    ],
+    "quoi": "Les dates sont toujours au format jour/mois/année (date: '%d/%m/%Y') : un lecteur américain comprendrait 04/10 comme le 10 avril.",
+    "solution": "Utiliser date: format: 'date', avec un date_formats défini dans chaque fichier de langue.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Ressources que l'API propose mais qu'il ne faut PAS traduire",
+    "fichiers": [
+     "Shopify : 11 métachamps signalés traduisibles (gid://shopify/Metafield/209492418953607 … 209553099555207 : journal des paroles, dossier, routine, fin_fenetre…)",
+     "Shopify : 4 méthodes de livraison (Standard, Express, Standard International)"
+    ],
+    "quoi": "L'API les liste comme traduisibles, mais ce sont des données internes des commandes (journal des paroles, état de la routine) ou des modes de livraison inutiles pour des produits numériques.",
+    "solution": "Les exclure du script de traduction avec une liste blanche de types : PRODUCT, PAGE, LINK, MENU, SHOP, SHOP_POLICY, ONLINE_STORE_THEME_JSON_TEMPLATE, ONLINE_STORE_THEME_SECTION_GROUP, ONLINE_STORE_THEME_SETTINGS_CATEGORY.",
+    "effort": "S",
+    "risque": "Traduire un métachamp de commande pourrait fausser ce que lisent la routine et l'Atelier."
+   }
+  ],
+  "architecture_proposee": "ARCHITECTURE PROPOSÉE POUR 3 LANGUES (fr par défaut, en, es)\n\n1. Adresses : sous-dossiers sur le domaine principal, gratuits et automatiques dans Shopify : tadasong.com (fr), tadasong.com/en, tadasong.com/es. tadasong.fr reste une redirection. Langues activées d'abord sans publication (shopLocaleEnable), publiées sur la présence web de tadasong.com (gid://shopify/MarketWebPresence/86794207623) une fois la vérification faite. Les marchés existants (Europe EUR, Suisse CHF) servent les 3 langues. Pour vendre hors de FR/BE/LU/MC/CH/LI, il faut ajouter des pays ou des marchés (décision de la personne).\n\n2. Trois couches de texte, chacune avec une seule source :\n a) Interface et textes système = fichiers de langue du thème (code, dans git, qui suivent chaque copie de thème) : fr.default.json (139 clés aujourd'hui, ≈ 390 ensuite), et les nouveaux en.json et es.json. On y met : panier, compte, contact, produit, 404, mot de passe, libellés de la page cadeau et de l'espace paroles, textes des illustrations (act-visual-*), aria, messages JS (passés au JS par un dictionnaire window.TADA_T ou par le JSON de config), formats de date. Ces clés ne sont jamais traduites par l'API.\n b) Contenu marketing modifiable dans l'éditeur = translationsRegister sur les ressources de thème : index.json (237 clés, ≈ 1 830 mots), header-group (15), footer-group (9), catégorie « Référencement » (2), démo de page.cadeau.json (8). Les réglages de fichiers (vidéos, affiches, images) se traduisent aussi, ce qui donne une démo par langue sans code. Option marketId pour une phrase propre à un marché (moyens de paiement).\n c) Ressources Shopify = translationsRegister : 6 produits (title et body_html, handles NON traduits), 4 pages (titres et méta), liens du compte client, méta de la boutique, politique de confidentialité (texte fourni par la personne).\n Source de vérité versionnée : par exemple boutique/traductions/en.json et es.json (clé Shopify → traduction + copie du français d'origine). Une procédure Claude lit les digests (translatableResources) et enregistre par lots sur la copie du thème avant publication ; on la relance quand le français change (statut outdated). Liste blanche de types de ressources pour ne jamais toucher les métachamps de commande.\n\n3. Changements de code pour que les textes en dur passent par {{ 't' }} :\n - layout/theme.liquid et password.liquid : lang dynamique, og:locale, lien d'évitement par t, dictionnaire JS.\n - snippets/link-href.liquid : préfixe de langue (routes.root_url) sur toute adresse qui commence par « / », y compris le redirect= du lien CADEAU10. act-visual-form passe par link-href.\n - Sections dont les libellés ne sont que des « default » du schéma (lyrics-review, gift-reveal, main-cart, main-contact, main-product, main-404, main-password, main-collection, main-list-collections, main-blog, main-page) : libellés passés en clés de langue, defaults français retirés, seuls les réglages techniques restent.\n - Textes en dur (header, footer, hero, reviews, faq, offers, act-visual-*, main.js, gift.js, paroles.js) passés en clés de langue.\n - Règles propres au français réservées à request.locale.iso_code == 'fr' : élision, espaces insécables, accords de gift-reveal (avec une logique en et es à part), guillemets de gift.css par :lang().\n - snippets/price.liquid : format selon la langue (en : €34.90) ; [prix_retouche] par devise.\n - Pied de page : liste de langues ajoutée au formulaire localization, country-selector.js étendu.\n - main-cart : libellés traduits des propriétés et de la case, sans toucher aux noms lus par le pipeline.\n\n4. Ordre de travail : (1) activer en et es sans publier ; (2) nouvelle copie du thème 211053478279, envoi du code et des fichiers de langue (listes *_PUSH.md, contrôle md5) ; (3) enregistrer les traductions de contenu sur la copie, puis vérifier qu'elles existent bien sur la copie ; (4) aperçu des 3 langues dans l'éditeur, sur mobile et ordinateur (longueur des textes, maquette identique) ; (5) la personne publie la copie, puis les langues.\n\n5. Effort estimé pour la boutique (hors questionnaire, emails, Worker et démos) : code du thème ≈ 3 à 4 jours de travail Claude (les gros morceaux sont gift-reveal, paroles.js et les sections système) ; rédaction des traductions ≈ 1 à 2 jours (≈ 210 textes d'accueil + ≈ 390 clés + produits et pages, ×2 langues) ; relecture native recommandée. Démos : à part, cela dépend de Suno (clics de la personne) et du choix sur les visuels.",
+  "decisions_pour_la_personne": [
+   "Quels pays ouvrir à la vente avec l'anglais et l'espagnol, et dans quelle devise ? Le plus simple et sans travail de prix : ajouter l'Espagne et l'Irlande au marché Europe (EUR) existant. Pour les États-Unis, le Royaume-Uni ou le Mexique : nouveaux marchés avec des prix fixes à choisir (à vérifier dans l'admin si le plan Basic permet d'ajouter les marchés voulus).",
+   "Quel anglais (américain ou britannique) et quel espagnol (d'Espagne ou d'Amérique latine) ? Cela change le vocabulaire, la manière de s'adresser au client et les exemples (Mom ou Mum, vosotros ou ustedes).",
+   "Adresses : sous-dossiers tadasong.com/en et tadasong.com/es (recommandé, gratuit), ou autres domaines ?",
+   "Où mettre le choix de la langue : seulement dans le pied de page, à côté du choix du pays (maquette inchangée), ou aussi dans l'en-tête (modifie la maquette) ?",
+   "Proposer automatiquement la langue du navigateur avec l'appli gratuite Shopify Geolocation (simple suggestion, sans redirection forcée), ou ne rien faire ?",
+   "Démos en anglais et en espagnol : refaire les 3 chansons dans chaque langue (6 « Create » dans Suno) et refaire seulement les sous-titres karaoké en réutilisant les images existantes (pas de crédits Higgsfield), ou générer de nouveaux visuels (coût en crédits annoncé avant) ? Et en attendant : boucle du hero sans sous-titres ?",
+   "Garder les adresses produits en français (/en/products/chanson-personnalisee, recommandé, aucun risque technique) ou les traduire ?",
+   "Textes légaux en anglais et en espagnol (case de renonciation du panier, réponse 7 de la FAQ, politique de confidentialité, page Cookies, CGV et mentions légales quand elles existeront) : à fournir par la personne.",
+   "Prix de la retouche au-delà de la première dans les nouvelles devises, et phrase des moyens de paiement par marché (Bancontact n'a de sens qu'en Belgique) : à fixer.",
+   "Qui relit les traductions (une personne native pour l'anglais et une pour l'espagnol) avant la publication des langues ?",
+   "Libellés de l'espace paroles et de la page cadeau : seulement dans les fichiers de langue (Claude les modifie), ou modifiables par la personne dans l'éditeur du thème ?"
+  ],
+  "notes": "LECTURE SEULE RESPECTÉE : aucune mutation Shopify, aucun envoi, aucun fichier du projet modifié, aucune clé lue. Requêtes Shopify faites (lecture seule) : shopLocales, markets, webPresences, translatableResources (PRODUCT, PAGE, MENU, LINK, SHOP_POLICY, SHOP, PRODUCT_OPTION(_VALUE), COLLECTION, MEDIA_IMAGE, METAFIELD, ONLINE_STORE_THEME_*, EMAIL_TEMPLATE, PAYMENT_GATEWAY, DELIVERY_METHOD_DEFINITION). Les images extraites des vidéos de démo sont dans le dossier temporaire de la session (/private/tmp/claude-501/-Users-bilelsayy-Documents-Tadasong/5ad0a9ad-803b-4a51-8f87-99d858c8569c/scratchpad/frames/), pas dans le projet.\n\nRésultats Shopify : langue fr seule ; 2 marchés (Europe EUR : FR, BE, LU, MC ; Suisse CHF : CH, LI), sans présence web propre ; présences web tadasong.com et eak722-v2.myshopify.com en fr seulement. Thème en ligne 211053478279 : index.json 237 clés traduisibles (même nombre de clés qu'en local), header-group 15, footer-group 9, Référencement 2, page.cadeau 8, page.creer 3, page.paroles 2. Contenu de langue du thème : 4 438 clés, dont 3 038 shopify.* et 1 261 customer_accounts.* (textes système, normalement traduits par Shopify quand on ajoute une langue) et ≈ 140 clés propres au thème. Aucun modèle d'email traduisible n'est visible par ce connecteur (EMAIL_TEMPLATE = 0).\n\nPoints à vérifier (non certains) : (1) themeDuplicate recopie-t-il les traductions de contenu du thème ? À tester sur une copie avant de compter dessus. (2) Shopify ajoute-t-il bien les hreflang dans content_for_header une fois les langues publiées ? À regarder dans le code source. (3) Limite de marchés du plan Basic.\n\nDépendances hors de cette zone (à coordonner, sinon la boutique sera traduite mais pas le parcours) : questionnaire (order-quiz.liquid, quiz.js, page.creer.json ; garder des noms de propriétés fixes, lus par le pipeline) ; pipeline/page_cadeau.py et email_resend.py (adresses /en/pages/… et /es/pages/… selon Order.customerLocale, qui existe dans l'API ; emails E2 à E5 en 3 langues) ; Worker paroles-ia (prompt et règles d'écriture par langue) ; controle_paroles.py (règles françaises : tirets des prénoms, élision) ; notifications Shopify personnalisées en français (boutique/NOTIFICATIONS.md) ; l'Atelier reste en français.\n\nConstat au passage, déjà vrai en français : la méta-description de /pages/creer est le corps de page périmé « Le questionnaire de commande arrive très bientôt. »."
+ },
+ {
+  "constats": [
+   {
+    "zone": "Questionnaire : textes en dur (Liquid)",
+    "fichiers": [
+     "theme/sections/order-quiz.liquid",
+     "theme/locales/fr.default.json",
+     "theme/templates/page.creer.json",
+     "theme/layout/theme.liquid",
+     "theme/sections/footer.liquid"
+    ],
+    "quoi": "Le questionnaire n'utilise aucun filtre `| t`. Environ 100 lignes de texte français sont écrites en dur : titres d'étape (l.106, 215, 284, 314, 386, 423, 465, 608), libellés et aides (l.216-279, 285-309, 315-381, 387-418, 424-460, 466-603, 609-640), barre de navigation (l.645-660), colonne de droite (l.666-679), noscript (l.85), « Bientôt disponible » (l.189, 511), « Étape 1 sur » (l.91-92). Les listes de choix sont aussi en dur : liens (l.254), occasions (l.264), passions (l.321), qualités genrées (l.337), parties des paroles (l.388), styles (l.429), voix (l.442-443), ton (l.450-452), programme (l.668). Il y a 31 réglages de section (schéma l.702-742 : noms des packs, accroches, case de renonciation, notes), en français par défaut ; page.creer.json n'en stocke que 3 (eyebrow, heading, note). La balise `<html lang=\"fr\">` est en dur (theme.liquid l.2). Le thème n'a qu'un seul fichier de langue (fr.default.json). Le pied de page ne propose que le choix du pays (footer.liquid l.55-69), pas celui de la langue.",
+    "solution": "Passer tous les textes dans locales/fr.default.json, en.json et es.json (bloc `quiz.*`), avec `{{ 'quiz.…' | t }}` dans le Liquid. Pour les réglages de section qui contiennent du texte, deux possibilités : les convertir en clés de langue (le plus sûr), ou les écrire dans page.creer.json puis les traduire avec Translate & Adapt (appli Shopify gratuite) ou par l'API translationsRegister. À vérifier : un réglage resté à sa valeur par défaut du schéma n'est probablement pas traduisible. Remplacer la balise par `<html lang=\"{{ request.locale.iso_code }}\">` et ajouter le choix de la langue au formulaire 'localization' du pied de page.",
+    "effort": "L",
+    "risque": "Moyen : il y a beaucoup de texte, et les libellés EN/ES ont des longueurs différentes (la barre du bas `fitNav`, quiz.js l.169-183, gère déjà des libellés longs). Les textes légaux (renonciation, photo, cadeau) sont à fournir par la personne."
+   },
+   {
+    "zone": "Questionnaire : messages JavaScript et dates",
+    "fichiers": [
+     "theme/assets/quiz.js"
+    ],
+    "quoi": "Environ 120 chaînes françaises sont écrites en dur :\n- messages d'erreur : `errorsFor` (l.460-520), `maxMessage` (l.285-289), compteur de caractères (l.370), erreurs du panier `showSubmitError` (l.916-924), exemple d'adresse « prenom@exemple.fr » (l.504) ;\n- navigation : `STEP_NAMES` (l.578), « Étape X sur Y » (l.584-588), libellés des boutons (l.607-608), « Préparation du paiement… » (l.76, l.903), « la star » (l.114) ;\n- récapitulatif : `GENRE` (l.687), `chanterLabel` (l.697-700), `giftWhenLabel` (l.701-716), `giftSignLabel` (l.717-719), `giftThanksLabel` (l.726-729), `renderRecap` (l.736-777) ;\n- divers : prix barré pour lecteur d'écran (l.1159-1161), l.1190, messages de reprise (l.1276, l.1292).\nLes dates sont formatées en 'fr-FR' en dur, avec « 1er » et « à 15 h » (`humanMoment` l.389-395, `giftWhenLabel` l.707). Le format de prix de secours est aussi en 'fr-FR' (l.127-128).",
+    "solution": "Liquid génère un bloc `<script type=\"application/json\" data-quiz-i18n>` à partir des clés `quiz.js.*` (avec des variables comme {prenom}, {date}, {n}), et ajoute `data-locale=\"{{ request.locale.iso_code }}\"` sur `[data-quiz]`. quiz.js lit ses messages dans ce bloc (repli en français). Les dates passent par `toLocaleDateString(locale)` avec un gabarit par langue (« 1er » seulement en français).",
+    "effort": "M",
+    "risque": "Faible, à condition qu'un petit test vérifie qu'aucune clé ne manque dans en.json et es.json (sinon le français s'affiche sans prévenir)."
+   },
+   {
+    "zone": "Valeurs des choix = libellés français interprétés par le pipeline",
+    "fichiers": [
+     "theme/sections/order-quiz.liquid",
+     "theme/assets/quiz.js",
+     "pipeline/controle_paroles.py"
+    ],
+    "quoi": "Pour 6 listes (lien, occasion, passions, style, voix, ton), la valeur envoyée est le libellé français lui-même (order-quiz.liquid l.254, 264, 321, 429, 442-443, 450-452 : « Mon enfant », « Pop-rock », « Féminine »…). Le pipeline repère ces valeurs grâce à des morceaux de mots français :\n- mode B si « ecris » (controle_paroles l.968) ;\n- « tel » / « adapt » (l.969-971) ;\n- adulte si « adulte » (l.972) ;\n- voix « femin » / « mascul » (l.2409-2420) ;\n- tables STYLES et TONS (l.640-644) et OCCASIONS (l.597-606) ;\n- Il/Elle/Neutre avec `genre_pour` (l.784-792).\nTraduites telles quelles, ces valeurs casseraient sans alerte :\n- « I write my own lyrics » : le mode B serait ignoré ;\n- « An adult » : des paroles pour enfant seraient écrites pour un adulte ;\n- « Femenina » ne commence pas par « femin » : le contrôle de la voix serait sauté ;\n- « Tender » / « Tierno » : le contrôle du ton serait sauté.\nSeules les qualités utilisent déjà des codes (value=\"drole\" et data-m/f/n, l.337-340).",
+    "solution": "Utiliser des codes ASCII stables pour toutes les listes, avec le libellé traduit seulement à l'affichage (dans un snippet `quiz-listes.liquid` ou dans les fichiers de langue) :\n- lien : enfant, petit_enfant, neveu_niece, filleul, enfant_proche, adulte, autre ;\n- occasion : 6 codes ;\n- passions : 12 codes, plus le texte libre ;\n- style : berceuse, comptine, pop, pop_rock, rap_enfant, variete, reggae_doux, electro ;\n- voix : feminine, masculine ;\n- ton : tendre, rigolo, epique ;\n- mode : a/b ; chanter : tel/rime ; genre : il/elle/neutre (déjà en code).",
+    "effort": "M",
+    "risque": "Moyen : sans migration, les réponses déjà sauvegardées dans le navigateur ne se recocheraient plus (voir le constat sur la sauvegarde locale)."
+   },
+   {
+    "zone": "POINT CRITIQUE : noms des propriétés de ligne lus par le pipeline",
+    "fichiers": [
+     "theme/assets/quiz.js",
+     "theme/sections/main-cart.liquid",
+     "pipeline/controle_paroles.py",
+     "paroles-ia/outils/espace_paroles.py",
+     "paroles-ia/src/controle.js",
+     "pipeline/page_cadeau.py",
+     "pipeline/email_resend.py",
+     "pipeline/dossier_shopify.py",
+     "pipeline/lien_paroles.py",
+     ".claude/skills/commandes/SKILL.md",
+     ".claude/skills/commandes-cloud/SKILL.md",
+     "boutique/NOTIFICATIONS.md",
+     "pipeline/tests_controle/cas/",
+     "pipeline/tests_cloud/faux_serveurs.py"
+    ],
+    "quoi": "Les propriétés visibles servent à deux choses en même temps : l'affichage pour le client (panier main-cart.liquid l.18-21, paiement, email de confirmation) et les données lues par le pipeline. Elles sont écrites par quiz.js : `lineProperties` (l.794-839), `GIFT_KEYS` (l.841), `giftFields` (l.843-853), `cartAttributes` (l.855-878), options (l.941-946). Clés concernées : « Prénom », « Prononciation », « Âge », « Pour », « Lien », « Occasion », « De la part de », « Mode », « Passions », « Qualités », « Entourage », « Anecdotes », « Message de fin », « À éviter », « Paroles – Couplet 1/Refrain/Couplet 2/Pont », « Chanter », « Auteur des paroles », « Style », « Voix », « Ton », « Photo », « 2e version – souhait », « Cadeau – … », « Pour la chanson de ».\n\nFonctions qui les lisent :\n- controle_paroles.py :\n  - `CLES_QUIZ` (l.648-657), `cle_prop` (l.659), `_reconnues` (l.684), `_choisir_ligne` (l.688-697) ;\n  - `proprietes_en_dict` (l.700-751) : elle repère la ligne de la chanson par la clé « Prénom » (l.714 et l.750). Une clé « Name » donnerait l'erreur « aucune ligne de chanson » ;\n  - `brief_depuis_proprietes` (l.754-767), `Controle._fusionner` (l.1026-1063), `Controle.__init__` (l.964-974).\n- espace_paroles.py : `charger_dossier` (l.104-120) et `construire_brief_ia` (l.123-201). Ce brief part vers le Worker, dont controle.js (l.586) compare l'occasion aux clés françaises de listes.json.\n- page_cadeau.py : `est_anonyme` (l.234-238), `donnees_affichees` (l.241-257), `consignes_resend` (l.963-977), `cmd_corriger_envoi` (l.1046-1131).\n- email_resend.py : `signature_cadeau` (l.762-769) et `zone_du_libelle` (l.255-262).\n- lien_paroles.py l.355 (`commande_id_quiz`).\n- dossier_shopify.py : `attributs` (l.594) et `chansons_de` (l.598-608) ne lisent que `_commande_id`, `_pour` et `_pack`. Elles sont déjà indépendantes de la langue.\n- SKILL Mac §3 (l.215-261) : c'est une table « clé exacte → champ » que Claude applique à la main. Le skill cloud la reprend (l.50, l.94), avec la renonciation (Mac l.258, cloud l.201 et l.410). Le SKILL dit aussi « ne pas modifier » le questionnaire (l.217).\n- Bloc de notification de NOTIFICATIONS.md (l.46-47, l.70-74).\n- quiz.js lui-même : il relit « Cadeau – commande » et les clés « Cadeau – … » dans le panier existant (l.862-874). Si ces clés étaient traduites, un panier commencé en français et fini en anglais mélangerait les deux.\n- Jeux de test : cas de tests_controle en clés françaises, faux_serveurs.py l.91.",
+    "solution": "Clés techniques cachées (préfixe `_`), stables et complètes, plus un résumé visible traduit. La version est portée par chaque ligne (`_v`=2), avec la langue (`_langue` et `_langue_chant`). Un seul lecteur Python v2 transforme les codes en valeurs canoniques françaises, celles qu'attend déjà le reste du pipeline. L'ancien chemin reste en place quand `_v` est absent. Détail dans « architecture_proposee ».",
+    "effort": "M",
+    "risque": "Élevé si c'est mal fait : commande illisible, mode B ignoré, cadeau qui n'est plus anonyme. Faible avec la version par ligne et des cas de test v1, v2 et mixtes."
+   },
+   {
+    "zone": "Cadeau : signature, anonymat, accord « Remercier »",
+    "fichiers": [
+     "theme/assets/quiz.js",
+     "pipeline/page_cadeau.py",
+     "pipeline/email_resend.py",
+     "paroles-ia/outils/espace_paroles.py"
+    ],
+    "quoi": "L'anonymat et la signature sont repérés sur des mots français (quiz.js l.717-729 et l.843-853) :\n- « Anonyme » ;\n- le préfixe « De la part de : » (page_cadeau l.234-238 et l.248-252, email_resend l.762-769, espace_paroles l.127-128) ;\n- l'accord « Oui » (page_cadeau l.257 accepte oui, yes, true ou 1, mais pas « Sí »).\nEn anglais ou en espagnol, « Anonymous » ou « Anónimo » ne seraient pas reconnus. Le nom « De la part de » saisi à l'étape 2 irait alors à l'IA et sur la page, et la personne qui offre pourrait se deviner. Avec « Sí », le bouton « Remercier » disparaîtrait.",
+    "solution": "Ajouter des codes cachés : `_cadeau_signe` = nom|anonyme, `_cadeau_de` = nom, `_cadeau_merci` = oui|non. Le lecteur v2 reconstruit `brief.cadeau` au format actuel (« Anonyme », « De la part de : X », « Oui »/« Non »). page_cadeau, email_resend et espace_paroles ne changent donc pas. Ajouter un cas de test en anglais avec un cadeau anonyme.",
+    "effort": "S",
+    "risque": "Élevé pour la confidentialité du cadeau si on l'oublie."
+   },
+   {
+    "zone": "Date et heure d'envoi du cadeau, fuseau horaire",
+    "fichiers": [
+     "theme/assets/quiz.js",
+     "pipeline/email_resend.py",
+     "pipeline/page_cadeau.py"
+    ],
+    "quoi": "Ce qui marche déjà dans le questionnaire : Europe/Paris n'y est pas en dur. La date et l'heure sont saisies dans le fuseau du navigateur. Elles sont envoyées sous la forme « libellé FR (Fuseau/IANA) – ISO avec décalage » (l.710-715). email_resend lit l'ISO et le fuseau entre parenthèses (`zone_du_libelle` l.255-262), ce qui est correct pour un client à New York.\n\nCe qui reste en français ou à l'heure de Paris :\n- le libellé 'fr-FR' (l.707) et l'aide « à partir du … » (l.392-408) ;\n- `precision_zone` (l.265-267), qui écrit « heure locale, America/… » en français ;\n- les corrections faites par la personne (`page_cadeau.py corriger-envoi --date`), supposées à l'heure de Paris (FUSEAU l.69, `libelle_envoi` l.926-942).\nLe séparateur « – » est réservé : le bloc de notification coupe le texte dessus (`split: ' – '`).",
+    "solution": "Mettre le format machine dans des clés cachées : `_cadeau_quand` (ISO, ou « pret ») et `_cadeau_fuseau` (IANA). Traduire le libellé visible avec Intl dans la langue du site, sans le caractère « – ». Ajouter `--fuseau` à `corriger-envoi`, avec par défaut le fuseau de la commande.",
+    "effort": "S",
+    "risque": "Moyen : une date corrigée pour un client américain et saisie à l'heure de Paris partirait avec 6 à 9 h d'écart."
+   },
+   {
+    "zone": "Case de renonciation au droit de rétractation",
+    "fichiers": [
+     "theme/sections/order-quiz.liquid",
+     "theme/assets/quiz.js",
+     "theme/sections/main-cart.liquid",
+     ".claude/skills/commandes/SKILL.md",
+     ".claude/skills/commandes-cloud/SKILL.md",
+     "boutique/NOTIFICATIONS.md"
+    ],
+    "quoi": "Il y a deux cases, qui écrivent deux attributs différents :\n1. Le questionnaire (étape 7, l.626-632) : case `waiver` non sauvegardée (data-nosave), obligatoire (quiz.js l.515-516). Elle crée l'attribut de commande « Renonciation rétractation » = « Oui – <ISO> » (l.856), puis le client va directement à /checkout.\n2. La page panier (l.60-66) : elle crée « Fourniture immédiate et renonciation au droit de rétractation » = « Acceptée » (réglages l.108-109).\nLe pipeline ne lit que le premier (SKILL l.258, cloud l.201 et l.410). Une commande passée par le panier sans le questionnaire déclenche donc une fausse alerte « renonciation absente ». Le texte de la case est un réglage de section en français (`waiver_label`, quiz l.741, panier l.107). Ni ce texte ni sa langue ne sont enregistrés sur la commande.",
+    "solution": "Utiliser un seul nom d'attribut stable (« Renonciation rétractation ») sur les deux chemins, avec la valeur « Oui – <ISO> – <langue> ». Mettre le texte de la case dans une clé de langue. Les textes EN/ES de la case sont à fournir par la personne. La phrase recopiée dans l'email de confirmation (NOTIFICATIONS.md l.90-92) devra suivre la langue de la commande.",
+    "effort": "S",
+    "risque": "Faible techniquement ; le contenu des textes relève de la personne."
+   },
+   {
+    "zone": "Prix et devises affichés",
+    "fichiers": [
+     "theme/snippets/price.liquid",
+     "theme/sections/order-quiz.liquid",
+     "theme/assets/quiz.js",
+     "theme/sections/main-cart.liquid"
+    ],
+    "quoi": "Pas de prix codés en dur, sauf ceux de secours :\n- price.liquid formate l'EUR et le CHF à la française, quelle que soit la langue (l.29-37 et l.60-87) : « 34,90 € ». C'est parfait en espagnol, inhabituel en anglais (« €34.90 »). Les autres devises passent par les filtres money de Shopify (« $40.90 »).\n- Prix de secours du questionnaire : en EUR/CHF, sinon en centimes USD (l.17-22). Un futur marché en livres afficherait des centimes USD avec le symbole £ (seulement si un produit est introuvable).\n- quiz.js recopie le format à partir d'un exemple produit par Liquid (l.40-43, 53, 121-149). Son seul format de secours est 'fr-FR'.\n- Panier : « clé : valeur », avec l'espace française avant les deux-points (l.21).",
+    "solution": "Dans price.liquid, choisir les séparateurs et la position du symbole selon `request.locale.iso_code`. Prévoir des prix de secours par devise de marché, et un format de secours Intl dans la langue du site. Les prix par marché (fixes ou convertis) se règlent dans Shopify Markets, sur décision de la personne.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Fiche produit et accès au questionnaire",
+    "fichiers": [
+     "theme/sections/main-product.liquid",
+     "theme/sections/offers.liquid",
+     "theme/snippets/link-href.liquid"
+    ],
+    "quoi": "(a) La fiche produit a un vrai bouton « Ajouter au panier » (form 'product', l.32-55). Un pack acheté ainsi n'a aucune propriété : ni prénom ni `_commande_id`.\n- controle_paroles s'arrête (« aucune ligne de chanson ») et `dossier_shopify.chansons_de` ne trouve aucune chanson ;\n- les options (Express…) peuvent être achetées seules.\nSi la boutique est reliée à Meta (catalogue), les pubs et les boutiques Facebook/Instagram mènent à ces fiches, ce qui augmente le risque.\n\n(b) Les boutons des offres pointent vers « /pages/creer?pack=… » (offers l.119, l.155-157). link-href.liquid (l.6-11) n'ajoute pas le préfixe de langue. Depuis /en ou /es, le client arriverait donc sur le questionnaire en français, et paierait en français.",
+    "solution": "Sur la fiche d'un pack, remplacer le formulaire par un bouton « Créer sa chanson » vers `routes.root_url` + `/pages/creer?pack=<slug>` (en gérant le cas root_url = « / »). Sur la fiche d'une option : pas de bouton, ou un renvoi vers le questionnaire. Dans link-href.liquid, préfixer les liens internes qui commencent par « / » avec `routes.root_url` quand celui-ci n'est pas « / ».",
+    "effort": "S",
+    "risque": "Moyen dès aujourd'hui (commandes sans réponses au questionnaire), plus élevé une fois le catalogue Meta relié."
+   },
+   {
+    "zone": "Sauvegarde locale du questionnaire",
+    "fichiers": [
+     "theme/assets/quiz.js"
+    ],
+    "quoi": "Les réponses sont gardées sous la clé 'tadasong:creer:v1', avec le contrôle `s.v !== 1` (l.17, l.254). `applyData` recoche un choix seulement si la valeur est strictement égale (l.234). Si les valeurs deviennent des codes, les réponses d'un visiteur en cours (en français) ne se recochent plus, sans message. Point positif : le stockage est commun à /, /en et /es, donc avec des codes les réponses suivraient un changement de langue.",
+    "solution": "Passer en v2 (clé 'tadasong:creer:v2', `v: 2`), avec une migration dans `load()` des anciennes valeurs françaises vers les codes (table limitée aux 6 listes). Garder `state.id`, sinon une commande déjà dans le panier serait ajoutée en double (submitOrder l.960-963).",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Prénom chanté, prononciation, langue de la chanson",
+    "fichiers": [
+     "theme/sections/order-quiz.liquid",
+     "pipeline/controle_paroles.py",
+     ".claude/skills/commandes/SKILL.md"
+    ],
+    "quoi": "L'aide « Exemple : Maël = ma-èl » (l.227) et la note sur la prononciation (l.736) sont en français. La règle du tiret (« Té-o », SKILL §4) et le style « native French pronunciation » obligatoire (contrôle bloquant `c_style`, l.2393-2400) sont propres au français. Le questionnaire ne transmet aujourd'hui aucune langue : une chanson EN/ES serait soit écrite en français, soit bloquée au contrôle.",
+    "solution": "Transmettre `_langue` (langue du site) et `_langue_chant` (langue de la chanson). Ajouter une question « Langue de la chanson » à l'étape 5 (par défaut : la langue du site), si la personne le souhaite. Donner un exemple de prononciation par langue (EN : « Siobhan = shi-VAWN », ES : « Joaquín = jo-a-KÍN »). Les règles des paroles EN/ES (tiret, style Suno, contrôle) relèvent du chantier « paroles ».",
+    "effort": "S",
+    "risque": "Élevé si `_langue_chant` manque : la routine cloud écrirait en français ou serait bloquée."
+   },
+   {
+    "zone": "Qualités genrées et écriture inclusive",
+    "fichiers": [
+     "theme/sections/order-quiz.liquid",
+     "theme/assets/quiz.js",
+     "pipeline/controle_paroles.py"
+    ],
+    "quoi": "Les 12 qualités existent en 3 formes françaises : masculin, féminin et neutre avec « · » (l.337-340, quiz.js l.263-273). Les libellés de la liste des liens utilisent aussi « · » (« Un·e adulte », « ami·e », « L’enfant d’un·e proche », l.254). En anglais, une seule forme suffit. En espagnol, il faut le masculin et le féminin, et choisir quoi faire pour « Neutre ». Le contrôle des accords compare les paroles aux libellés français (QUALITES l.478-482, l.527, l.2058).",
+    "solution": "Garder les codes (value=\"drole\"…), avec des data-m/f/n par langue tirés des fichiers de langue. Le pipeline reçoit les codes dans `_qualites` ; pour une chanson française, il retrouve la forme accordée grâce à QUALITES.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Email de confirmation (dépendance de la zone emails)",
+    "fichiers": [
+     "boutique/NOTIFICATIONS.md"
+    ],
+    "quoi": "Le bloc « Et maintenant ? » (§1, pas encore installé) est entièrement en français. Il cherche les propriétés par leur nom français (« Cadeau – destinataire/email/envoi le », l.70-74) et l'attribut « Renonciation rétractation » (l.47). Il repère les options en cherchant « express » et « premium » dans le titre de la ligne (l.40-41) : un titre traduit « Exprés » ne contient pas « express ». Le Liquid des notifications Shopify ne peut pas lire du JSON.",
+    "solution": "Utiliser des clés cachées individuelles plutôt qu'un seul JSON (`_cadeau_prenom`, `_cadeau_email`, `_cadeau_quand`, `_pack`, `_option`=express) : le bloc peut alors les lire quelle que soit la langue. Les textes du bloc en 3 langues relèvent de la zone emails.",
+    "effort": "S",
+    "risque": "Moyen : sinon, l'email de confirmation d'un client EN/ES serait incohérent."
+   }
+  ],
+  "architecture_proposee": "Recommandation : des clés techniques cachées, stables et complètes, pour le pipeline, plus un résumé visible traduit pour le client. La version est portée par chaque ligne.\n\n1) TEXTES DU THÈME\n- Fichiers de langue : locales/fr.default.json, en.json et es.json (blocs quiz.*, cart.*, products.*).\n- Liquid : filtre `| t` ; pour quiz.js, un bloc JSON `data-quiz-i18n` et `data-locale`.\n- `<html lang>` dynamique et choix de la langue dans le pied de page.\n- URL /en/… et /es/… : à activer par la personne dans Shopify (Paramètres → Langues, plus Markets). Le plan Basic suffit ; Translate & Adapt (gratuite) ou l'API traduisent les produits et les pages.\n- Les URL du panier et du paiement passent déjà par `routes.*` : /en/cart/add et /en/checkout gardent la langue (order-quiz l.47-51, quiz.js l.954 et l.971).\n\n2) CHOIX = CODES ASCII STABLES\nToutes les listes utilisent des codes (lien, occasion, passions, style, voix, ton, mode, chanter, genre, quand et signature du cadeau). Le libellé traduit ne sert qu'à l'affichage. Sauvegarde locale en v2, avec migration des anciennes valeurs françaises.\n\n3) PROPRIÉTÉS DE LA LIGNE CHANSON (v2)\na) Cachées, stables, jamais traduites, lues par la machine (l'affichage du panier main-cart l.19-20 et le paiement Shopify masquent déjà les clés en `_`) :\n- inchangées : `_commande_id`, `_pack` ;\n- version et langue : `_v`=2, `_langue`, `_langue_chant` ;\n- enfant et occasion : `_prenom`, `_prononciation`, `_age` (nombre), `_genre` (il|elle|neutre), `_lien`, `_occasion`, `_occasion_autre`, `_de_la_part` ;\n- contenu : `_mode` (a|b), `_passions` (codes ou texte libre, séparés par « | »), `_qualites` (codes), `_entourage`, `_anecdotes`, `_message_fin`, `_a_eviter` ;\n- paroles du client : `_p_couplet1`, `_p_refrain`, `_p_couplet2`, `_p_pont`, `_chanter` (tel|rime), `_auteur` ;\n- musique : `_style`, `_voix`, `_ton` ;\n- divers : `_photo`, `_v2_souhait` ;\n- cadeau : `_cadeau` (oui|non), `_cadeau_prenom`, `_cadeau_email`, `_cadeau_message`, `_cadeau_quand` (ISO avec décalage, ou « pret »), `_cadeau_fuseau` (IANA), `_cadeau_signe` (nom|anonyme), `_cadeau_de`, `_cadeau_merci` (oui|non).\nCe sont des clés individuelles, pas un seul JSON, pour que le Liquid des notifications puisse les lire.\nb) Visibles et traduites, uniquement pour le client (panier, paiement, email, compte) : 6 à 10 lignes de résumé dans sa langue (Prénom/Name/Nombre, Occasion, Style · Voix · Ton, Paroles…, Cadeau pour X le …). Les textes longs sont coupés à environ 80 signes. Le pipeline ne les lit jamais : on peut les reformuler ou les traduire sans rien casser. Le doublon reste petit grâce à la coupe ; la limite de taille est à vérifier par un essai.\nc) Lignes d'options : `_pour` (inchangé) et `_option` (express|version2|paroles), plus « Pour la chanson de » traduit et visible.\nd) Attributs de la commande (non affichés au paiement) : clés françaises stables, jamais traduites.\n- « Renonciation rétractation » = « Oui – ISO – langue », avec le même nom depuis la page panier ;\n- « Cadeau – commande » ;\n- les autres « Cadeau – … » restent en secours le temps que le bloc de notification passe aux clés cachées.\n\n4) PIPELINE : UN SEUL LECTEUR\nUne fonction `lire_proprietes_v2()` dans controle_paroles.py, appelée par `proprietes_en_dict` et `brief_depuis_proprietes`.\n- Ligne de la chanson : repérée par `_commande_id` sans `_pour`, comme dossier_shopify.chansons_de, et plus par la clé « Prénom » (l.714 et l.750).\n- Si `_v` ≥ 2 : le lecteur lit les clés `_…` et convertit les codes vers les valeurs canoniques actuelles :\n  - « Il/Elle/Neutre » ;\n  - « J’écris mes paroles » / « On écrit pour vous » ;\n  - « Tel quel » / « Adapter pour la rime » ;\n  - « Un·e adulte… » ;\n  - « Féminine/Masculine » ;\n  - style, ton et occasion → libellés français de la liste ;\n  - qualité → forme accordée de QUALITES ;\n  - `brief.cadeau` au format actuel : « Anonyme » / « De la part de : X », « Oui/Non », envoi_le « libellé (IANA) – ISO » et envoi_iso.\n  Il ajoute aussi `langue` et `langue_chant` au brief.\n- Pour une chanson française, rien ne change donc dans `Controle.__init__`, `c_style`, `c_age_occasion_message`, `c_accords`, `espace_paroles.construire_brief_ia`, le Worker (controle.js, listes.json), `page_cadeau.est_anonyme` / `donnees_affichees`, `email_resend.signature_cadeau` et `zone_du_libelle`.\n- Sans `_v` : chemin actuel inchangé (CLES_QUIZ en français). Les commandes déjà passées et les paniers ouverts avant la bascule restent lisibles. Un panier mixte (une chanson v1, une v2) marche, puisque chaque ligne porte sa version.\n- Une commande CLI (`--brief-depuis-commande`, ou `pipeline/lire_commande.py`) produit les champs du brief. Le SKILL §3, Mac et cloud, dit alors « lancer ce script » au lieu de faire relire les clés par Claude, et sa règle « ne pas modifier » le questionnaire (l.217) est mise à jour.\n- Tests : cas tests_controle v2 FR, v2 EN, v2 ES avec cadeau anonyme, et v1+v2 dans une même commande ; mise à jour de faux_serveurs.py.\n\nAlternative écartée : des clés traduites avec une table de correspondance dans le pipeline. Il faudrait 3 tables de clés plus des tables de valeurs pour 8 listes. Chaque reformulation deviendrait une modification du pipeline, et les pannes seraient silencieuses (« Femenina », « An adult », « Anonymous », clé « Name » introuvable). quiz.js `cartAttributes` mélangerait les langues dans un même panier.\n\n5) ORDRE SANS CASSER LA BOUTIQUE OUVERTE\n(1) Lecteur v2 et tests dans le pipeline (il accepte v1 et v2), SKILL §3 mis à jour.\n(2) quiz.js v2, en français seulement, sur une copie du thème (règle ENVOI-NOTES), avec une commande test si la personne le décide.\n(3) en.json, es.json, traductions et langues publiées par la personne.\n(4) Branchement de `_langue_chant` sur la zone « paroles ».",
+  "decisions_pour_la_personne": [
+   "Langue de la chanson : suit-elle la langue du site, ou ajoute-t-on une question « Langue de la chanson » (FR/EN/ES) dans le questionnaire, par défaut celle du site ?",
+   "Quelles variantes : anglais américain ou britannique ? Espagnol d'Espagne ou d'Amérique latine ? Cela change le vocabulaire des listes (football/soccer…), le format des dates et les marchés visés.",
+   "Marchés et devises pour l'anglais et l'espagnol : Espagne dans le marché Europe (EUR, prix fixes existants) ? États-Unis aux prix USD de base (40.90 / 63.90 / 114.90) ou avec des prix fixes ? Royaume-Uni en GBP fixe ? À trancher avant d'écrire les textes de prix et de délais.",
+   "Format des prix en euros pour les visiteurs anglophones : « €34.90 » (usage anglais) ou « 34,90 € » partout ?",
+   "Option « Neutre » en anglais (they) et en espagnol : la garder ? Avec quel libellé ? Garde-t-on les formes inclusives (« Un·e adulte ») ?",
+   "Textes EN/ES de la case de renonciation, et choix de l'afficher ou non hors UE : à fournir par la personne.",
+   "Solution pour les propriétés : recommandée = clés cachées complètes + résumé visible traduit (versionné par ligne). Alternative = clés traduites + table de correspondance (déconseillée).",
+   "Fiche produit : remplacer « Ajouter au panier » par « Créer sa chanson » (renvoi au questionnaire) et rendre les options impossibles à acheter seules ? Recommandé avant de relier le catalogue Meta.",
+   "Adresse du questionnaire en anglais/espagnol : garder /en/pages/creer, ou traduire l'adresse (/en/pages/create, /es/pages/crear) ?",
+   "Outil de traduction des produits et des pages : Translate & Adapt (appli Shopify gratuite, réglée par la personne) ou API Shopify passée par Claude (gratuit aussi, accès à vérifier) ?",
+   "Mettre à jour la règle du SKILL Mac §3 « ne pas modifier le questionnaire » pour autoriser ce chantier."
+  ],
+  "notes": "Lecture seule respectée : aucun fichier modifié, aucun appel Shopify, aucun email, aucune clé lue.\n\nÀ vérifier avant de coder :\n- Limite de taille des propriétés de ligne : je ne connais pas de limite documentée. À tester avec le mode B (4 × 600 signes) plus des anecdotes, dans le panier puis au paiement.\n- Un réglage de section resté à sa valeur par défaut du schéma (absent de page.creer.json) est-il traduisible avec Translate & Adapt ? Probablement non, d'où la recommandation de clés de langue.\n- La traduction des notifications Shopify, et la variable de langue disponible dans leur Liquid.\n- Si les adresses des produits sont traduites, l'appel `/products/<handle>.js` de quiz.js (l.1210) doit encore fonctionner.\n\nCe qui est déjà prêt :\n- Les URL du panier et du paiement suivent la langue (routes.*, quiz.js l.954 et l.971).\n- Le fuseau du cadeau vient du navigateur, et le pipeline sait déjà le lire.\n- `_commande_id`, `_pour` et `_pack` sont déjà indépendants de la langue (dossier_shopify l.598-608).\n- Les qualités utilisent déjà des codes.\n- Le panier masque déjà les propriétés en `_` (main-cart l.19-20), comme le paiement Shopify.\n\nHors zone mais lié :\n- controle_paroles exige « native French pronunciation » (l.2393-2400) et la règle du tiret : c'est le chantier « paroles ».\n- Les emails Resend affichent « heure de Paris » : c'est le chantier « emails ».\n- L'Atelier reste en français.\n\nFichiers clés : /Users/bilelsayy/Documents/Tadasong/theme/sections/order-quiz.liquid, /Users/bilelsayy/Documents/Tadasong/theme/assets/quiz.js, /Users/bilelsayy/Documents/Tadasong/theme/sections/main-cart.liquid, /Users/bilelsayy/Documents/Tadasong/theme/sections/main-product.liquid, /Users/bilelsayy/Documents/Tadasong/theme/snippets/price.liquid, /Users/bilelsayy/Documents/Tadasong/theme/snippets/link-href.liquid, /Users/bilelsayy/Documents/Tadasong/pipeline/controle_paroles.py, /Users/bilelsayy/Documents/Tadasong/paroles-ia/outils/espace_paroles.py, /Users/bilelsayy/Documents/Tadasong/pipeline/page_cadeau.py, /Users/bilelsayy/Documents/Tadasong/pipeline/email_resend.py, /Users/bilelsayy/Documents/Tadasong/pipeline/dossier_shopify.py, /Users/bilelsayy/Documents/Tadasong/.claude/skills/commandes/SKILL.md, /Users/bilelsayy/Documents/Tadasong/boutique/NOTIFICATIONS.md."
+ },
+ {
+  "constats": [
+   {
+    "zone": "Langue de la commande : où la lire",
+    "fichiers": [
+     "pipeline/controle_paroles.py:648-664 (CLES_QUIZ), 754-767 (brief_depuis_proprietes)",
+     "pipeline/dossier_shopify.py:598-608 (chansons_de)",
+     ".claude/skills/commandes/SKILL.md:144-170 (requête CommandesParEtape), 229-286 (§3 → brief.json)",
+     "paroles-ia/src/atelier/shopify_atelier.js:15-38 (Q_ROUTINE_LIRE, hors zone)",
+     "theme/assets/quiz.js:794-838 (lineProperties)"
+    ],
+    "quoi": "Aucun script, aucune requête et aucun champ de brief.json ne connaît la langue. Ni la requête du connecteur ni celle du pont cloud ne lisent `customerLocale`. Ce champ existe bien sur Order (vérifié dans le schéma, lecture seule ; ex. « en », « es-MX »). Aujourd'hui, tout part donc en français par défaut.",
+    "solution": "Ajouter `langue` (fr|en|es, défaut fr = comportement actuel) et `fuseau` dans brief.json. Source principale : propriétés cachées `_langue` et `_fuseau` posées par quiz.js sur la ligne de la chanson. Les deux requêtes les lisent déjà via customAttributes : aucune requête à changer, aucun redéploiement du Worker. Contrôle croisé possible plus tard : ajouter `customerLocale` à CommandesParEtape et ramener « es-MX » à « es ». Langue absente ou non prise en charge (ex. « de ») : nouveau cas de doute dans le skill cloud §7. Le skill §3 recopie `langue` et `fuseau` dans brief.json, et chaque script les lit à partir de là.",
+    "effort": "S",
+    "risque": "Faible côté pipeline, mais tout le reste en dépend. Il faut aussi modifier quiz.js (zone thème)."
+   },
+   {
+    "zone": "Réponses du questionnaire reconnues sur le texte français",
+    "fichiers": [
+     "pipeline/controle_paroles.py:784-807 (genre_pour, pack_de), 966-972 (mode B = « ecris », « tel », « adapt », « adulte »), 597-606 (clés OCCASIONS), 640-644 (STYLES/TONS), 478-481 (QUALITES), 2411-2420 (voix « femin »/« mascul »)",
+     "pipeline/page_cadeau.py:234-254 (« de la part de », « anonyme », remerciement « oui/yes »)",
+     "pipeline/email_resend.py:762-792 (signature_cadeau, signature_plurielle « et », premiere_personne « nous »)",
+     "theme/assets/quiz.js:687-728, 794-856 (valeurs envoyées)"
+    ],
+    "quoi": "Le pipeline repère le mode B, le genre, le lien adulte, la voix, le style, l'occasion, la signature et l'anonymat à partir des libellés français (« J’écris mes paroles », « Elle », « Un·e adulte », « Anonyme », « De la part de : »…). Si le questionnaire traduit ces valeurs, le contrôle se trompe lourdement. Exemple : « I write my lyrics » serait pris pour le mode A (fausses erreurs passions et âge), « An adult » pour un enfant (âge exigé). La clé `_pour` est déjà prise par les lignes d'options.",
+    "solution": "Le questionnaire envoie, en plus du texte visible, des codes cachés qui ne dépendent pas de la langue : `_mode`=a|b, `_chanter`=tel|rime, `_genre`=il|elle|neutre, `_lien`, `_occasion`, `_style`, `_voix`, `_ton`, `_cadeau_anonyme`, `_remerciement`. Ne pas réutiliser `_pour`. Une seule fonction de lecture (brief_depuis_proprietes) les lit en priorité, avec le texte français en secours. Variante minimale : garder en français les clés et les valeurs de choix dans toutes les langues ; aucun changement pour le pipeline, mais le client EN/ES verra « Prénom », « Pour : Elle », « À éviter » dans son panier et au paiement.",
+    "effort": "M",
+    "risque": "Élevé si on traduit le questionnaire sans cette étape : contrôles faux et pages cadeau signées de travers, sans message d'erreur."
+   },
+   {
+    "zone": "Contrôle des paroles : règles qui bloqueraient toute commande EN/ES (code 1)",
+    "fichiers": [
+     "pipeline/controle_paroles.py:2393-2400 (« native French pronunciation » obligatoire → À CORRIGER)",
+     "pipeline/controle_paroles.py:1346-1348 (prenom.tiret → À CORRIGER)",
+     "pipeline/controle_paroles.py:2080-2096 (âge : unités an/ans/bougie, en_lettres FR → À CORRIGER pour un enfant)",
+     "pipeline/controle_paroles.py:2097-2105 (occasion : mots-clés FR → À CORRIGER)",
+     "pipeline/controle_paroles.py:2108-2131 (message de fin : racine() et STOP français, l.136-153)",
+     "pipeline/controle_paroles.py:1464-1560 (entourage : découpage sur « et/avec », MOTS_NON_NOMS FR → À CORRIGER entourage.absent possible)"
+    ],
+    "quoi": "Sans changement, des paroles anglaises ou espagnoles correctes finissent au code 1 : style sans « native French pronunciation », prénom sans tiret, « six years old » non reconnu, occasion non trouvée. L'email E2 est alors bloqué, et dans le cloud on tombe sur le doute cas 3 à chaque commande.",
+    "solution": "Ajouter un paramètre `langue` à Controle (lu dans brief.json) et des profils de langue. Style : EN sans mention de prononciation obligatoire ; ES avec « native Spanish pronunciation » (+ la variante choisie). prenom.tiret : français seulement. Âge : nombres en lettres EN/ES de 0 à 999 + unités (« years old », « turning », « candles » / « años », « velas »). Mots-clés d'occasion EN/ES. Mots vides (STOP) EN/ES pour le message de fin et l'entourage, plus le découpage sur « and/with » et « y/con ». Le français garde exactement son code actuel.",
+    "effort": "M",
+    "risque": "Moyen : nouvelles listes = risque de faux positifs ou de faux négatifs au début."
+   },
+   {
+    "zone": "Contrôle des paroles : garde-fous impératifs à traduire (jamais ignorables)",
+    "fichiers": [
+     "pipeline/controle_paroles.py:421-439 (SYNONYMES_EVITER), 442-475 (formes_proches, morphologie FR), 1704-1771 (c_a_eviter)",
+     "pipeline/controle_paroles.py:334-390 (MARQUES, MARQUES_MOTS_COURANTS, ARTISTES), 1826-1887 (c_marques)",
+     "pipeline/controle_paroles.py:612-631 (BALISES_FR, INDICATION_RE, REPET_FIN), 1191-1195 (abréviations)"
+    ],
+    "quoi": "« À éviter » ne connaît que les familles de mots françaises (mort/mourir/décès, araignée/mygale, serpent/vipère…). La liste des marques n'a que quelques variantes anglaises (Paw Patrol, Frozen, Rapunzel) : rien en espagnol, et rien de typiquement américain ou latino-américain (Cocomelon, Blippi, Patrulla Canina, Bob Esponja, Pocoyó, El Rey León, La Sirenita, clubs comme Boca ou América). Les balises espagnoles ([Coro], [Estrofa], [Puente]) ne sont pas repérées comme fautives, alors que Suno les chanterait.",
+    "solution": "Listes EN/ES pour les 13 familles « À éviter » (death/muerte, spider/araña, snake/serpiente, wolf/lobo, ghost/fantasma, witch/bruja, monster, illness/hospital, divorce, dark…), avec les pluriels en -s/-es. Une seule liste de marques pour les 3 langues, avec les titres traduits et les personnages US/ES/LatAm. Balises EN mal écrites ou balises ES → À CORRIGER. Abréviations Mr./Mrs./Ms./Sr./Sra. Ces contrôles restent impératifs dans toutes les langues. Relancer ensuite paroles-ia/outils/exporter_listes.py pour le Worker (autre zone).",
+    "effort": "M",
+    "risque": "Élevé : un sujet interdit chanté ou un personnage cité, c'est une retouche et un client mécontent. La relecture du client pendant la fenêtre de 12 h l'atténue, mais pas en express."
+   },
+   {
+    "zone": "Contrôle des paroles : vérifications propres au français (version allégée d'abord)",
+    "fichiers": [
+     "pipeline/controle_paroles.py:1896-2074 (c_accords) + 499-546 (PAIRES, ROLES, ADVERBES)",
+     "pipeline/controle_paroles.py:1596-1645 (c_appellations) + 548-596 (FAMILLES, APPELLATIONS, PARENTE_APPEL)",
+     "pipeline/controle_paroles.py:867-897 (syllabes_mot FR, utilisé par longueur.vers et prenom.tiret)",
+     "pipeline/controle_paroles.py:302-332 (PRENOMS_COURANTS FR, PRENOMS_ANGLAIS), 1363-1381 (question accent / prénom rare)",
+     "pipeline/controle_paroles.py:136-147 (racine FR), 191-300 (nombres en lettres FR pour les suggestions)"
+    ],
+    "quoi": "Les accords il/elle, les surnoms familiaux (Papi/Papy), le comptage des syllabes, les prénoms courants et les racines de mots sont entièrement français. Faire tout cela en anglais et en espagnol, c'est presque réécrire 2 600 lignes.",
+    "solution": "Au début, contrôle allégé : en EN/ES, ces vérifications sortent en « À VÉRIFIER : non contrôlé en anglais/espagnol, relire », jamais en « À CORRIGER ». Claude relit lui-même avec la règle du skill. Plus tard : accords espagnols (pequeño/pequeña, príncipe/princesa, valiente…), pronoms anglais (he/she/they), surnoms EN/ES (Grandma/Nana/Grandpa, Abuela/Yaya/Abuelito), syllabes ES (simple) et EN (approximatif), prénoms courants EN/ES pour la question « prénom rare ». Recommandation : allégé maintenant (compté dans les constats précédents), complet ensuite (effort L).",
+    "effort": "L",
+    "risque": "Moyen : erreurs d'accord en espagnol et surnoms mal orthographiés possibles au début. La fenêtre de 12 h les rattrape."
+   },
+   {
+    "zone": "Contrôle des paroles : phrases envoyées au client écrites en français",
+    "fichiers": [
+     "pipeline/controle_paroles.py:1319 (ligne_prononciation), 1370-1380, 1592, 1626, 1844, 1872, 2021, 2326, 2338, 2371 (self.question / self.info)",
+     "pipeline/lien_paroles.py:378-396 (questions recopiées sur la page « Mes paroles »)",
+     "pipeline/email_resend.py:676-706 (« Le prénom sera chanté… », « Quelques vérifications avant de commencer »)",
+     ".claude/skills/commandes/SKILL.md:358-365 (questions.txt recopié depuis email_e2)"
+    ],
+    "quoi": "Une douzaine de phrases écrites par le contrôle (« Vous avez écrit « Lea » sans accent… », « Nous ne citons ni personnages ni marques… », « Nous avons présenté X comme… ») passent telles quelles en tête de l'email E2 et sur la page « Mes paroles ». Un client anglais ou espagnol recevrait un email à moitié en français.",
+    "solution": "Un dictionnaire de phrases au client par langue et par code (TEXTES_CLIENT[langue][code]), avec email_e2 produit dans la langue de la commande. Les messages internes (À CORRIGER, À VÉRIFIER) restent en français pour la personne. Faire de même dans email_resend.questions() et lien_paroles.questions(). Test : aucun mot français dans email_e2 d'un cas EN/ES.",
+    "effort": "S",
+    "risque": "Moyen : très visible pour le client si c'est oublié."
+   },
+   {
+    "zone": "Emails Resend : modèles",
+    "fichiers": [
+     "pipeline/emails/paroles|paroles-modifiees|tada|cadeau|cadeau-parti (.html et .txt), _base.html, _base.txt",
+     "pipeline/emails/modeles.json (objets et textes d'aperçu)",
+     "pipeline/emails/_base.html:5 (lang=\"fr\")",
+     "pipeline/email_resend.py:1079-1088 (modèles lus sous un nom fixe)"
+    ],
+    "quoi": "Les 6 modèles (×2 formats), les objets et les aperçus sont 100 % français : « Bonjour », « L’équipe Tadasong », tutoiement dans E4, « Ta-da ! » avec espace, « heure de Paris », pied de page. recap.html et recap.txt sont pour la personne : ils restent en français.",
+    "solution": "Créer pipeline/emails/en/ et es/ avec les mêmes noms de fichiers et les mêmes variables ; un modeles.json par langue ; `lang=\"{{ langue }}\"`. construire() lit brief.langue et REFUSE l'envoi (code 1, puis doute dans le cloud) si un modèle manque, sans jamais retomber en silence sur le français. Ajouter un test de parité : mêmes variables et mêmes conditions {% if %} dans les 3 langues. Faire relire les textes EN/ES par un locuteur natif si possible.",
+    "effort": "M",
+    "risque": "Faible techniquement (le moteur refuse déjà toute variable inconnue). Le risque est surtout la qualité du texte."
+   },
+   {
+    "zone": "Emails : textes et grammaire construits en Python",
+    "fichiers": [
+     "pipeline/email_resend.py:111-113 (JOURS/MOIS), 214-229 (heure_fr/date_fr : « 1er », « à 8 h »)",
+     "pipeline/email_resend.py:562-570 (insecables : espaces avant ! ? ; : »)",
+     "pipeline/email_resend.py:612-663 (bloc_paroles : « Les paroles complètes… » l.617, « (même texte que plus haut) » l.627-628)",
+     "pipeline/email_resend.py:708-729 (telechargements), 1034 (« À télécharger sur la page »), 1061, 1077",
+     "pipeline/email_resend.py:762-814 (signature « de la part de », accord a/ont/avons, de() avec élision « d’Anaïs »)",
+     "pipeline/email_resend.py:929-944 (variables_communes : de_prenom, titre passé par typo)"
+    ],
+    "quoi": "Les dates, les blocs HTML, la liste des téléchargements, les accords (« Mamie & Papi t’ont offert ») et l'élision (« la chanson d’Anaïs ») sont fabriqués en français dans le code, hors des modèles.",
+    "solution": "Nouveau module pipeline/langues.py (bibliothèque standard seulement) : dates EN (« Tuesday, December 24 at 8:00 AM ») et ES (« martes 24 de diciembre a las 8:00 »), insécables français seulement, chaînes des blocs par langue. Grammaire EN : « have/has sent you » et possessif « Emma's » (attention aux prénoms en -s). Grammaire ES : « te ha/han regalado », « la canción de Ana » sans élision. Signature reconnue sur « From: » / « De parte de: » (ou via les codes cachés du constat 2). Mettre les variables propres à chaque langue dans le dictionnaire.",
+    "effort": "M",
+    "risque": "Moyen. Une variable oubliée arrête l'envoi (sûr), mais une phrase française codée en dur passerait inaperçue sans le test « aucun mot français »."
+   },
+   {
+    "zone": "Fuseau horaire affiché au client",
+    "fichiers": [
+     "pipeline/email_resend.py:88-90 (PARIS, FUSEAUX_COMME_PARIS), 963, 1014-1022 (heure limite et livraison « heure de Paris »)",
+     "pipeline/lien_paroles.py:135-136 (date_fr + « heure de Paris »), 544-549 (texte_fin_fenetre)",
+     "pipeline/page_cadeau.py:69-71, 925-960 (libelle_envoi, date_claire en français, Europe/Paris)",
+     "theme/assets/quiz.js:701-715 (fuseau du navigateur envoyé seulement pour la date du cadeau)"
+    ],
+    "quoi": "Toutes les heures montrées au client sont en heure de Paris : fin de la fenêtre de 12 h, livraison au plus tard, date du cadeau. Un client aux États-Unis ou au Mexique comprendra mal son délai de réponse.",
+    "solution": "Toujours envoyer la propriété cachée `_fuseau` (Intl), et la recopier dans brief.fuseau. Les dates destinées au client sont calculées dans ce fuseau, avec la mention « (heure de New York) / (New York time) / (hora de Ciudad de México) ». Les dates internes (métachamp fin_fenetre, Atelier, récap) restent en heure de Paris et en français. La règle des 30 jours de Resend ne change pas.",
+    "effort": "S",
+    "risque": "Moyen : délai de 12 h mal compris, donc création tacite contestée."
+   },
+   {
+    "zone": "Typographie et noms de sections (fonctions partagées)",
+    "fichiers": [
+     "pipeline/paroles_pdf.py:45-54 (SECTIONS : Couplet, Refrain, Pont, Final…), 114-123 (typo : « » et espace avant ! ? ;)",
+     "pipeline/email_resend.py:79 et pipeline/page_cadeau.py:50 (importent typo et lire_sections)",
+     "pipeline/page_cadeau.py:74 (TITRES_STROPHES, inutilisé)"
+    ],
+    "quoi": "typo() ajoute une espace avant ! ? ; (« Happy birthday ! ») et met des guillemets « ». lire_sections() nomme les strophes en français. Les deux servent à l'email E2, au PDF et à la page cadeau.",
+    "solution": "Passer à `typo(t, remplacements, langue=\"fr\")` et `lire_sections(texte, langue=\"fr\")`. Noms de sections EN : Verse 1, Pre-Chorus, Chorus, Bridge, Final Chorus, Outro. ES : Estrofa 1, Pre-estribillo, Estribillo, Puente, Estribillo final, Final. En espagnol, garder ¡ ¿ sans espace ; guillemets “ ” en anglais. Avec le défaut \"fr\", les tests actuels ne bougent pas.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "PDF des paroles",
+    "fichiers": [
+     "pipeline/paroles_pdf.py:279 (lang=\"fr\"), 285 (« Une chanson Tadasong »), 287 (« Chanson personnalisée pour »), 451 (dédicace)"
+    ],
+    "quoi": "Les mentions du PDF livré sont en français.",
+    "solution": "Chaînes par langue lues dans brief.langue (ou un argument --langue), plus la typo et les noms de sections du constat précédent. Les polices Bodoni Moda et Figtree ont bien ñ, ¿, ¡ et les accents espagnols. La dédicace est écrite par Claude dans la langue de la commande (règle du skill).",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Pochette",
+    "fichiers": [
+     "pipeline/make_cover.py:36-37 (TITLE et SUB en dur), 133-135",
+     ".claude/skills/commandes/SKILL.md:537",
+     ".claude/skills/commandes-cloud/SKILL.md:271-275"
+    ],
+    "quoi": "Pour chaque pochette, on copie le script et on remplace les constantes à la main ; le sous-titre est « Chanson personnalisée pour X ».",
+    "solution": "Ajouter des arguments `--titre`, `--sous-titre` (ou `--prenom --langue`) : EN « A song made for Emma », ES « Una canción hecha para Emma ». Plus de copie à modifier, ce qui est aussi plus sûr dans le cloud. Les polices Arial Rounded Bold et Nunito couvrent l'espagnol.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Transcription faster-whisper (karaoké et contrôle du MP3)",
+    "fichiers": [
+     "pipeline/transcribe.py:5 (language=\"fr\" forcé)",
+     ".claude/skills/commandes/SKILL.md:541",
+     ".claude/skills/commandes-cloud/SKILL.md:233-262 (transcription + contrôle du MP3 : 60 % des mots, prénom entendu)",
+     "pipeline/build_clip.py:44-47 (norm : enlève les accents, compatible ES)"
+    ],
+    "quoi": "Une chanson anglaise ou espagnole serait transcrite comme du français : karaoké mal calé (build_clip_v2, build_anime) et contrôle du MP3 dans le cloud en échec (moins de 60 % des mots) → doute cas 5 à chaque commande.",
+    "solution": "Ajouter un 3e argument `fr|en|es` (défaut fr), ou lire brief.json du dossier parent ; les deux skills passent la langue. Le modèle « small » déjà téléchargé est multilingue : rien de plus à installer. Le contrôle du MP3 (`[a-z]+` après suppression des accents) marche tel quel en anglais et en espagnol.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Page cadeau privée",
+    "fichiers": [
+     "pipeline/page_cadeau.py:53-55 (TITRE_SEO « Un cadeau t’attend », DESCRIPTION_SEO), 220-228 (paroles_page, sections en français), 426 (url {domaine}/pages/{handle}), 643-645 (métachamps), 863 (vérifie le titre SEO français)",
+     "pipeline/email_resend.py:843-866 (lien_page : enlève la requête, aucun préfixe de langue)",
+     "pipeline/handle_cadeau.py:65-71 (noms de fichiers « -chanson.mp3 », « -paroles.pdf »)"
+    ],
+    "quoi": "Le titre d'onglet et l'aperçu WhatsApp sont en français. Les liens n'ont pas de préfixe de langue, donc le thème s'affichera en français même pour un destinataire anglais ou espagnol.",
+    "solution": "TITRE_SEO et description par langue (et la vérification de la l.863 aussi) ; noms de strophes par langue. Nouveau métachamp de page `tadasong.langue`, lu par la section gift-reveal (sa définition est une mutation Shopify, à faire avec l'accord de la personne). Ou liens préfixés `/en/` et `/es/` (réglage `prefixes` dans config.json), ou les deux. Le handle `cadeau-…` et les noms de fichiers techniques peuvent rester : le nom au téléchargement vient de la page.",
+    "effort": "M",
+    "risque": "Moyen : le destinataire du cadeau verrait une page en français. Les textes de la section relèvent de la zone thème."
+   },
+   {
+    "zone": "Espace paroles (lien privé et IA du Worker)",
+    "fichiers": [
+     "pipeline/lien_paroles.py:528-529 (espace_actif global), 717",
+     "pipeline/email_resend.py:871-902 (lien_espace_paroles), 1348 (envoi refusé sans lien)",
+     "pipeline/emails/config.json (espace_paroles, espace_paroles_lien sans langue, confidentialite_url)",
+     "paroles-ia/outils/espace_paroles.py:123-200 (brief_ia sans langue), paroles-ia/outils/exporter_listes.py",
+     "paroles-ia/src/invite.js:5, 24 (consigne « chansons personnalisées en français », hors zone)"
+    ],
+    "quoi": "L'IA réécrit en français, et le Worker contrôle avec les listes françaises exportées depuis controle_paroles.py. Si on active l'espace paroles pour EN/ES, les retouches sortiront en français ou seront bloquées. Et si le réglage est global, email_resend refuse l'E2 sans lien.",
+    "solution": "Phase 1 : réglage `espace_paroles_langues: [\"fr\"]`. Pour EN/ES : pas de bouton, le client valide en répondant « OK » (les modèles gèrent déjà {% if lien_paroles %}). lien_paroles (code 3) et email_resend (pas de code 1) respectent ce réglage. Ajouter `langues_actives` et `prefixes` à config.json (lien de la page « Mes paroles » et de la politique de confidentialité par langue ; textes EN/ES à fournir par la personne). Phase 2 : `langue` dans brief_ia, consigne et listes par langue côté Worker (autre zone).",
+    "effort": "S",
+    "risque": "Moyen. Effort S pour la phase 1 ; L pour la phase 2, côté Worker."
+   },
+   {
+    "zone": "Skills : règles d'écriture, style Suno, production",
+    "fichiers": [
+     ".claude/skills/commandes/SKILL.md:292-305 (§4 : tiret, « pop française », 8 à 13 syllabes, Pour = Neutre), 328-346 (§5 : styles « French … », native French pronunciation), 229-286 (§3), 537-541 (§8), 660-680 (§10 récap)",
+     ".claude/skills/commandes-cloud/SKILL.md:196-215 (A), 235, 271, 402-419 (§4 envois automatiques), 459-477 (§7 cas de doute)",
+     "CLAUDE.md (règle « Prénoms écrits avec tiret »)"
+    ],
+    "quoi": "Toutes les règles sont écrites pour une chanson française : structure, syllabes, rimes, tiret dans le prénom, tutoiement, styles de base avec « French », exemples tirés de demos.json (en français seulement).",
+    "solution": "Nouvelle section « §4 bis Langues ». EN : vers de 6 à 10 syllabes, rimes AABB ou ABCB, prénom sans tiret par défaut (réécriture phonétique seulement en cas de risque), « you » ; Neutre = « they » ou le prénom. ES : vers d'environ 8 syllabes (± 2), rime assonante acceptée, « tú », accords de genre ; Neutre = tournures sans genre. Tableau des styles par langue, sans « French » en anglais, avec « native Spanish pronunciation » en espagnol. §3 : champs langue et fuseau. §8 : transcription avec la langue, pochette avec arguments. §10 et récap cloud : langue indiquée sur chaque ligne. Claude traduit pour la personne les réponses EN/ES des clients. Cloud : doute « langue non prise en charge ou incohérente » et aperçu relu dans la bonne langue. L'Atelier, le récap et les messages à la personne restent en français.",
+    "effort": "M",
+    "risque": "Moyen : la qualité des paroles EN/ES est le cœur du produit."
+   },
+   {
+    "zone": "Suno : prononciation et styles EN/ES",
+    "fichiers": [
+     ".claude/skills/commandes/SKILL.md:328-346",
+     "pipeline/controle_paroles.py:2375-2438 (c_style), 329-332 (PRENOMS_ANGLAIS)",
+     "assets/demos/demos.json (styles validés : en français seulement)"
+    ],
+    "quoi": "Aucun style EN/ES testé. La règle du tiret et l'alerte « prénom lu à l'anglaise » ne valent que pour le français. En espagnol, Suno peut prendre un accent d'Espagne ou d'Amérique latine selon le style.",
+    "solution": "Avant la première vente, faire 1 essai Suno par langue avec un prénom courant et un prénom rare (1 à 2 téléchargements sur les 20 du mois), puis noter les styles qui marchent dans le skill. Pour l'espagnol, préciser la variante dans le style. Pour une chanson espagnole, la liste des prénoms à risque devient « prénoms anglais ou français lus à l'espagnole ». Clic « Create » toujours fait par la personne.",
+    "effort": "S",
+    "risque": "Moyen : un prénom mal prononcé = retouche gratuite + 1 téléchargement Suno."
+   },
+   {
+    "zone": "Tests",
+    "fichiers": [
+     "pipeline/tests_controle/cas/ (40 cas, tous en français), pipeline/tests_controle/lancer_tests.py",
+     "pipeline/emails/tests/test_email_resend.py (63 tests), test_lien_paroles.py (37)",
+     "pipeline/tests_cloud/ (82 tests)"
+    ],
+    "quoi": "Aucun cas anglais ni espagnol.",
+    "solution": "Garder « fr » par défaut partout, pour que les 222 tests actuels passent sans changement. Ajouter environ 10 cas EN et 10 cas ES au contrôle (marque, À éviter, âge, occasion, mode B, prénom), un test de parité des modèles d'email, un test « aucun mot français dans un email EN/ES », et un test cloud de bout en bout en espagnol avec le faux Resend.",
+    "effort": "M",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Récap, Atelier, outils internes (restent en français)",
+    "fichiers": [
+     "pipeline/recap_resend.py, pipeline/emails/recap.html|txt",
+     "pipeline/dossier_shopify.py (vitrine, Atelier)",
+     "pipeline/credits_higgsfield.py"
+    ],
+    "quoi": "Ces outils sont pour la personne : ils restent en français. En revanche, rien n'y indique aujourd'hui la langue d'une commande.",
+    "solution": "Ajouter la langue sur la ligne de récap et dans le texte Suno affiché par l'Atelier (« EN – à coller dans Suno »), pour que la personne sache en quelle langue partent les paroles et les emails. Rien d'autre à traduire.",
+    "effort": "S",
+    "risque": "Faible."
+   }
+  ],
+  "architecture_proposee": "Principe : une langue par chanson, notée une fois dans brief.json (`langue` = fr|en|es, `fuseau` = fuseau du client). Défaut « fr » partout, pour que le chemin français actuel et ses 222 tests restent identiques.\n\n1) ENTRÉE. Le questionnaire pose sur la ligne de la chanson des propriétés cachées : `_langue` (langue du site, ou choix explicite), `_fuseau`, et des codes de choix qui ne dépendent pas de la langue (`_mode`, `_chanter`, `_genre`, `_lien`, `_occasion`, `_style`, `_voix`, `_ton`, `_cadeau_anonyme`, `_remerciement`). Le pipeline les lit en priorité, avec le texte français en secours. Les requêtes du connecteur et du pont lisent déjà les customAttributes : aucune requête à changer, aucun redéploiement du Worker. `customerLocale` (champ Order, vérifié dans le schéma) sert de contrôle croisé plus tard. Langue inconnue ou incohérente : doute.\n\n2) DONNÉES DE LANGUE. Nouveau module `pipeline/langues.py` (bibliothèque standard, comme le reste) qui regroupe, par langue :\n- dates et heures ;\n- typographie (typo, insécables français seulement) ;\n- noms des sections ;\n- nombres en lettres (0 à 999) ;\n- unités d'âge, mots-clés d'occasion, mots vides ;\n- familles « À éviter », surnoms familiaux, marques en plus ;\n- mention de prononciation exigée dans style.txt ;\n- phrases au client du contrôle ;\n- chaînes des blocs d'email ;\n- grammaire de signature (a/ont → has/have → ha/han) ;\n- titre et description SEO de la page cadeau, chaînes du PDF, sous-titre de la pochette.\ncontrole_paroles.py, email_resend.py, paroles_pdf.py, page_cadeau.py, lien_paroles.py et make_cover.py lisent tous ce module.\n\n3) CONTRÔLE. `Controle(..., langue)`. Le français est inchangé. En EN/ES, contrôle « allégé » dès le départ :\n- tout ce qui ne dépend pas de la langue est gardé tel quel (unicode, balises, parenthèses, chiffres, symboles, prénom présent et bien écrit, fréquence, refrain, longueur, titre, mode « tel quel ») ;\n- les garde-fous impératifs ont des listes par langue (À éviter, marques, balises) ;\n- âge, occasion, message de fin et style suivent la langue ;\n- accords, surnoms, syllabes et prénoms courants sortent seulement en « À VÉRIFIER : non contrôlé en EN/ES » ;\n- `email_e2` est produit dans la langue du client ; les messages internes restent en français.\nContrôle complet en phase 2.\n\n4) EMAILS. `pipeline/emails/{fr,en,es}/` avec les mêmes noms de fichiers, les mêmes variables et un modeles.json par langue. construire() choisit le dossier d'après brief.langue et refuse s'il manque un modèle (jamais de repli vers le français). Dates dans le fuseau du client. recap reste en français.\n\n5) LIENS ET PAGES. config.json : `langues_actives`, `prefixes` {fr:\"\", en:\"/en\", es:\"/es\"}, `espace_paroles_langues: [\"fr\"]` en phase 1 (EN/ES : validation par « OK » par email, sans bouton), lien de confidentialité par langue. Page cadeau : métachamp `tadasong.langue` + liens préfixés.\n\n6) PRODUCTION. transcribe.py prend la langue ; make_cover.py prend des arguments ; paroles_pdf.py et page_cadeau.py lisent brief.langue ; build_clip_v2 et build_anime n'ont rien à changer (normalisation et polices compatibles).\n\n7) SKILLS. Section « Langues » (règles d'écriture EN/ES, styles Suno par langue, prénoms, Neutre), langue indiquée dans le récap et dans l'Atelier, traduction des réponses clients pour la personne, nouveaux cas de doute dans le cloud.\n\nORDRE CONSEILLÉ :\n- Phase 1, pour vendre en EN/ES vite et sans risque (≈ 5 à 7 jours de travail Claude) : 1 → 2 → contrôle allégé → emails → typo, dates, fuseau → transcription, pochette, PDF, page cadeau → skills → tests.\n- Phase 2 (≈ 4 à 6 jours) : espace paroles IA multilingue (Worker, consigne, listes), contrôle complet (accords espagnols, surnoms, syllabes).",
+  "decisions_pour_la_personne": [
+   "Langue de la chanson : toujours celle du site au moment du questionnaire, ou un choix « Langue de la chanson » dans le questionnaire (ex. parent français qui offre une chanson en espagnol à sa grand-mère) ? Dans ce cas, les emails à l'acheteur sont-ils dans sa langue et l'email cadeau + la page dans la langue de la chanson ?",
+   "Espagnol d'Espagne ou d'Amérique latine (vocabulaire, « vosotros/ustedes », accent dans Suno), ou neutre ? Anglais américain ou britannique (orthographe, Mom/Mum) ?",
+   "Panier et paiement : garder les réponses du questionnaire en français pour tous les clients (le plus simple pour le pipeline, mais un client EN/ES lit « Prénom », « Pour : Elle ») ou les traduire, avec des codes cachés lus par le pipeline (recommandé) ?",
+   "Contrôle des paroles en anglais et espagnol : version allégée dès maintenant (risque accepté, rattrapé par la relecture du client pendant 12 h) ou contrôle complet avant la première vente EN/ES ?",
+   "Routine cloud : les emails de paroles EN/ES partent-ils automatiquement comme en français, ou passent-ils par un accord dans l'Atelier pendant les premières semaines ?",
+   "Express 24 h en anglais et en espagnol dès le départ ? Il n'y a alors pas de relecture par le client avant Suno, avec un contrôle allégé.",
+   "Espace paroles avec IA : réservé au français au début (en EN/ES, validation par réponse « OK » à l'email), ou attendre que le Worker soit multilingue ?",
+   "Heures affichées aux clients : heure de Paris pour tout le monde, ou heure locale du client (recommandé pour les clients hors d'Europe) ?",
+   "Règle du prénom avec tiret (CLAUDE.md) : la limiter au français ? En anglais et espagnol, le prénom serait sans tiret par défaut, avec une écriture phonétique seulement en cas de risque.",
+   "D'accord pour 1 essai Suno par langue avant la première vente (1 à 2 téléchargements sur les 20 du mois) pour valider les styles et la prononciation des prénoms ?",
+   "Textes légaux et politique de confidentialité en anglais et en espagnol : à fournir par la personne.",
+   "Réponses des clients en anglais ou en espagnol sur bonjour@ : Claude les traduit quand tu les colles (Mac) ou les notes dans l'Atelier (cloud). Ça te convient ?"
+  ],
+  "notes": "Repérage fait en lecture seule : aucun fichier modifié, aucune mutation, aucun déploiement, aucun email, aucune clé lue. Seule interrogation de Shopify : la lecture du schéma GraphQL (type Order), qui confirme que `customerLocale` existe (« en », « fr-CA », « es-MX »). Aucune donnée de la boutique n'a été lue.\n\nBarème des efforts : S < ½ journée, M ½ à 2 jours, L 2 à 4 jours, XL > 4 jours (travail Claude, tests compris).\n\nTrois points bloquants si rien n'est fait :\n1. transcribe.py force le français (l.5) : karaoké faux et contrôle du MP3 cloud en échec.\n2. controle_paroles.py met à coup sûr toute commande EN/ES au code 1 : « native French pronunciation » obligatoire (l.2393), tiret obligatoire (l.1347), âge et occasion cherchés en français (l.2086-2105). Donc aucun email E2 ne part.\n3. Si le questionnaire traduit ses valeurs, le mode B, le genre, l'adulte et l'anonymat ne sont plus reconnus (l.784-807, 968-972 ; email_resend l.762-792 ; page_cadeau l.234-254).\n\nLiens avec d'autres zones, à coordonner :\n- theme/assets/quiz.js : `_langue`, `_fuseau` et codes cachés ;\n- section gift-reveal et page « Mes paroles » : textes traduits, métachamp `tadasong.langue` ;\n- paroles-ia : invite.js écrit « en français » ; controle.js et listes.json sont le miroir de controle_paroles.py via exporter_listes.py, donc toute nouvelle liste doit y être exportée puis le Worker redéployé ;\n- notifications Shopify et Flow.\n\nUn `_pour` existe déjà (lien option → chanson) : ne pas l'utiliser pour le genre.\n\nTADASONG.md §2 (« US en anglais en 2027 ») n'est plus à jour avec cette décision : à mettre à jour plus tard, pas dans ce repérage.\n\nRien n'est à traduire dans build_clip_v2.py, build_anime.py, controle_clip.py, staged_upload.py et credits_higgsfield.py."
+ },
+ {
+  "constats": [
+   {
+    "zone": "Données : langue absente de toute la chaîne",
+    "fichiers": [
+     "paroles-ia/outils/espace_paroles.py:123-201 (construire_brief_ia)",
+     "paroles-ia/outils/espace_paroles.py:204-225 (chanson_initiale)",
+     "paroles-ia/src/etat.js:3-15 (format du métachamp)",
+     "paroles-ia/src/invite.js:74-76 (CHAMPS_BRIEF)",
+     "paroles-ia/src/shopify.js:9-20 (lecture de la commande)"
+    ],
+    "quoi": "Aucun champ de langue n'existe, ni dans le métachamp tadasong.paroles, ni dans brief_ia ou regles, ni dans ce que lit le Worker. Tout le code suppose le français.",
+    "solution": "Ajouter brief_ia.langue et regles.langue (langue de la chanson : fr, en ou es), et chanson.langue_client (langue des messages). Les faire écrire par espace_paroles.py à partir d'une propriété cachée du questionnaire (_langue). Order.customerLocale de Shopify peut servir de secours, mais son existence est à vérifier dans l'API. Valeur par défaut « fr » pour les commandes déjà en cours. Passer regles.controle_version de 2 à 3.",
+    "effort": "M",
+    "risque": "Une commande ancienne sans ce champ doit continuer à marcher : le défaut « fr » est obligatoire partout (Worker, page, Python)."
+   },
+   {
+    "zone": "Invite de l'IA (prompt)",
+    "fichiers": [
+     "paroles-ia/src/invite.js:5 (« chansons personnalisées en français »)",
+     "paroles-ia/src/invite.js:20 (« six ans », anglicismes)",
+     "paroles-ia/src/invite.js:24 (« pop française », 8 à 13 syllabes)",
+     "paroles-ia/src/invite.js:26 (Neutre : adjectifs épicènes français)",
+     "paroles-ia/src/invite.js:28 (exemples Raiponce, Pat'Patrouille)",
+     "paroles-ia/src/invite.js:38 et :40 (« en le vouvoyant »)",
+     "paroles-ia/src/invite.js:79-97 (messageUtilisateur)"
+    ],
+    "quoi": "L'invite système est écrite pour des chansons en français uniquement : style de pop française, syllabes françaises, accords il/elle, vouvoiement, exemples de noms français. Rien n'indique à l'IA dans quelle langue écrire les paroles, le résumé ou la question au client.",
+    "solution": "Garder les consignes communes en français (format Suno, sécurité, décisions JSON : Claude les comprend très bien). Sortir les règles propres à chaque langue dans un bloc fr, en ou es ajouté selon la langue. Envoyer <langue_paroles> et <langue_client> dans le message utilisateur. Le résumé et la question sont écrits dans la langue du client. Les ecarts_questionnaire restent toujours en français, car la routine et la personne les lisent. En espagnol, autoriser ¡ ¿ et définir le « neutre » (tú + adjectifs invariables : valiente, genial, especial).",
+    "effort": "M",
+    "risque": "La qualité des paroles en anglais et en espagnol est à valider par quelques essais réels (quelques centimes chacun). L'invite grossit d'environ 200 à 400 jetons."
+   },
+   {
+    "zone": "Sécurité : gros mots (CRITIQUE, faux positifs)",
+    "fichiers": [
+     "paroles-ia/src/securite.json:3-12 (gros_mots : « con », « cons », « bite »)",
+     "paroles-ia/src/controle.js:654-661 (règle grossierete)",
+     "paroles-ia/src/controle.js:821-832 (texteClientSur)",
+     "paroles-ia/src/index.js:391 et :411 (textes de repli en français)"
+    ],
+    "quoi": "Vérifié en mémoire sur des paroles fictives. « con » veut dire « avec » en espagnol : toute version espagnole qui le contient est bloquée en grossierete, donc chaque retouche part à l'équipe. « bite » (« bouchée » en anglais) bloque l'anglais de la même façon. texteClientSur refuse aussi tout résumé ou question de l'IA contenant ces mots : le client reçoit alors « Voici la nouvelle version de vos paroles. » en français.",
+    "solution": "Organiser securite.json en listes par langue {fr, en, es}, appliquées selon la langue du texte : langue_paroles pour les paroles, langue_client pour les textes au client. Ne jamais fusionner les listes. En espagnol, attention aux sens qui changent selon le pays (coger, concha, polla, bicho).",
+    "effort": "S",
+    "risque": "Une liste mal faite peut bloquer à tort ou laisser passer un mot. Les listes en anglais et en espagnol sont à faire relire."
+   },
+   {
+    "zone": "Sécurité : hameçonnage, consignes, adresses épelées",
+    "fichiers": [
+     "paroles-ia/src/securite.json:14-24 (adresse_epelee, hameconnage, consignes)",
+     "paroles-ia/src/controle.js:821-840 (texteClientSur, ecartSur)"
+    ],
+    "quoi": "Ces listes sont seulement en français. Vérifié : « Please click here to confirm your payment » et « haga clic y llame al banco » passent texteClientSur. « arroba » et « punto com » ne sont pas repérés.",
+    "solution": "Ajouter les mots anglais (payment, card, password, bank, refund, click, call, gift card) et espagnols (pago, tarjeta, contraseña, banco, reembolso, haga clic, pulse, llame, arroba, punto com, punto es, punto mx). Compléter aussi les consignes en anglais et en espagnol (refund, cancel, order, reembolso, cancelar, pedido, instrucciones).",
+    "effort": "S",
+    "risque": "Faible (c'est une protection en plus)."
+   },
+   {
+    "zone": "Contrôle : âge, occasion, longueur (CRITIQUE, faux positifs)",
+    "fichiers": [
+     "paroles-ia/src/controle.js:568-584 (âge : nombres en lettres français, unités an/ans/bougies)",
+     "paroles-ia/src/texte.js:129-172 (enLettres, ordinal en français)",
+     "paroles-ia/src/controle.js:585-592 + listes.json « occasions » (mots-clés français)",
+     "paroles-ia/src/controle.js:617-621 (longueur.ecart, mots « structurels » français ligne 619)"
+    ],
+    "quoi": "Vérifié : en espagnol (« Seis años ») comme en anglais (« six years »), la règle « age » bloque toujours. Si le questionnaire stocke « Anniversaire », « feliz cumpleaños » ne compte pas et la règle « occasion » bloque. « make it shorter » n'est pas reconnu comme une demande de raccourcir : longueur.ecart bloque. Résultat : chaque retouche en anglais ou en espagnol coûte 2 appels IA, puis la demande passe à la main.",
+    "solution": "Phase 1 (rapide) : si la langue n'est pas fr, ces règles deviennent de simples avertissements. Le contrôle Python complet reste le juge final avant Suno. Phase 2 : nombres en lettres en anglais et en espagnol, unités (years old, turns ; años, cumple), mots d'occasion et mots « structurels » en anglais et en espagnol. Les écrire dans pipeline/controle_paroles.py (source unique), puis les exporter vers listes.json (outils/exporter_listes.py).",
+    "effort": "M",
+    "risque": "Sans la phase 1, l'IA en anglais et en espagnol ne sert presque à rien et coûte le double. La phase 2 doit garder la parité avec le Python."
+   },
+   {
+    "zone": "Contrôle : règles françaises muettes en anglais et en espagnol (protection perdue)",
+    "fichiers": [
+     "paroles-ia/src/controle.js:565 et :705-817 (accords : lexique français)",
+     "paroles-ia/src/controle.js:54 et :486-502 (proche inventé : liste PROCHES française)",
+     "paroles-ia/src/controle.js:472-484 (appellations Papi/Papy)",
+     "paroles-ia/src/controle.js:110-185 (« À éviter » : formes et synonymes français)",
+     "paroles-ia/src/controle.js:358-359 (abréviations françaises)",
+     "paroles-ia/src/controle.js:341-344 (suggestion « sept » pour un texte anglais)",
+     "paroles-ia/outils/espace_paroles.py:131-147 (Entourage et appellations analysés en français)"
+    ],
+    "quoi": "Ces règles ne bloquent rien à tort, mais elles ne protègent plus. « Aunt Julie » ou « tía Julia » inventée ne sont pas vues. L'accord de genre espagnol (campeón/campeona) n'est pas vérifié. Grandma, Nana, Abuela, Yaya sont inconnus. Mr., Mrs., Sr., Sra. ne sont pas repérés. Point à tester : des mots anglais identiques au lexique français (champion, prince, grand) peuvent déclencher l'accord si Pour = Elle.",
+    "solution": "Ajouter dans le Python les listes anglaises et espagnoles : familles, appellations, synonymes « À éviter », lexique de genre espagnol, abréviations. Rendre la découpe de l'Entourage multilingue (espace_paroles.py s'appuie sur ctrl.analyser_entourage). Écrire des messages de contrôle neutres, sans exemple français, pour l'IA.",
+    "effort": "L",
+    "risque": "Moyen : c'est un gros travail de listes. On peut le faire après la phase 1, puisque le contrôle Python final relit tout avant Suno."
+   },
+   {
+    "zone": "Contrôle : syllabes et tiret du prénom",
+    "fichiers": [
+     "paroles-ia/src/texte.js:214 (VOY sans á í ó ú)",
+     "paroles-ia/src/controle.js:429 (prenom.tiret, règle bloquante)",
+     "pipeline/controle_paroles.py:867-870 (même liste VOY)"
+    ],
+    "quoi": "Vérifié : « Sofía » et « Lucía » comptent 2 syllabes au lieu de 3, « Ángel » 1 au lieu de 2. Le tiret obligatoire et le contrôle de prononciation se trompent donc pour les prénoms espagnols accentués.",
+    "solution": "Ajouter á í ó ú aux voyelles, avec la règle « í/ú accentués = hiatus », dans les DEUX fichiers en même temps, plus un cas de parité.",
+    "effort": "S",
+    "risque": "La parité casse si un seul des deux fichiers est modifié (le test le verra)."
+   },
+   {
+    "zone": "Contrôle : marques et personnages",
+    "fichiers": [
+     "paroles-ia/src/listes.json « marques » (généré depuis pipeline/controle_paroles.py)"
+    ],
+    "quoi": "Vérifié : « Patrulla Canina », « Bob Esponja », « La Sirenita », « Pocoyó » ne sont pas détectés (« Rapunzel » l'est). D'autres titres anglais et espagnols manquent sûrement (Cenicienta, Blancanieves, El Rey León, Snow White…).",
+    "solution": "Ajouter les variantes anglaises et espagnoles dans MARQUES du Python, puis relancer l'export.",
+    "effort": "S",
+    "risque": "Faible."
+   },
+   {
+    "zone": "Worker : affichage des paroles (libellés et typographie)",
+    "fichiers": [
+     "paroles-ia/src/etat.js:61-70 (SECTIONS : Couplet, Refrain, Pré-refrain, Pont, Dernier refrain, Final)",
+     "paroles-ia/src/etat.js:73-81 (typo, ligne 79 : espace avant ! ? ;)"
+    ],
+    "quoi": "Vérifié : typo() produit « Happy birthday ! » et « ¡Feliz cumpleaños, Mateo ! ¿Listo ? ». Les titres de section montrés au client sont en français.",
+    "solution": "Passer la langue à typo et à sectionsAffichage : typographie française seulement en fr, libellés localisés (Verse, Chorus, Bridge… ; Estrofa, Estribillo, Puente…). Ajouter aussi un champ `type` de section pour que la page puisse localiser elle-même.",
+    "effort": "S",
+    "risque": "Faible. Le test worker.test.js:166 reste valable en fr."
+   },
+   {
+    "zone": "Worker : messages au client",
+    "fichiers": [
+     "paroles-ia/src/index.js:23-49 (ERREURS, 26 textes)",
+     "paroles-ia/src/index.js:51-65 (MESSAGES, pluriel « retouche(s) » à la française)",
+     "paroles-ia/src/index.js:391, :411, :516 (textes de repli)",
+     "paroles-ia/src/etat.js:159-173 (MESSAGES, LANCEMENT ; « 9 h ou 19 h » ligne 162)",
+     "paroles-ia/src/etat.js:183-198 (textes du fil)"
+    ],
+    "quoi": "Environ 45 textes montrés au client sont en français dans le code. Certains sont copiés dans le métachamp au moment de l'écriture (demandes[].reponse). Les heures de passage de Paris sont écrites en dur.",
+    "solution": "Créer un module src/i18n.js {fr, en, es} avec Intl.PluralRules. Langue = chanson.langue_client (défaut fr). Avant la lecture de la commande (lien invalide, débit), utiliser l'en-tête Accept-Language que la page envoie (request.locale). En anglais et en espagnol, remplacer « 9 h ou 19 h » par « au prochain passage du studio ». Le journal (ligne, nomChanson, courtParis) et les messages destinés à l'IA restent en français.",
+    "effort": "M",
+    "risque": "Faible. Les textes déjà enregistrés pour les commandes en cours restent en français, ce qui est cohérent."
+   },
+   {
+    "zone": "Page « Mes paroles » (thème)",
+    "fichiers": [
+     "theme/sections/lyrics-review.liquid:192-238 (textes = valeurs par défaut du schéma)",
+     "theme/templates/page.paroles.json (n'enregistre que worker_url et contact_email)",
+     "theme/sections/lyrics-review.liquid:73, :79-80, :134, :141-142 (français écrit en dur)",
+     "theme/assets/paroles.js:56-103 (objet DEF, environ 45 textes)",
+     "theme/assets/paroles.js:364, :384, :417, :510, :533, :561, :855 (« Modifié : », « Paroles, version », « (même texte que plus haut) », « Version », « vers modifiés »)",
+     "theme/assets/paroles.js:976-1012 (démo de l'éditeur)",
+     "theme/locales/fr.default.json (aucune clé « paroles »)",
+     "theme/layout/theme.liquid:2 (<html lang=\"fr\"> en dur)"
+    ],
+    "quoi": "Tous les textes de la page sont en français. Ceux des réglages viennent des valeurs par défaut du schéma : ils ne sont pas enregistrés dans le modèle JSON, donc Translate & Adapt n'aurait a priori rien à traduire. Les autres textes sont écrits en dur dans le JS.",
+    "solution": "Créer des clés paroles.* dans theme/locales/fr.default.json, en.json et es.json. La section construit son objet \"t\" avec `| t`, et passe \"lang\": request.locale.iso_code dans la config. paroles.js garde DEF en français comme secours et lit tous les textes depuis la config. Les textes restent modifiables par la personne, langue par langue, dans « Modifier le contenu par défaut du thème ». theme.liquid : lang={{ request.locale.iso_code }}.",
+    "effort": "M",
+    "risque": "En français, le rendu doit rester identique à la maquette : à vérifier avec une capture avant/après."
+   },
+   {
+    "zone": "Page : bugs de langue dans paroles.js",
+    "fichiers": [
+     "theme/assets/paroles.js:157-172 (élision, fill)",
+     "theme/assets/paroles.js:173-185 (fmtDate : fr-FR, « 1er », « à », « h », « (heure de Paris) »)",
+     "theme/assets/paroles.js:612 (setTitle)"
+    ],
+    "quoi": "elision() transformerait le titre espagnol « …canción de {prenom} » en « canción d’Adam ». Les dates sont toujours en français, à l'heure de Paris.",
+    "solution": "N'appliquer l'élision qu'en fr. Formater les dates avec Intl selon la langue (en-US ou en-GB, es-ES ou es-MX). Fuseau à choisir : Paris avec « (Paris time) » ou fuseau du navigateur avec abréviation (timeZoneName: 'short').",
+    "effort": "S",
+    "risque": "Un client hors d'Europe peut se tromper d'heure limite si le fuseau n'est pas clair."
+   },
+   {
+    "zone": "Lien de l'email et origine (dépendance avec le pipeline)",
+    "fichiers": [
+     "pipeline/lien_paroles.py:668 (espace_paroles_lien = tadasong.com/pages/mes-paroles#c=)",
+     "pipeline/lien_paroles.py:378-393 (questions en français affichées sur la page)",
+     "paroles-ia/wrangler.toml (ORIGINES)"
+    ],
+    "quoi": "Le lien de l'email n'a pas de préfixe de langue, donc la page s'ouvrirait en français. Les questions de vérification (« Le prénom sera chanté… ») sont écrites en français par le pipeline puis affichées telles quelles par la page.",
+    "solution": "Lien /en/pages/mes-paroles#c=… ou /es/… selon langue_client, sans traduire le handle « mes-paroles ». Questions dans la langue du client. ORIGINES ne change pas avec des sous-dossiers de tadasong.com ; il faut le compléter si d'autres domaines sont utilisés.",
+    "effort": "S",
+    "risque": "Un mauvais préfixe donne une page dans la mauvaise langue (le jeton après # n'est pas touché)."
+   },
+   {
+    "zone": "Atelier (reste en français) : support des paroles anglaises et espagnoles",
+    "fichiers": [
+     "paroles-ia/src/atelier/page.js:349-356 (h() avec textContent)",
+     "paroles-ia/src/atelier/page.js:682-704 (copier, cadre)",
+     "paroles-ia/src/atelier/page.js:705-727 (vueSuno)",
+     "paroles-ia/src/atelier/page.js:249-258 (nomRessemble, mots vides ligne 254)"
+    ],
+    "quoi": "L'Atelier fonctionne déjà avec des paroles en anglais et en espagnol. Les textes sont affichés tels quels (textContent) et copiés vers Suno sans filtre (presse-papiers, UTF-8) : ñ ¿ ¡ passent. Il manque seulement une indication de langue : la personne ne voit pas que la chanson doit être chantée en anglais ou en espagnol. La liste des mots vides de nomRessemble n'a pas les mots espagnols (sans conséquence).",
+    "solution": "Afficher une pastille « Langue : anglais / espagnol » sur la carte et dans la vue Suno. Pour cela, la routine écrit chansons[].langue dans tadasong.routine. On peut aussi ajouter los/las/del/con/una/para à la liste des mots vides.",
+    "effort": "S",
+    "risque": "Nul."
+   },
+   {
+    "zone": "Tests et parité avec controle_paroles.py",
+    "fichiers": [
+     "paroles-ia/tests/parite.test.js:14-25 et :32 (40 cas, tous en français)",
+     "paroles-ia/tests/parite_python.py",
+     "paroles-ia/tests/worker.test.js:202, :217 (assertions en français)",
+     "paroles-ia/tests/parite.test.js:49-56 (temps de calcul < 5 ms)",
+     "paroles-ia/src/index.js:639-698 et controle.js:851-868 (préchauffage en français seulement)"
+    ],
+    "quoi": "La parité Python/JS n'est vérifiée que sur des cas en français. Aucun test ne couvre l'anglais ni l'espagnol. Le préchauffage, qui garde le Worker sous les 10 ms de calcul de l'offre gratuite, ne compile que des chemins français.",
+    "solution": "Garder fr par défaut, ce qui ne casse aucun test existant. Ajouter des cas fictifs dans pipeline/tests_controle/cas/ (par exemple 41_en_anniversaire, 42_es_cumpleanos, 43_es_neutro, 44_es_con_rex). Ajouter des tests i18n du Worker (messages, libellés, typographie), un test de l'invite avec le bloc de langue, et faire passer le test de temps de calcul dans les 3 langues. Ajouter des échantillons anglais et espagnols au préchauffage.",
+    "effort": "M",
+    "risque": "Si le Python n'est pas mis à jour en même temps, le test de parité échoue. C'est le garde-fou voulu."
+   },
+   {
+    "zone": "Coût de l'IA",
+    "fichiers": [
+     "paroles-ia/src/ia.js:13-14 et :98 (modèle, max_tokens 3000, prix)",
+     "paroles-ia/wrangler.toml (APPELS_IA_MAX = 8)",
+     "paroles-ia/src/invite.js:5-43 (environ 6 800 signes, environ 1 900 jetons)"
+    ],
+    "quoi": "Le coût par appel reste quasi le même : environ 0,0005 $ de plus pour 200 à 400 jetons d'invite supplémentaires, et l'anglais prend un peu moins de jetons que le français. Le plafond par chanson ne change pas (8 appels, environ 0,30 $ au pire). Le vrai risque de coût, ce sont les faux positifs du contrôle : 2 appels par retouche puis reprise à la main.",
+    "solution": "Corriger d'abord les faux positifs (gros mots par langue, âge, occasion, longueur). Pas besoin de cache d'invite ni de changer de modèle.",
+    "effort": "S",
+    "risque": "Faible une fois les faux positifs corrigés."
+   }
+  ],
+  "architecture_proposee": "On distingue deux langues par chanson. « langue_paroles » sert à l'IA et au contrôle. « langue_client » sert aux messages, à la page et aux emails. Les deux sont écrites une seule fois, par espace_paroles.py, dans le métachamp tadasong.paroles : brief_ia.langue, regles.langue, chanson.langue_client. Elles viennent d'une propriété cachée du questionnaire, et « fr » est la valeur par défaut partout.\n\nWorker :\n- src/i18n.js : dictionnaires fr/en/es des textes au client (ERREURS, MESSAGES, LANCEMENT, fil, libellés de section) et pluriels avec Intl.PluralRules. Le journal et tout ce qui est destiné à l'IA restent en français.\n- invite.js : consignes communes en français, plus un bloc de règles par langue. Le message utilisateur porte <langue_paroles> et <langue_client>. Le résumé et la question sont écrits dans la langue du client, les écarts toujours en français.\n- controle.js : chaque règle porte une étiquette. Règles neutres (format Suno, chiffres, symboles, balises, prénom, entourage, marques, sécurité) : bloquantes partout. Règles linguistiques : bloquantes seulement si une liste existe pour la langue, sinon simple avertissement en phase 1.\n- securite.json : listes par langue, jamais fusionnées.\n- listes.json : toujours généré depuis pipeline/controle_paroles.py, avec des sous-listes par langue.\n- etat.js : typo et libellés selon la langue, plus un champ `type` de section.\n- Avant la lecture de la commande : langue prise dans l'en-tête Accept-Language envoyé par la page.\n\nPage :\n- Textes dans theme/locales (fr.default.json, en.json, es.json, clés paroles.*) lus avec `| t`, plus \"lang\" dans la config.\n- paroles.js : DEF en secours, élision seulement en fr, dates avec Intl selon la langue.\n- Adresse localisée (/en/pages/mes-paroles, /es/…) construite par le pipeline à partir de langue_client.\n\nAtelier : inchangé, en français, avec une simple pastille de langue.\n\nOrdre conseillé :\n1. Phase 1 (environ S+M) : champ langue, gros mots et hameçonnage par langue, règles linguistiques en avertissement hors fr, VOY accentués, typographie et libellés, i18n du Worker et de la page, tests anglais et espagnol.\n2. Phase 2 (L) : vraies règles anglaises et espagnoles (âge, occasion, accords espagnols, parenté, synonymes « À éviter », marques), d'abord dans le Python, puis export et parité.",
+  "decisions_pour_la_personne": [
+   "Langue de la chanson : toujours celle du site, ou une question « Langue de la chanson » dans le questionnaire (familles bilingues, expatriés) ?",
+   "Espagnol d'Espagne ou d'Amérique latine (tú ou usted, vocabulaire, gros mots qui changent selon le pays) ? Anglais américain ou britannique ?",
+   "Heure affichée aux clients anglophones et hispanophones : heure de Paris (« Paris time ») ou heure locale de leur téléphone ?",
+   "Garder le prénom écrit avec tiret (Li-am, So-fí-a) pour Suno en anglais et en espagnol ? Il faut l'essayer avec 2 ou 3 prénoms dans Suno (clics manuels, quota Suno).",
+   "Adresses : sous-dossiers tadasong.com/en et /es (gratuit, rien à changer au Worker) ou d'autres domaines ?",
+   "Accepter qu'au début (phase 1) les contrôles d'âge, d'occasion et d'accords ne soient que des avertissements en anglais et en espagnol, le contrôle final avant Suno faisant le juge ?",
+   "Si un client écrit sa demande dans une autre langue que celle de sa commande : l'IA répond dans la langue de la commande ou dans celle du message ?",
+   "Textes de la page « Mes paroles » : les gérer dans « Modifier le contenu par défaut du thème » (une version par langue) au lieu des réglages actuels de la section ?"
+  ],
+  "notes": "Repérage fait en lecture seule : aucun fichier modifié, aucun appel à Shopify, à Cloudflare ou à l'IA, aucune clé lue. Les constats marqués « vérifié » viennent de petits scripts Node lancés en mémoire sur des paroles inventées (Mateo et Liam), sans rien écrire.\n\nDépendances avec d'autres zones, à coordonner :\n- Questionnaire : garder des valeurs internes stables pour Pour (il/elle/neutre) et pour l'occasion, ajouter la propriété _langue.\n- pipeline/controle_paroles.py : il reste la source unique des listes, donc il faut le rendre multilingue en même temps que le Worker, sinon le test de parité échoue.\n- pipeline/lien_paroles.py : adresse de l'email avec préfixe de langue et questions de vérification traduites.\n- Emails Resend : à traduire.\n- Order.customerLocale de Shopify : non confirmé par la recherche dans la documentation, à vérifier avant de s'en servir.\n\nPoints à surveiller :\n- La limite de 10 ms de calcul par requête de l'offre gratuite de Cloudflare : refaire le test de temps de calcul avec les listes anglaises et espagnoles.\n- Le rendu français de la page doit rester identique à la maquette.\n- Les notes des clients relayées dans l'Atelier pourront être en anglais ou en espagnol : la routine peut y ajouter un résumé en français pour la personne (hors zone)."
+ },
+ {
+  "faits": [
+   {
+    "sujet": "État actuel de la boutique (lu par l'API le 04/10/2026)",
+    "fait": "Forfait Basic, devise boutique USD, devises proposées aux clients [CHF, EUR] (Shopify Payments actif). Une seule langue : fr (principale, publiée). 2 marchés actifs : « Europe (EUR) » (gid://shopify/Market/123879719303, handle fr) et « Suisse (CHF) » (gid://shopify/Market/123885388167, handle ch), sans adresse propre. Adresses : tadasong.com (MarketWebPresence/86794207623) et eak722-v2.myshopify.com (86782148999), langue par défaut fr et aucune langue alternative. Région de secours : France.",
+    "source": "graphql_query EtatInternational (shop, shopLocales, markets, webPresences, backupRegion), lecture seule",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Markets : nombre de marchés sur Basic",
+    "fait": "Les marchés par pays ou région existent sur tous les forfaits et leur nombre n'est pas limité. La limite de 3 catalogues ne concerne que le B2B (Basic, Grow, Advanced). L'ancienne limite de 3 marchés citée sur des forums n'est plus valable.",
+    "source": "https://help.shopify.com/en/manual/markets/getting-started/market-types",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Markets : prix fixes par marché",
+    "fait": "Les catalogues avec prix fixes sont déjà utilisés en EUR et CHF sur Basic (boutique/MARCHES-EUR.md §2). Un catalogue peut être rattaché à plusieurs marchés (CatalogContextInput.marketIds est une liste) : un futur marché « Espagne » peut donc reprendre le catalogue Europe en EUR. Prix fixe = pas de conversion ni d'arrondi.",
+    "source": "graphql_schema CatalogContextInput ; boutique/MARCHES-EUR.md lignes 40-58",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Markets : marché « reste du monde »",
+    "fait": "Le schéma accepte une condition de régions applicationLevel: ALL (marché « joker » qui couvre tous les pays). Shopify applique toujours le marché le plus précis : un marché « États-Unis » l'emporte sur le joker.",
+    "source": "graphql_schema MarketUpdateInput/MarketConditionsRegionsInput ; https://shopify.dev/docs/apps/build/markets (classement du plus précis au moins précis)",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Markets : sous-dossiers et domaines",
+    "fait": "Chaque marché peut avoir sa propre adresse : un sous-dossier du domaine principal (webPresenceCreate avec subfolderSuffix « us » → /en-us, langue par défaut defaultLocale, langues en plus alternateLocales → /es-us), un sous-domaine ou un autre domaine. Les langues alternatives d'un domaine deviennent des sous-dossiers : tadasong.com/en et tadasong.com/es pour la web presence racine. Pour un marché, on relie l'adresse avec marketUpdate.webPresencesToAdd.",
+    "source": "graphql_schema WebPresenceCreateInput, MarketWebPresence, MarketWebPresenceUpdateInput, MarketUpdateInput ; https://shopify.dev/docs/apps/build/markets",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Markets : contenu du thème propre à un marché",
+    "fait": "Adapter le texte du thème pour un marché dans la langue principale (par exemple un texte différent pour la Suisse en français) ne s'affiche que sur les forfaits qui ont cette fonction (Advanced et Plus d'après le centre d'aide). Sur Basic, tous les marchés partagent le même thème. En revanche, les traductions dans d'autres langues s'affichent quel que soit le forfait.",
+    "source": "https://shopify.dev/docs/storefronts/themes/markets ; https://help.shopify.com/en/manual/online-store/themes/customizing-themes-for-markets",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Markets : détection du pays et redirection",
+    "fait": "Shopify.dev réserve la présélection du marché par géolocalisation sur un domaine partagé au forfait Plus. Le centre d'aide décrit une « Redirection automatique » (Boutique en ligne > Préférences) par pays/région (IP) et par langue (navigateur) vers le domaine ou le sous-dossier du marché, sans citer de forfait. Les marchés qui ont leur propre sous-dossier sont indexés ; ceux sur domaine partagé ne le sont pas. La redirection par langue exige que la langue soit ajoutée, rattachée au marché, traduite et publiée.",
+    "source": "https://shopify.dev/docs/storefronts/themes/markets ; https://help.shopify.com/en/manual/international/automatic-redirection",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Référencement : hreflang",
+    "fait": "Les balises hreflang sont ajoutées automatiquement par content_for_header : en-us, es-mx pour un marché d'un seul pays, fr ou en pour un marché plus large. Le thème inclut bien content_for_header (theme/layout/theme.liquid:90), mais la langue y est écrite en dur : <html lang=\"fr\"> (theme/layout/theme.liquid:2).",
+    "source": "https://shopify.dev/docs/storefronts/themes/seo/hreflang ; theme/layout/theme.liquid",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Devises et Shopify Payments",
+    "fait": "La vente en devise locale exige Shopify Payments, déjà actif. USD, EUR, GBP, CAD, AUD, CHF, MXN, COP et PEN figurent dans la liste des devises acceptées. ARS et CLP sont restreints selon le pays du marchand : liste lue dans sa version France, à revérifier pour une LLC américaine. Sur Basic, les versements se font uniquement dans la devise nationale (USD) : pas de versements multidevises.",
+    "source": "https://help.shopify.com/en/manual/international/pricing/supported-currencies ; https://help.shopify.com/en/manual/payments/shopify-payments/store-currency/payouts-in-multiple-currencies",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Frais de conversion",
+    "fait": "Frais de conversion de devise : 1,5 % pour une boutique américaine (3 % avec le portefeuille PayPal). Avec des prix convertis, Shopify les inclut dans le prix client ; avec des prix fixes, ils sont retenus sur le versement (calcul du projet : environ 5,4 % + 0,30 $ par carte UE). Une vente en USD ne subit aucune conversion.",
+    "source": "https://help.shopify.com/en/manual/international/pricing/fees ; boutique/MARCHES-EUR.md « En bref » point 5",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Langues : limite et activation",
+    "fait": "Jusqu'à 20 langues sur Basic. shopLocaleEnable(locale, marketWebPresenceIds) ajoute une langue non publiée. shopLocaleUpdate(locale, shopLocale: {published, marketWebPresenceIds}) la publie et la rattache aux web presences (un tableau vide la retire partout). Publier une langue crée des adresses avec le code de langue (/en, /es). Attention : shopLocaleDisable supprime aussi toutes les traductions de la langue.",
+    "source": "https://help.shopify.com/en/manual/international/localization-and-translation ; https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/shopLocaleEnable ; graphql_schema ShopLocaleInput et Mutation",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Traductions par API",
+    "fait": "translationsRegister(resourceId, translations: [{key, locale, translatableContentDigest, value, marketId?}]) : le digest se lit avec translatableResources. Types disponibles dans le schéma du connecteur : PRODUCT, PRODUCT_OPTION(_VALUE), PAGE, MENU, LINK, METAFIELD, METAOBJECT, SHOP, SHOP_POLICY (body), EMAIL_TEMPLATE (title, body_html), PAYMENT_GATEWAY, MEDIA_IMAGE, FILTER, et les types de thème : ONLINE_STORE_THEME, _JSON_TEMPLATE, _SECTION_GROUP, _LOCALE_CONTENT, _SETTINGS_DATA_SECTIONS, _APP_EMBED, _SETTINGS_CATEGORY. marketId ne sert qu'à l'adaptation par marché, sans effet sur le thème en Basic.",
+    "source": "graphql_schema TranslatableResourceType, TranslationInput, Mutation ; https://shopify.dev/docs/apps/build/markets/manage-translated-content",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Traductions : ce que le thème en ligne expose",
+    "fait": "Le thème en ligne 211053478279 expose 4 438 clés de langue (ONLINE_STORE_THEME_LOCALE_CONTENT) : 2 768 shopify.checkout.*, environ 270 autres shopify.*, 1 261 customer_accounts.* et environ 139 clés propres au thème (cart.waiver_hint, products.*…). Côté modèles JSON : index.json a environ 200 clés (hero, demos, offers dont price_amount « 34,90 » et price_currency par offre, faq, finale), page.creer 3 clés (eyebrow, heading, note), page.cadeau 8 et page.paroles 2.",
+    "source": "graphql_query translatableResources ONLINE_STORE_THEME_LOCALE_CONTENT et ONLINE_STORE_THEME_JSON_TEMPLATE (lecture seule)",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Traductions : textes du thème impossibles à traduire en l'état",
+    "fait": "Seuls les réglages enregistrés dans les modèles JSON sont proposés à la traduction. theme/templates/page.creer.json ne contient que eyebrow, heading et note. Les valeurs par défaut des schémas ne sont pas exposées, par exemple la case de renonciation (theme/sections/order-quiz.liquid:741). Les textes écrits en dur non plus : theme/assets/quiz.js (116 lignes accentuées, 1 309 lignes au total), paroles.js (123), sections/lyrics-review.liquid (49, aucun filtre t), gift-reveal.liquid (74, aucun t), footer.liquid et header.liquid (aucun t). Point positif : le questionnaire utilise déjà des routes qui suivent la langue (routes.cart_add_url, routes.root_url : order-quiz.liquid:47-51).",
+    "source": "lecture des fichiers theme/ + translatableResources",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Appli Translate & Adapt",
+    "fait": "Appli gratuite de Shopify (4,4/5). La traduction automatique est limitée à 2 langues, ce qui suffit pour en + es ; ce choix est définitif (retirer la langue ne remet pas le compteur à zéro). Les traductions manuelles sont illimitées. Elle traduit automatiquement produits, collections, articles et pages, pas les politiques. Un texte source modifié rend sa traduction « out of sync ». Elle sert aussi à traduire les notifications (bouton Localiser) et le contenu du thème, y compris le paiement.",
+    "source": "https://help.shopify.com/en/manual/international/translate-adapt-app ; https://apps.shopify.com/translate-and-adapt",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Traductions et copies de thème",
+    "fait": "Les traductions du thème sont liées à son identifiant (resourceId …?theme_id=211053478279). Selon des signalements sur GitHub (Shopify CLI) et le forum, elles sont perdues si l'on pousse le code vers un thème neuf et conservées avec « Dupliquer » ; c'est cette méthode qu'utilise le projet (theme/ENVOI-NOTES.md:12). Réécrire un fichier JSON avec themeFilesUpsert change les digests, et les traductions des textes modifiés deviennent périmées. Point à vérifier sur la première copie.",
+    "source": "https://github.com/Shopify/cli/issues/4486 ; https://github.com/Shopify/cli/issues/1562 ; theme/ENVOI-NOTES.md",
+    "fiabilite": "incertain"
+   },
+   {
+    "sujet": "Notifications Shopify (confirmation de commande)",
+    "fait": "Si une traduction existe, le client reçoit les notifications dans la langue de sa commande. Pour les traduire : Paramètres > Notifications > [modèle] > Localiser (Translate & Adapt). L'aperçu propose un menu de langue, et la langue d'un client se change dans sa fiche. Les noms de produits et de variantes sont traduits automatiquement dans les notifications. Le bloc « Et maintenant ? » prévu (boutique/NOTIFICATIONS.md §1) n'est pas encore posé (TADASONG.md, notes du 04/10).",
+    "source": "https://help.shopify.com/en/manual/international/localization-and-translation#checkout-and-email-notifications ; https://help.shopify.com/en/manual/fulfillment/setup/notifications/email-variables",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Notifications : bloc personnalisé et variable de langue",
+    "fait": "EMAIL_TEMPLATE se traduit en entier (champ body_html, code Liquid compris). Aujourd'hui, translatableResources(EMAIL_TEMPLATE) renvoie une liste vide (une seule langue active). La variable order.customer_locale, citée par des sites tiers pour adapter le bloc à la langue, n'apparaît pas dans la liste officielle des variables. On ne sait pas encore si un modèle FR modifié bascule sur la version EN/ES par défaut de Shopify ou reste en FR : à tester avec l'aperçu par langue.",
+    "source": "graphql_query translatableResources EMAIL_TEMPLATE ; https://help.shopify.com/en/manual/fulfillment/setup/notifications/email-variables",
+    "fiabilite": "incertain"
+   },
+   {
+    "sujet": "Paiement : langue et textes",
+    "fait": "Le paiement reprend le pays, le marché et la langue du panier. Ses textes sont fournis par Shopify, déjà traduits dans une trentaine de langues dont l'anglais et l'espagnol. On peut les modifier langue par langue avec les clés shopify.checkout.* dans les fichiers de langue du thème (locales/en.json, es.json) ou avec Translate & Adapt.",
+    "source": "https://shopify.dev/docs/api/checkout-ui-extensions/2026-01/target-apis/platform-apis/localization-api ; https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Paiement : champs et cases personnalisés",
+    "fait": "Les extensions sur les étapes informations, livraison et paiement sont réservées au forfait Plus. Les pages Merci et Statut de commande sont ouvertes à tous les forfaits sauf Starter. Chez Tadasong, la case de renonciation est dans le questionnaire et le panier (thème), pas au paiement. Elle se traduit donc côté thème ; l'attribut de commande s'appelle « Renonciation rétractation » (quiz.js:856). Les textes des politiques (SHOP_POLICY) se traduisent ; leur contenu est à fournir par la personne.",
+    "source": "https://shopify.dev/docs/api/checkout-extensions ; theme/assets/quiz.js:856 ; theme/sections/main-cart.liquid:108",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Langue de la commande lisible par l'API",
+    "fait": "Order.customerLocale donne la langue et la région au moment de l'achat (« en », « fr-CA », « es-MX ») ; Order.presentmentCurrencyCode donne la devise payée. La routine ne lit ni l'un ni l'autre : la requête de .claude/skills/commandes/SKILL.md:124-141 (lineItems ligne 139) et paroles-ia/src/atelier/shopify_atelier.js:30 n'ont pas ces champs, et pipeline/dossier_shopify.py ne contient aucun « locale ». Le pipeline lit déjà des propriétés techniques cachées (_commande_id, _pack, _pour : dossier_shopify.py:603-606).",
+    "source": "graphql_schema Order ; lecture des fichiers cités",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Espace paroles (Worker) et multilingue",
+    "fait": "Le Worker n'accepte que l'origine exacte https://tadasong.com (paroles-ia/src/index.js:69) : les sous-dossiers /en-us et /es-mx gardent cette origine, mais des sous-domaines exigeraient de changer ORIGINES. Les consignes de l'IA sont en français uniquement (paroles-ia/src/invite.js:5 « chansons personnalisées en français »).",
+    "source": "paroles-ia/src/index.js ; paroles-ia/src/invite.js",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Appli Facebook & Instagram (Meta)",
+    "fait": "Appli de Meta, gratuite sur tous les forfaits (les pubs se paient à Meta), 3,8/5 sur 5 712 avis, interface en 23 langues dont l'anglais et l'espagnol. Trois niveaux de partage de données : Standard (pixel seul), Enhanced (pixel + API de conversions, avec nom, lieu, email et téléphone), Maximum (API de conversions + pixel + dernières technologies publicitaires). Le niveau se change à tout moment.",
+    "source": "https://apps.shopify.com/facebook ; https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Meta : portefeuille Business séparé",
+    "fait": "Conditions : une Page Facebook publiée, et un portefeuille business qui en est propriétaire au moment de l'installation. Le compte Facebook personnel doit avoir le contrôle total du portefeuille et de la Page. Un compte publicitaire doit être ajouté au portefeuille. Le compte Instagram doit être professionnel et lié à la Page. La boutique ne doit pas être protégée par un mot de passe.",
+    "source": "https://help.shopify.com/en/manual/online-sales-channels/facebook-instagram-by-meta/requirements-and-considerations ; https://help.shopify.com/en/manual/online-sales-channels/social-commerce/facebook-instagram-by-meta/setup",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Meta : catalogue multilingue",
+    "fait": "Il y a un seul catalogue pour Shop, Instagram et le marketing. Selon un fil du forum Shopify, les adresses des produits suivent la langue par défaut de la boutique (fr), pas celle du marché. Meta propose des flux par pays et par langue dans le Commerce Manager. Aucune documentation officielle ne confirme une synchronisation automatique des traductions et prix de Markets par l'appli. Le projet prévoit de ne pas activer la synchronisation du catalogue (boutique/GUIDE-APPLIS.md:94). Le pixel et l'API de conversions couvrent tout le site, sous-dossiers compris.",
+    "source": "https://community.shopify.com/t/change-product-url-language-in-facebook-instagram-app/415561 ; https://www.facebook.com/business/help/127019799344394 ; boutique/GUIDE-APPLIS.md",
+    "fiabilite": "incertain"
+   }
+  ],
+  "recommandations": [
+   "Langues : garder le français comme langue principale (en changer ferait perdre les traductions) et ajouter « en » et « es » sans variante régionale (shopLocaleEnable), sans les publier tant que les tests ne sont pas faits. Les rattacher à la web presence racine gid://shopify/MarketWebPresence/86794207623 pour obtenir tadasong.com/en et tadasong.com/es.",
+   "Adresses : uniquement des sous-dossiers de tadasong.com, ni sous-domaine ni nouveau domaine. Le Worker garde la même origine et rien n'est à acheter ni à configurer chez OVH. Créer un marché par devise, chacun avec son sous-dossier : États-Unis USD /en-us (+ /es-us), Royaume-Uni GBP /en-gb, Canada CAD /en-ca (+ /fr-ca), Australie AUD /en-au, Espagne EUR /es-es (reprend le catalogue Europe EUR via marketIds), Mexique MXN /es-mx. Ajouter si besoin un marché « Reste du monde (USD) » avec applicationLevel: ALL. Europe (EUR) et Suisse (CHF) restent à la racine en français. Chaque nouveau marché reçoit un catalogue de prix fixes ; les montants sont à fixer par la personne. Ensuite, activer la Redirection automatique pays + langue (Boutique en ligne > Préférences).",
+   "Pourquoi un sous-dossier par marché sur Basic : l'adresse détermine à coup sûr le marché et la devise, sans dépendre de la géolocalisation (réservée au Plus sur domaine partagé). Les pubs Meta pointent directement vers /en-us/…, /es-mx/…, et les hreflang en-us / es-mx sont générés tout seuls.",
+   "Thème, sur une copie dupliquée (méthode habituelle) : (1) mettre <html lang=\"{{ request.locale.iso_code }}\"> (theme/layout/theme.liquid:2). (2) Sortir les textes écrits en dur de quiz.js, paroles.js, gift.js, lyrics-review.liquid, gift-reveal.liquid, header/footer et des valeurs par défaut des schémas (dont la case de renonciation, order-quiz.liquid:741) vers locales/fr.default.json + en.json + es.json, via le filtre t ; pour le JS, les passer en JSON dans le Liquid. Ces fichiers voyagent avec le thème et ne dépendent pas de l'API de traduction. (3) Afficher les prix des offres avec les filtres money à partir du prix réel du produit, au lieu des réglages texte price_amount / price_currency (« 34,90 », « € ») : sur Basic, une traduction vaut pour une langue, pas pour un marché, et un même texte anglais servirait à la fois les USD et les GBP.",
+   "Contenus des sections (index.json : hero, offres, FAQ…) et produits, pages, menus, politiques : Claude rédige l'anglais et l'espagnol (ton chanson pour enfants) et les enregistre avec translationsRegister après avoir lu les digests avec translatableResources. Prévoir un petit script qui réapplique les traductions après chaque nouvelle copie de thème, et vérifier sur la première copie que « Dupliquer » les conserve. Translate & Adapt (gratuit) sert à relire et corriger visuellement ; n'utiliser son auto-traduction (2 langues, choix définitif) que comme premier jet.",
+   "Clés techniques indépendantes de la langue : tout ce que lit le pipeline doit passer par des propriétés cachées en _ (comme _commande_id, _pack, _pour) aux noms fixes, plus une nouvelle propriété _langue = request.locale.iso_code envoyée par quiz.js. Les libellés visibles par le client (panier, paiement, email de confirmation) peuvent alors être traduits sans casser le pipeline. Ne pas traduire l'attribut « Renonciation rétractation » (quiz.js:856) ni les attributs « Cadeau – … » lus par les modèles.",
+   "Pipeline et routine (Mac et cloud) : ajouter customerLocale et presentmentCurrencyCode aux requêtes de commande (.claude/skills/commandes/SKILL.md:124-141, la version cloud, paroles-ia/src/atelier/shopify_atelier.js:30), noter la langue dans brief.json et le dossier, et en secours lire _langue. Faire des variantes en et es des modèles Resend (pipeline/emails/*.html/txt, modeles.json) et des emails E2 à E5. Les liens vers la page cadeau et vers mes-paroles doivent porter le préfixe de langue (/en/pages/…, /es/pages/…) pour que gift-reveal et lyrics-review s'affichent dans la bonne langue. Rendre l'IA de l'espace paroles multilingue (paroles-ia/src/invite.js) et adapter controle_paroles.py (règles écrites pour le français). L'Atelier reste en français.",
+   "Notifications Shopify : poser d'abord le bloc « Et maintenant ? » en français, puis, une fois en et es activées, utiliser Localiser sur la confirmation de commande pour coller les versions anglaise et espagnole (le body_html se traduit en entier). Vérifier dans l'aperçu par langue, puis avec une commande test en /en-us et une en /es-mx. Ne pas s'appuyer sur order.customer_locale tant qu'un test ne l'a pas confirmé.",
+   "Paiement : rien à développer, Shopify fournit déjà l'anglais et l'espagnol. Relire ces textes et, au besoin, les modifier avec les clés shopify.checkout.* dans locales/en.json et es.json. Textes légaux (CGV, mentions, cookies, confidentialité) en anglais et en espagnol : à fournir par la personne, puis à traduire comme SHOP_POLICY.",
+   "Meta : créer un portefeuille business « Tadasong » distinct de RayanKnows, avec Page, compte Instagram professionnel, compte publicitaire et jeu de données. Ce portefeuille doit être propriétaire de la Page avant l'installation. Installer ensuite l'appli Facebook & Instagram en partage Maximum (pixel + API de conversions). Un seul pixel suffit pour toutes les langues ; faire des campagnes par pays et par langue qui pointent vers le bon sous-dossier. Ne pas activer la synchronisation du catalogue au début, puisqu'elle utiliserait le français et les adresses FR.",
+   "Frais : vendre en USD aux États-Unis et dans le reste du monde évite les 1,5 % de conversion. GBP, CAD, AUD, MXN et EUR coûtent 1,5 % de plus, retenus sur le versement puisque les prix sont fixes, et 3 % avec PayPal. À intégrer dans les calculs avec les frais de carte (≈ 5,4 % + 0,30 $ sur carte UE, boutique/MARCHES-EUR.md).",
+   "Ordre de mise en place sans risque pour la boutique française : (1) thème multilingue sur une copie, vérifié en aperçu ; (2) langues en et es activées sans les publier, puis traductions enregistrées ; (3) marchés, web presences et catalogues créés en brouillon (status DRAFT) ; (4) pipeline, emails Resend et espace paroles bilingues ; (5) commandes test en et es ; (6) publication des langues et activation des marchés, avec l'accord de la personne ; (7) branchement de Meta."
+  ],
+  "notes": "Repérage fait en lecture seule, comme demandé : seulement des lectures GraphQL (shop, shopLocales, markets, webPresences, backupRegion, translatableResources) et une lecture des fichiers du dépôt. Aucune mutation, aucun envoi, aucun déploiement, aucune modification de fichier, aucune clé lue (~/.tadasong non ouvert).\n\nLes deux sources Shopify ne disent pas la même chose sur la détection du pays : shopify.dev réserve la géolocalisation sur un domaine partagé au forfait Plus, alors que le centre d'aide décrit une « Redirection automatique » sans citer de forfait. C'est pourquoi je recommande un sous-dossier par marché : il fonctionne dans les deux cas.\n\nPoints à confirmer par un test une fois en et es activées :\n- la conservation des traductions quand on duplique un thème ;\n- le comportement d'un modèle de notification français modifié pour les clients EN/ES ;\n- la variable de langue dans les notifications ;\n- la disponibilité du marché « joker » (applicationLevel ALL) sur Basic ;\n- la liste exacte des devises pour un marchand américain (page lue dans sa version France).\n\nAucune affirmation juridique ou fiscale : les textes légaux sont à fournir par la personne. Fichiers clés : /Users/bilelsayy/Documents/Tadasong/theme/layout/theme.liquid, theme/assets/quiz.js, theme/sections/order-quiz.liquid, theme/templates/page.creer.json, theme/sections/lyrics-review.liquid, theme/sections/gift-reveal.liquid, .claude/skills/commandes/SKILL.md, paroles-ia/src/atelier/shopify_atelier.js, paroles-ia/src/index.js, paroles-ia/src/invite.js, pipeline/dossier_shopify.py, boutique/MARCHES-EUR.md, boutique/NOTIFICATIONS.md, boutique/GUIDE-APPLIS.md."
+ },
+ {
+  "faits": [
+   {
+    "sujet": "Coût pub Meta par pays (CPM 2026, e-commerce)",
+    "fait": "CPM moyen pour 1 000 vues : États-Unis 16,08 $, Royaume-Uni 11,81 $, Australie 11,63 $, Canada 11,47 $, Nouvelle-Zélande 9,01 $, Irlande 8,26 $, France 6,95 $, Espagne 6,65 $, Mexique 3,92 $, Chili 2,44 $, Colombie 2,00 $ (pas de chiffres pour l'Argentine ni le Pérou).",
+    "source": "https://lebesgue.io/facebook-ads/facebook-cpm-by-country (page datée du 27/07/2026, données e-commerce, méthode peu détaillée)",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Coût pub Meta par pays (2e source)",
+    "fait": "Projections 2026 tirées de données de fin 2025 : États-Unis 23,00 $ (de 18 à 28), Australie 18,50 $, Canada 13,40 $, Nouvelle-Zélande 11,20 $, Irlande 10,80 $, Royaume-Uni 10,31 $, France 8,05 $, Espagne 5,80 $, Chili 5,20 $, Mexique 4,50 $, Colombie 4,00 $, Argentine 3,80 $, Pérou 3,70 $. Coût par clic : États-Unis 2,69 $, Royaume-Uni 1,95 $, Espagne 0,85 $, Mexique 0,45 $.",
+    "source": "https://www.adamigo.ai/blog/meta-ads-cpm-cpc-benchmarks-by-country-2026",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Coût pub Meta en Espagne (volatilité)",
+    "fait": "CPM médian en Espagne de 7,6 € entre octobre 2025 et septembre 2026, avec de fortes variations (3,62 € en août 2025, pic à 25,29 € en juillet 2026).",
+    "source": "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/spain",
+    "fiabilite": "incertain"
+   },
+   {
+    "sujet": "Taux de change du jour (pour les prix)",
+    "fait": "Taux de référence BCE du 02/10/2026 : 1 € = 1,1225 USD = 0,85033 GBP = 1,5984 CAD = 1,6176 AUD = 20,5806 MXN = 0,9279 CHF.",
+    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Prix USD actuels de la boutique",
+    "fait": "Les prix de base en USD (40,90 / 63,90 / 114,90 $, options 11,90 / 11,90 / 5,90 $) ont été calculés à environ 1,17 $ pour 1 €. Au taux du 02/10 (1,1225), ils valent 36,44 / 56,93 / 102,36 €, soit environ 4 % de plus que les prix en euros. Ces montants en ,90 sont inhabituels aux États-Unis. Le « reste du monde » voit aujourd'hui ces prix en USD.",
+    "source": "TADASONG.md §12, lignes 339-349 (calcul fait à partir des taux BCE)",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Frais de paiement Shopify Payments (boutique US)",
+    "fait": "Frais de conversion : 1,5 % quand le client paie dans une autre devise que l'USD, et 3 % avec PayPal. Frais de carte (forfait Basic) : 2,9 % + 0,30 $ pour une carte américaine. Une carte étrangère coûte en plus +1 % selon plusieurs sources (soit 3,9 % + 0,30 $), mais +1,5 % selon le blog de Shopify. Pour une carte non américaine payée en devise étrangère, cela donne 5,4 % + 0,30 $ (le chiffre du projet), ou jusqu'à 5,9 %. Les frais ne sont pas rendus en cas de remboursement.",
+    "source": "https://help.shopify.com/en/manual/international/pricing/fees ; https://www.shopify.com/blog/credit-card-processing-fees ; https://eightx.co/blog/compare/how-much-does-shopify-payments-cost",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Rétrofacturations (litiges de paiement)",
+    "fait": "Aux États-Unis, Shopify Payments facture 15 $ par litige, rendus si le litige est gagné. Les produits numériques ne sont pas couverts par Shopify Protect.",
+    "source": "https://www.chargeflow.io/blog/shopify-chargebacks-guide ; https://www.chargeback.io/blog/whats-the-shopify-chargeback-fee",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Moyens de paiement locaux disponibles pour une boutique US",
+    "fait": "Shopify Payments propose aux boutiques américaines les cartes, Apple Pay, Google Pay et Shop Pay, plus Bancontact (Belgique), iDEAL | Wero (Pays-Bas, après 100 commandes), MB WAY (Portugal) et Satispay (Italie). Bizum, OXXO et Klarna ne figurent pas dans la liste.",
+    "source": "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/payment-methods",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Paiements en Espagne",
+    "fait": "La carte domine le paiement en ligne (environ 48 à 62 % selon les sources). Les portefeuilles PayPal, Apple Pay et Google Pay font environ 29 %. Bizum représentait 10,3 % des paiements en ligne en 2024, contre 2,7 % en 2023.",
+    "source": "https://paynopain.com/en/blog/payment-methods-spain-2025-consumer-trends-and-habits/ ; https://stripe.com/resources/more/payment-methods-in-spain",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Paiements et fraude au Mexique et en Amérique latine",
+    "fait": "Les banques mexicaines refusent 37 % des paiements par carte en ligne. Entre un traitement local et un traitement depuis l'étranger, l'écart d'acceptation est de 20 à 30 points. OXXO (paiement en espèces) pèse entre 6 et 20 % du e-commerce et 42 % des Mexicains n'ont pas de compte bancaire. En Amérique latine, 3,7 % des commandes finissent en litige, dont environ la moitié de mauvaise foi.",
+    "source": "https://www.rebill.com/en/blog/main-payment-methods-in-mexico ; https://www.nuvei.com/posts/evaluating-payment-strategies-for-the-mexican-market-direct-acquiring-versus-cross-border-models ; https://www.dlocal.com/blog/paymentpedia/chargebacks-cost-latam-merchants-almost-20-of-ecommerce-revenue-what-they-are-why-they-matter/",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Hispanophones aux États-Unis",
+    "fait": "68 millions d'Hispaniques vivaient aux États-Unis en 2024 et 68 % parlent espagnol à la maison. 57 % sont d'origine mexicaine (environ 40 millions). Âge médian : 31,2 ans, contre 43,2 ans pour les Américains blancs. Au total, 44,9 millions de personnes de 5 ans et plus parlent espagnol à la maison (enquête ACS 2024).",
+    "source": "https://www.pewresearch.org/short-reads/2025/10/22/key-facts-about-us-latinos/ ; https://usafacts.org/answers/how-many-people-speak-spanish-at-home/country/united-states/",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Budget cadeau pour un enfant (US, UK)",
+    "fait": "États-Unis : 83,03 $ en moyenne pour le cadeau d'anniversaire d'un enfant (enquête Empower, août 2025, 2 202 personnes) et 314 $ pour une fête d'anniversaire. Royaume-Uni : environ 52 £ pour le cadeau d'un enfant, hors high-tech.",
+    "source": "https://www.cnbc.com/2025/11/20/how-much-americans-say-they-spend-on-gifts-for-weddings-birthdays.html ; https://www.thebump.com/news/childs-birthday-party-cost ; https://upthegains.co.uk/blog/average-birthday-present-costs",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Concurrent anglais : Songfinch",
+    "fait": "Chanson écrite par un artiste humain à 179,99-199,99 $, livrée en 7 jours, avec un express pouvant ajouter jusqu'à 150 $. L'offre « Instant Song » à 29,99 $ part de modèles pré-enregistrés (prénom et quelques détails) et n'est pas remboursable. Le diaporama photo coûte 19,99 $. Aucune offre de clip illustré.",
+    "source": "https://oursong.studio/blog/personalized-song-pricing-guide-2026 ; https://support.songfinch.com (Instant Songs) ; recherche/concurrents-verifies.json",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Concurrents anglais spécialisés enfants (audio)",
+    "fait": "CustomKidSong : 34 $ (barré 59 $), fait par des humains, livré par email en moins de 12 h, remboursé sous 30 jours, sans vidéo ; slogan « A Song for Your Child. A Memory Forever ». Mama Sing My Song (Nashville, passé dans l'émission Shark Tank) : 49 $, ou 199/299 $ avec une peluche qui chante, livré en 5 à 10 jours. Dedicated Song : à partir de 99 $, 7 jours, express 24 h payant. Kiditune : IA, fonctionne par crédits, chanson prête en 2-3 min.",
+    "source": "https://www.customkidsong.com/ ; https://mamasingmysong.com/ ; https://www.dedicatedsong.com/songs-for-children ; https://www.kiditune.com/",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Concurrents anglais avec vidéo",
+    "fait": "Bas de gamme IA : Toon Kids à 7,99 $ (film d'anniversaire de 2,5 min), My Kid Song à 9,99 $, Name in Song (Royaume-Uni) à 12,99 £ la vidéo dessin animé faite depuis une photo en quelques minutes, ciblant les bébés et jeunes enfants. Milieu de gamme : Main Character Song, chanson + clip à 39,99 € ou 49,99 € (Estonie). Haut de gamme : UniqueMovie à 149/249 $, CustomLoveStory « Your Song, Animated » à 149 $ (jusqu'à 3 min) ou 189 $. Aucune offre trouvée « clip illustré de toute la chanson pour enfant » entre 40 et 100 $.",
+    "source": "recherche/concurrents-verifies.json ; https://nameinsong.com/ ; https://maincharactersong.com/products/personalized-song-video",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Pubs anglaises actives",
+    "fait": "Bibliothèque publicitaire Meta, États-Unis, 04/10/2026 : « Gift Your Melody » diffuse des pubs « Today Only: 50% OFF & Free 5 Minutes Delivery! » et « 3 Steps To The Most Meaningful Gift Ever ». La recherche par mot-clé est trop imprécise pour compter les annonceurs (2 634 résultats « estimés » qui mélangent tous les sujets).",
+    "source": "Outil Meta ads_library_search (lecture seule), pays US, pubs actives",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Wishsong, Bunny Bear, Hooray Heroes",
+    "fait": "Aucun service de chanson nommé « Wishsong » ou « Bunny Bear » n'a été trouvé. Hooray Heroes vend des livres personnalisés (29,99 à 53,99 $), pas des chansons : ce n'est pas un concurrent direct.",
+    "source": "WebSearch ; https://hoorayheroes.com/ ; https://www.amazon.com/Personalized-Story-Child-Hooray-Heroes/dp/B0D6RDC6TX",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Concurrents en Espagne (chanson générale)",
+    "fait": "Joyla : 24,90 à 34,90 €, livré en 2 jours ouvrés, express 24 h, 1 retouche sous 14 jours. SongByMe : 29 € (2 min), 39 € (3 min), 69 € (4 min avec vidéo de paroles sur photo), en espagnol, catalan ou anglais, livré en 48 à 72 h. Canciona : à partir de 29 €. Cancionízate : 29 € (barré 75 €). Le prix courant en Espagne est donc de 24,90 à 39 €.",
+    "source": "https://www.joyla.es/ ; https://www.songbyme.es/planes-de-precios/ ; https://canciona.com/ ; https://cancionizate.com/",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Concurrents en Espagne (enfants)",
+    "fait": "Raquel Tolmo (fait par des humains) : 49 / 79 / 99 €, le pack à 99 € comprenant une pochette illustrée et la mise en ligne sur Spotify, en audio seulement. Minuetty : 80 € (bébé). NJOY : 43 € (MP3). cantale.app : à partir de 4,95 € (IA). Cantabebe : 1re chanson gratuite. Muzie.ai : clip dessin animé ou pâte à modeler fait depuis une photo, 1re vidéo de 30 s gratuite avec filigrane. Cucutime (espagnol, anglais, portugais) : 3 $ / 10 $ pour la chanson, 15 $ / 25 $ pour la vidéo. Aucune offre enfant avec un vrai clip illustré de toute la chanson entre 35 et 99 € n'a été trouvée.",
+    "source": "https://raqueltolmo.com/canciones-infantiles-personalizadas/ ; https://www.minuetty.com/producto/cancion-personalizada-para-tu-bebe/ ; https://muzie.ai/es/kids-song ; https://cucutime.org/canciones-personalizadas-ninos",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Concurrents au Mexique (guerre des prix)",
+    "fait": "Cántale.mx : 99 MXN (barré 249) la chanson, ou 169 MXN avec 2 autres versions, une vidéo de paroles animée avec photos et une page de partage, écoute gratuite avant paiement, livrée en quelques minutes. cantale.app : de 99 à 699 MXN, avec accents régionaux (norteño, paisa, porteño, andaluz, caribe). Haz Tu Canción : 99 MXN. Cancionita : 500 MXN, livrée en 2 à 6 h. Melodify MX : corridos à 499 MXN. Pubs Meta actives au Mexique et en Espagne : « Tu canción personalizada por 100 MXN » (Descontou), Mi Melodia Mx, nombreux annonceurs payés en réais brésiliens, ventes par WhatsApp. Singamemory (en euros) cible l'Espagne avec un angle couple ou famille.",
+    "source": "https://www.cantale.mx/ ; https://cantale.app/blog/cuanto-cuesta-una-cancion-personalizada ; https://cancionita.com/ ; outil Meta ads_library_search (ES, MX, pubs actives, 04/10/2026)",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Suno en espagnol",
+    "fait": "L'espagnol fait partie des langues non anglaises les mieux chantées par Suno. Il faut écrire les paroles en espagnol en mode Custom. Les styles mexicain, caribéen et castillan sont différents et doivent être précisés.",
+    "source": "https://hookgenius.app/learn/suno-spanish-prompts/",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Accent d'Espagne ou d'Amérique latine dans Suno",
+    "fait": "Aucun réglage officiel d'accent n'a été trouvé. Des guides recommandent d'écrire certains mots tels qu'ils se prononcent pour obtenir un accent régional, et l'accent latino-américain générique semble sortir par défaut. La seule preuve écrite concerne Bark, l'outil de synthèse vocale de Suno (ticket GitHub #408, 2023), pas l'application musicale.",
+    "source": "https://github.com/suno-ai/bark/issues/408 ; https://www.udemy.com/course/create-viral-latin-spanish-music-suno-ai-music-generator/",
+    "fiabilite": "incertain"
+   },
+   {
+    "sujet": "Prénoms dans Suno",
+    "fait": "Suno chante d'après l'orthographe et devine la prononciation des noms propres. Les solutions conseillées : écrire le prénom comme il se prononce, couper avec des tirets, essayer le prénom sur une ligne courte avant de lancer la chanson, et changer de méthode après 3 essais ratés. Aucun guide trouvé ne documente de mot-clé de style pour un accent américain ou britannique.",
+    "source": "https://hookgenius.app/learn/fix-suno-pronunciation/ ; https://jackrighteous.com/en-us/blogs/guides-using-suno-ai-music-creation/suno-v5-5-pronunciation-fix-guide-best-practices-for-wrong-or-unclear-lyrics ; https://jackrighteous.com/en-us/blogs/guides-using-suno-ai-music-creation/suno-v5-multilingual-english-pronunciation-guide",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Règle « prononciation française » imposée dans le projet",
+    "fait": "Le contrôle exige « native French pronunciation » dans le style Suno : pipeline/controle_paroles.py lignes 2393-2400 (sinon il demande une correction), et .claude/skills/commandes/SKILL.md ligne 330. Une commande en anglais ou en espagnol serait donc signalée à tort.",
+    "source": "grep dans le projet (lecture seule)",
+    "fiabilite": "verifie"
+   },
+   {
+    "sujet": "Traduction dans Shopify",
+    "fait": "L'appli gratuite Translate & Adapt de Shopify traduit automatiquement vers 2 langues au maximum (anglais et espagnol, donc pile ce qu'il faut) et permet d'ajuster certains textes par pays, par exemple une version anglaise britannique ou espagnole mexicaine.",
+    "source": "https://help.shopify.com/en/manual/international/translate-adapt-app ; https://transcy.io/blog/shopify-translate-and-adapt-review/",
+    "fiabilite": "probable"
+   },
+   {
+    "sujet": "Espagnol « neutre » ou adapté par pays",
+    "fait": "Les spécialistes de la traduction constatent qu'un espagnol neutre sonne un peu étranger partout. La pratique courante : une base neutre plutôt latino-américaine, puis quelques retouches pour les pays prioritaires. 76 % des consommateurs préfèrent acheter dans leur langue.",
+    "source": "https://latinobridge.com/blog/spanish-vs-european-spanish-ecommerce-translation/ ; https://diazluna.ai/en/blog/neutral-spanish-for-marketing/ ; https://www.ulatus.com/translation-blog/latin-america-vs-spain-a-decision-framework-for-spanish-website-localization/",
+    "fiabilite": "probable"
+   }
+  ],
+  "recommandations": [
+   "PAYS ANGLOPHONES POUR DÉMARRER : États-Unis, Royaume-Uni, Canada, Australie, Irlande, Nouvelle-Zélande. Les États-Unis rapportent plus par vente : une carte américaine payée en USD coûte 2,9 % + 0,30 $ au lieu de 5,4 % + 0,30 $, sans frais de conversion. En revanche, 1 000 vues y coûtent 16 à 23 $, contre 8 à 13 $ au Royaume-Uni, en Irlande et au Canada. Conseil : tester d'abord les pubs au Royaume-Uni, en Irlande et au Canada, puis passer aux États-Unis une fois la conversion mesurée. L'Irlande est en euros : il suffit de l'ajouter au marché Europe avec la langue anglaise, aux prix français.",
+   "CANADA : y ouvrir l'anglais ET le français. La version française existe déjà et parle aux Québécois sans aucun travail. Seul risque : l'accent de France des chansons, à écouter une fois.",
+   "PAYS HISPANOPHONES POUR DÉMARRER : l'Espagne d'abord (en euros, 1 000 vues à 5,8-6,65 $, presque comme la France, chansons vendues 24,90 à 39 €, et aucun concurrent enfant avec un vrai clip trouvé). Ensuite les hispanophones des États-Unis : même boutique, prix en USD, espagnol proposé aux visiteurs américains (44,9 millions de personnes parlent espagnol à la maison). Pour eux, pas de frais de conversion.",
+   "À ÉVITER EN PUB AU DÉBUT : le Mexique et le reste de l'Amérique latine. Les chansons s'y vendent 99 à 100 MXN (environ 5 €), soit 7 fois moins que notre équivalent de 699 MXN. 37 % des paiements par carte en ligne y sont refusés, OXXO et SPEI ne sont pas disponibles via Shopify Payments US, et 3,7 % des commandes finissent en litige. Également à écarter : l'Argentine et le Venezuela (devises instables, non vérifié ici), et les pays anglophones à faible pouvoir d'achat ou à fraude élevée (Inde, Nigeria, Philippines, Pakistan), où par exemple Sing My Kid vend à 399 roupies. Aujourd'hui, le « reste du monde » peut acheter en USD (TADASONG.md ligne 349) : à revoir en ne gardant que les pays visés. Shopify bloque-t-il l'achat pour un pays hors de tout marché ? À vérifier.",
+   "PRIX ÉTATS-UNIS (prix fixes d'un marché US, à la place des 40,90 / 63,90 / 114,90 $ actuels) : Chanson 39 $ (environ 34,74 €, marge 33,01 € soit 95 %), Clip 59 $ (environ 52,56 €, marge 50,11 € soit 95 %), Premium 119 $ (environ 106 €, marge 87,21 € soit 82 %, ou environ 84 € pour une chanson de 3 min). Options : Express 12 $, 2e version 12 $, paroles illustrées 6 $. On pourrait tester l'Express à 15 $, car les concurrents américains facturent l'urgence de +19 à +150 $. Des prix ronds font plus haut de gamme, ce qui colle au positionnement « jamais cheap ».",
+   "PRIX ROYAUME-UNI : 29 £ / 49 £ / 89 £ (environ 34,10 / 57,62 / 104,67 €). Marges : 31,54 € (92,5 %), 53,59 € (93 %), 83,29 € (79,6 %), ou environ 82,8 € si les frais montent à 5,9 %. Options : 9 £ / 9 £ / 5 £.",
+   "PRIX CANADA ET AUSTRALIE : 55 $ / 89 $ / 159 $, en dollars canadiens comme en dollars australiens (environ 34 / 55 / 98-99 €). Marges : environ 31,4 à 31,8 €, environ 51 €, environ 77 à 78 € (78,6 %). Options : 16 $ / 16 $ / 8 $.",
+   "PRIX ESPAGNE ET IRLANDE : les mêmes qu'en France, 34,90 / 54,90 / 99 € et options 9,90 / 9,90 / 4,90 €. Marges : 32,29 € (92,5 %), 51,01 € (92,9 %), 77,93 € (78,7 %). L'Espagne vend 24,90 à 39 € : le surcoût d'environ 20 % se justifie par l'offre enfant et le clip. Garder les centimes en ,90 comme les concurrents espagnols.",
+   "PRIX MEXIQUE (seulement si le pays est ouvert, sans pub au début) : 699 / 1 099 / 1 999 MXN et options 199 / 199 / 99 MXN, soit environ 34 / 53 / 97 €. Marges : 31,40 €, 49,59 €, 76,16 €. Si le Mexique devient une cible un jour, tester plutôt la Chanson à 499 MXN (environ 24,25 €, marge environ 22 €), au-dessus du plancher de 20 € du projet.",
+   "POINT MORT PUB, Chanson seule : la vente doit couvrir le coût des vues. Nombre maximal de vues payées par vente : environ 2 300 aux États-Unis (1 000 vues à 16,08 $ ; 1 600 si elles coûtent 23 $), environ 3 000 au Royaume-Uni, au Canada et en Australie, environ 4 400 en Irlande, environ 5 450 en Espagne, environ 5 200 en France. En clair, une pub aux États-Unis doit convertir environ 2,3 fois mieux qu'en Espagne pour être rentable. Rappel : PayPal coûte plus cher (3 % de conversion).",
+   "PAIEMENTS : en Espagne, Bizum (10 % des paiements en ligne) n'est pas proposé par Shopify Payments pour une boutique américaine. Garder les cartes, Apple Pay, Google Pay et PayPal, qui couvrent environ 90 % des paiements. Pour les litiges (15 $ chacun aux États-Unis, produits numériques non couverts par Shopify Protect), conserver pour chaque commande la validation des paroles et la date de livraison.",
+   "SUNO, TESTS AVANT D'OUVRIR : faire 3 chansons d'essai par variante (États-Unis, Royaume-Uni, Espagne, Mexique) avec des prénoms typiques du pays (par exemple Niamh, Siobhan, Jayden, Lucía, Ximena, Jesús). Les écouter dans Suno sans les télécharger, pour ne pas toucher au quota de 20 téléchargements (règle de TADASONG §4). Styles proposés : « …, clear American English vocals » ; « …, British English vocals, British accent » ; « …, native Spanish pronunciation, Castilian Spanish accent from Spain » ; « …, native Latin American Spanish pronunciation, Mexican accent ». Si l'accent d'Espagne ne sort pas en 3 essais, ne pas le promettre et annoncer « español neutro ».",
+   "SUNO, PRÉNOMS ET PAROLES : garder les règles actuelles (pas de parenthèses ; tirets ou écriture phonétique si le prénom est mal chanté). En espagnol, garder les accents écrits (Lu-cí-a, Mar-tín), qui placent l'accent tonique. En anglais, demander dans le questionnaire « Sounds like: NEEV ». Pour un prénom hispanique dans une chanson anglaise, proposer la version espagnole ou l'écriture phonétique.",
+   "CONTRÔLE À ADAPTER : pipeline/controle_paroles.py lignes 2393-2400 et .claude/skills/commandes/SKILL.md ligne 330 imposent « native French pronunciation ». Il faut que la règle dépende de la langue de la commande (native English, native Spanish), sinon chaque commande anglaise ou espagnole sera signalée à tort.",
+   "LANGUE DU SITE : une seule version anglaise (américaine, la plus grande cible) avec des mots valables partout (« parents » plutôt que Mom ou Mum), et une seule version espagnole neutre : tutoiement (tú), pas de vosotros ni ustedes, pas de « coger » ni « ordenar », « pedir » pour commander. Les variantes ne vont que dans les paroles, écrites pour chaque commande selon le pays de l'enfant (Mum ou Mom, colour ou color ; coche ou carro, zumo ou jugo, piscina ou alberca, gafas ou lentes). Ajouter des versions britannique ou mexicaine du site plus tard, avec l'appli gratuite Translate & Adapt, seulement si ces pays font du trafic.",
+   "ANGLES DE PUB : les concurrents anglophones misent sur les réactions filmées, « le cadeau qui a le plus de sens », la livraison en 5 min ou en moins de 12 h et les promos à -50 %. En face, Tadasong a un vrai trou à prendre : un clip illustré de toute la chanson où l'enfant est le héros, à 59 $. Ailleurs, la vidéo est soit un diaporama photo à 19,99 $, soit un dessin animé IA de bas de gamme à 7,99-12,99, soit un film à 149 $ ou plus. En Espagne, aucun concurrent enfant trouvé n'a de clip : angle « tu hijo, protagonista de su propio videoclip ».",
+   "TEXTES LÉGAUX en anglais et en espagnol (conditions de vente, case de fourniture immédiate, confidentialité) : à fournir par la personne."
+  ],
+  "notes": "Tout a été fait en lecture seule : aucune modification de Shopify, aucun fichier changé, aucun email, aucune dépense, aucune clé lue. Fichiers lus : /Users/bilelsayy/Documents/Tadasong/TADASONG.md, /Users/bilelsayy/Documents/Tadasong/recherche/brief-concurrence.md, /Users/bilelsayy/Documents/Tadasong/recherche/concurrents-verifies.json (Songfinch, Unique Song, OurSong, Toon Kids, Name in Song, My Kid Song et CustomLoveStory y étaient déjà vérifiés le 30/09), plus des recherches ciblées dans pipeline/controle_paroles.py et les deux skills commandes. La bibliothèque publicitaire Meta a été consultée en lecture seule : la recherche par mot-clé n'est pas exacte, donc les « totaux estimés » (2 634 aux États-Unis, 2 108 en Espagne et au Mexique) ne disent rien de fiable, seuls les noms d'annonceurs et les titres servent.\n\nHypothèses de calcul : taux BCE du 02/10/2026. Coûts par commande repris de TADASONG §4 : Suno 0,45 €, pochette 0,01 €, crédits du Clip 0,20 €, Premium environ 15 € (environ 18 € pour 3 min). Frais : 2,9 % + 0,30 $ pour une carte américaine en USD, 5,4 % + 0,30 $ sinon. Ce surcoût de +1 % pour carte étrangère est incertain : une source Shopify parle de +1,5 %, soit 5,9 % au total. À vérifier sur le relevé de la 1re commande étrangère. Les marges ne comptent ni la pub, ni les impôts (règle du projet), ni le coût IA de l'espace paroles (environ 0,04 $).\n\nPoints incertains : l'accent d'Espagne dans Suno (aucun réglage officiel trouvé, d'où les tests prévus) ; les chiffres de pub viennent de sites de mesure privés, avec de gros écarts entre eux (US 16 $ ou 23 $, Australie 11,6 $ ou 18,5 $) ; AM Studio Créatif (27/47/67 $) apparaissait dans une recherche mais sa page renvoie une erreur 404, il n'est donc pas retenu ; « Wishsong » et « Bunny Bear » sont introuvables.\n\nComme demandé, ce repérage ne parle ni de saisonnalité ni de calendrier. L'Atelier reste en français : il n'est pas concerné. Hors du périmètre marché mais à prévoir pour la suite du chantier : les modèles d'emails (pipeline/emails/), le questionnaire (theme/sections/order-quiz.liquid, theme/assets/quiz.js), la page cadeau et le contrôle des paroles sont pensés pour le français. Le contrôle (nombres en lettres, accords, « native French pronunciation ») devra avoir une version anglaise et une version espagnole."
+ }
+]

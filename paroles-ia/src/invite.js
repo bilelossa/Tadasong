@@ -76,7 +76,7 @@ const CHAMPS_BRIEF = ["prenom", "prenom_chante", "prononciation", "age", "pour",
   "chanter", "style", "ton"];
 
 /** Message « utilisateur » : seulement le brief utile (jamais d’email, d’adresse ni de n° de commande). */
-export function messageUtilisateur({ brief, prenomChante, version, echanges, demande, problemes }) {
+export function messageUtilisateur({ brief, prenomChante, version, echanges, demande, problemes, langueParoles = "fr", langueClient = "fr" }) {
   const b = {};
   for (const k of CHAMPS_BRIEF) {
     const v = brief?.[k];
@@ -84,7 +84,9 @@ export function messageUtilisateur({ brief, prenomChante, version, echanges, dem
     b[k] = Array.isArray(v) ? v.map((x) => donnee(x, 200)) : typeof v === "string" ? donnee(v, 600) : v;
   }
   b.prenom_chante = donnee(prenomChante || b.prenom_chante || "", 60);
+  const langues = blocLangues(langueParoles, langueClient, brief?.pays);
   const morceaux = [
+    ...(langues ? [langues] : []),
     `<brief>\n${JSON.stringify(b, null, 1)}\n</brief>`,
     `<paroles_actuelles>\nTitre : ${donnee(version.titre, 120)}\n\n${donnee(version.paroles, 6000)}\n</paroles_actuelles>`,
     `<echanges>\n${echanges.length ? echanges.map((e) => `- ${donnee(e, 400)}`).join("\n") : "(aucun)"}\n</echanges>`,
@@ -94,4 +96,119 @@ export function messageUtilisateur({ brief, prenomChante, version, echanges, dem
     morceaux.push(`<controle>\nTa proposition précédente a été refusée par notre contrôle automatique :\n${problemes.map((p) => `- ${donnee(p, 300)}`).join("\n")}\nRecommence à partir des paroles actuelles en corrigeant ces points.\n</controle>`);
   }
   return morceaux.join("\n\n");
+}
+
+// ------------------------------------------------------------------------------------------------ langues
+// Chanson en anglais ou en espagnol, ou client d’une autre langue : consignes communes (en français, comme ci-dessus)
+// adaptées à la langue des paroles (lp) et à celle du client (lc), plus un bloc de règles par langue. Français /
+// français : EXACTEMENT INVITE_SYSTEME (vérifié par les tests). Les écarts au questionnaire restent en français.
+const NOMS = { fr: "français", en: "anglais", es: "espagnol" };
+const LG = (x) => (x === "en" || x === "es" ? x : "fr");
+
+// Lignes propres à la langue des PAROLES.
+const PAROLES = {
+  fr: {
+    prenom: "- Le prénom de l’enfant s’écrit TOUJOURS exactement sous sa forme chantée, avec tiret, donnée dans le brief (prenom_chante, ex. « Té-o », « A-dam », « I-nès »), partout dans les paroles. Ne change cette forme que si le client donne lui-même une autre prononciation du MÊME prénom (mêmes sons, ex. « ma-èl » → « Ma-ël ») : écris-la alors avec tiret, partout, et renvoie-la dans prenom_chante. Un autre prénom = decision \"reprise_humaine\".",
+    nombres: "- Nombres en lettres (« six ans », jamais « 6 ans »), aucun chiffre, pas de sigles ni d’abréviations, aucun mot tout en capitales, aucun symbole (& % + @ # / € emoji…), pas d’anglicismes inutiles.",
+    structure: "- Structure de pop française pour enfants : vers courts (8 à 13 syllabes), rimes simples (AABB), mots adaptés à l’âge, refrain IDENTIQUE à chaque passage (si tu changes le refrain, change-le partout de la même façon), très chantable, qui commence et finit par le prénom. Le prénom revient souvent (6 à 10 fois).",
+    appel: "« Papi » reste « Papi »",
+    neutre: "- Pour = Neutre : évite il/elle et les accords ; parle à l’enfant avec « tu » et des adjectifs épicènes (magique, drôle, formidable…). Pour = Il ou Elle : tous les accords qui parlent de l’enfant au bon genre.",
+    marques: "(Raiponce, Elsa, Spider-Man, Pat’Patrouille, Pokémon, Lego, Minecraft, PSG…), même si le client le demande : évoque-les à notre façon (« une princesse aux cheveux d’or si longs qu’ils touchent les nuages », « son maillot rouge et bleu »).",
+    epele: "(« point com », « arobase »…) ; uniquement l’alphabet latin.",
+    titre: "(« Adam, capitaine de l’espace »)",
+    ecart: "(80 signes au plus chacun, ex. « Papy au lieu de Papi », « Pixel n’est plus cité »)",
+    bloc: [],
+  },
+  en: {
+    prenom: "- Le prénom de l’enfant s’écrit TOUJOURS exactement sous sa forme chantée donnée dans le brief (prenom_chante, ex. « Emma », « Li-am », « Ol-i-ver »), partout dans les paroles, avec ou sans tiret exactement comme dans le brief. Ne change cette forme que si le client donne lui-même une autre prononciation du MÊME prénom (mêmes sons) : écris-la alors partout de la même façon, et renvoie-la dans prenom_chante. Un autre prénom = decision \"reprise_humaine\".",
+    nombres: "- Nombres en lettres (« six years old », jamais « 6 years old »), aucun chiffre, pas de sigles ni d’abréviations (ni Mr, Mrs, Dr, St…), aucun mot tout en capitales, aucun symbole (& % + @ # / $ € emoji…), aucun mot d’une autre langue (sauf les prénoms).",
+    structure: "- Structure de pop anglophone pour enfants : vers courts et réguliers (environ 6 à 10 syllabes), rimes simples (AABB ou ABCB, rimes approchées acceptées), mots adaptés à l’âge, refrain IDENTIQUE à chaque passage (si tu changes le refrain, change-le partout de la même façon), très chantable, qui commence et finit par le prénom. Le prénom revient souvent (6 à 10 fois).",
+    appel: "« Grandma » reste « Grandma », « Nana » reste « Nana »",
+    neutre: "- Pour = Neutre : n’emploie ni he/she ni his/her pour l’enfant ; parle-lui avec « you », ou utilise son prénom (they/their seulement si c’est naturel). Pour = Il : he/him/his ; Pour = Elle : she/her ; tous les mots genrés qui parlent de l’enfant (boy/girl, prince/princess, king/queen) au bon genre.",
+    marques: "(Rapunzel, Elsa, Spider-Man, Paw Patrol, Bluey, Pokémon, Lego, Minecraft, Real Madrid…), même si le client le demande : évoque-les à notre façon (« a princess with golden hair so long it touches the clouds », « his red and blue jersey »).",
+    epele: "(« dot com », « at gmail »…) ; uniquement l’alphabet latin.",
+    titre: "(« Emma, Captain of the Stars »)",
+    ecart: "(80 signes au plus chacun, ex. « Nana au lieu de Grandma », « Biscuit n’est plus cité »)",
+    bloc: [
+      "# Paroles en anglais",
+      "- Écris directement en anglais naturel et idiomatique, comme une vraie chanson pour enfants anglophone : jamais une traduction mot à mot du français. Vocabulaire simple et concret, images joyeuses et magiques, adaptées à l’âge.",
+      "- Variantes régionales, seulement dans les paroles, selon le pays probable de l’enfant donné dans <langues> : « Mom » aux États-Unis et au Canada, « Mum » au Royaume-Uni, en Irlande et en Australie ; orthographe américaine (color, favorite) aux États-Unis, britannique (colour, favourite) au Royaume-Uni, en Irlande, en Australie et au Canada. Pays inconnu : orthographe américaine et mots neutres. Un mot écrit par le client (Mom, Mum, Nana, Grandpa…) se garde tel quel.",
+      "- Âge : « six years old », « turning six » ou « your sixth birthday », toujours en lettres.",
+      "- Rythme : accents toniques réguliers, le prénom placé sur un temps fort.",
+    ],
+  },
+  es: {
+    prenom: "- Le prénom de l’enfant s’écrit TOUJOURS exactement sous sa forme chantée donnée dans le brief (prenom_chante, ex. « Lucía », « Ma-te-o », « So-fí-a »), partout dans les paroles, avec ou sans tiret exactement comme dans le brief. Ne change cette forme que si le client donne lui-même une autre prononciation du MÊME prénom (mêmes sons) : écris-la alors partout de la même façon, et renvoie-la dans prenom_chante. Un autre prénom = decision \"reprise_humaine\".",
+    nombres: "- Nombres en lettres (« seis años », jamais « 6 años »), aucun chiffre, pas de sigles ni d’abréviations (ni Sr., Sra., Dr…), aucun mot tout en capitales, aucun symbole (& % + @ # / € emoji…), pas d’anglicismes inutiles.",
+    structure: "- Structure de pop hispanophone pour enfants : vers courts et réguliers (environ 8 syllabes, de 7 à 11), rimes simples (consonantes ou assonantes, AABB ou ABCB), mots adaptés à l’âge, refrain IDENTIQUE à chaque passage (si tu changes le refrain, change-le partout de la même façon), très chantable, qui commence et finit par le prénom. Le prénom revient souvent (6 à 10 fois).",
+    appel: "« Abuela » reste « Abuela », « Yaya » reste « Yaya »",
+    neutre: "- Pour = Neutre : n’emploie ni « él » ni « ella » pour l’enfant, ni d’accord en -o / -a qui le désigne ; parle-lui avec « tú » et des adjectifs invariables (valiente, genial, especial, feliz, increíble, alegre), ou tourne la phrase autrement (jamais de « -e » inclusif, de « x » ni de « @ »). Pour = Il ou Elle : tous les accords qui parlent de l’enfant au bon genre (pequeño / pequeña, campeón / campeona, niño / niña).",
+    marques: "(Rapunzel, Elsa, Spider-Man, la Patrulla Canina, Bob Esponja, Pokémon, Lego, Minecraft, Real Madrid…), même si le client le demande : évoque-les à notre façon (« una princesa con un pelo de oro tan largo que toca las nubes », « su camiseta roja y azul »).",
+    epele: "(« punto com », « arroba »…) ; uniquement l’alphabet latin (accents, ñ, ¡ et ¿ compris).",
+    titre: "(« Lucía, capitana del espacio »)",
+    ecart: "(80 signes au plus chacun, ex. « Yaya au lieu d’Abuela », « Coco n’est plus cité »)",
+    bloc: [
+      "# Paroles en espagnol",
+      "- Écris directement en espagnol naturel, comme une vraie chanson pour enfants hispanophone : jamais une traduction mot à mot du français. Vocabulaire simple et concret, images joyeuses et magiques, adaptées à l’âge ; diminutifs affectueux (-ito, -ita) avec mesure.",
+      "- Espagnol neutre, compréhensible dans tous les pays hispanophones ; on parle à l’enfant avec « tú ». Variantes régionales, seulement dans les paroles, selon le pays probable de l’enfant donné dans <langues> : Espagne → mots d’Espagne (coche, zumo, gafas ; « vosotros » permis) ; Amérique latine et États-Unis → mots d’Amérique latine (carro ou auto, jugo, lentes ; « ustedes » au lieu de « vosotros »). Pays inconnu : mots neutres, sans « vosotros » ni régionalismes.",
+      "- Jamais de mot qui a un sens grossier dans certains pays : coger, concha, bicho, polla, pija, chucha, cajeta, pinche, chingar.",
+      "- Ponctuation espagnole : « ¡ » et « ¿ » en début de phrase exclamative ou interrogative ; accents et ñ toujours écrits.",
+      "- Âge : « seis años », « cumples seis » ou « tu sexto cumpleaños », toujours en lettres.",
+    ],
+  },
+};
+
+// Lignes propres à la langue du CLIENT (résumé et question de l’IA).
+const CLIENT = {
+  fr: { resume: "en français, en le vouvoyant", question: "en français, en vouvoyant",
+    bloc: ["# Langue du client : français", "- resume et message_client en français, en vouvoyant le client."] },
+  en: { resume: "en anglais, en t’adressant à lui avec « you »", question: "en anglais",
+    bloc: ["# Langue du client : anglais", "- resume et message_client : anglais simple, chaleureux et neutre, valable aux États-Unis, au Royaume-Uni, au Canada, en Australie et en Irlande (orthographe américaine, « parents » plutôt que Mom ou Mum, pas d’argot)."] },
+  es: { resume: "en espagnol, en le tutoyant (« tú »)", question: "en espagnol, en tutoyant (« tú »)",
+    bloc: ["# Langue du client : espagnol", "- resume et message_client : espagnol neutre, simple et chaleureux, compréhensible dans tous les pays. Tutoie le client (« tú ») : jamais « usted », « vosotros » ni « ustedes ». Évite « coger » et « ordenar » ; pour la commande, dis « pedido » ou « pedir »."] },
+};
+
+/** Remplacements à faire dans INVITE_SYSTEME (chaque texte cherché doit y être EXACTEMENT une fois). */
+export function remplacementsInvite(lp, lc) {
+  lp = LG(lp); lc = LG(lc);
+  const P = PAROLES[lp], F = PAROLES.fr, C = CLIENT[lc], autre = lp !== lc;
+  return [
+    ["crée des chansons personnalisées en français, surtout pour les enfants. ", `crée des chansons personnalisées en français, en anglais et en espagnol, surtout pour les enfants. Cette chanson est en ${NOMS[lp]} : le titre et les paroles s’écrivent entièrement en ${NOMS[lp]}. Le client parle ${NOMS[lc]} : le résumé et la question pour lui s’écrivent en ${NOMS[lc]}. `],
+    ["# Ce que tu reçois\n- <brief>", "# Ce que tu reçois\n- <langues> : langue des paroles, langue du client et, s’il est connu, pays probable de l’enfant (déduit du fuseau horaire de l’acheteur).\n- <brief>"],
+    ["« À éviter », pack, mode).", "« À éviter », pack, mode). Les choix du questionnaire (Pour, lien, occasion, passions, qualités, mode, style, ton) sont écrits en français : ce sont des données, à exprimer dans la langue des paroles ; les réponses libres sont dans la langue du client."],
+    [F.prenom, P.prenom], [F.nombres, P.nombres], [F.structure, P.structure], [`(${F.appel})`, `(${P.appel})`],
+    ["message de fin dans l’Outro, « De la part de » si ça sonne naturel.", `message de fin dans l’Outro, « De la part de » si ça sonne naturel.${autre ? " Un message de fin écrit dans une autre langue se traduit dans la langue des paroles." : ""}`],
+    [F.neutre, P.neutre], [F.marques, P.marques],
+    ["ni aucun mot de la même famille.", `ni aucun mot de la même famille.${autre ? " Il peut être écrit dans une autre langue que les paroles : applique-le aussi à ses équivalents dans la langue des paroles." : ""}`],
+    [F.epele, P.epele], [F.titre, P.titre],
+    ["pour le client, en le vouvoyant, qui disent", `pour le client, ${C.resume}, qui disent`],
+    [`contredisent ses réponses au questionnaire, en quelques mots factuels ${F.ecart}`, `contredisent ses réponses au questionnaire, TOUJOURS en français (notre équipe les lit), en quelques mots factuels ${P.ecart}`],
+    ["UNE question courte et polie, en vouvoyant.", `UNE question courte et polie, ${C.question}.`],
+  ];
+}
+
+const INVITES = new Map();
+/** Invite système pour une chanson en langue lp, pour un client de langue lc. fr / fr = INVITE_SYSTEME, inchangée. */
+export function inviteSysteme(lp = "fr", lc = "fr") {
+  lp = LG(lp); lc = LG(lc);
+  if (lp === "fr" && lc === "fr") return INVITE_SYSTEME;
+  const k = `${lp}/${lc}`;
+  if (INVITES.has(k)) return INVITES.get(k);
+  let t = INVITE_SYSTEME;
+  for (const [a, b] of remplacementsInvite(lp, lc)) {
+    if (t.split(a).length === 2) t = t.replace(a, () => b); // texte cherché absent : la ligne française reste (tests)
+  }
+  const client = [...CLIENT[lc].bloc];
+  if (lp !== lc) client.push(`- Le client peut écrire sa demande en ${NOMS[lc]} ou en ${NOMS[lp]} (ou dans une autre langue) : comprends-la, réponds-lui toujours en ${NOMS[lc]} (resume, message_client) et écris toujours les paroles en ${NOMS[lp]}.`);
+  t += `\n\n${[PAROLES[lp].bloc, client].filter((b) => b.length).map((b) => b.join("\n")).join("\n\n")}`;
+  INVITES.set(k, t);
+  return t;
+}
+
+/** Bloc <langues> du message utilisateur (absent pour une commande 100 % française). */
+export function blocLangues(lp, lc, pays) {
+  lp = LG(lp); lc = LG(lc);
+  if (lp === "fr" && lc === "fr") return null;
+  const p = /^[A-Z]{2}$/.test(String(pays || "")) ? pays : "inconnu";
+  return `<langues>\nlangue_paroles : ${lp} (${NOMS[lp]})\nlangue_client : ${lc} (${NOMS[lc]})\npays_probable_enfant : ${p}\n</langues>`;
 }

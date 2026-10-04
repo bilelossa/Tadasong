@@ -32,6 +32,11 @@ Tout est rangé dans <dossier>/page_cadeau.json (dossier privé de la commande).
   Plus tard : nettoyer <dossier>              variables SupprimerPageCadeau (fin de conservation, accord du fondateur)
               nettoyer <dossier> --anciens-seulement   variables SupprimerFichiers (fichiers remplacés ou en échec)
 
+Langue de la page = langue de la chanson (brief.json → langue_chant, sinon langue, sinon français) : adresse avec le
+préfixe de cette langue (pipeline/emails/config.json → prefixes : /en, /es ; rien en français), titre d'onglet et aperçu
+WhatsApp traduits, titres des strophes dans la langue, et métachamp de page tadasong.langue (« en » ou « es » ; absent en
+français, comme avant). Une langue non prise en charge arrête tout.
+
 Les variables utiles s'affichent à la fin (sortie standard, JSON) ; le reste du texte va sur stderr.
 """
 import argparse
@@ -49,6 +54,8 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from handle_cadeau import handle_depuis_code, handle_valide, nouveau_code, noms_fichiers  # noqa: E402
 from paroles_pdf import lire_sections, suspects, typo  # noqa: E402
+import langues  # noqa: E402
+import langues_emails as le  # noqa: E402
 
 DOMAINE_DEFAUT = "https://tadasong.com"   # domaine principal (shop.primaryDomain, requête DefinitionsCadeau) lu le 01/10/2026 ; sinon --domaine
 TITRE_SEO = "Un cadeau t’attend"                      # onglet + aperçu WhatsApp : jamais de prénom
@@ -166,6 +173,40 @@ def brief_commande(brief):
     return gid, str(brief.get("commande_id_quiz") or "").strip()
 
 
+def reglages():
+    """pipeline/emails/config.json (préfixes de langue des adresses) ; {} s'il est illisible."""
+    try:
+        return json.loads((Path(__file__).resolve().parent / "emails" / "config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def langue_page(brief):
+    """Langue de la page = langue de la chanson (langue_chant, sinon langue, sinon fr). Non prise en charge : arrêt
+    (jamais une page française à la place)."""
+    langue = le.langue_chanson(brief)
+    if langue is None:
+        brute = le.valeur_brute(brief, "langue_chant") or le.valeur_brute(brief, "langue")
+        raise Erreur(f"brief.json : langue de la chanson « {brute[:20]} » non prise en charge (fr, en, es) : page non préparée")
+    return langue
+
+
+def prefixe_page(langue):
+    """Préfixe d'adresse de la langue de la page (config.json → prefixes) : « » en français, « /en », « /es »."""
+    try:
+        return le.prefixe(langue, reglages())
+    except ValueError as e:
+        raise Erreur(str(e))
+
+
+def titre_seo(langue="fr"):
+    return TITRE_SEO if langue == "fr" else le.texte("seo_titre", langue)
+
+
+def description_seo(langue="fr"):
+    return DESCRIPTION_SEO if langue == "fr" else le.texte("seo_description", langue)
+
+
 # --------------------------------------------------------------------------
 # Médias locaux
 # --------------------------------------------------------------------------
@@ -217,12 +258,17 @@ def choisir(dossier_liv, extensions, preferes, nom_role, impose=None, obligatoir
     raise Erreur(f"plusieurs fichiers {nom_role} possibles ({noms}) : préciser lequel avec --{nom_role}")
 
 
-def paroles_page(texte, remplacements):
+def typo_l(t, remplacements, langue="fr"):
+    return typo(t, remplacements) if langue == "fr" else langues.typo(t, remplacements, langue)
+
+
+def paroles_page(texte, remplacements, langue="fr"):
     """Texte Suno -> texte du métachamp « paroles » : une strophe par paragraphe (ligne vide entre deux),
-    titre de strophe (Couplet 1, Refrain…) sur la 1re ligne. Refrains écrits en entier, prénoms sans tiret."""
+    titre de strophe (Couplet 1, Refrain… ; Verse 1, Chorus… ; Estrofa 1, Estribillo…) sur la 1re ligne. Refrains écrits
+    en entier, prénoms sans tiret."""
     blocs = []
-    for s in lire_sections(texte):
-        vers = [typo(v[0], remplacements) for v in s["vers"] if v]
+    for s in lire_sections(texte, langue):
+        vers = [typo_l(v[0], remplacements, langue) for v in s["vers"] if v]
         if vers:
             blocs.append("\n".join(([s["label"]] if s["label"] else []) + vers))
     return "\n\n".join(blocs)
@@ -238,7 +284,7 @@ def est_anonyme(brief):
     return re.sub(r"^de la part de\s*:?\s*", "", signature, flags=re.I).strip().lower() == "anonyme"
 
 
-def donnees_affichees(brief):
+def donnees_affichees(brief, langue="fr"):
     """Ce que la page affichera. Règles : boutique/PAGE-CADEAU.md §3."""
     cadeau = brief.get("cadeau") or {}
     remarques = []
@@ -275,7 +321,7 @@ def donnees_affichees(brief):
     if accord and raison:
         remarques.append("Bouton Remercier sans email : " + raison)
 
-    titre = typo(propre(brief.get("titre")), {})
+    titre = typo_l(propre(brief.get("titre")), {}, langue)
     if not titre:
         raise Erreur("brief.json : « titre » manquant")
     valeurs = {"destinataire": destinataire, "de_la_part": de, "titre": titre, "message": message,
@@ -297,6 +343,7 @@ def cmd_preparer(a):
                      "puis completer --memes-fichiers → CompleterPageCadeau (PAGE-CADEAU.md §4.3).")
     # Vérifié AVANT tout envoi : sans commande_gid, la page créée ne pourrait pas être liée à la commande.
     commande_gid, commande_id_quiz = brief_commande(brief)
+    langue = langue_page(brief)
 
     if a.nouveau_code and etat.get("page", {}).get("id"):
         raise Erreur("--nouveau-code impossible : la page est déjà créée à cette adresse")
@@ -306,7 +353,7 @@ def cmd_preparer(a):
     if not re.match(r"^https://[a-z0-9.-]+$", domaine):
         raise Erreur(f"domaine invalide : {domaine} (attendu : https://… sans chemin)")
 
-    valeurs, raison_sans_email, remarques = donnees_affichees(brief)
+    valeurs, raison_sans_email, remarques = donnees_affichees(brief, langue)
     if not commande_id_quiz:
         remarques.append("commande_id_quiz absent de brief.json (le _commande_id de la ligne) : la page ne sera pas "
                          "dans « Pages cadeau » de la commande, seulement dans « Page cadeau » (impossible si la commande "
@@ -320,7 +367,7 @@ def cmd_preparer(a):
     paroles = ""
     if paroles_txt.exists():
         texte = paroles_txt.read_text(encoding="utf-8")
-        paroles = paroles_page(texte, remplacements)
+        paroles = paroles_page(texte, remplacements, langue)
         for mot in suspects([paroles], {}):
             remarques.append(f"« {mot} » ressemble à un prénom à tiret : l’ajouter à remplacements_pdf puis relancer")
     else:
@@ -364,7 +411,7 @@ def cmd_preparer(a):
     if video:
         ext = Path(video).suffix.lower()
         mime = {".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm"}[ext]
-        f = ajouter("video", video, "VIDEO", "VIDEO", mime, noms["video"].replace(".mp4", ext), "Le clip de la chanson")
+        f = ajouter("video", video, "VIDEO", "VIDEO", mime, noms["video"].replace(".mp4", ext), le.texte("alt_video", langue))
         if f["fileSize"] and int(f["fileSize"]) > 1_000_000_000:
             raise Erreur("vidéo > 1 Go : limite Shopify dépassée")
         if f.get("duree_s") and f["duree_s"] > 600:
@@ -375,9 +422,9 @@ def cmd_preparer(a):
         if not f.get("duree_s"):
             remarques.append("durée de la vidéo inconnue (ffprobe absent ?) : contrôle de durée impossible à l’étape 2")
     if audio:
-        ajouter("audio", audio, "FILE", "FILE", "audio/mpeg", noms["audio"], "La chanson")
+        ajouter("audio", audio, "FILE", "FILE", "audio/mpeg", noms["audio"], le.texte("alt_audio", langue))
     if pdf:
-        ajouter("pdf_paroles", pdf, "FILE", "FILE", "application/pdf", noms["pdf_paroles"], "Les paroles")
+        ajouter("pdf_paroles", pdf, "FILE", "FILE", "application/pdf", noms["pdf_paroles"], le.texte("alt_pdf", langue))
     else:
         remarques.append("pas de PDF des paroles : pas de bouton « Télécharger les paroles »")
     if affiche:
@@ -385,7 +432,7 @@ def cmd_preparer(a):
         if ext not in EXT_IMAGE:
             raise Erreur(f"affiche : format {ext} non pris en charge ({', '.join(EXT_IMAGE)})")
         mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}[ext]
-        f = ajouter("poster", affiche, "IMAGE", "IMAGE", mime, noms["poster"] + ext, "Pochette de la chanson")
+        f = ajouter("poster", affiche, "IMAGE", "IMAGE", mime, noms["poster"] + ext, le.texte("alt_poster", langue))
         if int(f["fileSize"]) > 20_000_000 or (f.get("largeur", 0) * f.get("hauteur", 0)) > 20_000_000:
             raise Erreur("image > 20 Mo ou > 20 mégapixels : limite Shopify dépassée, la réduire")
 
@@ -423,15 +470,21 @@ def cmd_preparer(a):
         "version": 1, "dossier": dossier.name, "commande": brief.get("commande", ""),
         "commande_gid": commande_gid, "commande_id_quiz": commande_id_quiz,
         "code": code, "handle": handle, "domaine": domaine,
-        "url": etat["page"]["url"] if etat.get("page", {}).get("url") else f"{domaine}/pages/{handle}",
+        "url": etat["page"]["url"] if etat.get("page", {}).get("url") else f"{domaine}{prefixe_page(langue)}/pages/{handle}",
         "titre_page": titre_page, "textes": {**valeurs, "paroles": paroles},
         "fichiers": fichiers, "variables": variables,
     })
+    if langue != "fr":
+        etat["langue"] = langue                     # completer, lier et verifier la relisent (absente = français)
+    else:
+        etat.pop("langue", None)
     etat.setdefault("journal", []).append({"etape": "preparer", "le": maintenant()})
     ecrire_json(chemin_etat, etat)
 
     dire(f"Page cadeau pour {valeurs['destinataire']} ({etat['commande'] or dossier.name}) — {chemin_etat}")
     dire(f"  adresse prévue : {etat['url']}")
+    if langue != "fr":
+        dire(f"  langue de la page : {langues.NOMS_LANGUES[langue]} (langue de la chanson ; métachamp tadasong.langue = {langue})")
     dire(f"  de la part de : {valeurs['de_la_part'] or ('(anonyme)' if est_anonyme(brief) else '(aucun nom)')}")
     dire(f"  bouton Remercier : " + (f"oui → {masquer(valeurs['email_remerciement'])}" if valeurs["email_remerciement"]
                                      else f"non ({raison_sans_email})"))
@@ -640,9 +693,11 @@ def cmd_completer(a):
         etat["anciens_fichiers"] = [x for x in etat["anciens_fichiers"] if x["gid"] not in en_usage]
 
     textes = etat["textes"]
+    langue = etat.get("langue") or "fr"
     mf = [{"namespace": "seo", "key": "hidden", "type": "number_integer", "value": "1"},
-          {"namespace": "global", "key": "title_tag", "type": "single_line_text_field", "value": TITRE_SEO},
-          {"namespace": "global", "key": "description_tag", "type": "single_line_text_field", "value": DESCRIPTION_SEO}]
+          {"namespace": "global", "key": "title_tag", "type": "single_line_text_field", "value": titre_seo(langue)},
+          {"namespace": "global", "key": "description_tag", "type": "single_line_text_field",
+           "value": description_seo(langue)}]
     for cle, typ in (("destinataire", "single_line_text_field"), ("de_la_part", "single_line_text_field"),
                      ("email_remerciement", "single_line_text_field"), ("titre", "single_line_text_field"),
                      ("message", "multi_line_text_field"), ("paroles", "multi_line_text_field")):
@@ -650,6 +705,8 @@ def cmd_completer(a):
             mf.append({"namespace": "tadasong", "key": cle, "type": typ, "value": textes[cle]})
     if etat.get("commande"):
         mf.append({"namespace": "tadasong", "key": "commande", "type": "single_line_text_field", "value": etat["commande"]})
+    if langue != "fr":       # langue de la page (= de la chanson) ; absent = français, comme avant
+        mf.append({"namespace": "tadasong", "key": "langue", "type": "single_line_text_field", "value": langue})
     for role in ("video", "audio", "pdf_paroles", "poster"):
         if role in gids:
             mf.append({"namespace": "tadasong", "key": role, "type": "file_reference", "value": gids[role]})
@@ -770,7 +827,7 @@ def cmd_lier(a):
         raise Erreur(f"identifiant ou adresse de page inattendus : {page.get('id')} / {page.get('handle')}")
 
     # 1) Enregistrer la page AVANT tout contrôle : elle existe chez Shopify, il ne faut jamais en créer une 2e.
-    url = f"{etat['domaine']}/pages/{page['handle']}"
+    url = f"{etat['domaine']}{prefixe_page(etat.get('langue') or 'fr')}/pages/{page['handle']}"
     deja = etat.get("page", {})
     etat["page"] = {"id": page["id"], "handle": page["handle"], "url": url,
                     "cree_le": deja.get("cree_le") if deja.get("id") == page["id"] else maintenant()}
@@ -860,7 +917,7 @@ def cmd_verifier(a):
         erreurs.append("page non publiée")
     if (page.get("seoHidden") or {}).get("value") != "1":
         erreurs.append("seo.hidden ≠ 1 (page visible dans le plan du site / la recherche)")
-    if "titreSeo" in page and (page["titreSeo"] or {}).get("value") != TITRE_SEO:
+    if "titreSeo" in page and (page["titreSeo"] or {}).get("value") != titre_seo(etat.get("langue") or "fr"):
         erreurs.append("titre d’onglet (global.title_tag) absent ou différent : le titre de la page s’afficherait dans WhatsApp")
     if page.get("handle") != etat["page"].get("handle"):
         erreurs.append(f"adresse {page.get('handle')} ≠ {etat['page'].get('handle')}")
@@ -922,9 +979,16 @@ def cmd_verifier(a):
 # --------------------------------------------------------------------------
 # Corriger l'envoi cadeau : adresse, date, mot, prénom (canal Resend ; plan B Mechanic)
 # --------------------------------------------------------------------------
-def libelle_envoi(texte):
+def libelle_envoi(texte, fuseau=None):
     """« 2026-12-31 08:00 » (heure de Paris) -> « Jeudi 31 décembre 2026 à 08:00 (Europe/Paris) – 2026-12-31T08:00:00+01:00 »,
-    le format du questionnaire (partie après « – » : date ISO lue par email_resend.py et, en plan B, par Mechanic)."""
+    le format du questionnaire (partie après « – » : date ISO lue par email_resend.py et, en plan B, par Mechanic).
+    fuseau (--fuseau America/New_York) : la date est lue à l'heure de ce fuseau (client hors d'Europe), noté entre
+    parenthèses ; l'email « Ta-da ! » l'affiche alors dans ce fuseau."""
+    zone = FUSEAU
+    if fuseau:
+        if not le.fuseau_valide(fuseau):
+            raise Erreur(f"fuseau « {fuseau} » inconnu : nom IANA attendu, ex. America/New_York, Europe/London")
+        zone = ZoneInfo(fuseau)
     t = texte.strip().replace("T", " ")
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2}) (\d{1,2})[:h](\d{2})$", t) or None
     if m:
@@ -935,11 +999,11 @@ def libelle_envoi(texte):
             raise Erreur(f"date « {texte} » illisible : écrire AAAA-MM-JJ HH:MM (heure de Paris), ex. 2026-12-31 08:00")
         j, mo, a_, h, mi = map(int, m.groups())
     try:
-        d = datetime(a_, mo, j, h, mi, tzinfo=FUSEAU)
+        d = datetime(a_, mo, j, h, mi, tzinfo=zone)
     except ValueError:
         raise Erreur(f"date « {texte} » impossible")
     iso = d.isoformat()
-    return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]} {d.year} à {d:%H:%M} (Europe/Paris) – {iso}", d
+    return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]} {d.year} à {d:%H:%M} ({zone.key}) – {iso}", d
 
 
 def canal_cadeau():
@@ -1066,8 +1130,10 @@ def cmd_corriger_envoi(a):
         corr["Cadeau – email"] = email
     if a.date and a.des_que_pret:
         raise Erreur("donner --date OU --des-que-pret, pas les deux")
+    if a.fuseau and not a.date:
+        raise Erreur("--fuseau va avec --date (fuseau de l'heure donnée)")
     if a.date:
-        corr["Cadeau – envoi le"], quand = libelle_envoi(a.date)
+        corr["Cadeau – envoi le"], quand = libelle_envoi(a.date, a.fuseau)
         if quand <= instant():
             dire("  ! date déjà passée : " + ("l’email partira au prochain passage de Mechanic (10 min), si la commande "
                                               "est « livre »" if canal == "mechanic" else
@@ -1215,6 +1281,8 @@ def main(argv=None):
                                           "lue juste avant (inutile avec le canal « resend »)")
     p.add_argument("--email", help="nouvelle adresse du destinataire")
     p.add_argument("--date", help="nouvelle date d'envoi, heure de Paris : « AAAA-MM-JJ HH:MM »")
+    p.add_argument("--fuseau", help="avec --date : fuseau IANA de cette heure (client hors d'Europe, ex. America/New_York ; "
+                                    "défaut Europe/Paris)")
     p.add_argument("--des-que-pret", action="store_true", help="envoyer dès que c'est prêt (à la livraison, ou tout de suite si déjà livré)")
     p.add_argument("--message", help="nouveau mot (\\n pour un retour à la ligne)")
     p.add_argument("--sans-message", action="store_true", help="retirer le mot")

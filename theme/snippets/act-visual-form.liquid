@@ -4,6 +4,7 @@
   « J’écris mes paroles » ouvre directement le mode paroles. Au repos, rendu identique à la maquette :
   aucun élément ajouté dans le flux, seul le survol / le focus change l'ombre de la carte.
   Le dessin reste masqué aux lecteurs d'écran ; seuls les deux liens sont annoncés.
+  Textes : fichiers de langue (boutique.illustrations.form.*) ; liens avec le préfixe de langue (snippet link-href).
 {%- endcomment -%}
 <style>
   .visual-form .ui-card { position: relative; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
@@ -27,16 +28,16 @@
 </style>
         <div class="act-visual visual-form">
           <div class="ui-card">
-            <a class="ui-card-link" href="/pages/creer" aria-label="Commencer le questionnaire"></a>
+            <a class="ui-card-link" href="{% render 'link-href', url: '/pages/creer' %}" aria-label="{{ 'boutique.illustrations.form.start_aria' | t }}"></a>
             <div class="ui-steps" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
-            <p class="ui-q" aria-hidden="true">Qui est la star de la chanson&nbsp;?</p>
-            <div class="ui-seg"><span class="on" aria-hidden="true">On écrit pour vous</span><a class="ui-seg-link" href="/pages/creer?mode=paroles" aria-label="J’écris mes paroles : commencer le questionnaire"><span>J’écris mes paroles</span></a></div>
+            <p class="ui-q" aria-hidden="true">{{ 'boutique.illustrations.form.question_html' | t }}</p>
+            <div class="ui-seg"><span class="on" aria-hidden="true">{{ 'boutique.illustrations.form.mode_a' | t }}</span><a class="ui-seg-link" href="{% render 'link-href', url: '/pages/creer?mode=paroles' %}" aria-label="{{ 'boutique.illustrations.form.mode_b_aria' | t }}"><span>{{ 'boutique.illustrations.form.mode_b' | t }}</span></a></div>
             <div aria-hidden="true">
-            <div class="ui-field"><span class="ui-label">Prénom</span><div class="ui-input is-focus">Adam<i class="caret"></i></div></div>
-            <div class="ui-field"><span class="ui-label">Comment le prononcer&nbsp;? <small>facultatif</small></span><div class="ui-input">a-dam<small class="ui-hint">« a » comme dans « ami »</small></div></div>
-            <div class="ui-field"><span class="ui-label">Ses passions <small>3 max.</small></span><div class="ui-chips"><span>L’espace</span><span>Son chien Pixel</span><span>Les fusées</span></div></div>
-            <div class="ui-field"><span class="ui-label">Le ton</span><div class="ui-radios"><span>Tendre</span><span>Rigolo</span><span class="on">Épique</span></div></div>
-            <div class="ui-next">Continuer<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+            <div class="ui-field"><span class="ui-label">{{ 'boutique.illustrations.form.first_name' | t }}</span><div class="ui-input is-focus">Adam<i class="caret"></i></div></div>
+            <div class="ui-field"><span class="ui-label">{{ 'boutique.illustrations.form.pronounce_html' | t }}</span><div class="ui-input">{{ 'boutique.illustrations.form.pronounce_value' | t }}<small class="ui-hint">{{ 'boutique.illustrations.form.pronounce_hint' | t }}</small></div></div>
+            <div class="ui-field"><span class="ui-label">{{ 'boutique.illustrations.form.passions_html' | t }}</span><div class="ui-chips"><span>{{ 'boutique.illustrations.form.chip_1' | t }}</span><span>{{ 'boutique.illustrations.form.chip_2' | t }}</span><span>{{ 'boutique.illustrations.form.chip_3' | t }}</span></div></div>
+            <div class="ui-field"><span class="ui-label">{{ 'boutique.illustrations.form.tone' | t }}</span><div class="ui-radios"><span>{{ 'boutique.illustrations.form.tone_1' | t }}</span><span>{{ 'boutique.illustrations.form.tone_2' | t }}</span><span class="on">{{ 'boutique.illustrations.form.tone_3' | t }}</span></div></div>
+            <div class="ui-next">{{ 'general.continue' | t }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
             </div>
           </div>
         </div>

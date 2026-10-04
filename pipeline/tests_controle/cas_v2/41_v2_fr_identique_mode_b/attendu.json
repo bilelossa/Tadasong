@@ -1,0 +1,9 @@
+{
+  "description": "Questionnaire v2 en FRANÇAIS (clés cachées + résumé visible d’aujourd’hui) de la commande du cas 13 (mode « J’écris mes paroles », tel quel, propriétés seules) : codes → libellés français canoniques, brief identique, donc JSON du contrôle IDENTIQUE au cas 13.",
+  "code": 1,
+  "meme_resultat_que": "cas/13_mode_b_tel_quel_differences",
+  "json_absent": [
+    "langue",
+    "langue_client"
+  ]
+}
