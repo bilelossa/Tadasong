@@ -11,3 +11,9 @@
 - Ancien thème `tadasong-theme-rideau` (`…/210883576199`) : **non publié**, gardé en secours. Les listes `*_PUSH.md` plus anciennes le citent : ce sont des archives, ne plus envoyer dessus.
 - Le connecteur Shopify **refuse d’écrire sur le thème publié**. Pour toute modification : Admin → Boutique en ligne → Thèmes → « … » → **Dupliquer** (ou `themeDuplicate`), envoyer les fichiers sur la copie, la personne regarde l’aperçu (`https://tadasong.com/?preview_theme_id=<id de la copie>`) puis **publie** la copie.
 - Avant chaque envoi : relire `checksumMd5` sur la copie (des réglages faits dans l’éditeur du thème en ligne y sont recopiés par la duplication ; ne jamais les écraser sans les avoir relus).
+- **Gros fichiers avec `\uXXXX` littéraux (04/10/2026)** : la « chaîne GraphQL littérale » est refusée au-delà d'environ **16 384 caractères** (taille maximale du document GraphQL ; `assets/quiz.js` fait ≈ 63 Ko). Méthode qui marche, vérifiée par checksum : envoi par **variables**, en écrivant chaque séquence littérale `\u00a0` du fichier sous la forme `\\u005cu00a0` dans le JSON des variables (le connecteur rend la barre oblique inverse, le fichier reçoit le texte littéral). Les `\\uXXXX` déjà précédés d'une barre oblique ne sont pas touchés.
+
+## Copie du 04/10/2026
+
+- « Tadasong – corrections 04/10 », `gid://shopify/OnlineStoreTheme/211053478279` (non publiée tant que la personne ne l'a pas publiée) : MAIN 210991481223 + 4 fichiers (FAQ 7 alignée sur le process ; question « Il / Elle / Neutre » obligatoire : `assets/quiz.js`, `sections/order-quiz.liquid`, `sections/faq.liquid`, `templates/index.json`). md5 égaux au local, relecture adverse OK. Aperçu : `https://tadasong.com/?preview_theme_id=211053478279`.
+

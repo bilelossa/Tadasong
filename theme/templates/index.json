@@ -572,7 +572,7 @@
           "type": "question",
           "settings": {
             "question": "Et si je change d’avis après la commande ?",
-            "answer": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, rien n’est composé avant que vous ayez validé les paroles, deux allers-retours sont inclus et une retouche après livraison est offerte.</p>",
+            "answer": "<p>La chanson est un contenu numérique personnalisé, créé dès votre commande : au paiement, vous demandez sa fourniture immédiate et renoncez au droit de rétractation (case à cocher, rappelée dans l’email de confirmation). En contrepartie, les paroles vous sont envoyées par email et vous avez 12 h pour demander un changement avant la création (en express, elle démarre tout de suite), deux allers-retours sont inclus et une retouche après livraison est offerte.</p>",
             "open": false
           }
         },

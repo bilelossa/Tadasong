@@ -472,6 +472,7 @@
           need('prenom', 'Indiquez son prénom : c’est la star de la chanson !');
           var age = text('age');
           if (age && !(/^\d{1,3}$/.test(age) && Number(age) <= 120)) e.push(['age', 'Indiquez un âge en chiffres (ou laissez vide).']);
+          if (!radioVal('genre')) e.push(['genre', 'Choisissez « il », « elle » ou « neutre » : c’est pour accorder les paroles.']);
           break;
         case 3:
           if (!radioVal('mode')) e.push(['mode', 'Choisissez qui écrit les paroles.']);
